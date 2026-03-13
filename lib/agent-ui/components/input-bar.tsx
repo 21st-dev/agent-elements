@@ -87,9 +87,16 @@ export const InputBar = memo(function InputBar({
   const [internalInput, setInternalInput] = useState("");
   const isControlled = controlledValue !== undefined;
   const input = isControlled ? controlledValue : internalInput;
-  const setInput = isControlled
-    ? (v: string) => controlledOnChange?.(v)
-    : setInternalInput;
+  const setInput = useCallback(
+    (v: string) => {
+      if (isControlled) {
+        controlledOnChange?.(v);
+      } else {
+        setInternalInput(v);
+      }
+    },
+    [isControlled, controlledOnChange],
+  );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const config = useThemeConfig();
 
@@ -164,7 +171,7 @@ export const InputBar = memo(function InputBar({
     if (!trimmed || isStreaming || disabled) return;
     onSend({ role: "user", content: trimmed });
     setInput("");
-  }, [input, isStreaming, onSend]);
+  }, [input, isStreaming, disabled, onSend, setInput]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {

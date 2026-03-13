@@ -1,6 +1,7 @@
 "use client";
 
-import type { UIMessage } from "ai";
+import type { UIMessage, ChatStatus } from "ai";
+import { cn } from "@/lib/agent-ui/utils/cn";
 import {
   MessageList,
   InputBar,
@@ -39,16 +40,31 @@ const noop = () => { };
 const sampleImage =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23e2e8f0'/><circle cx='40' cy='40' r='18' fill='%2394a3b8'/></svg>";
 
+const textPart = (text: string): UIMessage["parts"][number] => ({
+  type: "text",
+  text,
+});
+
 const sampleMessages: UIMessage[] = [
   {
     id: "msg-user",
     role: "user",
-    parts: [{ type: "text", text: "Hello there" } as any],
+    parts: [textPart("Hello there")],
   },
   {
     id: "msg-assistant",
     role: "assistant",
-    parts: [{ type: "text", text: "Agent UI preview" } as any],
+    parts: [textPart("Agent UI preview")],
+  },
+  {
+    id: "msg-user-2",
+    role: "user",
+    parts: [textPart("Show me the latest changes.")],
+  },
+  {
+    id: "msg-assistant-2",
+    role: "assistant",
+    parts: [textPart("Added tool cards and layout tweaks.")],
   },
 ];
 
@@ -56,6 +72,8 @@ const models = [
   { id: "model-a", name: "Model A" },
   { id: "model-b", name: "Model B" },
 ];
+
+const readyStatus: ChatStatus = "ready";
 
 const modes = [
   { id: "agent", label: "Agent" },
@@ -163,213 +181,227 @@ const thinkingPart = {
   input: { thought: "Reviewing component coverage and preview density." },
 };
 
-const tiles = [
-  {
-    name: "MessageList",
-    align: "stretch",
-    pad: "p-3",
-    node: (
-      <div className="h-full w-full flex flex-col">
-        <MessageList messages={sampleMessages} status={"ready" as any} className="h-full" />
-      </div>
-    ),
-  },
-  {
-    name: "InputBar",
-    align: "stretch",
-    pad: "p-3",
-    node: (
-      <div className="w-full">
-        <InputBar onSend={noop} status={"ready" as any} onStop={noop} />
-      </div>
-    ),
-  },
-  {
-    name: "UserMessage",
-    node: <UserMessage message={sampleMessages[0]!} />,
-  },
-  {
-    name: "StreamingMarkdown",
-    node: <StreamingMarkdown content="**Agent UI** _preview_." />,
-  },
-  {
-    name: "MessageActions",
-    node: <MessageActions content="Copy me" />,
-  },
-  {
-    name: "WindowChrome",
-    node: <WindowChrome />,
-  },
-  {
-    name: "DateDivider",
-    node: <DateDivider />,
-  },
-  {
-    name: "ImageThumb",
-    node: <ImageThumb src={sampleImage} />,
-  },
-  {
-    name: "AttachmentButton",
-    node: <AttachmentButton style="paperclip" onClick={noop} />,
-  },
-  {
-    name: "ModelPopover",
-    node: (
-      <ModelPopover
-        models={models}
-        activeModelId="model-a"
-        onModelChange={noop}
-      />
-    ),
-  },
-  {
-    name: "ModelBadge",
-    node: <ModelBadge models={models} activeModelId="model-a" />,
-  },
-  {
-    name: "ModeSelector",
-    node: (
-      <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} />
-    ),
-  },
-  {
-    name: "InlineModeSelector",
-    node: (
-      <InlineModeSelector
-        previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }}
-      />
-    ),
-  },
-  {
-    name: "SettingsPopover",
-    node: (
-      <SettingsPopover
-        previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }}
-      />
-    ),
-  },
-  {
-    name: "SendButtonUnified",
-    node: <SendButtonUnified isTyping isStreaming={false} />,
-  },
-  {
-    name: "ToggleSwitch",
-    node: <ToggleSwitch checked />,
-  },
-  {
-    name: "ContextItems",
-    node: (
-      <ContextItems
-        images={[{ id: "img-1", filename: "image.png", url: sampleImage }]}
-        files={[{ id: "file-1", filename: "notes.txt", size: 1200 }]}
-        previewStyle="thumbnail"
-        innerRadius={8}
-      />
-    ),
-  },
-  {
-    name: "FileChip",
-    node: <FileChip id="file-2" filename="report.pdf" size={23000} />,
-  },
-  {
-    name: "ImageThumbInput",
-    node: (
-      <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} />
-    ),
-  },
-  {
-    name: "TextShimmer",
-    node: (
-      <TextShimmer as="span" duration={1.2} className="text-sm">
-        Shimmering status
-      </TextShimmer>
-    ),
-  },
-  {
-    name: "BashTool",
-    align: "stretch",
-    node: <BashTool part={bashPart} />,
-  },
-  {
-    name: "EditTool",
-    align: "stretch",
-    node: <EditTool part={editPart} />,
-  },
-  {
-    name: "WriteTool",
-    align: "stretch",
-    node: <WriteTool part={writePart} />,
-  },
-  {
-    name: "SearchTool",
-    align: "stretch",
-    node: <SearchTool part={searchPart} />,
-  },
-  {
-    name: "TodoTool",
-    align: "stretch",
-    node: <TodoTool part={todoPart} />,
-  },
-  {
-    name: "PlanTool",
-    align: "stretch",
-    node: <PlanTool part={planPart} />,
-  },
-  {
-    name: "TaskTool",
-    align: "stretch",
-    node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} />,
-  },
-  ...(mcpInfo
-    ? [
+type CardAlign = "center" | "stretch" | "bottom";
+
+const tiles: Array<{
+  name: string;
+  node: React.ReactNode;
+  align?: CardAlign;
+  pad?: string;
+}> = [
+    {
+      name: "MessageList",
+      align: "stretch" as const,
+      pad: "p-3",
+      node: (
+        <div className="h-full w-full flex flex-col">
+          <MessageList messages={sampleMessages} status={readyStatus} className="h-full" />
+        </div>
+      ),
+    },
+    {
+      name: "InputBar",
+      pad: "p-3",
+      node: (
+        <div className="w-full">
+          <InputBar onSend={noop} status={readyStatus} onStop={noop} />
+        </div>
+      ),
+    },
+    {
+      name: "UserMessage",
+      node: <UserMessage message={sampleMessages[0]!} />,
+    },
+    {
+      name: "StreamingMarkdown",
+      node: <StreamingMarkdown content="**Agent UI** _preview_." />,
+    },
+    {
+      name: "MessageActions",
+      node: <MessageActions content="Copy me" />,
+    },
+    {
+      name: "WindowChrome",
+      node: <WindowChrome />,
+    },
+    {
+      name: "DateDivider",
+      node: <DateDivider />,
+    },
+    {
+      name: "ImageThumb",
+      node: <ImageThumb src={sampleImage} />,
+    },
+    {
+      name: "AttachmentButton",
+      node: <AttachmentButton style="paperclip" onClick={noop} />,
+    },
+    {
+      name: "ModelPopover",
+      node: (
+        <ModelPopover
+          models={models}
+          activeModelId="model-a"
+          onModelChange={noop}
+        />
+      ),
+    },
+    {
+      name: "ModelBadge",
+      node: <ModelBadge models={models} activeModelId="model-a" />,
+    },
+    {
+      name: "ModeSelector",
+      node: (
+        <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} />
+      ),
+    },
+    {
+      name: "InlineModeSelector",
+      node: (
+        <InlineModeSelector
+          previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }}
+        />
+      ),
+    },
+    {
+      name: "SettingsPopover",
+      node: (
+        <SettingsPopover
+          previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }}
+        />
+      ),
+    },
+    {
+      name: "SendButtonUnified",
+      node: <SendButtonUnified isTyping isStreaming={false} />,
+    },
+    {
+      name: "ToggleSwitch",
+      node: <ToggleSwitch checked />,
+    },
+    {
+      name: "ContextItems",
+      node: (
+        <ContextItems
+          images={[{ id: "img-1", filename: "image.png", url: sampleImage }]}
+          files={[{ id: "file-1", filename: "notes.txt", size: 1200 }]}
+          previewStyle="thumbnail"
+          innerRadius={8}
+        />
+      ),
+    },
+    {
+      name: "FileChip",
+      node: <FileChip id="file-2" filename="report.pdf" size={23000} />,
+    },
+    {
+      name: "ImageThumbInput",
+      node: (
+        <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} />
+      ),
+    },
+    {
+      name: "TextShimmer",
+      node: (
+        <TextShimmer as="span" duration={1.2} className="text-sm">
+          Shimmering status
+        </TextShimmer>
+      ),
+    },
+    {
+      name: "BashTool",
+      node: <BashTool part={bashPart} />,
+    },
+    {
+      name: "EditTool",
+      node: <EditTool part={editPart} />,
+    },
+    {
+      name: "WriteTool",
+      node: <WriteTool part={writePart} />,
+    },
+    {
+      name: "SearchTool",
+      node: <SearchTool part={searchPart} />,
+    },
+    {
+      name: "TodoTool",
+      node: <TodoTool part={todoPart} />,
+    },
+    {
+      name: "PlanTool",
+      node: <PlanTool part={planPart} />,
+    },
+    {
+      name: "TaskTool",
+      node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} />,
+    },
+    ...(mcpInfo
+      ? [
         {
           name: "McpTool",
-          align: "stretch",
           node: <McpTool part={mcpPart} mcpInfo={mcpInfo} />,
         },
       ]
-    : []),
-  {
-    name: "ThinkingTool",
-    align: "stretch",
-    node: <ThinkingTool part={thinkingPart} variant="collapsed" />,
-  },
-  {
-    name: "GenericTool",
-    node: <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />,
-  },
-];
+      : []),
+    {
+      name: "ThinkingTool",
+      node: <ThinkingTool part={thinkingPart} variant="collapsed" />,
+    },
+    {
+      name: "GenericTool",
+      node: <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />,
+    },
+  ];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
-        {tiles.map((tile) => {
-          const align = tile.align ?? "center";
-          const alignClass =
-            align === "stretch"
-              ? ""
-              : align === "bottom"
-                ? "flex items-end justify-center"
-                : "flex items-center justify-center";
-          const paddingClass = tile.pad ?? "p-4";
-          return (
-            <div
-              key={tile.name}
-              className="aspect-square overflow-hidden bg-background relative"
-            >
-              <div className="absolute left-3 top-2 text-[11px] text-muted-foreground">
-                {tile.name}
-              </div>
-              <div
-                className={`an-root w-full h-full ${paddingClass} pt-7 ${alignClass}`}
-                style={{ "--an-max-width": "100%" } as React.CSSProperties}
-              >
-                {tile.node}
-              </div>
-            </div>
-          );
-        })}
+        {tiles.map((tile) => (
+          <ComponentCard
+            key={tile.name}
+            name={tile.name}
+            align={tile.align}
+            pad={tile.pad}
+          >
+            {tile.node}
+          </ComponentCard>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ComponentCard({
+  name,
+  align = "center",
+  pad = "p-4",
+  children,
+}: {
+  name: string;
+  align?: CardAlign;
+  pad?: string;
+  children: React.ReactNode;
+}) {
+  const alignClass =
+    align === "stretch"
+      ? ""
+      : align === "bottom"
+        ? "flex items-end justify-center"
+        : "flex items-center justify-center";
+
+  return (
+    <div className="aspect-square overflow-hidden bg-background relative">
+      <div className="absolute left-3 top-2 text-[11px] text-muted-foreground">
+        {name}
+      </div>
+      <div
+        className={cn("an-root w-full h-full", pad, "pt-7", alignClass)}
+        style={{ "--an-max-width": "100%" } as React.CSSProperties}
+      >
+        {children}
       </div>
     </div>
   );

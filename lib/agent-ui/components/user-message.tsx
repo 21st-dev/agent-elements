@@ -9,35 +9,63 @@ interface UserMessageProps {
   className?: string
 }
 
+type MessagePart = UIMessage["parts"][number]
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null
+}
+
+function isTextPart(part: MessagePart): part is { type: "text"; text: string } {
+  return part.type === "text" && typeof (part as { text?: unknown }).text === "string"
+}
+
+function getImageUrlFromPart(part: unknown): string | null {
+  if (!isRecord(part)) return null
+  const type = part.type
+  if (typeof type !== "string") return null
+
+  if (type === "image") {
+    const imagePart = part as { url?: string; image?: string }
+    return imagePart.url ?? imagePart.image ?? null
+  }
+
+  if (type === "data-image") {
+    const dataPart = part as { data?: { url?: string } }
+    return dataPart.data?.url ?? null
+  }
+
+  if (type === "file") {
+    const filePart = part as { mimeType?: string; url?: string; data?: string }
+    if (filePart.mimeType?.startsWith("image/")) {
+      if (filePart.url) return filePart.url
+      if (filePart.data) {
+        return `data:${filePart.mimeType};base64,${filePart.data}`
+      }
+    }
+  }
+
+  return null
+}
+
 export const UserMessage = memo(function UserMessage({
   message,
   className,
 }: UserMessageProps) {
   const config = useThemeConfig()
-  const textParts = message.parts?.filter((p) => p.type === "text") ?? []
-  const text = textParts.map((p) => (p as any).text).join("")
+  const textParts = message.parts?.filter(isTextPart) ?? []
+  const text = textParts.map((p) => p.text).join("")
 
   const images: string[] = []
   for (const part of message.parts ?? []) {
-    if (
-      (part as any).type === "file" &&
-      (part as any).mimeType?.startsWith("image/")
-    ) {
-      images.push(
-        (part as any).url ||
-          `data:${(part as any).mimeType};base64,${(part as any).data}`,
-      )
-    }
-    if ((part as any).type === "image") {
-      images.push((part as any).url || (part as any).image)
-    }
-    if ((part as any).type === "data-image" && (part as any).data?.url) {
-      images.push((part as any).data.url)
-    }
+    const imageUrl = getImageUrlFromPart(part)
+    if (imageUrl) images.push(imageUrl)
   }
-  if ((message as any).experimental_attachments) {
-    for (const att of (message as any).experimental_attachments) {
-      if (att.contentType?.startsWith("image/")) {
+  if (isRecord(message) && Array.isArray(message.experimental_attachments)) {
+    for (const att of message.experimental_attachments as Array<{
+      contentType?: string
+      url?: string
+    }>) {
+      if (att.contentType?.startsWith("image/") && att.url) {
         images.push(att.url)
       }
     }

@@ -33,9 +33,9 @@ interface MessageListProps {
   status: ChatStatus
   className?: string
   slots?: {
-    UserMessage?: React.ComponentType<any>
-    ToolRenderer?: React.ComponentType<any>
-    MessageActions?: React.ComponentType<any>
+    UserMessage?: React.ComponentType<{ message: UIMessage; className?: string }>
+    ToolRenderer?: React.ComponentType<ToolRendererProps>
+    MessageActions?: React.ComponentType<{ content: string; className?: string }>
   }
   classNames?: {
     userMessage?: string
@@ -56,6 +56,65 @@ const noop = () => {}
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+type ToolInvocationState = "partial-call" | "call" | "result"
+
+type ToolInvocation = {
+  toolCallId?: string
+  toolName: string
+  state: ToolInvocationState
+  args?: Record<string, unknown>
+  result?: unknown
+}
+
+type ToolInvocationPart = {
+  type: "tool-invocation"
+  toolInvocation?: ToolInvocation
+}
+
+type ToolPartBase = {
+  type: string
+  toolCallId?: string
+  state?: string
+  input?: unknown
+  output?: unknown
+  result?: unknown
+}
+
+type ToolRendererProps = {
+  part: ToolPartBase
+  nestedTools?: ToolPartBase[]
+  chatStatus?: string
+  toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>
+}
+
+type MessagePart = UIMessage["parts"][number]
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null
+}
+
+function isTextPart(part: unknown): part is { type: "text"; text: string } {
+  return (
+    isRecord(part) &&
+    part.type === "text" &&
+    typeof part.text === "string"
+  )
+}
+
+function isToolInvocationPart(part: unknown): part is ToolInvocationPart {
+  return isRecord(part) && part.type === "tool-invocation"
+}
+
+function isImagePart(part: unknown): boolean {
+  if (!isRecord(part)) return false
+  if (part.type === "data-image" || part.type === "image") return true
+  if (part.type === "file") {
+    const mimeType = part.mimeType
+    return typeof mimeType === "string" && mimeType.startsWith("image/")
+  }
+  return false
+}
 
 function densityClass(density: string): string {
   switch (density) {
@@ -81,8 +140,9 @@ function isSearchTool(toolName: string): boolean {
   )
 }
 
-function isV5ToolPart(part: any): boolean {
-  const partType = part?.type
+function isV5ToolPart(part: unknown): part is ToolPartBase {
+  if (!isRecord(part)) return false
+  const partType = part.type
   return (
     partType === "dynamic-tool" ||
     (typeof partType === "string" &&
@@ -214,12 +274,11 @@ export const MessageList = memo(function MessageList({
     .find((m) => m.role === "assistant")
   const lastAssistantHasContent =
     lastAssistantMsg &&
-    (lastAssistantMsg.parts ?? []).some(
-      (p: any) =>
-        (p.type === "text" && p.text?.trim()) ||
-        p.type === "tool-invocation" ||
-        isV5ToolPart(p),
-    )
+    (lastAssistantMsg.parts ?? []).some((p) => {
+      if (isTextPart(p)) return p.text.trim().length > 0
+      if (isToolInvocationPart(p)) return true
+      return isV5ToolPart(p)
+    })
   const showPlanning = isStreaming && !lastAssistantHasContent
 
   const [planningLabel, setPlanningLabel] = useState(
@@ -227,9 +286,6 @@ export const MessageList = memo(function MessageList({
   )
   useEffect(() => {
     if (!showPlanning) return
-    setPlanningLabel(
-      PLANNING_LABELS[Math.floor(Math.random() * PLANNING_LABELS.length)]!,
-    )
     const id = setInterval(() => {
       setPlanningLabel((prev) => {
         let next: string
@@ -438,7 +494,7 @@ export const MessageList = memo(function MessageList({
                   }),
                   // Non-last turns: content-visibility for perf (skip layout for off-screen)
                   ...(!isLastTurn && {
-                    contentVisibility: "auto" as any,
+                    contentVisibility: "auto",
                     containIntrinsicSize: "auto 200px",
                   }),
                 }}
@@ -446,15 +502,10 @@ export const MessageList = memo(function MessageList({
                 {turn.userMsg &&
                   (() => {
                     const text = (turn.userMsg!.parts ?? [])
-                      .filter((p: any) => p.type === "text")
-                      .map((p: any) => p.text)
+                      .filter(isTextPart)
+                      .map((p) => p.text)
                       .join("")
-                    const hasImages = (turn.userMsg!.parts ?? []).some(
-                      (p: any) =>
-                        p.type === "data-image" ||
-                        p.type === "image" ||
-                        (p.type === "file" && p.mimeType?.startsWith("image/")),
-                    )
+                    const hasImages = (turn.userMsg!.parts ?? []).some(isImagePart)
                     if (!text && !hasImages) return null
                     return (
                       <div
@@ -519,16 +570,16 @@ function AssistantParts({
   ToolRendererComponent,
   toolRenderers,
 }: {
-  msg: any
+  msg: UIMessage
   isLast: boolean
   isStreaming: boolean
   config: ReturnType<typeof useThemeConfig>
   toolSize: "normal" | "compact"
-  ToolRendererComponent: React.ComponentType<any>
+  ToolRendererComponent: React.ComponentType<ToolRendererProps>
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>
 }) {
   const parts = useMemo(
-    () => normalizeAssistantToolParts(msg.parts ?? []) as any[],
+    () => normalizeAssistantToolParts(msg.parts ?? []) as unknown[],
     [msg.parts],
   )
 
@@ -536,18 +587,20 @@ function AssistantParts({
     const elems: React.ReactNode[] = []
     const taskPartIds = new Set(
       parts
-        .filter(
-          (p: any) =>
-            (p.type === "tool-Task" || p.type === "tool-Agent") && p.toolCallId,
+        .filter((p): p is ToolPartBase =>
+          isV5ToolPart(p) &&
+          (p.type === "tool-Task" || p.type === "tool-Agent") &&
+          typeof p.toolCallId === "string",
         )
-        .map((p: any) => p.toolCallId),
+        .map((p) => p.toolCallId!),
     )
-    const nestedToolsMap = new Map<string, any[]>()
+    const nestedToolsMap = new Map<string, ToolPartBase[]>()
     const nestedToolIds = new Set<string>()
 
     for (const part of parts) {
-      if (part?.type === "tool-TaskOutput") continue
-      if (!part?.toolCallId || !part.toolCallId.includes(":")) continue
+      if (!isV5ToolPart(part)) continue
+      if (part.type === "tool-TaskOutput") continue
+      if (!part.toolCallId || !part.toolCallId.includes(":")) continue
       const parentId = part.toolCallId.split(":")[0]
       if (!taskPartIds.has(parentId)) continue
       if (!nestedToolsMap.has(parentId)) {
@@ -560,20 +613,20 @@ function AssistantParts({
     let actionIndex = 0
     let i = 0
     const lastTextIndex = parts.reduce((last, part, index) => {
-      if (part?.type === "text" && part.text?.trim()) return index
+      if (isTextPart(part) && part.text.trim()) return index
       return last
     }, -1)
 
     while (i < parts.length) {
       const part = parts[i]!
 
-      if (part.type === "tool-TaskOutput") {
+      if (isV5ToolPart(part) && part.type === "tool-TaskOutput") {
         i++
         continue
       }
 
-      if (part.type === "text") {
-        const text = part.text as string
+      if (isTextPart(part)) {
+        const text = part.text
         if (text) {
           const isCurrentlyStreaming = isLast && isStreaming
           const shouldShowCopyButton =
@@ -615,9 +668,10 @@ function AssistantParts({
 
         const chatStreamingStatus =
           isLast && isStreaming ? "streaming" : undefined
+        const toolCallId = part.toolCallId
         const nestedTools =
-          part.type === "tool-Task" || part.type === "tool-Agent"
-            ? nestedToolsMap.get(part.toolCallId) || []
+          (part.type === "tool-Task" || part.type === "tool-Agent") && toolCallId
+            ? nestedToolsMap.get(toolCallId) || []
             : undefined
         elems.push(
           <ToolRendererComponent
@@ -632,7 +686,7 @@ function AssistantParts({
         continue
       }
 
-      if (part.type === "tool-invocation") {
+      if (isToolInvocationPart(part)) {
         const inv = part.toolInvocation
         if (!inv) {
           i++
@@ -648,7 +702,7 @@ function AssistantParts({
               : inv.state === "partial-call"
                 ? "input-streaming"
                 : "input-available"
-          const v5Part = {
+          const v5Part: ToolPartBase = {
             type: `tool-${inv.toolName}`,
             toolCallId: inv.toolCallId || `${msg.id}-tool-${i}`,
             state: v5State,
@@ -695,7 +749,7 @@ function AssistantParts({
           let j = i + 1
           while (j < parts.length) {
             const nextPart = parts[j]
-            if (nextPart?.type !== "tool-invocation") break
+            if (!isToolInvocationPart(nextPart)) break
             const nextInv = nextPart.toolInvocation
             if (!nextInv || !isSearchTool(nextInv.toolName)) break
             const nextStep = mapToolInvocationToStep(

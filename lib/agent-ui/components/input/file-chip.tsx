@@ -17,8 +17,10 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-function getFileIcon(filename: string, isImage?: boolean) {
-  if (isImage) return ImageIcon
+type FileIconName = "image" | "code" | "data" | "text"
+
+function getFileIconName(filename: string, isImage?: boolean): FileIconName {
+  if (isImage) return "image"
 
   const ext = filename.split(".").pop()?.toLowerCase()
 
@@ -28,14 +30,27 @@ function getFileIcon(filename: string, isImage?: boolean) {
       "java", "kt", "swift", "c", "cpp", "h", "hpp", "cs", "php",
     ].includes(ext || "")
   ) {
-    return FileCode
+    return "code"
   }
 
   if (["json", "yaml", "yml", "xml"].includes(ext || "")) {
-    return FileJson
+    return "data"
   }
 
-  return FileText
+  return "text"
+}
+
+function renderFileIcon(iconName: FileIconName) {
+  switch (iconName) {
+    case "image":
+      return <ImageIcon className="size-4 text-muted-foreground" />
+    case "code":
+      return <FileCode className="size-4 text-muted-foreground" />
+    case "data":
+      return <FileJson className="size-4 text-muted-foreground" />
+    default:
+      return <FileText className="size-4 text-muted-foreground" />
+  }
 }
 
 export function FileChip({
@@ -47,7 +62,7 @@ export function FileChip({
   onRemove,
 }: FileChipProps) {
   const [isHovered, setIsHovered] = useState(false)
-  const Icon = getFileIcon(filename, isImage)
+  const iconName = getFileIconName(filename, isImage)
   const radius = innerRadius ?? 6
   const iconRadius = Math.max(2, radius - 2)
 
@@ -70,7 +85,7 @@ export function FileChip({
           className="flex items-center justify-center w-8 self-stretch bg-muted shrink-0"
           style={{ borderRadius: `${iconRadius}px` }}
         >
-          <Icon className="size-4 text-muted-foreground" />
+          {renderFileIcon(iconName)}
         </div>
       )}
 

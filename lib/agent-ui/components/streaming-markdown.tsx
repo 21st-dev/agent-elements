@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useState, useCallback } from "react"
-import ReactMarkdown from "react-markdown"
+import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { cn } from "../utils/cn"
@@ -84,7 +84,7 @@ function CodeBlock({
         )}
       </button>
       <SyntaxHighlighter
-        language={language as any}
+        language={language}
         style={codeTheme}
         PreTag="div"
         customStyle={{
@@ -109,38 +109,44 @@ interface StreamingMarkdownProps {
 export const StreamingMarkdown = memo(function StreamingMarkdown({
   content,
   className,
-  textContrast = "normal",
 }: StreamingMarkdownProps) {
-  const components = useMemo(
+  type ElementProps<T extends keyof React.JSX.IntrinsicElements> =
+    React.ComponentPropsWithoutRef<T>
+  type CodeProps = React.ComponentPropsWithoutRef<"code"> & {
+    inline?: boolean
+    children?: React.ReactNode
+  }
+
+  const components = useMemo<Components>(
     () => ({
-      h1: ({ children, ...props }: any) => (
+      h1: ({ children, ...props }: ElementProps<"h1">) => (
         <h1 className="an-md-h1 text-base font-semibold mt-3 mb-1.5" {...props}>{children}</h1>
       ),
-      h2: ({ children, ...props }: any) => (
+      h2: ({ children, ...props }: ElementProps<"h2">) => (
         <h2 className="an-md-h2 text-base font-semibold mt-3 mb-1.5" {...props}>{children}</h2>
       ),
-      h3: ({ children, ...props }: any) => (
+      h3: ({ children, ...props }: ElementProps<"h3">) => (
         <h3 className="an-md-h3 text-sm font-semibold mt-2 mb-1" {...props}>{children}</h3>
       ),
-      h4: ({ children, ...props }: any) => (
+      h4: ({ children, ...props }: ElementProps<"h4">) => (
         <h4 className="an-md-h4 text-sm font-medium mt-2 mb-1" {...props}>{children}</h4>
       ),
-      p: ({ children, ...props }: any) => (
+      p: ({ children, ...props }: ElementProps<"p">) => (
         <p className="an-md-p text-sm leading-relaxed" style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }} {...props}>{children}</p>
       ),
-      ul: ({ children, ...props }: any) => (
+      ul: ({ children, ...props }: ElementProps<"ul">) => (
         <ul className="an-md-ul list-disc list-outside space-y-0.5 text-sm mb-2 pl-4" style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }} {...props}>{children}</ul>
       ),
-      ol: ({ children, ...props }: any) => (
+      ol: ({ children, ...props }: ElementProps<"ol">) => (
         <ol className="an-md-ol list-decimal list-outside space-y-0.5 text-sm mb-2 pl-5" style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }} {...props}>{children}</ol>
       ),
-      li: ({ children, ...props }: any) => (
+      li: ({ children, ...props }: ElementProps<"li">) => (
         <li className="an-md-li text-sm pl-0.5" style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }} {...props}>{children}</li>
       ),
-      strong: ({ children, ...props }: any) => (
+      strong: ({ children, ...props }: ElementProps<"strong">) => (
         <strong className="font-medium" style={{ color: "var(--an-foreground)" }} {...props}>{children}</strong>
       ),
-      a: ({ href, children, ...props }: any) => {
+      a: ({ href, children, ...props }: ElementProps<"a">) => {
         if (!href) return <span>{children}</span>
         const isExternal = href.startsWith("http") || href.startsWith("mailto:")
         return (
@@ -156,7 +162,7 @@ export const StreamingMarkdown = memo(function StreamingMarkdown({
           </a>
         )
       },
-      blockquote: ({ children, ...props }: any) => (
+      blockquote: ({ children, ...props }: ElementProps<"blockquote">) => (
         <blockquote
           className="an-md-blockquote pl-3 italic mb-2 text-sm"
           style={{ borderLeft: "2px solid var(--an-border-color)", color: "color-mix(in srgb, var(--an-foreground) 70%, transparent)" }}
@@ -165,25 +171,25 @@ export const StreamingMarkdown = memo(function StreamingMarkdown({
           {children}
         </blockquote>
       ),
-      hr: ({ ...props }: any) => (
+      hr: ({ ...props }: ElementProps<"hr">) => (
         <hr className="an-md-hr my-4" style={{ borderColor: "var(--an-border-color)" }} {...props} />
       ),
-      table: ({ children, ...props }: any) => (
+      table: ({ children, ...props }: ElementProps<"table">) => (
         <div className="overflow-x-auto my-3 rounded-lg" style={{ border: "1px solid var(--an-border-color)" }}>
           <table className="an-md-table w-full text-xs" {...props}>{children}</table>
         </div>
       ),
-      th: ({ children, ...props }: any) => (
+      th: ({ children, ...props }: ElementProps<"th">) => (
         <th className="text-left font-medium px-3 py-2" style={{ background: "var(--an-background-secondary)" }} {...props}>{children}</th>
       ),
-      td: ({ children, ...props }: any) => (
+      td: ({ children, ...props }: ElementProps<"td">) => (
         <td className="px-3 py-2" style={{ borderTop: "1px solid var(--an-border-color)", color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }} {...props}>{children}</td>
       ),
-      pre: ({ children }: any) => <>{children}</>,
-      code: ({ inline, className: codeClassName, children, ...props }: any) => {
+      pre: ({ children }: ElementProps<"pre">) => <>{children}</>,
+      code: ({ inline, className: codeClassName, children, ...props }: CodeProps) => {
         const match = /language-(\w+)/.exec(codeClassName || "")
         const language = match ? match[1] : undefined
-        const codeContent = String(children)
+        const codeContent = String(children ?? "")
 
         const shouldBeInline =
           inline || (!language && codeContent.length < 100 && !codeContent.includes("\n"))
@@ -201,7 +207,7 @@ export const StreamingMarkdown = memo(function StreamingMarkdown({
 
         return (
           <CodeBlock language={language}>
-            {String(children).replace(/\n$/, "")}
+            {codeContent.replace(/\n$/, "")}
           </CodeBlock>
         )
       },
