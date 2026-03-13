@@ -6,22 +6,45 @@ import { AnAgentChat } from "@/lib/agent-ui";
 
 type ToolInvocationState = "partial-call" | "call" | "result";
 
+type TextPart = { type: "text"; text: string };
+type ToolPartBase = Extract<UIMessage["parts"][number], { type: `tool-${string}` }>;
+type AssistantPart = TextPart | ToolPartBase;
+type StreamStep =
+  | { kind: "text"; chunks: string[] }
+  | { kind: "tool"; part: AssistantPart };
+
+function isTextPart(part: unknown): part is TextPart {
+  return (
+    typeof part === "object" &&
+    part !== null &&
+    (part as TextPart).type === "text" &&
+    typeof (part as TextPart).text === "string"
+  );
+}
+
+const textPart = (text: string): TextPart => ({ type: "text", text });
+
 function toolInvocation(
   toolName: string,
   args: Record<string, unknown> | undefined,
   state: ToolInvocationState,
   result?: unknown,
 ) {
+  const mappedState: ToolPartBase["state"] =
+    state === "partial-call"
+      ? "input-streaming"
+      : state === "call"
+        ? "input-available"
+        : "output-available";
+  const input = mappedState === "input-streaming" ? args : args ?? {};
+  const output = mappedState === "output-available" ? (result ?? null) : undefined;
   return {
-    type: "tool-invocation" as const,
-    toolInvocation: {
-      toolName,
-      toolCallId: `${toolName}-${Math.random().toString(36).slice(2, 8)}`,
-      args,
-      state,
-      result,
-    },
-  } as any;
+    type: `tool-${toolName}` as const,
+    toolCallId: `${toolName}-${Math.random().toString(36).slice(2, 8)}`,
+    state: mappedState,
+    input,
+    output,
+  } as ToolPartBase;
 }
 
 function planToolPart() {
@@ -44,17 +67,61 @@ function planToolPart() {
       },
     },
     output: { success: true },
-  } as any;
+  } as ToolPartBase;
 }
+
+const markdownDemoText = [
+  "## Markdown showcase",
+  "",
+  "This response is packed with elements: **bold**, _italic_, **_both_**, and inline code like `const ok = true`.",
+  "",
+  "> Blockquote: stay concise, show structure, keep it readable.",
+  "",
+  "---",
+  "",
+  "### Checklist",
+  "- [x] Tables",
+  "- [x] Task lists",
+  "- [x] Code blocks",
+  "- [x] Links: [Agent UI docs](https://example.com)",
+  "",
+  "### Table (alignment)",
+  "| Feature | Status | Notes |",
+  "|:--|:--:|--:|",
+  "| Streaming | Ready | 120ms |",
+  "| Tools | Ready | 9 renderers |",
+  "| Markdown | Ready | 100% |",
+  "",
+  "### Nested lists",
+  "1. Primary",
+  "   - Secondary A",
+  "     - Tertiary alpha",
+  "   - Secondary B",
+  "2. Another item",
+  "",
+  "### Code",
+  "```ts",
+  "type Preview = {",
+  "  id: string;",
+  "  ready: boolean;",
+  "};",
+  "",
+  "export const sample: Preview = { id: \"ui\", ready: true };",
+  "```",
+  "",
+  "### Notes",
+  "Use short paragraphs to keep scanning easy. Add a final sentence to anchor the",
+  "demo output and confirm the renderer behaves well across elements.",
+].join("\n");
 
 const FALLBACK_RESPONSES = [
   () => [
-    { type: "text", text: "I can sketch a plan and map out the next steps." },
+    textPart("I can sketch a plan and map out the next steps."),
     planToolPart(),
-    { type: "text", text: "Want me to proceed with step two?" },
+    textPart("Want me to proceed with step two?"),
   ],
   () => [
-    { type: "text", text: "I can inspect the code and propose a patch." },
+    textPart("I can inspect the code and propose a patch."),
     toolInvocation(
       "Read",
       { file_path: "/project/sandbox/repo/src/components/chat/input.tsx" },
@@ -71,12 +138,15 @@ const FALLBACK_RESPONSES = [
       "result",
       { structuredPatch: [{ lines: ["-TODO", "+Updated"] }] },
     ),
-    { type: "text", text: "I kept the change minimal and localized." },
+    textPart("I kept the change minimal and localized."),
   ],
   () => [
-    { type: "text", text: "I can run a quick check and share the output." },
+    textPart("I can run a quick check and share the output."),
     toolInvocation("Bash", { command: "pnpm lint" }, "result", "Lint passed"),
-    { type: "text", text: "No issues found." },
+    textPart("No issues found."),
+  ],
+  () => [
+    textPart(markdownDemoText),
   ],
 ];
 
@@ -94,16 +164,13 @@ function chunkText(text: string, chunkCount: number): string[] {
 function createAssistantResponse(
   message: string,
   fallbackIndex: number,
-): { parts: any[] } {
+): { parts: AssistantPart[] } {
   const lower = message.toLowerCase();
-  const parts: any[] = [];
+  const parts: AssistantPart[] = [];
 
   if (lower.includes("search") || lower.includes("find")) {
     parts.push(
-      {
-        type: "text",
-        text: "I can search the repo and summarize what I find.",
-      },
+      textPart("I can search the repo and summarize what I find."),
       toolInvocation(
         "Grep",
         { pattern: "auth", path: "/project/sandbox/repo/src" },
@@ -116,10 +183,7 @@ function createAssistantResponse(
         "result",
         { results: [{ title: "JWT Rotation", url: "https://example.com" }] },
       ),
-      {
-        type: "text",
-        text: "Here are a couple of options. Want me to implement one?",
-      },
+      textPart("Here are a couple of options. Want me to implement one?"),
     );
   } else if (
     lower.includes("edit") ||
@@ -127,10 +191,7 @@ function createAssistantResponse(
     lower.includes("refactor")
   ) {
     parts.push(
-      {
-        type: "text",
-        text: "I will update the implementation and share the diff.",
-      },
+      textPart("I will update the implementation and share the diff."),
       toolInvocation(
         "Edit",
         {
@@ -145,10 +206,7 @@ function createAssistantResponse(
           ],
         },
       ),
-      {
-        type: "text",
-        text: "Updated the JWT utility and kept the surface small.",
-      },
+      textPart("Updated the JWT utility and kept the surface small."),
     );
   } else if (
     lower.includes("run") ||
@@ -156,15 +214,17 @@ function createAssistantResponse(
     lower.includes("build")
   ) {
     parts.push(
-      { type: "text", text: "Running a quick command now." },
+      textPart("Running a quick command now."),
       toolInvocation(
         "Bash",
         { command: "pnpm test" },
         "result",
         "All tests passed",
       ),
-      { type: "text", text: "Everything looks green." },
+      textPart("Everything looks green."),
     );
+  } else if (lower.includes("markdown") || lower.includes("md")) {
+    parts.push(textPart(markdownDemoText));
   } else {
     parts.push(
       ...FALLBACK_RESPONSES[fallbackIndex % FALLBACK_RESPONSES.length](),
@@ -229,8 +289,8 @@ export default function TryPage() {
         ),
       );
 
-      const steps = response.parts.map((part) => {
-        if (part.type === "text") {
+      const steps: StreamStep[] = response.parts.map((part): StreamStep => {
+        if (isTextPart(part)) {
           const chunkCount = Math.min(
             5,
             Math.max(3, Math.round(part.text.length / 80)),
@@ -240,37 +300,37 @@ export default function TryPage() {
         return { kind: "tool", part };
       });
 
-      let stepIndex = 0;
-      const runNextStep = () => {
-        if (stepIndex >= steps.length) {
-          setStatus("ready");
-          return;
-        }
-        const step = steps[stepIndex] as any;
-        if (step.kind === "tool") {
-          setMessages((prev) =>
-            prev.map((msg) =>
-              msg.id === assistantId
-                ? { ...msg, parts: [...(msg.parts ?? []), step.part] }
-                : msg,
-            ),
-          );
-          stepIndex += 1;
-          const timer = window.setTimeout(runNextStep, 300);
-          streamTimersRef.current.push(timer);
-          return;
-        }
-
+    let stepIndex = 0;
+    const runNextStep = () => {
+      if (stepIndex >= steps.length) {
+        setStatus("ready");
+        return;
+      }
+      const step = steps[stepIndex];
+      if (step.kind === "tool") {
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === assistantId
-              ? {
-                ...msg,
-                parts: [...(msg.parts ?? []), { type: "text", text: "" }],
-              }
+              ? { ...msg, parts: [...(msg.parts ?? []), step.part] }
               : msg,
           ),
         );
+        stepIndex += 1;
+        const timer = window.setTimeout(runNextStep, 300);
+        streamTimersRef.current.push(timer);
+        return;
+      }
+
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === assistantId
+            ? {
+                ...msg,
+                parts: [...(msg.parts ?? []), textPart("")],
+              }
+            : msg,
+        ),
+      );
 
         step.chunks.forEach((chunk: string, index: number) => {
           const timer = window.setTimeout(
@@ -281,14 +341,15 @@ export default function TryPage() {
                   const nextParts = [...(msg.parts ?? [])];
                   const lastText = [...nextParts]
                     .reverse()
-                    .findIndex((p) => p.type === "text");
+                    .findIndex((p) => isTextPart(p));
                   const textIndex =
                     lastText === -1 ? -1 : nextParts.length - 1 - lastText;
-                  if (textIndex >= 0) {
-                    const prevText = (nextParts[textIndex] as any).text ?? "";
-                    (nextParts[textIndex] as any).text = prevText
-                      ? `${prevText} ${chunk}`
-                      : chunk;
+                  if (textIndex >= 0 && isTextPart(nextParts[textIndex])) {
+                    const prevText = nextParts[textIndex].text;
+                    nextParts[textIndex] = {
+                      ...nextParts[textIndex],
+                      text: prevText ? `${prevText} ${chunk}` : chunk,
+                    };
                   }
                   return { ...msg, parts: nextParts };
                 }),
@@ -343,7 +404,7 @@ export default function TryPage() {
         <div>
           <div className="text-sm text-gray-500">Mocked chat responses</div>
           <div className="text-xs text-gray-400">
-            Try: “search auth”, “edit jwt”, “run tests”
+            Try: “search auth”, “edit jwt”, “run tests”, “markdown demo”
           </div>
         </div>
         <button
