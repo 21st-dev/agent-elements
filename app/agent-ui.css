@@ -5,7 +5,6 @@
  * These are the default values. Consumers override via <AnAgentChat theme={...} />
  * which calls applyTheme() to set these vars on the root element.
  */
-:root,
 .an-root {
   /* Typography */
   --an-font-family: system-ui, sans-serif;

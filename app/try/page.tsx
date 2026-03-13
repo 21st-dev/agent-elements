@@ -265,9 +265,9 @@ export default function TryPage() {
           prev.map((msg) =>
             msg.id === assistantId
               ? {
-                  ...msg,
-                  parts: [...(msg.parts ?? []), { type: "text", text: "" }],
-                }
+                ...msg,
+                parts: [...(msg.parts ?? []), { type: "text", text: "" }],
+              }
               : msg,
           ),
         );
