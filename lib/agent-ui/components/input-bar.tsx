@@ -100,7 +100,7 @@ export const InputBar = memo(function InputBar({
     typingAnimation?.text ?? "",
     typingAnimation?.duration ?? 2000,
     isTyping,
-    typingAnimation?.onComplete ?? (() => {}),
+    typingAnimation?.onComplete ?? (() => { }),
   );
 
   const effectivePlaceholder = placeholder ?? config.inputBarPlaceholder;
@@ -190,11 +190,17 @@ export const InputBar = memo(function InputBar({
 
   // Container styles based on config
   const containerClass = [
-    config.inputFill ? "bg-foreground/[0.07]" : "bg-foreground/2",
-    config.inputShadow
-      ? "shadow-[0_1px_6px_rgba(0,0,0,0.06)] border border-foreground/6"
-      : "border border-foreground/8",
+    "border",
+    config.inputShadow ? "shadow-[0_1px_6px_rgba(0,0,0,0.06)]" : "",
   ].join(" ");
+  const containerStyle: React.CSSProperties = {
+    backgroundColor: config.inputFill
+      ? "color-mix(in oklab, var(--an-foreground, #1a1a1a) 7%, transparent)"
+      : "color-mix(in oklab, var(--an-foreground, #1a1a1a) 2%, transparent)",
+    borderColor: config.inputShadow
+      ? "color-mix(in oklab, var(--an-foreground, #1a1a1a) 6%, transparent)"
+      : "color-mix(in oklab, var(--an-foreground, #1a1a1a) 8%, transparent)",
+  };
 
   return (
     <div className={cn("an-input-bar shrink-0 px-3 pb-3", className)}>
@@ -205,7 +211,10 @@ export const InputBar = memo(function InputBar({
         <div
           ref={containerElRef}
           className={`${containerClass} cursor-text transition-[border-color,box-shadow] duration-150 ${isDragOver ? "ring-2 ring-primary/50 border-primary/50" : ""}`}
-          style={{ borderRadius: "var(--an-input-border-radius, 16px)" }}
+          style={{
+            borderRadius: "var(--an-input-border-radius, 16px)",
+            ...containerStyle,
+          }}
           onClick={handleContainerClick}
         >
           {/* Context items (attached images/files) */}
@@ -371,7 +380,6 @@ export const InputBar = memo(function InputBar({
                   stopStyle={config.stopButtonStyle}
                   isTyping={hasInput && !disabled}
                   isStreaming={isStreaming}
-                  color="var(--an-send-button-bg)"
                 />
               </div>
             </div>

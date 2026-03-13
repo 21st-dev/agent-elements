@@ -29,7 +29,7 @@ export function SendButtonUnified({
       )
     }
     return (
-      <div className="h-7 w-7 rounded-full bg-foreground flex items-center justify-center cursor-pointer">
+      <div className="size-7 rounded-full bg-foreground flex items-center justify-center cursor-pointer">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" className="text-background">
           <path d="M11.75 3h-7.5C3.56 3 3 3.56 3 4.25v7.5c0 .69.56 1.25 1.25 1.25h7.5c.69 0 1.25-.56 1.25-1.25v-7.5C13 3.56 12.44 3 11.75 3" />
         </svg>
@@ -56,7 +56,7 @@ export function SendButtonUnified({
 
   return (
     <div
-      className="h-7 w-7 rounded-full flex items-center justify-center"
+      className="size-7 rounded-full flex items-center justify-center"
       style={{
         opacity: isTyping ? 1 : 0.4,
         background: isTyping ? effectiveColor : "rgba(128,128,128,0.06)",

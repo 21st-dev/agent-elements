@@ -197,7 +197,7 @@ export const McpTool = memo(function McpTool({ part, mcpInfo, chatStatus }: McpT
       >
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <div className={cn("flex items-center gap-1.5 min-w-0", s.text)} style={{ color: "var(--an-tool-color-muted)" }}>
-            <span className="font-medium whitespace-nowrap flex-shrink-0">
+            <span className="font-medium whitespace-nowrap shrink-0">
               {isPending ? (
                 <TextShimmer as="span" duration={1.2} className={s.shimmerClass}>
                   {title}
@@ -217,7 +217,7 @@ export const McpTool = memo(function McpTool({ part, mcpInfo, chatStatus }: McpT
               <ChevronRight
                 className={cn(
                   toolSize === "compact" ? "w-3.5 h-3.5" : "w-4 h-4",
-                  "transition-transform duration-200 ease-out flex-shrink-0",
+                  "transition-transform duration-200 ease-out shrink-0",
                   isExpanded && "rotate-90",
                   !isExpanded && "opacity-0 group-hover:opacity-100",
                 )}

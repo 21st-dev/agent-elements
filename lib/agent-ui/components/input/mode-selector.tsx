@@ -97,7 +97,7 @@ export function SettingsPopover({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="h-7 w-7 flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer"
+        className="size-7 flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer"
         style={{ borderRadius: `${innerRadius ?? 6}px` }}
       >
         <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" className="text-foreground/30">
