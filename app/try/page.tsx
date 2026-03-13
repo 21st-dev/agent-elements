@@ -151,12 +151,11 @@ const FALLBACK_RESPONSES = [
 ];
 
 function chunkText(text: string, chunkCount: number): string[] {
-  const words = text.split(/\s+/).filter(Boolean);
   const chunks: string[] = [];
-  if (words.length === 0) return [""];
-  const size = Math.max(1, Math.ceil(words.length / chunkCount));
-  for (let i = 0; i < words.length; i += size) {
-    chunks.push(words.slice(i, i + size).join(" "));
+  if (!text) return [""];
+  const size = Math.max(1, Math.ceil(text.length / chunkCount));
+  for (let i = 0; i < text.length; i += size) {
+    chunks.push(text.slice(i, i + size));
   }
   return chunks;
 }
@@ -348,7 +347,7 @@ export default function TryPage() {
                     const prevText = nextParts[textIndex].text;
                     nextParts[textIndex] = {
                       ...nextParts[textIndex],
-                      text: prevText ? `${prevText} ${chunk}` : chunk,
+                      text: prevText ? `${prevText}${chunk}` : chunk,
                     };
                   }
                   return { ...msg, parts: nextParts };
