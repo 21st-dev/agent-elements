@@ -205,11 +205,6 @@ function buildConversation(): UIMessage[] {
       id: "assistant-intro",
       role: "assistant",
       parts: [
-        toolInvocation(
-          "Thinking",
-          { thought: CONVERSATION_CONFIG.thinkingText },
-          "call",
-        ),
         textPart(CONVERSATION_CONFIG.assistantIntro),
       ],
       createdAt: new Date(),
@@ -322,6 +317,123 @@ function buildConversation(): UIMessage[] {
       id: "assistant-markdown",
       role: "assistant",
       parts: [textPart(CONVERSATION_CONFIG.markdownDemoText)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-tool-showcase",
+      role: "assistant",
+      parts: [
+        textPart("Tool renderer showcase:"),
+        toolInvocation(
+          "Write",
+          {
+            file_path: "/project/sandbox/repo/README.md",
+            content: "# Demo\n\nUpdated content.",
+          },
+          "result",
+          { success: true },
+        ),
+        toolInvocation(
+          "WebFetch",
+          { url: "https://example.com", format: "markdown" },
+          "result",
+          { title: "Example", content: "..." },
+        ),
+        toolInvocation(
+          "TodoWrite",
+          {
+            action: "add",
+            todos: [
+              { id: "t1", content: "Update UI", status: "pending", priority: "high" },
+              { id: "t2", content: "Verify rendering", status: "pending", priority: "medium" },
+            ],
+          },
+          "result",
+          { success: true },
+        ),
+        toolInvocation(
+          "ExitPlanMode",
+          { reason: "Done" },
+          "result",
+          { success: true },
+        ),
+        toolInvocation(
+          "NotebookEdit",
+          {
+            file_path: "/project/sandbox/repo/notebook.ipynb",
+            cell_id: "cell-1",
+            edit: "Replace output cell",
+          },
+          "result",
+          { success: true },
+        ),
+        toolInvocation(
+          "BashOutput",
+          { command: "pnpm test", exitCode: 0 },
+          "result",
+          "Tests passed",
+        ),
+        toolInvocation(
+          "KillShell",
+          { pid: 1234 },
+          "result",
+          { success: true },
+        ),
+        toolInvocation(
+          "Skill",
+          { skill: "frontend-design" },
+          "result",
+          { loaded: true },
+        ),
+        toolInvocation(
+          "cloning",
+          { repo: "github.com/org/repo" },
+          "result",
+          { success: true },
+        ),
+        toolInvocation(
+          "Task",
+          { subagent_type: "explore", description: "Scan repo" },
+          "result",
+          { totalDurationMs: 4200 },
+        ),
+        toolInvocation(
+          "Agent",
+          { subagent_type: "general", description: "Summarize findings" },
+          "result",
+          { totalDurationMs: 3200 },
+        ),
+        toolInvocation(
+          "ListMcpResources",
+          { server: "mcp" },
+          "result",
+          { resources: [{ uri: "mcp://resource/1", name: "Resource 1" }] },
+        ),
+        toolInvocation(
+          "ReadMcpResource",
+          { uri: "mcp://resource/1" },
+          "result",
+          { contents: "Example payload" },
+        ),
+        toolInvocation(
+          "mcp__notion__search",
+          { query: "design system" },
+          "result",
+          [{ type: "text", text: "[{\"id\":1,\"title\":\"Design\"}]" }],
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-thinking",
+      role: "assistant",
+      parts: [
+        toolInvocation(
+          "Thinking",
+          { thought: CONVERSATION_CONFIG.thinkingText },
+          "call",
+        ),
+      ],
       createdAt: new Date(),
     } as UIMessage,
   ];
