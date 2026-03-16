@@ -1,0 +1,456 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import type { UIMessage, ChatStatus } from "ai";
+import { AnAgentChat } from "@/lib/agent-ui";
+
+type ToolInvocationState = "partial-call" | "call" | "result";
+type TextPart = { type: "text"; text: string };
+type ToolPartBase = Extract<UIMessage["parts"][number], { type: `tool-${string}` }>;
+type AssistantPart = TextPart | ToolPartBase;
+
+const textPart = (text: string): TextPart => ({ type: "text", text });
+
+function toolInvocation(
+  toolName: string,
+  args: Record<string, unknown> | undefined,
+  state: ToolInvocationState,
+  result?: unknown,
+) {
+  const mappedState: ToolPartBase["state"] =
+    state === "partial-call"
+      ? "input-streaming"
+      : state === "call"
+        ? "input-available"
+        : "output-available";
+  const input = mappedState === "input-streaming" ? args : args ?? {};
+  const output = mappedState === "output-available" ? (result ?? null) : undefined;
+  return {
+    type: `tool-${toolName}` as const,
+    toolCallId: `${toolName}-${Math.random().toString(36).slice(2, 8)}`,
+    state: mappedState,
+    input,
+    output,
+  } as ToolPartBase;
+}
+
+type PlanStep = { id: string; title: string; status: "completed" | "in_progress" | "pending" };
+
+function parsePlanSteps(input: string): PlanStep[] {
+  const lines = input
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (!lines.length) {
+    return [{ id: "s1", title: "Review requirements", status: "pending" }];
+  }
+  return lines.map((line, index) => {
+    const [rawStatus, ...rest] = line.split(/[:|]/);
+    const statusValue = rawStatus?.trim().toLowerCase();
+    const titleValue = rest.join(":").trim() || line;
+    const status: PlanStep["status"] =
+      statusValue === "completed" || statusValue === "done"
+        ? "completed"
+        : statusValue === "in_progress" || statusValue === "in progress"
+          ? "in_progress"
+          : "pending";
+    return { id: `s${index + 1}`, title: titleValue, status };
+  });
+}
+
+function planToolPart(title: string, summary: string, steps: PlanStep[]) {
+  return {
+    type: "tool-PlanWrite",
+    toolCallId: `plan-${Math.random().toString(36).slice(2, 8)}`,
+    state: "output-available",
+    input: {
+      action: "create",
+      plan: {
+        id: "plan-custom",
+        title,
+        summary,
+        steps,
+        status: "in_progress",
+      },
+    },
+    output: { success: true },
+  } as ToolPartBase;
+}
+
+const DEFAULT_MARKDOWN_DEMO_TEXT = [
+  "## Full UI tour",
+  "",
+  "This message covers **bold**, _italic_, **_both_**, and inline code like `const ok = true`.",
+  "",
+  "> Blockquote: keep content structured and readable.",
+  "",
+  "---",
+  "",
+  "### Checklist",
+  "- [x] Tables",
+  "- [x] Task lists",
+  "- [x] Code blocks",
+  "- [x] Links: [Agent UI docs](https://example.com)",
+  "",
+  "### Table",
+  "| Feature | Status | Notes |",
+  "|:--|:--:|--:|",
+  "| Streaming | Ready | 120ms |",
+  "| Tools | Ready | 9 renderers |",
+  "| Markdown | Ready | 100% |",
+  "",
+  "### Code",
+  "```ts",
+  "type Preview = {",
+  "  id: string;",
+  "  ready: boolean;",
+  "};",
+  "",
+  "export const sample: Preview = { id: \"ui\", ready: true };",
+  "```",
+].join("\n");
+
+const AGENT_UI_VARIABLES = [
+  { name: "--an-font-family", value: "system-ui, sans-serif" },
+  { name: "--an-text-size", value: "14px" },
+  { name: "--an-text-size-sm", value: "13px" },
+  { name: "--an-text-size-xs", value: "11px" },
+  { name: "--an-line-height", value: "1.6" },
+  { name: "--an-font-weight", value: "400" },
+  { name: "--an-font-weight-medium", value: "500" },
+  { name: "--an-font-weight-semibold", value: "600" },
+  { name: "--an-border-radius", value: "16px" },
+  { name: "--an-message-border-radius", value: "var(--an-border-radius)" },
+  { name: "--an-input-border-radius", value: "var(--an-border-radius)" },
+  { name: "--an-tool-border-radius", value: "var(--an-border-radius)" },
+  { name: "--an-code-border-radius", value: "var(--an-border-radius)" },
+  { name: "--an-user-message-padding", value: "10px 14px" },
+  { name: "--an-input-padding", value: "12px 16px" },
+  { name: "--an-send-button-size", value: "32px" },
+  { name: "--an-stop-button-size", value: "32px" },
+  { name: "--an-send-button-border-radius", value: "9999px" },
+  { name: "--an-background", value: "#ffffff" },
+  { name: "--an-background-secondary", value: "#f0f0f0" },
+  { name: "--an-background-tertiary", value: "#f8f8f8" },
+  { name: "--an-foreground", value: "#1a1a1a" },
+  { name: "--an-foreground-muted", value: "#737373" },
+  { name: "--an-foreground-subtle", value: "#a3a3a3" },
+  { name: "--an-border-color", value: "#e4e4e7" },
+  { name: "--an-border-color-light", value: "#ededf0" },
+  { name: "--an-primary-color", value: "#3b82f6" },
+  { name: "--an-user-message-bg", value: "#f5f5f5" },
+  { name: "--an-user-message-text", value: "#1a1a1a" },
+  { name: "--an-input-background", value: "#ffffff" },
+  { name: "--an-input-border-color", value: "#e4e4e7" },
+  { name: "--an-input-color", value: "#1a1a1a" },
+  { name: "--an-input-placeholder-color", value: "#a3a3a3" },
+  { name: "--an-send-button-bg", value: "#3b82f6" },
+  { name: "--an-send-button-color", value: "#ffffff" },
+  { name: "--an-stop-button-bg", value: "#1a1a1a" },
+  { name: "--an-stop-button-color", value: "#ffffff" },
+  { name: "--an-tool-background", value: "#f7f7f8" },
+  { name: "--an-tool-border-color", value: "#e4e4e7" },
+  { name: "--an-tool-color", value: "#1a1a1a" },
+  { name: "--an-tool-color-muted", value: "#737373" },
+  { name: "--an-code-background", value: "#1e1e1e" },
+  { name: "--an-code-color", value: "#d4d4d4" },
+  { name: "--an-code-font-family", value: "ui-monospace, monospace" },
+  { name: "--an-code-font-size", value: "13px" },
+  { name: "--an-diff-added-bg", value: "rgba(34, 197, 94, 0.1)" },
+  { name: "--an-diff-added-border", value: "rgba(34, 197, 94, 0.5)" },
+  { name: "--an-diff-added-text", value: "#15803d" },
+  { name: "--an-diff-removed-bg", value: "rgba(239, 68, 68, 0.1)" },
+  { name: "--an-diff-removed-border", value: "rgba(239, 68, 68, 0.5)" },
+  { name: "--an-diff-removed-text", value: "#dc2626" },
+];
+
+type Config = {
+  cssVars: Record<string, string>;
+};
+
+const PAGE_COPY = {
+  introTitle: "Custom Conversation",
+  introSubtitle: "A complete walkthrough of Agent UI components.",
+  headerTitle: "Agent UI showcase",
+  headerSubtitle: "This script includes plan, tools, markdown, and code.",
+};
+
+const CONVERSATION_CONFIG = {
+  assistantIntro: "Hi! This walkthrough uses every component in the chat UI.",
+  thinkingText: "Build a full demo conversation and expose every control.",
+  promptPlan: "Draft a plan to update the chat UI.",
+  planTitle: "Agent UI expansion",
+  planSummary: "Cover the requested changes and verify rendering.",
+  planStepsText: "completed: Audit current UI\nin_progress: Implement update\npending: Verify output",
+  promptSearch: "Search for auth usage and summarize.",
+  searchPattern: "auth",
+  searchPath: "/project/sandbox/repo/src",
+  webQuery: "JWT refresh token rotation",
+  promptEdit: "Update the jwt helper to include a new export.",
+  readFilePath: "/project/sandbox/repo/src/lib/jwt.ts",
+  editFilePath: "/project/sandbox/repo/src/lib/jwt.ts",
+  editOldString: "// TODO",
+  editNewString: "export function signJwt() {}",
+  promptRun: "Run the test suite.",
+  bashCommand: "pnpm test",
+  promptMarkdown: "Show me the markdown demo.",
+  markdownDemoText: DEFAULT_MARKDOWN_DEMO_TEXT,
+};
+
+function buildConversation(): UIMessage[] {
+  const steps = parsePlanSteps(CONVERSATION_CONFIG.planStepsText);
+  return [
+    {
+      id: "assistant-intro",
+      role: "assistant",
+      parts: [
+        toolInvocation(
+          "Thinking",
+          { thought: CONVERSATION_CONFIG.thinkingText },
+          "call",
+        ),
+        textPart(CONVERSATION_CONFIG.assistantIntro),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-plan",
+      role: "user",
+      parts: [textPart(CONVERSATION_CONFIG.promptPlan)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-plan",
+      role: "assistant",
+      parts: [
+        textPart("Here is a plan that covers the update."),
+        planToolPart(
+          CONVERSATION_CONFIG.planTitle,
+          CONVERSATION_CONFIG.planSummary,
+          steps,
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-search",
+      role: "user",
+      parts: [textPart(CONVERSATION_CONFIG.promptSearch)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-search",
+      role: "assistant",
+      parts: [
+        textPart("I searched the repo and summarized the matches."),
+        toolInvocation(
+          "Grep",
+          {
+            pattern: CONVERSATION_CONFIG.searchPattern,
+            path: CONVERSATION_CONFIG.searchPath,
+          },
+          "result",
+          { numFiles: 6 },
+        ),
+        toolInvocation(
+          "WebSearch",
+          { query: CONVERSATION_CONFIG.webQuery },
+          "result",
+          { results: [{ title: "Reference", url: "https://example.com" }] },
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-edit",
+      role: "user",
+      parts: [textPart(CONVERSATION_CONFIG.promptEdit)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-edit",
+      role: "assistant",
+      parts: [
+        textPart("I reviewed the file and applied the patch."),
+        toolInvocation(
+          "Read",
+          { file_path: CONVERSATION_CONFIG.readFilePath },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: CONVERSATION_CONFIG.editFilePath,
+            old_string: CONVERSATION_CONFIG.editOldString,
+            new_string: CONVERSATION_CONFIG.editNewString,
+          },
+          "result",
+          { structuredPatch: [{ lines: ["-old", "+new"] }] },
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-run",
+      role: "user",
+      parts: [textPart(CONVERSATION_CONFIG.promptRun)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-run",
+      role: "assistant",
+      parts: [
+        textPart("Running the command now."),
+        toolInvocation(
+          "Bash",
+          { command: CONVERSATION_CONFIG.bashCommand },
+          "result",
+          "OK",
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-markdown",
+      role: "user",
+      parts: [textPart(CONVERSATION_CONFIG.promptMarkdown)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-markdown",
+      role: "assistant",
+      parts: [textPart(CONVERSATION_CONFIG.markdownDemoText)],
+      createdAt: new Date(),
+    } as UIMessage,
+  ];
+}
+
+export default function CustomPage() {
+  const [config, setConfig] = useState<Config>(() => ({
+    cssVars: AGENT_UI_VARIABLES.reduce<Record<string, string>>(
+      (acc, variable) => {
+        acc[variable.name] = variable.value;
+        return acc;
+      },
+      {},
+    ),
+  }));
+
+  const [messages, setMessages] = useState<UIMessage[]>(() => buildConversation());
+  const status: ChatStatus = "ready";
+
+  const handleSend = (message: { role: "user"; content: string }) => {
+    const userMessage: UIMessage = {
+      id: `user-${Date.now()}`,
+      role: "user",
+      parts: [textPart(message.content)],
+      createdAt: new Date(),
+    } as UIMessage;
+    setMessages((prev) => [...prev, userMessage]);
+  };
+
+  const handleStop = () => {
+    return;
+  };
+
+  const header = useMemo(
+    () => (
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="text-sm text-gray-500">{PAGE_COPY.headerTitle}</div>
+          <div className="text-xs text-gray-400">{PAGE_COPY.headerSubtitle}</div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMessages(buildConversation())}
+          className="text-xs border border-neutral-200 rounded-sm px-2 py-1 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
+        >
+          Reset
+        </button>
+      </div>
+    ),
+    [config],
+  );
+
+  const isHexColor = (value: string) => /^#(?:[0-9a-fA-F]{3,4}){1,2}$/.test(value);
+  const isRgbColor = (value: string) => /^rgba?\(/.test(value.trim());
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-5xl mx-auto px-6 py-10 space-y-4">
+        <div>
+          <h1 className="text-lg font-medium text-gray-900">{PAGE_COPY.introTitle}</h1>
+          <p className="text-sm text-gray-500">{PAGE_COPY.introSubtitle}</p>
+        </div>
+        <div className="space-y-2">
+          {header}
+          <div className="an-root" style={config.cssVars}>
+            <div className="border border-neutral-200 rounded-lg overflow-hidden bg-white" style={{ height: "560px" }}>
+              <AnAgentChat
+                messages={messages}
+                onSend={handleSend}
+                status={status}
+                onStop={handleStop}
+                colorMode="auto"
+              />
+            </div>
+          </div>
+          <div className="border border-neutral-200 rounded-lg bg-white p-4 space-y-4">
+            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+              Agent UI CSS variables
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {AGENT_UI_VARIABLES.map((variable) => (
+                <label
+                  key={variable.name}
+                  className="text-xs text-gray-600 flex flex-col gap-1"
+                >
+                  <span className="font-mono text-[11px] text-gray-500">
+                    {variable.name}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {isHexColor(config.cssVars[variable.name] ?? "") && (
+                      <input
+                        className="h-8 w-9 rounded-sm border border-neutral-200"
+                        type="color"
+                        value={config.cssVars[variable.name]}
+                        onChange={(event) =>
+                          setConfig((prev) => ({
+                            ...prev,
+                            cssVars: {
+                              ...prev.cssVars,
+                              [variable.name]: event.target.value,
+                            },
+                          }))
+                        }
+                      />
+                    )}
+                    <input
+                      className="border border-neutral-200 rounded-sm px-2 py-1 text-sm font-mono flex-1"
+                      value={config.cssVars[variable.name] ?? ""}
+                      onChange={(event) =>
+                        setConfig((prev) => ({
+                          ...prev,
+                          cssVars: {
+                            ...prev.cssVars,
+                            [variable.name]: event.target.value,
+                          },
+                        }))
+                      }
+                    />
+                    {isRgbColor(config.cssVars[variable.name] ?? "") && (
+                      <span className="text-[10px] text-gray-400">
+                        rgb
+                      </span>
+                    )}
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
