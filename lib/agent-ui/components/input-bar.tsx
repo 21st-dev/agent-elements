@@ -1,4 +1,4 @@
-import React, { memo, useState, useCallback, useRef, useEffect } from "react";
+import { memo, useState, useCallback, useRef, useEffect } from "react";
 import type { ChatStatus } from "ai";
 import type { ModelOption } from "../types";
 import { cn } from "../utils/cn";
@@ -37,8 +37,6 @@ interface InputBarProps {
     models: ModelOption[];
     activeModelId?: string;
     onModelChange?: (id: string) => void;
-    display?: "popover" | "badge";
-    position?: "left" | "right";
   };
 
   // Mode selector
@@ -46,7 +44,6 @@ interface InputBarProps {
     modes: { id: string; label: string; icon?: React.ReactNode }[];
     activeMode?: string;
     onModeChange?: (id: string) => void;
-    display?: "inline" | "popover";
   };
 
   // Controlled mode
@@ -172,9 +169,9 @@ export const InputBar = memo(function InputBar({
       <div className="mx-auto max-w-(--an-max-width,420px)">
         <div
           className={cn(
-            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-an-input transition-[border-color,box-shadow] duration-150",
+            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-[0px_2px_6px_0px_rgba(25,25,25,0.029),0px_0px_0px_1px_#2a1c0012] transition-[border-color,box-shadow] duration-150",
             isDragOver &&
-            "ring-2 ring-an-primary-color",
+              "ring-2 ring-an-primary-color",
           )}
           onClick={handleContainerClick}
         >
@@ -188,7 +185,7 @@ export const InputBar = memo(function InputBar({
             )}
           >
             <div className="overflow-hidden">
-              <div className="px-3 pt-2.5 pb-0">
+              <div className="px-3 pt-3 pb-0.5">
                 <ContextItems
                   images={attachedImages}
                   files={attachedFiles}
@@ -239,7 +236,7 @@ export const InputBar = memo(function InputBar({
                   )}
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20"
+                  className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20"
                 />
               </>
             )}

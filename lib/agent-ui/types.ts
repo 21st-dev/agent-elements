@@ -107,8 +107,6 @@ export interface AgentChatProps {
     models: ModelOption[]
     activeModelId?: string
     onModelChange?: (id: string) => void
-    display?: "popover" | "badge"
-    position?: "left" | "right"
   }
 
   /** Mode selector configuration */
@@ -116,7 +114,6 @@ export interface AgentChatProps {
     modes: { id: string; label: string; icon?: React.ReactNode }[]
     activeMode?: string
     onModeChange?: (id: string) => void
-    display?: "inline" | "popover"
   }
 
   /** Attachment configuration */

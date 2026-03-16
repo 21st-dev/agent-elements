@@ -159,7 +159,6 @@
   --radius-an-input-border-radius: var(--an-input-border-radius);
   --text-an: var(--an-text-size);
   --leading-an: var(--an-line-height);
-  --shadow-an-input: 0px 2px 6px 0px rgba(25, 25, 25, 0.029), 0px 0px 0px 1px #2a1c0012;
 }
 
 /* TextShimmer animation */

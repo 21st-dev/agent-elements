@@ -461,8 +461,8 @@ export default function CustomPage() {
                   images: attachedImages,
                   files: [],
                   onRemoveImage: handleRemoveImage,
-                  onRemoveFile: () => {},
-                  onPaste: () => {},
+                  onRemoveFile: () => { },
+                  onPaste: () => { },
                   isDragOver: false,
                 }}
               />
