@@ -19,7 +19,6 @@ interface ContextItemsProps {
   images: AttachedImage[]
   files: AttachedFile[]
   previewStyle: ChatThemeConfig["attachmentPreviewStyle"]
-  innerRadius?: number
   onRemoveImage?: (id: string) => void
   onRemoveFile?: (id: string) => void
 }
@@ -28,7 +27,6 @@ export function ContextItems({
   images,
   files,
   previewStyle,
-  innerRadius,
   onRemoveImage,
   onRemoveFile,
 }: ContextItemsProps) {
@@ -36,7 +34,7 @@ export function ContextItems({
   if (images.length === 0 && files.length === 0) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-[6px]">
+    <div className="flex flex-wrap items-center gap-[6px] px-an-context-padding pt-an-context-padding pb-0.5">
       {images.map((img) =>
         previewStyle === "thumbnail" ? (
           <ImageThumbInput
@@ -44,7 +42,6 @@ export function ContextItems({
             id={img.id}
             filename={img.filename}
             url={img.url}
-            innerRadius={innerRadius}
             onRemove={onRemoveImage ? () => onRemoveImage(img.id) : undefined}
           />
         ) : (
@@ -55,7 +52,6 @@ export function ContextItems({
             size={img.size}
             isImage
             url={img.url}
-            innerRadius={innerRadius}
             onRemove={onRemoveImage ? () => onRemoveImage(img.id) : undefined}
           />
         ),
@@ -66,7 +62,6 @@ export function ContextItems({
           id={file.id}
           filename={file.filename}
           size={file.size}
-          innerRadius={innerRadius}
           onRemove={onRemoveFile ? () => onRemoveFile(file.id) : undefined}
         />
       ))}

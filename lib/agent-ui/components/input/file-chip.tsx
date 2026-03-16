@@ -7,7 +7,6 @@ interface FileChipProps {
   size?: number
   isImage?: boolean
   url?: string
-  innerRadius?: number
   onRemove?: () => void
 }
 
@@ -58,33 +57,23 @@ export function FileChip({
   size,
   isImage,
   url,
-  innerRadius,
   onRemove,
 }: FileChipProps) {
   const [isHovered, setIsHovered] = useState(false)
   const iconName = getFileIconName(filename, isImage)
-  const radius = innerRadius ?? 6
-  const iconRadius = Math.max(2, radius - 2)
 
   return (
     <div
-      className="relative flex items-center gap-2 pl-1 pr-2 py-1 bg-muted/50 min-w-[120px] max-w-[200px]"
-      style={{ borderRadius: `${radius}px` }}
+      className="relative flex items-center gap-2 pl-1 pr-2 py-1 bg-muted/50 min-w-[120px] max-w-[200px] rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding))]"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {isImage && url ? (
-        <div
-          className="w-8 self-stretch overflow-hidden shrink-0"
-          style={{ borderRadius: `${iconRadius}px` }}
-        >
+        <div className="w-8 self-stretch overflow-hidden shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
           <img src={url} alt={filename} className="w-full h-full object-cover" />
         </div>
       ) : (
-        <div
-          className="flex items-center justify-center w-8 self-stretch bg-muted shrink-0"
-          style={{ borderRadius: `${iconRadius}px` }}
-        >
+        <div className="flex items-center justify-center w-8 self-stretch bg-muted shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
           {renderFileIcon(iconName)}
         </div>
       )}

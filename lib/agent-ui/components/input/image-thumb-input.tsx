@@ -5,28 +5,23 @@ interface ImageThumbInputProps {
   id: string
   filename: string
   url: string
-  innerRadius?: number
   onRemove?: () => void
 }
 
 export function ImageThumbInput({
   filename,
   url,
-  innerRadius,
   onRemove,
 }: ImageThumbInputProps) {
   const [hasError, setHasError] = useState(false)
-  const radius = innerRadius ?? 6
 
   return (
     <div
-      className="relative size-[40px] border border-border/50 p-0.5"
-      style={{ borderRadius: `${radius}px` }}
+      className="relative size-[40px] border border-border/50 p-0.5 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding))]"
     >
       {hasError ? (
         <div
-          className="w-full h-full flex items-center justify-center bg-muted/50 border border-destructive/20"
-          style={{ borderRadius: `${Math.max(2, radius - 2)}px` }}
+          className="w-full h-full flex items-center justify-center bg-muted/50 border border-destructive/20 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]"
         >
           <ImageOff className="size-4 text-destructive/50" />
         </div>
@@ -34,8 +29,7 @@ export function ImageThumbInput({
         <img
           src={url}
           alt={filename}
-          className="w-full h-full object-cover"
-          style={{ borderRadius: `${Math.max(2, radius - 2)}px` }}
+          className="w-full h-full object-cover rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]"
           onError={() => setHasError(true)}
         />
       )}

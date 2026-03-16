@@ -123,13 +123,11 @@ export function ModeSelector({
   activeMode,
   onModeChange,
   display = "inline",
-  innerRadius,
 }: {
   modes: { id: string; label: string; icon?: React.ReactNode }[]
   activeMode?: string
   onModeChange?: (id: string) => void
   display?: "inline" | "popover"
-  innerRadius?: number
 }) {
   const [open, setOpen] = useState(false)
   const active = modes.find((m) => m.id === activeMode) ?? modes[0]
@@ -141,7 +139,6 @@ export function ModeSelector({
     return (
       <SettingsPopover
         previewConfig={{ availableModes: modes.map((m) => m.id), defaultMode: activeMode ?? modes[0]?.id }}
-        innerRadius={innerRadius}
       />
     )
   }
@@ -151,8 +148,7 @@ export function ModeSelector({
       <button
         type="button"
         onClick={() => modes.length > 1 && setOpen(!open)}
-        className="flex items-center gap-1.5 h-7 px-2.5 text-[12px] leading-4 text-foreground/40 hover:bg-foreground/4 transition-colors cursor-pointer"
-        style={{ borderRadius: `${innerRadius ?? 6}px` }}
+        className="flex items-center gap-1.5 h-7 px-2.5 text-[12px] leading-4 text-foreground/40 hover:bg-foreground/4 transition-colors cursor-pointer rounded-full"
       >
         <ActiveIcon className="shrink-0" />
         <span className="font-medium">{active?.label ?? "Agent"}</span>

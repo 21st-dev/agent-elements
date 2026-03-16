@@ -53,6 +53,7 @@
   --an-input-color: #1a1a1a;
   --an-input-placeholder-color: #a3a3a3;
   --an-input-focus-outline: transparent;
+  --an-context-padding: 12px;
 
   /* Send/Stop Buttons */
   --an-send-button-bg: #3b82f6;
@@ -101,6 +102,7 @@
   --an-input-color: #fafafa;
   --an-input-placeholder-color: #71717a;
   --an-input-focus-outline: transparent;
+  --an-context-padding: 12px;
 
   --an-send-button-bg: #60a5fa;
   --an-send-button-color: #ffffff;
@@ -157,6 +159,7 @@
   --color-an-diff-removed-border: var(--an-diff-removed-border);
   --color-an-diff-removed-text: var(--an-diff-removed-text);
   --radius-an-input-border-radius: var(--an-input-border-radius);
+  --spacing-an-context-padding: var(--an-context-padding);
   --text-an: var(--an-text-size);
   --leading-an: var(--an-line-height);
 }

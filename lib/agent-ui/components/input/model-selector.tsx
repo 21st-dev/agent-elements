@@ -7,12 +7,10 @@ export function ModelPopover({
   models,
   activeModelId,
   onModelChange,
-  innerRadius,
 }: {
   models: ModelOption[]
   activeModelId?: string
   onModelChange?: (id: string) => void
-  innerRadius?: number
 }) {
   const [open, setOpen] = useState(false)
   const activeModel = models.find((m) => m.id === activeModelId) ?? models[0]
@@ -22,8 +20,7 @@ export function ModelPopover({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="h-7 px-2.5 flex items-center gap-1 hover:bg-foreground/6 transition-colors cursor-pointer"
-        style={{ borderRadius: `${innerRadius ?? 6}px` }}
+        className="h-7 px-2.5 flex items-center gap-1 hover:bg-foreground/6 transition-colors cursor-pointer rounded-full"
       >
         <span className="text-[12px] leading-4 font-medium text-foreground/40">
           {activeModel?.name ?? "Auto"}
@@ -61,18 +58,15 @@ export function ModelPopover({
 export function ModelBadge({
   models,
   activeModelId,
-  innerRadius,
 }: {
   models: ModelOption[]
   activeModelId?: string
-  innerRadius?: number
 }) {
   const activeModel = models.find((m) => m.id === activeModelId) ?? models[0]
 
   return (
     <div
-      className="h-7 px-2.5 flex items-center"
-      style={{ borderRadius: `${innerRadius ?? 6}px` }}
+      className="h-7 px-2.5 flex items-center rounded-full"
     >
       <span className="text-[12px] leading-4 font-medium text-foreground/30">
         {activeModel?.name ?? "Auto"}

@@ -122,8 +122,6 @@ export const InputBar = memo(function InputBar({
   // Mode selector visibility from config
   const hasModes = (modeSelector?.modes?.length ?? 0) > 1;
 
-  const innerRadius = 12;
-
   // Auto-resize textarea
   useEffect(() => {
     const el = textareaRef.current;
@@ -169,9 +167,9 @@ export const InputBar = memo(function InputBar({
       <div className="mx-auto max-w-(--an-max-width,420px)">
         <div
           className={cn(
-            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-[0px_2px_6px_0px_rgba(25,25,25,0.029),0px_0px_0px_1px_#2a1c0012] transition-[border-color,box-shadow] duration-150",
+            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-[0px_2px_6px_0px_rgba(25,25,25,0.029),0px_0px_0px_1px_#2a1c0012]",
             isDragOver &&
-              "ring-2 ring-an-primary-color",
+            "ring-2 ring-an-primary-color",
           )}
           onClick={handleContainerClick}
         >
@@ -185,16 +183,13 @@ export const InputBar = memo(function InputBar({
             )}
           >
             <div className="overflow-hidden">
-              <div className="px-3 pt-3 pb-0.5">
-                <ContextItems
-                  images={attachedImages}
-                  files={attachedFiles}
-                  previewStyle={config.attachmentPreviewStyle}
-                  innerRadius={innerRadius}
-                  onRemoveImage={onRemoveImage}
-                  onRemoveFile={onRemoveFile}
-                />
-              </div>
+              <ContextItems
+                images={attachedImages}
+                files={attachedFiles}
+                previewStyle={config.attachmentPreviewStyle}
+                onRemoveImage={onRemoveImage}
+                onRemoveFile={onRemoveFile}
+              />
             </div>
           </div>
 
@@ -236,7 +231,7 @@ export const InputBar = memo(function InputBar({
                   )}
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20"
+                  className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20 ease-in-out"
                 />
               </>
             )}
@@ -248,7 +243,6 @@ export const InputBar = memo(function InputBar({
               {!attachRight && showAttach && onAttach && (
                 <AttachmentButton
                   style={config.attachmentButtonStyle}
-                  borderRadius={innerRadius}
                   onClick={onAttach}
                 />
               )}
@@ -264,7 +258,6 @@ export const InputBar = memo(function InputBar({
                         ? "popover"
                         : "inline"
                     }
-                    innerRadius={innerRadius}
                   />
                 )}
               {modelLeft &&
@@ -275,13 +268,11 @@ export const InputBar = memo(function InputBar({
                     models={modelSelector.models}
                     activeModelId={modelSelector.activeModelId}
                     onModelChange={modelSelector.onModelChange}
-                    innerRadius={innerRadius}
                   />
                 ) : (
                   <ModelBadge
                     models={modelSelector.models}
                     activeModelId={modelSelector.activeModelId}
-                    innerRadius={innerRadius}
                   />
                 ))}
             </div>
@@ -294,19 +285,16 @@ export const InputBar = memo(function InputBar({
                     models={modelSelector.models}
                     activeModelId={modelSelector.activeModelId}
                     onModelChange={modelSelector.onModelChange}
-                    innerRadius={innerRadius}
                   />
                 ) : (
                   <ModelBadge
                     models={modelSelector.models}
                     activeModelId={modelSelector.activeModelId}
-                    innerRadius={innerRadius}
                   />
                 ))}
               {attachRight && showAttach && onAttach && (
                 <AttachmentButton
                   style={config.attachmentButtonStyle}
-                  borderRadius={innerRadius}
                   onClick={onAttach}
                 />
               )}
