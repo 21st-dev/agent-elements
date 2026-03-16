@@ -125,45 +125,17 @@ export const InputBar = memo(function InputBar({
   // Mode selector visibility from config
   const hasModes = (modeSelector?.modes?.length ?? 0) > 1;
 
-  // Calculate inner radius for toolbar buttons based on container's actual border-radius.
-  // The container uses `var(--an-input-border-radius)` which is set by applyTheme() on .an-root.
-  // We observe .an-root for style changes so innerRadius updates when the theme changes.
-  const containerElRef = useRef<HTMLDivElement>(null);
-  const [outerRadius, setOuterRadius] = useState(16); // match CSS default
-  const toolbarGap = 8;
-  const minButtonRadius = 6;
-  const innerRadius =
-    outerRadius > 0 ? Math.max(minButtonRadius, outerRadius - toolbarGap) : 0;
-
-  useEffect(() => {
-    const el = containerElRef.current;
-    if (!el) return;
-    const readRadius = () => {
-      const computed = getComputedStyle(el);
-      const raw = computed.borderRadius;
-      const r = parseFloat(raw);
-      if (!isNaN(r)) setOuterRadius(r);
-    };
-    requestAnimationFrame(readRadius);
-    const anRoot = el.closest(".an-root");
-    if (anRoot) {
-      const observer = new MutationObserver(() =>
-        requestAnimationFrame(readRadius),
-      );
-      observer.observe(anRoot, {
-        attributes: true,
-        attributeFilter: ["style"],
-      });
-      return () => observer.disconnect();
-    }
-  }, []);
+  const innerRadius = 12;
 
   // Auto-resize textarea
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "0";
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    const nextHeight = Math.min(el.scrollHeight, 120);
+    el.style.height = `${nextHeight}px`;
+    el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden";
+    el.style.overflowX = "hidden";
   }, [input]);
 
   const handleSubmit = useCallback(() => {
@@ -195,44 +167,25 @@ export const InputBar = memo(function InputBar({
     }
   }, []);
 
-  // Container styles based on config
-  const containerClass = [
-    "border",
-    config.inputShadow ? "shadow-[0_1px_6px_rgba(0,0,0,0.06)]" : "",
-  ].join(" ");
-  const containerStyle: React.CSSProperties = {
-    backgroundColor: config.inputFill
-      ? "color-mix(in oklab, var(--an-foreground, #1a1a1a) 7%, transparent)"
-      : "color-mix(in oklab, var(--an-foreground, #1a1a1a) 2%, transparent)",
-    borderColor: config.inputShadow
-      ? "color-mix(in oklab, var(--an-foreground, #1a1a1a) 6%, transparent)"
-      : "color-mix(in oklab, var(--an-foreground, #1a1a1a) 8%, transparent)",
-  };
-
   return (
-    <div className={cn("an-input-bar shrink-0 px-3 pb-3", className)}>
-      <div
-        className="mx-auto"
-        style={{ maxWidth: "var(--an-max-width, 420px)" }}
-      >
+    <div className={cn("shrink-0 px-3 pb-3", className)}>
+      <div className="mx-auto max-w-(--an-max-width,420px)">
         <div
-          ref={containerElRef}
-          className={`${containerClass} cursor-text transition-[border-color,box-shadow] duration-150 ${isDragOver ? "ring-2 ring-primary/50 border-primary/50" : ""}`}
-          style={{
-            borderRadius: "var(--an-input-border-radius, 16px)",
-            ...containerStyle,
-          }}
+          className={cn(
+            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-an-input transition-[border-color,box-shadow] duration-150",
+            isDragOver &&
+            "ring-2 ring-an-primary-color",
+          )}
           onClick={handleContainerClick}
         >
           {/* Context items (attached images/files) */}
           <div
-            className="grid transition-[grid-template-rows] duration-200 ease-out"
-            style={{
-              gridTemplateRows:
-                hasContextItems && config.attachmentPreviewStyle !== "hidden"
-                  ? "1fr"
-                  : "0fr",
-            }}
+            className={cn(
+              "grid transition-[grid-template-rows] duration-200 ease-out grid-rows-[0fr]",
+              hasContextItems &&
+              config.attachmentPreviewStyle !== "hidden" &&
+              "grid-rows-[1fr]",
+            )}
           >
             <div className="overflow-hidden">
               <div className="px-3 pt-2.5 pb-0">
@@ -251,15 +204,7 @@ export const InputBar = memo(function InputBar({
           {/* Typing animation image */}
           {isTyping && typingAnimation?.image && showImage && (
             <div className="flex gap-2 flex-wrap px-3 pt-3">
-              <div
-                className="relative overflow-hidden shrink-0"
-                style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: 8,
-                  boxShadow: "0 0 0 1px rgba(128,128,128,0.12)",
-                }}
-              >
+              <div className="relative overflow-hidden shrink-0 w-16 h-16 rounded-md">
                 <img
                   src={typingAnimation.image}
                   alt=""
@@ -270,42 +215,39 @@ export const InputBar = memo(function InputBar({
           )}
 
           {/* Text input or typing animation text */}
-          <div className="px-3.5 pt-3 pb-0 min-h-[44px] text-[14px] leading-5">
+          <div className="pt-3 pb-0 pr-3 pl-3.5 min-h-[44px]">
             {isTyping ? (
-              <div className="w-full text-foreground/70 text-[14px] leading-5">
+              <div className="w-full text-an-foreground-muted text-an leading-an">
                 <span>{displayedText}</span>
-                <span
-                  className="an-typing-cursor"
-                  style={{
-                    display: "inline-block",
-                    width: 2,
-                    height: "1em",
-                    marginLeft: 1,
-                    verticalAlign: "text-bottom",
-                    background: "var(--an-foreground, #1a1a1a)",
-                    animation: "an-blink 1s step-end infinite",
-                  }}
-                />
-                <style>{`@keyframes an-blink { 50% { opacity: 0; } }`}</style>
+                <span className="inline-block w-[2px] h-[1em] ml-px align-text-bottom bg-an-foreground animate-an-blink" />
               </div>
             ) : (
-              <textarea
-                ref={textareaRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                onPaste={onPaste}
-                placeholder={effectivePlaceholder}
-                disabled={disabled}
-                rows={1}
-                className={`w-full resize-none bg-transparent text-foreground/70 placeholder:text-foreground/20 outline-hidden text-[14px] leading-5 ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
-              />
+              <>
+                <textarea
+                  ref={textareaRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  onPaste={onPaste}
+                  placeholder={effectivePlaceholder}
+                  disabled={disabled}
+                  rows={1}
+                  className={cn(
+                    "peer w-full resize-none bg-transparent border-0 outline-none text-an leading-an text-an-foreground placeholder:text-an-input-placeholder-color",
+                    "overflow-hidden",
+                    disabled && "opacity-50 cursor-not-allowed",
+                  )}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20"
+                />
+              </>
             )}
           </div>
 
           {/* Toolbar */}
-          <div className="flex items-center justify-between gap-3 px-2 py-2">
-            <div className="flex items-center gap-0.5">
+          <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-2">
+            <div className="flex items-center gap-1">
               {!attachRight && showAttach && onAttach && (
                 <AttachmentButton
                   style={config.attachmentButtonStyle}
@@ -346,7 +288,7 @@ export const InputBar = memo(function InputBar({
                   />
                 ))}
             </div>
-            <div className="flex items-center gap-0.5">
+            <div className="flex items-center gap-1">
               {!modelLeft &&
                 showModelSelector &&
                 modelSelector &&

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { AnAgentChat } from "@/lib/agent-ui";
 
@@ -162,6 +162,7 @@ const AGENT_UI_VARIABLES = [
   { name: "--an-diff-removed-bg", value: "rgba(239, 68, 68, 0.1)" },
   { name: "--an-diff-removed-border", value: "rgba(239, 68, 68, 0.5)" },
   { name: "--an-diff-removed-text", value: "#dc2626" },
+  { name: "--an-input-focus-outline", value: "#3b82f6" },
 ];
 
 type Config = {
@@ -328,14 +329,29 @@ function buildConversation(): UIMessage[] {
 
 export default function CustomPage() {
   const [config, setConfig] = useState<Config>(() => ({
-    cssVars: AGENT_UI_VARIABLES.reduce<Record<string, string>>(
-      (acc, variable) => {
-        acc[variable.name] = variable.value;
-        return acc;
-      },
-      {},
-    ),
+    cssVars: {
+      ...AGENT_UI_VARIABLES.reduce<Record<string, string>>(
+        (acc, variable) => {
+          acc[variable.name] = variable.value;
+          return acc;
+        },
+        {},
+      ),
+      "--an-attachment-button-style": "plus-circle",
+      "--an-attachment-button-position": "left",
+      "--an-model-selector-position": "input-bar",
+      "--an-model-selector-display": "popover",
+      "--an-model-selector-side": "left",
+      "--an-mode-selector-position": "inline",
+    },
   }));
+
+  const [activeModelId, setActiveModelId] = useState("gpt-4o");
+  const [activeMode, setActiveMode] = useState("assist");
+  const [attachedImages, setAttachedImages] = useState<
+    { id: string; filename: string; url: string; size?: number }[]
+  >([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [messages, setMessages] = useState<UIMessage[]>(() => buildConversation());
   const status: ChatStatus = "ready";
@@ -352,6 +368,34 @@ export default function CustomPage() {
 
   const handleStop = () => {
     return;
+  };
+
+  const handleAttach = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+    const images = files
+      .filter((file) => file.type.startsWith("image/"))
+      .map((file) => ({
+        id: `${file.name}-${file.size}-${Date.now()}`,
+        filename: file.name,
+        size: file.size,
+        url: URL.createObjectURL(file),
+      }));
+    if (images.length) {
+      setAttachedImages((prev) => [...prev, ...images]);
+    }
+    event.target.value = "";
+  };
+
+  const handleRemoveImage = (id: string) => {
+    setAttachedImages((prev) => {
+      const target = prev.find((image) => image.id === id);
+      if (target) URL.revokeObjectURL(target.url);
+      return prev.filter((image) => image.id !== id);
+    });
   };
 
   const header = useMemo(
@@ -385,7 +429,7 @@ export default function CustomPage() {
         </div>
         <div className="space-y-2">
           {header}
-          <div className="an-root" style={config.cssVars}>
+          <div className="an-root">
             <div className="border border-neutral-200 rounded-lg overflow-hidden bg-white" style={{ height: "560px" }}>
               <AnAgentChat
                 messages={messages}
@@ -393,8 +437,44 @@ export default function CustomPage() {
                 status={status}
                 onStop={handleStop}
                 colorMode="auto"
+                theme={{ theme: config.cssVars, light: {}, dark: {} }}
+                modelSelector={{
+                  models: [
+                    { id: "gpt-4o", name: "GPT-4o" },
+                    { id: "gpt-4.1", name: "GPT-4.1" },
+                    { id: "claude-3.5", name: "Claude 3.5" },
+                  ],
+                  activeModelId,
+                  onModelChange: setActiveModelId,
+                }}
+                modeSelector={{
+                  modes: [
+                    { id: "assist", label: "Assist" },
+                    { id: "code", label: "Code" },
+                    { id: "plan", label: "Plan" },
+                  ],
+                  activeMode,
+                  onModeChange: setActiveMode,
+                }}
+                attachments={{
+                  onAttach: handleAttach,
+                  images: attachedImages,
+                  files: [],
+                  onRemoveImage: handleRemoveImage,
+                  onRemoveFile: () => {},
+                  onPaste: () => {},
+                  isDragOver: false,
+                }}
               />
             </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              className="hidden"
+              onChange={handleFileChange}
+            />
           </div>
           <div className="border border-neutral-200 rounded-lg bg-white p-4 space-y-4">
             <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">
