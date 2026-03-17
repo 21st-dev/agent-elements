@@ -11,5 +11,5 @@ export function WindowChrome() {
         <span className="text-[11px] font-mono text-foreground/30">Agent</span>
       </div>
     </div>
-  )
+  );
 }

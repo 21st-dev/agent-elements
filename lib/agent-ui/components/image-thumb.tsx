@@ -5,5 +5,5 @@ export function ImageThumb({ src }: { src: string }) {
       alt="attachment"
       className="size-8 object-cover rounded-sm cursor-pointer"
     />
-  )
+  );
 }

@@ -1,11 +1,11 @@
-import { useState } from "react"
-import { X, ImageOff } from "lucide-react"
+import { useState } from "react";
+import { X, ImageOff } from "lucide-react";
 
 interface ImageThumbInputProps {
-  id: string
-  filename: string
-  url: string
-  onRemove?: () => void
+  id: string;
+  filename: string;
+  url: string;
+  onRemove?: () => void;
 }
 
 export function ImageThumbInput({
@@ -13,16 +13,12 @@ export function ImageThumbInput({
   url,
   onRemove,
 }: ImageThumbInputProps) {
-  const [hasError, setHasError] = useState(false)
+  const [hasError, setHasError] = useState(false);
 
   return (
-    <div
-      className="relative size-[40px] border border-border/50 p-0.5 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding))]"
-    >
+    <div className="relative size-[40px] border border-border/50 p-0.5 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding))]">
       {hasError ? (
-        <div
-          className="w-full h-full flex items-center justify-center bg-muted/50 border border-destructive/20 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]"
-        >
+        <div className="w-full h-full flex items-center justify-center bg-muted/50 border border-destructive/20 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
           <ImageOff className="size-4 text-destructive/50" />
         </div>
       ) : (
@@ -37,8 +33,8 @@ export function ImageThumbInput({
       {onRemove && (
         <button
           onClick={(e) => {
-            e.stopPropagation()
-            onRemove()
+            e.stopPropagation();
+            onRemove();
           }}
           className="absolute top-0 right-0 size-5 flex items-center justify-center z-10"
           type="button"
@@ -49,5 +45,5 @@ export function ImageThumbInput({
         </button>
       )}
     </div>
-  )
+  );
 }

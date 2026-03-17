@@ -7,7 +7,10 @@ import { AnAgentChat } from "@/lib/agent-ui";
 type ToolInvocationState = "partial-call" | "call" | "result";
 
 type TextPart = { type: "text"; text: string };
-type ToolPartBase = Extract<UIMessage["parts"][number], { type: `tool-${string}` }>;
+type ToolPartBase = Extract<
+  UIMessage["parts"][number],
+  { type: `tool-${string}` }
+>;
 type AssistantPart = TextPart | ToolPartBase;
 type StreamStep =
   | { kind: "text"; chunks: string[] }
@@ -36,8 +39,9 @@ function toolInvocation(
       : state === "call"
         ? "input-available"
         : "output-available";
-  const input = mappedState === "input-streaming" ? args : args ?? {};
-  const output = mappedState === "output-available" ? (result ?? null) : undefined;
+  const input = mappedState === "input-streaming" ? args : (args ?? {});
+  const output =
+    mappedState === "output-available" ? (result ?? null) : undefined;
   return {
     type: `tool-${toolName}` as const,
     toolCallId: `${toolName}-${Math.random().toString(36).slice(2, 8)}`,
@@ -106,7 +110,7 @@ const DEFAULT_MARKDOWN_DEMO_TEXT = [
   "  ready: boolean;",
   "};",
   "",
-  "export const sample: Preview = { id: \"ui\", ready: true };",
+  'export const sample: Preview = { id: "ui", ready: true };',
   "```",
   "",
   "### Notes",
@@ -199,9 +203,7 @@ const buildFallbackResponses = (markdownText: string) => [
     toolInvocation("Bash", { command: "pnpm lint" }, "result", "Lint passed"),
     textPart("No issues found."),
   ],
-  () => [
-    textPart(markdownText),
-  ],
+  () => [textPart(markdownText)],
 ];
 
 function chunkText(text: string, chunkCount: number): string[] {
@@ -283,7 +285,8 @@ function createAssistantResponse(
   } else {
     parts.push(
       ...fallbackResponses[
-        ((fallbackIndex % fallbackResponses.length) + fallbackResponses.length) %
+        ((fallbackIndex % fallbackResponses.length) +
+          fallbackResponses.length) %
           fallbackResponses.length
       ](),
     );
@@ -295,10 +298,12 @@ function createAssistantResponse(
 export default function TryPage() {
   const [config, setConfig] = useState(() => ({
     headerTitle: "Mocked chat responses",
-    headerSubtitle: "Try: “search auth”, “edit jwt”, “run tests”, “markdown demo”",
+    headerSubtitle:
+      "Try: “search auth”, “edit jwt”, “run tests”, “markdown demo”",
     introTitle: "Try Agent Chat",
     introSubtitle: "Interact with AnAgentChat using mocked tool responses.",
-    initialAssistantText: "Hi! Try asking me to search, edit, or run a command.",
+    initialAssistantText:
+      "Hi! Try asking me to search, edit, or run a command.",
     markdownDemoText: DEFAULT_MARKDOWN_DEMO_TEXT,
     chatHeight: 560,
     fallbackMode: "cycle" as "cycle" | "fixed",
@@ -382,44 +387,47 @@ export default function TryPage() {
         if (isTextPart(part)) {
           const chunkCount = Math.min(
             config.chunkMax,
-            Math.max(config.chunkMin, Math.round(part.text.length / config.chunkChars)),
+            Math.max(
+              config.chunkMin,
+              Math.round(part.text.length / config.chunkChars),
+            ),
           );
           return { kind: "text", chunks: chunkText(part.text, chunkCount) };
         }
         return { kind: "tool", part };
       });
 
-    let stepIndex = 0;
-    const runNextStep = () => {
-      if (stepIndex >= steps.length) {
-        setStatus("ready");
-        return;
-      }
-      const step = steps[stepIndex];
-      if (step.kind === "tool") {
+      let stepIndex = 0;
+      const runNextStep = () => {
+        if (stepIndex >= steps.length) {
+          setStatus("ready");
+          return;
+        }
+        const step = steps[stepIndex];
+        if (step.kind === "tool") {
+          setMessages((prev) =>
+            prev.map((msg) =>
+              msg.id === assistantId
+                ? { ...msg, parts: [...(msg.parts ?? []), step.part] }
+                : msg,
+            ),
+          );
+          stepIndex += 1;
+          const timer = window.setTimeout(runNextStep, config.toolStepDelayMs);
+          streamTimersRef.current.push(timer);
+          return;
+        }
+
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === assistantId
-              ? { ...msg, parts: [...(msg.parts ?? []), step.part] }
+              ? {
+                  ...msg,
+                  parts: [...(msg.parts ?? []), textPart("")],
+                }
               : msg,
           ),
         );
-        stepIndex += 1;
-        const timer = window.setTimeout(runNextStep, config.toolStepDelayMs);
-        streamTimersRef.current.push(timer);
-        return;
-      }
-
-      setMessages((prev) =>
-        prev.map((msg) =>
-          msg.id === assistantId
-            ? {
-                ...msg,
-                parts: [...(msg.parts ?? []), textPart("")],
-              }
-            : msg,
-        ),
-      );
 
         step.chunks.forEach((chunk: string, index: number) => {
           const timer = window.setTimeout(
@@ -513,7 +521,9 @@ export default function TryPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-4">
         <div>
-          <h1 className="text-lg font-medium text-gray-900">{config.introTitle}</h1>
+          <h1 className="text-lg font-medium text-gray-900">
+            {config.introTitle}
+          </h1>
           <p className="text-sm text-gray-500">{config.introSubtitle}</p>
         </div>
         <div className="space-y-2">

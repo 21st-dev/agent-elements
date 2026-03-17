@@ -1,24 +1,24 @@
-import type { ReactNode } from "react"
-import React from "react"
-import { motion, AnimatePresence } from "motion/react"
-import { TextShimmer } from "../components/text-shimmer"
-import type { ToolSize } from "../types/tool-styles"
-import { TOOL_ROW_STYLES } from "../types/tool-styles"
-import { ChevronRightIcon } from "../icons/tool-icons"
+import type { ReactNode } from "react";
+import React from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { TextShimmer } from "../components/text-shimmer";
+import type { ToolSize } from "../types/tool-styles";
+import { TOOL_ROW_STYLES } from "../types/tool-styles";
+import { ChevronRightIcon } from "../icons/tool-icons";
 
 interface ToolRowBaseProps {
-  size?: ToolSize
-  icon?: ReactNode
-  shimmerLabel?: string
-  completeLabel: string
-  isAnimating: boolean
-  detail?: string
-  trailingContent?: ReactNode
-  expandable?: boolean
-  expanded?: boolean
-  onToggleExpand?: () => void
-  showChevronOnHoverOnly?: boolean
-  children?: ReactNode
+  size?: ToolSize;
+  icon?: ReactNode;
+  shimmerLabel?: string;
+  completeLabel: string;
+  isAnimating: boolean;
+  detail?: string;
+  trailingContent?: ReactNode;
+  expandable?: boolean;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
+  showChevronOnHoverOnly?: boolean;
+  children?: ReactNode;
 }
 
 export function ToolRowBase({
@@ -35,16 +35,16 @@ export function ToolRowBase({
   showChevronOnHoverOnly = false,
   children,
 }: ToolRowBaseProps) {
-  const s = TOOL_ROW_STYLES[size]
-  const isComplete = !isAnimating
-  const canToggle = expandable && (isComplete || expanded)
+  const s = TOOL_ROW_STYLES[size];
+  const isComplete = !isAnimating;
+  const canToggle = expandable && (isComplete || expanded);
 
   const expandMotionProps = {
     initial: { opacity: 0, height: 0 },
     animate: { opacity: 1, height: "auto" },
     exit: { opacity: 0, height: 0 },
     transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] as const },
-  }
+  };
 
   return (
     <div>
@@ -111,5 +111,5 @@ export function ToolRowBase({
         </AnimatePresence>
       )}
     </div>
-  )
+  );
 }

@@ -1,67 +1,102 @@
-import React, { memo } from "react"
-import { toolRegistry, parseMcpToolType } from "./tool-registry"
-import { getToolStatus } from "../utils/format-tool"
-import { useThemeConfig } from "../theme-config"
-import { GenericTool } from "./generic-tool"
-import { BashTool } from "./bash-tool"
-import { EditTool } from "./edit-tool"
-import { TodoTool } from "./todo-tool"
-import { PlanTool } from "./plan-tool"
-import { TaskTool } from "./task-tool"
-import { McpTool, unwrapMcpOutput } from "./mcp-tool"
-import { ThinkingTool } from "./thinking-tool"
-import type { CustomToolRendererProps } from "../types"
+import React, { memo } from "react";
+import { toolRegistry, parseMcpToolType } from "./tool-registry";
+import { getToolStatus } from "../utils/format-tool";
+import { useThemeConfig } from "../theme-config";
+import { GenericTool } from "./generic-tool";
+import { BashTool } from "./bash-tool";
+import { EditTool } from "./edit-tool";
+import { TodoTool } from "./todo-tool";
+import { PlanTool } from "./plan-tool";
+import { TaskTool } from "./task-tool";
+import { McpTool, unwrapMcpOutput } from "./mcp-tool";
+import { ThinkingTool } from "./thinking-tool";
+import type { CustomToolRendererProps } from "../types";
 
 interface ToolRendererProps {
-  part: any
-  nestedTools?: any[]
-  chatStatus?: string
-  toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>
+  part: any;
+  nestedTools?: any[];
+  chatStatus?: string;
+  toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
 }
 
-function deriveToolStatus(part: any, chatStatus?: string): CustomToolRendererProps["status"] {
-  if (part.state === "input-streaming") return "streaming"
-  if (part.state === "output-available") return "success"
-  if (part.state === "output-error") return "error"
-  const { isPending } = getToolStatus(part, chatStatus)
-  return isPending ? "pending" : "success"
+function deriveToolStatus(
+  part: any,
+  chatStatus?: string,
+): CustomToolRendererProps["status"] {
+  if (part.state === "input-streaming") return "streaming";
+  if (part.state === "output-available") return "success";
+  if (part.state === "output-error") return "error";
+  const { isPending } = getToolStatus(part, chatStatus);
+  return isPending ? "pending" : "success";
 }
 
-export const ToolRenderer = memo(function ToolRenderer({ part, nestedTools, chatStatus, toolRenderers }: ToolRendererProps) {
-  const partType = part.type as string
-  const config = useThemeConfig()
-  const showIcon = config.showToolIcons
+export const ToolRenderer = memo(function ToolRenderer({
+  part,
+  nestedTools,
+  chatStatus,
+  toolRenderers,
+}: ToolRendererProps) {
+  const partType = part.type as string;
+  const config = useThemeConfig();
+  const showIcon = config.showToolIcons;
 
   // Specialized tool components with variant dispatch
   switch (partType) {
     case "tool-Bash":
-      if (config.bashDisplay === "hidden") return null
-      return <BashTool part={part} chatStatus={chatStatus} variant={config.bashDisplay} showIcon={showIcon} />
+      if (config.bashDisplay === "hidden") return null;
+      return (
+        <BashTool
+          part={part}
+          chatStatus={chatStatus}
+          variant={config.bashDisplay}
+          showIcon={showIcon}
+        />
+      );
     case "tool-Edit":
     case "tool-Write":
-      if (config.codeActionDisplay === "hidden") return null
-      return <EditTool part={part} chatStatus={chatStatus} variant={config.codeActionDisplay} showIcon={showIcon} />
+      if (config.codeActionDisplay === "hidden") return null;
+      return (
+        <EditTool
+          part={part}
+          chatStatus={chatStatus}
+          variant={config.codeActionDisplay}
+          showIcon={showIcon}
+        />
+      );
     case "tool-WebSearch":
-      if (config.searchDisplay === "hidden") return null
-      break
+      if (config.searchDisplay === "hidden") return null;
+      break;
     case "tool-PlanWrite":
-      return <PlanTool part={part} chatStatus={chatStatus} />
+      return <PlanTool part={part} chatStatus={chatStatus} />;
     case "tool-TodoWrite":
-      return <TodoTool part={part} chatStatus={chatStatus} />
+      return <TodoTool part={part} chatStatus={chatStatus} />;
     case "tool-Task":
     case "tool-Agent":
-      return <TaskTool part={part} nestedTools={nestedTools} chatStatus={chatStatus} />
+      return (
+        <TaskTool
+          part={part}
+          nestedTools={nestedTools}
+          chatStatus={chatStatus}
+        />
+      );
     case "tool-Thinking":
-      if (config.thinkingDisplay === "hidden") return null
-      return <ThinkingTool part={part} chatStatus={chatStatus} variant={config.thinkingDisplay} showIcon={showIcon} />
+      if (config.thinkingDisplay === "hidden") return null;
+      return (
+        <ThinkingTool
+          part={part}
+          chatStatus={chatStatus}
+          variant={config.thinkingDisplay}
+          showIcon={showIcon}
+        />
+      );
   }
 
   // MCP tools
-  const mcpInfo = parseMcpToolType(partType)
+  const mcpInfo = parseMcpToolType(partType);
   if (mcpInfo) {
     // Custom renderer for user-defined tools
     if (toolRenderers && mcpInfo.serverName === "user-tools") {
-      const CustomRenderer = toolRenderers[mcpInfo.toolName]
+      const CustomRenderer = toolRenderers[mcpInfo.toolName];
       if (CustomRenderer) {
         return (
           <CustomRenderer
@@ -70,16 +105,16 @@ export const ToolRenderer = memo(function ToolRenderer({ part, nestedTools, chat
             output={part.output ? unwrapMcpOutput(part.output) : undefined}
             status={deriveToolStatus(part, chatStatus)}
           />
-        )
+        );
       }
     }
-    return <McpTool part={part} mcpInfo={mcpInfo} chatStatus={chatStatus} />
+    return <McpTool part={part} mcpInfo={mcpInfo} chatStatus={chatStatus} />;
   }
 
   // Registry-based generic tools (Read, Grep, Glob, WebFetch, etc.)
-  const meta = toolRegistry[partType]
+  const meta = toolRegistry[partType];
   if (meta) {
-    const { isPending, isError } = getToolStatus(part, chatStatus)
+    const { isPending, isError } = getToolStatus(part, chatStatus);
     return (
       <GenericTool
         icon={meta.icon}
@@ -90,19 +125,21 @@ export const ToolRenderer = memo(function ToolRenderer({ part, nestedTools, chat
         isError={isError}
         showIcon={showIcon}
       />
-    )
+    );
   }
 
   // Fallback: show tool name
-  const toolName = partType.startsWith("tool-") ? partType.slice(5) : partType
-  const { isPending, isError } = getToolStatus(part, chatStatus)
+  const toolName = partType.startsWith("tool-") ? partType.slice(5) : partType;
+  const { isPending, isError } = getToolStatus(part, chatStatus);
   return (
     <GenericTool
-      icon={({ className }: { className?: string }) => <span className={className}>*</span>}
+      icon={({ className }: { className?: string }) => (
+        <span className={className}>*</span>
+      )}
       title={isPending ? `Running ${toolName}` : toolName}
       isPending={isPending}
       isError={isError}
       showIcon={showIcon}
     />
-  )
-})
+  );
+});

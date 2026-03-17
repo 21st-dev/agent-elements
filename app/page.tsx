@@ -36,7 +36,7 @@ import {
 import { TextShimmer } from "@/lib/agent-ui/components/text-shimmer";
 import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";
 
-const noop = () => { };
+const noop = () => {};
 const sampleImage =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23e2e8f0'/><circle cx='40' cy='40' r='18' fill='%2394a3b8'/></svg>";
 
@@ -104,7 +104,10 @@ const writePart = {
   type: "tool-Write",
   toolCallId: "write-1",
   state: "output-available",
-  input: { file_path: "/app/demo.tsx", content: "export const Demo = () => null" },
+  input: {
+    file_path: "/app/demo.tsx",
+    content: "export const Demo = () => null",
+  },
   output: { content: "export const Demo = () => null" },
 };
 
@@ -123,7 +126,11 @@ const todoPart = {
   input: {
     todos: [
       { content: "Audit components", status: "completed" },
-      { content: "Tighten spacing", status: "in_progress", activeForm: "Tightening spacing" },
+      {
+        content: "Tighten spacing",
+        status: "in_progress",
+        activeForm: "Tightening spacing",
+      },
       { content: "Ship updates", status: "pending" },
     ],
   },
@@ -142,9 +149,24 @@ const planPart = {
       summary: "Surface core components and tool UIs with consistent spacing.",
       status: "in_progress" as const,
       steps: [
-        { id: "step-1", title: "Map components", status: "completed" as const, estimatedComplexity: "low" as const },
-        { id: "step-2", title: "Add tool tiles", status: "in_progress" as const, estimatedComplexity: "medium" as const },
-        { id: "step-3", title: "Tune layout", status: "pending" as const, estimatedComplexity: "low" as const },
+        {
+          id: "step-1",
+          title: "Map components",
+          status: "completed" as const,
+          estimatedComplexity: "low" as const,
+        },
+        {
+          id: "step-2",
+          title: "Add tool tiles",
+          status: "in_progress" as const,
+          estimatedComplexity: "medium" as const,
+        },
+        {
+          id: "step-3",
+          title: "Tune layout",
+          status: "pending" as const,
+          estimatedComplexity: "low" as const,
+        },
       ],
     },
   },
@@ -159,9 +181,21 @@ const taskPart = {
 };
 
 const nestedTaskTools = [
-  { type: "tool-Bash", state: "output-available", input: { command: "pnpm lint" } },
-  { type: "tool-Grep", state: "output-available", input: { pattern: "InputBar" } },
-  { type: "tool-Read", state: "output-available", input: { file_path: "/lib/agent-ui/components/input-bar.tsx" } },
+  {
+    type: "tool-Bash",
+    state: "output-available",
+    input: { command: "pnpm lint" },
+  },
+  {
+    type: "tool-Grep",
+    state: "output-available",
+    input: { pattern: "InputBar" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+  },
 ];
 
 const mcpInfo = parseMcpToolType("tool-ListMcpResources");
@@ -189,170 +223,185 @@ const tiles: Array<{
   align?: CardAlign;
   pad?: string;
 }> = [
-    {
-      name: "MessageList",
-      align: "stretch" as const,
-      pad: "p-3",
-      node: (
-        <div className="h-full w-full flex flex-col">
-          <MessageList messages={sampleMessages} status={readyStatus} className="h-full" />
-        </div>
-      ),
-    },
-    {
-      name: "InputBar",
-      pad: "p-3",
-      node: (
-        <div className="w-full">
-          <InputBar onSend={noop} status={readyStatus} onStop={noop} />
-        </div>
-      ),
-    },
-    {
-      name: "UserMessage",
-      node: <UserMessage message={sampleMessages[0]!} />,
-    },
-    {
-      name: "StreamingMarkdown",
-      node: <StreamingMarkdown content="**Agent UI** _preview_." />,
-    },
-    {
-      name: "MessageActions",
-      node: <MessageActions content="Copy me" />,
-    },
-    {
-      name: "WindowChrome",
-      node: <WindowChrome />,
-    },
-    {
-      name: "DateDivider",
-      node: <DateDivider />,
-    },
-    {
-      name: "ImageThumb",
-      node: <ImageThumb src={sampleImage} />,
-    },
-    {
-      name: "AttachmentButton",
-      node: <AttachmentButton style="paperclip" onClick={noop} />,
-    },
-    {
-      name: "ModelPopover",
-      node: (
-        <ModelPopover
-          models={models}
-          activeModelId="model-a"
-          onModelChange={noop}
+  {
+    name: "MessageList",
+    align: "stretch" as const,
+    pad: "p-3",
+    node: (
+      <div className="h-full w-full flex flex-col">
+        <MessageList
+          messages={sampleMessages}
+          status={readyStatus}
+          className="h-full"
         />
-      ),
-    },
-    {
-      name: "ModelBadge",
-      node: <ModelBadge models={models} activeModelId="model-a" />,
-    },
-    {
-      name: "ModeSelector",
-      node: (
-        <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} />
-      ),
-    },
-    {
-      name: "InlineModeSelector",
-      node: (
-        <InlineModeSelector
-          previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }}
-        />
-      ),
-    },
-    {
-      name: "SettingsPopover",
-      node: (
-        <SettingsPopover
-          previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }}
-        />
-      ),
-    },
-    {
-      name: "SendButtonUnified",
-      node: <SendButtonUnified isTyping isStreaming={false} />,
-    },
-    {
-      name: "ToggleSwitch",
-      node: <ToggleSwitch checked />,
-    },
-    {
-      name: "ContextItems",
-      node: (
-        <ContextItems
-          images={[{ id: "img-1", filename: "image.png", url: sampleImage }]}
-          files={[{ id: "file-1", filename: "notes.txt", size: 1200 }]}
-          previewStyle="thumbnail"
-        />
-      ),
-    },
-    {
-      name: "FileChip",
-      node: <FileChip id="file-2" filename="report.pdf" size={23000} />,
-    },
-    {
-      name: "ImageThumbInput",
-      node: (
-        <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} />
-      ),
-    },
-    {
-      name: "TextShimmer",
-      node: (
-        <TextShimmer as="span" duration={1.2} className="text-sm">
-          Shimmering status
-        </TextShimmer>
-      ),
-    },
-    {
-      name: "BashTool",
-      node: <BashTool part={bashPart} />,
-    },
-    {
-      name: "EditTool",
-      node: <EditTool part={editPart} />,
-    },
-    {
-      name: "WriteTool",
-      node: <WriteTool part={writePart} />,
-    },
-    {
-      name: "SearchTool",
-      node: <SearchTool part={searchPart} />,
-    },
-    {
-      name: "TodoTool",
-      node: <TodoTool part={todoPart} />,
-    },
-    {
-      name: "PlanTool",
-      node: <PlanTool part={planPart} />,
-    },
-    {
-      name: "TaskTool",
-      node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} />,
-    },
-    ...(mcpInfo
-      ? [
+      </div>
+    ),
+  },
+  {
+    name: "InputBar",
+    pad: "p-3",
+    node: (
+      <div className="w-full">
+        <InputBar onSend={noop} status={readyStatus} onStop={noop} />
+      </div>
+    ),
+  },
+  {
+    name: "UserMessage",
+    node: <UserMessage message={sampleMessages[0]!} />,
+  },
+  {
+    name: "StreamingMarkdown",
+    node: <StreamingMarkdown content="**Agent UI** _preview_." />,
+  },
+  {
+    name: "MessageActions",
+    node: <MessageActions content="Copy me" />,
+  },
+  {
+    name: "WindowChrome",
+    node: <WindowChrome />,
+  },
+  {
+    name: "DateDivider",
+    node: <DateDivider />,
+  },
+  {
+    name: "ImageThumb",
+    node: <ImageThumb src={sampleImage} />,
+  },
+  {
+    name: "AttachmentButton",
+    node: <AttachmentButton style="paperclip" onClick={noop} />,
+  },
+  {
+    name: "ModelPopover",
+    node: (
+      <ModelPopover
+        models={models}
+        activeModelId="model-a"
+        onModelChange={noop}
+      />
+    ),
+  },
+  {
+    name: "ModelBadge",
+    node: <ModelBadge models={models} activeModelId="model-a" />,
+  },
+  {
+    name: "ModeSelector",
+    node: <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} />,
+  },
+  {
+    name: "InlineModeSelector",
+    node: (
+      <InlineModeSelector
+        previewConfig={{
+          availableModes: ["agent", "plan"],
+          defaultMode: "agent",
+        }}
+      />
+    ),
+  },
+  {
+    name: "SettingsPopover",
+    node: (
+      <SettingsPopover
+        previewConfig={{
+          availableModes: ["agent", "plan"],
+          defaultMode: "agent",
+        }}
+      />
+    ),
+  },
+  {
+    name: "SendButtonUnified",
+    node: <SendButtonUnified isTyping isStreaming={false} />,
+  },
+  {
+    name: "ToggleSwitch",
+    node: <ToggleSwitch checked />,
+  },
+  {
+    name: "ContextItems",
+    node: (
+      <ContextItems
+        images={[{ id: "img-1", filename: "image.png", url: sampleImage }]}
+        files={[{ id: "file-1", filename: "notes.txt", size: 1200 }]}
+        previewStyle="thumbnail"
+      />
+    ),
+  },
+  {
+    name: "FileChip",
+    node: <FileChip id="file-2" filename="report.pdf" size={23000} />,
+  },
+  {
+    name: "ImageThumbInput",
+    node: (
+      <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} />
+    ),
+  },
+  {
+    name: "TextShimmer",
+    node: (
+      <TextShimmer as="span" duration={1.2} className="text-sm">
+        Shimmering status
+      </TextShimmer>
+    ),
+  },
+  {
+    name: "BashTool",
+    node: <BashTool part={bashPart} />,
+  },
+  {
+    name: "EditTool",
+    node: <EditTool part={editPart} />,
+  },
+  {
+    name: "WriteTool",
+    node: <WriteTool part={writePart} />,
+  },
+  {
+    name: "SearchTool",
+    node: <SearchTool part={searchPart} />,
+  },
+  {
+    name: "TodoTool",
+    node: <TodoTool part={todoPart} />,
+  },
+  {
+    name: "PlanTool",
+    node: <PlanTool part={planPart} />,
+  },
+  {
+    name: "TaskTool",
+    node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} />,
+  },
+  ...(mcpInfo
+    ? [
         {
           name: "McpTool",
           node: <McpTool part={mcpPart} mcpInfo={mcpInfo} />,
         },
       ]
-      : []),
-    {
-      name: "ThinkingTool",
-      node: <ThinkingTool part={thinkingPart} variant="collapsed" />,
-    },
-    {
-      name: "GenericTool",
-      node: <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />,
-    },
-  ];
+    : []),
+  {
+    name: "ThinkingTool",
+    node: <ThinkingTool part={thinkingPart} variant="collapsed" />,
+  },
+  {
+    name: "GenericTool",
+    node: (
+      <GenericTool
+        title="Custom tool"
+        subtitle="Preview"
+        isPending={false}
+        isError={false}
+      />
+    ),
+  },
+];
 
 export default function Home() {
   return (

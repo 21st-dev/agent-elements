@@ -6,7 +6,10 @@ import { AnAgentChat } from "@/lib/agent-ui";
 
 type ToolInvocationState = "partial-call" | "call" | "result";
 type TextPart = { type: "text"; text: string };
-type ToolPartBase = Extract<UIMessage["parts"][number], { type: `tool-${string}` }>;
+type ToolPartBase = Extract<
+  UIMessage["parts"][number],
+  { type: `tool-${string}` }
+>;
 type AssistantPart = TextPart | ToolPartBase;
 
 const textPart = (text: string): TextPart => ({ type: "text", text });
@@ -23,8 +26,9 @@ function toolInvocation(
       : state === "call"
         ? "input-available"
         : "output-available";
-  const input = mappedState === "input-streaming" ? args : args ?? {};
-  const output = mappedState === "output-available" ? (result ?? null) : undefined;
+  const input = mappedState === "input-streaming" ? args : (args ?? {});
+  const output =
+    mappedState === "output-available" ? (result ?? null) : undefined;
   return {
     type: `tool-${toolName}` as const,
     toolCallId: `${toolName}-${Math.random().toString(36).slice(2, 8)}`,
@@ -34,7 +38,11 @@ function toolInvocation(
   } as ToolPartBase;
 }
 
-type PlanStep = { id: string; title: string; status: "completed" | "in_progress" | "pending" };
+type PlanStep = {
+  id: string;
+  title: string;
+  status: "completed" | "in_progress" | "pending";
+};
 
 function parsePlanSteps(input: string): PlanStep[] {
   const lines = input
@@ -106,7 +114,7 @@ const DEFAULT_MARKDOWN_DEMO_TEXT = [
   "  ready: boolean;",
   "};",
   "",
-  "export const sample: Preview = { id: \"ui\", ready: true };",
+  'export const sample: Preview = { id: "ui", ready: true };',
   "```",
 ].join("\n");
 
@@ -182,7 +190,8 @@ const CONVERSATION_CONFIG = {
   promptPlan: "Draft a plan to update the chat UI.",
   planTitle: "Agent UI expansion",
   planSummary: "Cover the requested changes and verify rendering.",
-  planStepsText: "completed: Audit current UI\nin_progress: Implement update\npending: Verify output",
+  planStepsText:
+    "completed: Audit current UI\nin_progress: Implement update\npending: Verify output",
   promptSearch: "Search for auth usage and summarize.",
   searchPattern: "auth",
   searchPath: "/project/sandbox/repo/src",
@@ -204,9 +213,7 @@ function buildConversation(): UIMessage[] {
     {
       id: "assistant-intro",
       role: "assistant",
-      parts: [
-        textPart(CONVERSATION_CONFIG.assistantIntro),
-      ],
+      parts: [textPart(CONVERSATION_CONFIG.assistantIntro)],
       createdAt: new Date(),
     } as UIMessage,
     {
@@ -361,19 +368,26 @@ function buildConversation(): UIMessage[] {
           {
             action: "add",
             todos: [
-              { id: "t1", content: "Update UI", status: "pending", priority: "high" },
-              { id: "t2", content: "Verify rendering", status: "pending", priority: "medium" },
+              {
+                id: "t1",
+                content: "Update UI",
+                status: "pending",
+                priority: "high",
+              },
+              {
+                id: "t2",
+                content: "Verify rendering",
+                status: "pending",
+                priority: "medium",
+              },
             ],
           },
           "result",
           { success: true },
         ),
-        toolInvocation(
-          "ExitPlanMode",
-          { reason: "Done" },
-          "result",
-          { success: true },
-        ),
+        toolInvocation("ExitPlanMode", { reason: "Done" }, "result", {
+          success: true,
+        }),
         toolInvocation(
           "NotebookEdit",
           {
@@ -390,24 +404,13 @@ function buildConversation(): UIMessage[] {
           "result",
           "Tests passed",
         ),
-        toolInvocation(
-          "KillShell",
-          { pid: 1234 },
-          "result",
-          { success: true },
-        ),
-        toolInvocation(
-          "Skill",
-          { skill: "frontend-design" },
-          "result",
-          { loaded: true },
-        ),
-        toolInvocation(
-          "cloning",
-          { repo: "github.com/org/repo" },
-          "result",
-          { success: true },
-        ),
+        toolInvocation("KillShell", { pid: 1234 }, "result", { success: true }),
+        toolInvocation("Skill", { skill: "frontend-design" }, "result", {
+          loaded: true,
+        }),
+        toolInvocation("cloning", { repo: "github.com/org/repo" }, "result", {
+          success: true,
+        }),
         toolInvocation(
           "Task",
           { subagent_type: "explore", description: "Scan repo" },
@@ -420,12 +423,9 @@ function buildConversation(): UIMessage[] {
           "result",
           { totalDurationMs: 3200 },
         ),
-        toolInvocation(
-          "ListMcpResources",
-          { server: "mcp" },
-          "result",
-          { resources: [{ uri: "mcp://resource/1", name: "Resource 1" }] },
-        ),
+        toolInvocation("ListMcpResources", { server: "mcp" }, "result", {
+          resources: [{ uri: "mcp://resource/1", name: "Resource 1" }],
+        }),
         toolInvocation(
           "ReadMcpResource",
           { uri: "mcp://resource/1" },
@@ -436,7 +436,7 @@ function buildConversation(): UIMessage[] {
           "mcp__notion__search",
           { query: "design system" },
           "result",
-          [{ type: "text", text: "[{\"id\":1,\"title\":\"Design\"}]" }],
+          [{ type: "text", text: '[{"id":1,"title":"Design"}]' }],
         ),
       ],
       createdAt: new Date(),
@@ -459,13 +459,10 @@ function buildConversation(): UIMessage[] {
 export default function CustomPage() {
   const [config, setConfig] = useState<Config>(() => ({
     cssVars: {
-      ...AGENT_UI_VARIABLES.reduce<Record<string, string>>(
-        (acc, variable) => {
-          acc[variable.name] = variable.value;
-          return acc;
-        },
-        {},
-      ),
+      ...AGENT_UI_VARIABLES.reduce<Record<string, string>>((acc, variable) => {
+        acc[variable.name] = variable.value;
+        return acc;
+      }, {}),
       "--an-attachment-button-style": "plus-circle",
       "--an-attachment-button-position": "left",
       "--an-model-selector-position": "input-bar",
@@ -482,7 +479,9 @@ export default function CustomPage() {
   >([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [messages, setMessages] = useState<UIMessage[]>(() => buildConversation());
+  const [messages, setMessages] = useState<UIMessage[]>(() =>
+    buildConversation(),
+  );
   const status: ChatStatus = "ready";
 
   const handleSend = (message: { role: "user"; content: string }) => {
@@ -532,7 +531,9 @@ export default function CustomPage() {
       <div className="flex items-center justify-between">
         <div>
           <div className="text-sm text-gray-500">{PAGE_COPY.headerTitle}</div>
-          <div className="text-xs text-gray-400">{PAGE_COPY.headerSubtitle}</div>
+          <div className="text-xs text-gray-400">
+            {PAGE_COPY.headerSubtitle}
+          </div>
         </div>
         <button
           type="button"
@@ -546,23 +547,28 @@ export default function CustomPage() {
     [config],
   );
 
-  const isHexColor = (value: string) => /^#(?:[0-9a-fA-F]{3,4}){1,2}$/.test(value);
+  const isHexColor = (value: string) =>
+    /^#(?:[0-9a-fA-F]{3,4}){1,2}$/.test(value);
   const isRgbColor = (value: string) => /^rgba?\(/.test(value.trim());
 
   console.log("messages", messages);
-
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-4">
         <div>
-          <h1 className="text-lg font-medium text-gray-900">{PAGE_COPY.introTitle}</h1>
+          <h1 className="text-lg font-medium text-gray-900">
+            {PAGE_COPY.introTitle}
+          </h1>
           <p className="text-sm text-gray-500">{PAGE_COPY.introSubtitle}</p>
         </div>
         <div className="space-y-2">
           {header}
           <div className="an-root">
-            <div className="border border-neutral-200 rounded-lg overflow-hidden bg-white" style={{ height: "560px" }}>
+            <div
+              className="border border-neutral-200 rounded-lg overflow-hidden bg-white"
+              style={{ height: "560px" }}
+            >
               <AnAgentChat
                 messages={messages}
                 onSend={handleSend}
@@ -593,8 +599,8 @@ export default function CustomPage() {
                   images: attachedImages,
                   files: [],
                   onRemoveImage: handleRemoveImage,
-                  onRemoveFile: () => { },
-                  onPaste: () => { },
+                  onRemoveFile: () => {},
+                  onPaste: () => {},
                   isDragOver: false,
                 }}
               />
@@ -652,9 +658,7 @@ export default function CustomPage() {
                       }
                     />
                     {isRgbColor(config.cssVars[variable.name] ?? "") && (
-                      <span className="text-[10px] text-gray-400">
-                        rgb
-                      </span>
+                      <span className="text-[10px] text-gray-400">rgb</span>
                     )}
                   </div>
                 </label>

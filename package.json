@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\""
   },
   "dependencies": {
     "@ai-sdk/react": "^2.0.0",
@@ -33,6 +34,8 @@
     "@types/react-syntax-highlighter": "^15.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "prettier": "3.6.2",
+    "prettier-plugin-tailwindcss": "0.7.1",
     "tailwindcss": "^4.2.1",
     "typescript": "^5"
   }

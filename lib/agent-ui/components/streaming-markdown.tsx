@@ -1,15 +1,14 @@
-import { Streamdown, type Components } from "streamdown"
-import { cn } from "../utils/cn"
+import { Streamdown, type Components } from "streamdown";
+import { cn } from "../utils/cn";
 
 function fixNumberedListBreaks(text: string): string {
-  return text.replace(/^(\d+)\.\s*\n+\s*\n*/gm, "$1. ")
+  return text.replace(/^(\d+)\.\s*\n+\s*\n*/gm, "$1. ");
 }
 
-
 interface StreamingMarkdownProps {
-  content: string
-  className?: string
-  textContrast?: "normal" | "high"
+  content: string;
+  className?: string;
+  textContrast?: "normal" | "high";
 }
 
 export function StreamingMarkdown({
@@ -40,7 +39,9 @@ export function StreamingMarkdown({
     p: ({ children, ...props }) => (
       <p
         className="an-md-p text-sm leading-relaxed"
-        style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }}
+        style={{
+          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
+        }}
         {...props}
       >
         {children}
@@ -49,7 +50,9 @@ export function StreamingMarkdown({
     ul: ({ children, ...props }) => (
       <ul
         className="an-md-ul list-disc list-outside space-y-0.5 text-sm mb-2 pl-4"
-        style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }}
+        style={{
+          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
+        }}
         {...props}
       >
         {children}
@@ -58,7 +61,9 @@ export function StreamingMarkdown({
     ol: ({ children, ...props }) => (
       <ol
         className="an-md-ol list-decimal list-outside space-y-0.5 text-sm mb-2 pl-5"
-        style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }}
+        style={{
+          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
+        }}
         {...props}
       >
         {children}
@@ -67,20 +72,26 @@ export function StreamingMarkdown({
     li: ({ children, ...props }) => (
       <li
         className="an-md-li text-sm pl-0.5"
-        style={{ color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }}
+        style={{
+          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
+        }}
         {...props}
       >
         {children}
       </li>
     ),
     strong: ({ children, ...props }) => (
-      <strong className="font-medium" style={{ color: "var(--an-foreground)" }} {...props}>
+      <strong
+        className="font-medium"
+        style={{ color: "var(--an-foreground)" }}
+        {...props}
+      >
         {children}
       </strong>
     ),
     a: ({ href, children, ...props }) => {
-      if (!href) return <span>{children}</span>
-      const isExternal = href.startsWith("http") || href.startsWith("mailto:")
+      if (!href) return <span>{children}</span>;
+      const isExternal = href.startsWith("http") || href.startsWith("mailto:");
       return (
         <a
           {...props}
@@ -92,7 +103,7 @@ export function StreamingMarkdown({
         >
           {children}
         </a>
-      )
+      );
     },
     blockquote: ({ children, ...props }) => (
       <blockquote
@@ -107,20 +118,44 @@ export function StreamingMarkdown({
       </blockquote>
     ),
     hr: ({ ...props }) => (
-      <hr className="an-md-hr my-4" style={{ borderColor: "var(--an-border-color)" }} {...props} />
+      <hr
+        className="an-md-hr my-4"
+        style={{ borderColor: "var(--an-border-color)" }}
+        {...props}
+      />
     ),
     table: ({ children, ...props }) => (
-      <div className="overflow-x-auto my-3 rounded-lg" style={{ border: "1px solid var(--an-border-color)" }}>
-        <table className="an-md-table w-full text-xs" {...props}>{children}</table>
+      <div
+        className="overflow-x-auto my-3 rounded-lg"
+        style={{ border: "1px solid var(--an-border-color)" }}
+      >
+        <table className="an-md-table w-full text-xs" {...props}>
+          {children}
+        </table>
       </div>
     ),
     th: ({ children, ...props }) => (
-      <th className="text-left font-medium px-3 py-2" style={{ background: "var(--an-background-secondary)" }} {...props}>{children}</th>
+      <th
+        className="text-left font-medium px-3 py-2"
+        style={{ background: "var(--an-background-secondary)" }}
+        {...props}
+      >
+        {children}
+      </th>
     ),
     td: ({ children, ...props }) => (
-      <td className="px-3 py-2" style={{ borderTop: "1px solid var(--an-border-color)", color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)" }} {...props}>{children}</td>
+      <td
+        className="px-3 py-2"
+        style={{
+          borderTop: "1px solid var(--an-border-color)",
+          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
+        }}
+        {...props}
+      >
+        {children}
+      </td>
     ),
-  }
+  };
 
   return (
     <div
@@ -135,5 +170,5 @@ export function StreamingMarkdown({
         {fixNumberedListBreaks(content)}
       </Streamdown>
     </div>
-  )
+  );
 }

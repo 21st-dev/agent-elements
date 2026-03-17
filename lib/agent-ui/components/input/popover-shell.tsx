@@ -1,5 +1,5 @@
-import React from "react"
-import { motion, AnimatePresence } from "motion/react"
+import React from "react";
+import { motion, AnimatePresence } from "motion/react";
 
 const OVERLAY_STYLES: React.CSSProperties = {
   borderRadius: 10,
@@ -10,7 +10,7 @@ const OVERLAY_STYLES: React.CSSProperties = {
   fontSize: "var(--an-text-size-sm, 14px)",
   zIndex: 50,
   overflow: "auto",
-}
+};
 
 export function PopoverShell({
   open,
@@ -19,11 +19,11 @@ export function PopoverShell({
   width = "w-[200px]",
   children,
 }: {
-  open: boolean
-  onClose: () => void
-  anchor?: "left" | "right"
-  width?: string
-  children: React.ReactNode
+  open: boolean;
+  onClose: () => void;
+  anchor?: "left" | "right";
+  width?: string;
+  children: React.ReactNode;
 }) {
   return (
     <AnimatePresence>
@@ -44,12 +44,10 @@ export function PopoverShell({
             exit={{ opacity: 0, scale: 0.95, y: 4 }}
             transition={{ duration: 0.15 }}
           >
-            <div className="p-1 flex flex-col gap-px">
-              {children}
-            </div>
+            <div className="p-1 flex flex-col gap-px">{children}</div>
           </motion.div>
         </>
       )}
     </AnimatePresence>
-  )
+  );
 }

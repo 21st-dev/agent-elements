@@ -1,23 +1,23 @@
-import type { TimelineStep, StepState } from "../types/timeline"
-import type { ToolSize } from "../types/tool-styles"
-import type { ChatThemeConfig } from "../theme-config"
-import React from "react"
+import type { TimelineStep, StepState } from "../types/timeline";
+import type { ToolSize } from "../types/tool-styles";
+import type { ChatThemeConfig } from "../theme-config";
+import React from "react";
 import {
   ThinkingCollapsed,
   ThinkingStreaming,
   ThinkingHidden,
-} from "./thinking-tool"
-import { EditToolDiffCard, EditToolMinimal } from "./edit-tool"
-import { BashToolTerminalCard, BashToolMinimal } from "./bash-tool"
-import { ActionRow } from "./action-row"
-import { GenericToolRow } from "./generic-tool"
-import { ToolTimer } from "./tool-timer"
+} from "./thinking-tool";
+import { EditToolDiffCard, EditToolMinimal } from "./edit-tool";
+import { BashToolTerminalCard, BashToolMinimal } from "./bash-tool";
+import { ActionRow } from "./action-row";
+import { GenericToolRow } from "./generic-tool";
+import { ToolTimer } from "./tool-timer";
 
 export function resolveToolSize(config: ChatThemeConfig): ToolSize {
-  return config.toolCallStyle === "compact" ? "compact" : "normal"
+  return config.toolCallStyle === "compact" ? "compact" : "normal";
 }
 
-export { routeToolCall }
+export { routeToolCall };
 
 // Note: routeToolCall is used by message-list to render tool calls from TimelineStep objects.
 // It dynamically imports the tool components to avoid circular deps.
@@ -29,8 +29,8 @@ function routeToolCall(
   config: ChatThemeConfig,
   actionIndex: number,
 ): React.ReactNode {
-  const showIcon = config.showToolIcons
-  const toolSize = resolveToolSize(config)
+  const showIcon = config.showToolIcons;
+  const toolSize = resolveToolSize(config);
 
   // Thinking
   if (step.toolVariant === "thinking") {
@@ -40,7 +40,7 @@ function routeToolCall(
         step,
         state,
         onComplete,
-      })
+      });
     }
     if (config.thinkingDisplay === "streaming") {
       return React.createElement(ThinkingStreaming, {
@@ -50,7 +50,7 @@ function routeToolCall(
         onComplete,
         showIcon,
         size: toolSize,
-      })
+      });
     }
     return React.createElement(ThinkingCollapsed, {
       key: step.id,
@@ -59,7 +59,7 @@ function routeToolCall(
       onComplete,
       showIcon,
       size: toolSize,
-    })
+    });
   }
 
   // Code actions (diff-card | minimal | hidden)
@@ -75,7 +75,7 @@ function routeToolCall(
         step,
         state,
         onComplete,
-      })
+      });
     }
     if (config.codeActionDisplay === "diff-card") {
       return React.createElement(EditToolDiffCard, {
@@ -84,7 +84,7 @@ function routeToolCall(
         state,
         onComplete,
         showIcon,
-      })
+      });
     }
     return React.createElement(EditToolMinimal, {
       key: step.id,
@@ -93,7 +93,7 @@ function routeToolCall(
       onComplete,
       showIcon,
       size: toolSize,
-    })
+    });
   }
 
   // Bash (terminal-card | minimal | hidden)
@@ -104,7 +104,7 @@ function routeToolCall(
         step,
         state,
         onComplete,
-      })
+      });
     }
     if (config.bashDisplay === "terminal-card") {
       return React.createElement(BashToolTerminalCard, {
@@ -113,7 +113,7 @@ function routeToolCall(
         state,
         onComplete,
         showIcon,
-      })
+      });
     }
     return React.createElement(BashToolMinimal, {
       key: step.id,
@@ -122,7 +122,7 @@ function routeToolCall(
       onComplete,
       showIcon,
       size: toolSize,
-    })
+    });
   }
 
   // Action variant or generic fallback
@@ -135,7 +135,7 @@ function routeToolCall(
       index: actionIndex,
       showIcon,
       size: toolSize,
-    })
+    });
   }
 
   return React.createElement(GenericToolRow, {
@@ -145,5 +145,5 @@ function routeToolCall(
     onComplete,
     showIcon,
     size: toolSize,
-  })
+  });
 }

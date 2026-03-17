@@ -1,4 +1,4 @@
-export type ToolSize = "normal" | "compact"
+export type ToolSize = "normal" | "compact";
 
 export const TOOL_ROW_STYLES = {
   normal: {
@@ -19,4 +19,4 @@ export const TOOL_ROW_STYLES = {
     /** pl that aligns expanded content under the label when icon is shown (icon w-3.5 + gap-1.5 = 20px) */
     expandedPl: "pl-5",
   },
-} as const
+} as const;

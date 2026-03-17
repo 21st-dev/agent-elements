@@ -1,54 +1,69 @@
-import { useState } from "react"
-import { X, FileText, FileCode, FileJson, ImageIcon } from "lucide-react"
+import { useState } from "react";
+import { X, FileText, FileCode, FileJson, ImageIcon } from "lucide-react";
 
 interface FileChipProps {
-  id: string
-  filename: string
-  size?: number
-  isImage?: boolean
-  url?: string
-  onRemove?: () => void
+  id: string;
+  filename: string;
+  size?: number;
+  isImage?: boolean;
+  url?: string;
+  onRemove?: () => void;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-type FileIconName = "image" | "code" | "data" | "text"
+type FileIconName = "image" | "code" | "data" | "text";
 
 function getFileIconName(filename: string, isImage?: boolean): FileIconName {
-  if (isImage) return "image"
+  if (isImage) return "image";
 
-  const ext = filename.split(".").pop()?.toLowerCase()
+  const ext = filename.split(".").pop()?.toLowerCase();
 
   if (
     [
-      "js", "ts", "jsx", "tsx", "py", "rb", "go", "rs",
-      "java", "kt", "swift", "c", "cpp", "h", "hpp", "cs", "php",
+      "js",
+      "ts",
+      "jsx",
+      "tsx",
+      "py",
+      "rb",
+      "go",
+      "rs",
+      "java",
+      "kt",
+      "swift",
+      "c",
+      "cpp",
+      "h",
+      "hpp",
+      "cs",
+      "php",
     ].includes(ext || "")
   ) {
-    return "code"
+    return "code";
   }
 
   if (["json", "yaml", "yml", "xml"].includes(ext || "")) {
-    return "data"
+    return "data";
   }
 
-  return "text"
+  return "text";
 }
 
 function renderFileIcon(iconName: FileIconName) {
   switch (iconName) {
     case "image":
-      return <ImageIcon className="size-4 text-muted-foreground" />
+      return <ImageIcon className="size-4 text-muted-foreground" />;
     case "code":
-      return <FileCode className="size-4 text-muted-foreground" />
+      return <FileCode className="size-4 text-muted-foreground" />;
     case "data":
-      return <FileJson className="size-4 text-muted-foreground" />
+      return <FileJson className="size-4 text-muted-foreground" />;
     default:
-      return <FileText className="size-4 text-muted-foreground" />
+      return <FileText className="size-4 text-muted-foreground" />;
   }
 }
 
@@ -59,8 +74,8 @@ export function FileChip({
   url,
   onRemove,
 }: FileChipProps) {
-  const [isHovered, setIsHovered] = useState(false)
-  const iconName = getFileIconName(filename, isImage)
+  const [isHovered, setIsHovered] = useState(false);
+  const iconName = getFileIconName(filename, isImage);
 
   return (
     <div
@@ -70,7 +85,11 @@ export function FileChip({
     >
       {isImage && url ? (
         <div className="w-8 self-stretch overflow-hidden shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
-          <img src={url} alt={filename} className="w-full h-full object-cover" />
+          <img
+            src={url}
+            alt={filename}
+            className="w-full h-full object-cover"
+          />
         </div>
       ) : (
         <div className="flex items-center justify-center w-8 self-stretch bg-muted shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
@@ -95,8 +114,8 @@ export function FileChip({
       {onRemove && (
         <button
           onClick={(e) => {
-            e.stopPropagation()
-            onRemove()
+            e.stopPropagation();
+            onRemove();
           }}
           className={`absolute -top-1.5 -right-1.5 size-4 rounded-full bg-background border border-border
                      flex items-center justify-center transition-[opacity,transform] duration-150 ease-out active:scale-[0.97] z-10
@@ -108,5 +127,5 @@ export function FileChip({
         </button>
       )}
     </div>
-  )
+  );
 }

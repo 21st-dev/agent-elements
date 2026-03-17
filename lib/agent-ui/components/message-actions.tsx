@@ -1,25 +1,25 @@
-import React, { memo, useState, useCallback } from "react"
-import { cn } from "../utils/cn"
-import { Check, Copy } from "lucide-react"
+import React, { memo, useState, useCallback } from "react";
+import { cn } from "../utils/cn";
+import { Check, Copy } from "lucide-react";
 
 interface MessageActionsProps {
-  content: string
-  className?: string
+  content: string;
+  className?: string;
 }
 
 export const MessageActions = memo(function MessageActions({
   content,
   className,
 }: MessageActionsProps) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
-    navigator.clipboard.writeText(content)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }, [content])
+    navigator.clipboard.writeText(content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [content]);
 
-  if (!content) return null
+  if (!content) return null;
 
   return (
     <div
@@ -41,5 +41,5 @@ export const MessageActions = memo(function MessageActions({
         )}
       </button>
     </div>
-  )
-})
+  );
+});

@@ -104,7 +104,7 @@ export const InputBar = memo(function InputBar({
     typingAnimation?.text ?? "",
     typingAnimation?.duration ?? 2000,
     isTyping,
-    typingAnimation?.onComplete ?? (() => { }),
+    typingAnimation?.onComplete ?? (() => {}),
   );
 
   const effectivePlaceholder = placeholder ?? config.inputBarPlaceholder;
@@ -168,8 +168,7 @@ export const InputBar = memo(function InputBar({
         <div
           className={cn(
             "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-[0px_2px_6px_0px_rgba(25,25,25,0.029),0px_0px_0px_1px_#2a1c0012]",
-            isDragOver &&
-            "ring-2 ring-an-primary-color",
+            isDragOver && "ring-2 ring-an-primary-color",
           )}
           onClick={handleContainerClick}
         >
@@ -178,8 +177,8 @@ export const InputBar = memo(function InputBar({
             className={cn(
               "grid transition-[grid-template-rows] duration-200 ease-out grid-rows-[0fr]",
               hasContextItems &&
-              config.attachmentPreviewStyle !== "hidden" &&
-              "grid-rows-[1fr]",
+                config.attachmentPreviewStyle !== "hidden" &&
+                "grid-rows-[1fr]",
             )}
           >
             <div className="overflow-hidden">
@@ -230,9 +229,7 @@ export const InputBar = memo(function InputBar({
                     disabled && "opacity-50 cursor-not-allowed",
                   )}
                 />
-                <div
-                  className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20 ease-in-out"
-                />
+                <div className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20 ease-in-out" />
               </>
             )}
           </div>
