@@ -110,7 +110,7 @@ export const UserMessage = memo(function UserMessage({
   return (
     <div
       className={cn(
-        "an-user-message flex flex-col items-end gap-1 pb-2",
+        "an-user-message flex flex-col items-end gap-1",
         className,
       )}
     >

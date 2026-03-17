@@ -46,13 +46,7 @@ interface MessageListProps {
 
 const SCROLL_THRESHOLD = 80
 const SCROLL_DURATION = 300
-const PLANNING_LABELS = [
-  "Brewing...",
-  "Crafting...",
-  "Working...",
-  "Preparing...",
-]
-const noop = () => {}
+const noop = () => { }
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
@@ -88,8 +82,6 @@ type ToolRendererProps = {
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>
 }
 
-type MessagePart = UIMessage["parts"][number]
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null
 }
@@ -116,18 +108,6 @@ function isImagePart(part: unknown): boolean {
   return false
 }
 
-function densityClass(density: string): string {
-  switch (density) {
-    case "dense":
-      return "space-y-0"
-    case "compact":
-      return "space-y-1"
-    case "relaxed":
-    default:
-      return "space-y-3"
-  }
-}
-
 function isSearchTool(toolName: string): boolean {
   const lower = toolName.toLowerCase()
   return (
@@ -151,76 +131,142 @@ function isV5ToolPart(part: unknown): part is ToolPartBase {
   )
 }
 
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false)
+function formatTimestamp(date: Date): string {
+  const now = new Date()
+  const isSameDay =
+    date.getFullYear() === now.getFullYear() &&
+    date.getMonth() === now.getMonth() &&
+    date.getDate() === now.getDate()
+  if (isSameDay) {
+    return date.toLocaleTimeString(undefined, {
+      hour: "numeric",
+      minute: "2-digit",
+    })
+  }
+  return date.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+  })
+}
+
+function CopyButton({ text, onCopied }: { text: string; onCopied?: () => void }) {
   const [hovered, setHovered] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const copiedTimerRef = useRef<number | null>(null)
   const handleCopy = () => {
     navigator.clipboard.writeText(text)
     setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
+    if (copiedTimerRef.current) {
+      window.clearTimeout(copiedTimerRef.current)
+    }
+    copiedTimerRef.current = window.setTimeout(() => {
+      setCopied(false)
+      copiedTimerRef.current = null
+    }, 2000)
+    onCopied?.()
   }
   return (
-    <div className="flex items-center h-6 px-0.5 mt-1">
-      <button
-        type="button"
-        tabIndex={-1}
-        onClick={handleCopy}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="p-1.5 rounded-md active:scale-[0.97]"
-        style={{
-          opacity: hovered ? 1 : 0.5,
-          background: hovered
-            ? "color-mix(in srgb, var(--an-foreground) 8%, transparent)"
-            : "transparent",
-          transition:
-            "background-color 150ms ease-out, opacity 150ms ease-out, transform 150ms ease-out",
-        }}
-      >
-        <div className="relative w-3.5 h-3.5">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            className={`absolute inset-0 w-3.5 h-3.5 transition-[opacity,transform] duration-200 ease-out ${copied ? "opacity-0 scale-50" : "opacity-100 scale-100"}`}
-            style={{ color: "var(--an-foreground-muted)" }}
-          >
-            <g transform="scale(1.15) translate(-1.8, -1.8)">
-              <path
-                d="M15 9V5.25C15 4.00736 13.9926 3 12.75 3H5.25C4.00736 3 3 4.00736 3 5.25V12.75C3 13.9926 4.00736 15 5.25 15H9"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M18.75 9H11.25C10.0074 9 9 10.0074 9 11.25V18.75C9 19.9926 10.0074 21 11.25 21H18.75C19.9926 21 21 19.9926 21 18.75V11.25C21 10.0074 19.9926 9 18.75 9Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </g>
-          </svg>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            className={`absolute inset-0 w-3.5 h-3.5 transition-[opacity,transform] duration-200 ease-out ${copied ? "opacity-100 scale-100" : "opacity-0 scale-50"}`}
-            style={{ color: "var(--an-foreground-muted)" }}
-          >
+    <button
+      type="button"
+      tabIndex={-1}
+      onClick={handleCopy}
+      onPointerDown={(event) => {
+        event.stopPropagation()
+      }}
+      onPointerUp={() => {}}
+      onPointerLeave={() => {}}
+      onMouseDown={(event) => event.stopPropagation()}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={cn(
+        "size-6 flex items-center justify-center rounded-md active:scale-[0.97] transition-[background-color,opacity,transform] duration-150 ease-out",
+        hovered ? "opacity-100 bg-an-foreground/10" : "opacity-50 bg-transparent",
+      )}
+    >
+      <div className="relative w-3.5 h-3.5">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          className={cn(
+            "absolute inset-0 w-3.5 h-3.5 text-an-foreground-muted transition-[opacity,transform] duration-150 ease-out",
+            copied ? "opacity-0 scale-50" : "opacity-100 scale-100",
+          )}
+        >
+          <g transform="scale(1.15) translate(-1.8, -1.8)">
             <path
-              d="M5 12.75L10 19L19 5"
+              d="M15 9V5.25C15 4.00736 13.9926 3 12.75 3H5.25C4.00736 3 3 4.00736 3 5.25V12.75C3 13.9926 4.00736 15 5.25 15H9"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
-        </div>
-      </button>
+            <path
+              d="M18.75 9H11.25C10.0074 9 9 10.0074 9 11.25V18.75C9 19.9926 10.0074 21 11.25 21H18.75C19.9926 21 21 19.9926 21 18.75V11.25C21 10.0074 19.9926 9 18.75 9Z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        </svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          className={cn(
+            "absolute inset-0 w-3.5 h-3.5 text-an-foreground-muted transition-[opacity,transform] duration-150 ease-out",
+            copied ? "opacity-100 scale-100" : "opacity-0 scale-50",
+          )}
+        >
+          <path
+            d="M5 12.75L10 19L19 5"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+    </button>
+  )
+}
+
+function MessageToolbar({
+  text,
+  timestamp,
+  heightClass,
+  hoverClass,
+  isVisible,
+  alignClass,
+  copied,
+  onCopied,
+}: {
+  text?: string
+  timestamp?: string
+  heightClass: string
+  hoverClass: string
+  isVisible: boolean
+  alignClass: string
+  copied?: boolean
+  onCopied?: () => void
+}) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-1 pt-1 text-xs text-an-foreground-muted/70 opacity-0 transition-opacity duration-100 pointer-events-none",
+        heightClass,
+        alignClass,
+        hoverClass,
+        isVisible && "opacity-100 pointer-events-auto",
+      )}
+      onMouseDown={(event) => event.stopPropagation()}
+      onPointerDown={(event) => event.stopPropagation()}
+    >
+      {timestamp && <span>{timestamp}</span>}
+      {text && <CopyButton text={text} onCopied={onCopied} />}
     </div>
   )
 }
@@ -259,10 +305,23 @@ export const MessageList = memo(function MessageList({
   const shouldAutoScrollRef = useRef(true)
   const isAutoScrollingRef = useRef(false)
   const prevScrollTopRef = useRef(0)
+  const [activeCopyId, setActiveCopyId] = useState<string | null>(null)
 
   const config = useThemeConfig()
   const CustomUserMessage = slots?.UserMessage || UserMessage
   const CustomToolRenderer = slots?.ToolRenderer || DefaultToolRenderer
+
+  const markCopied = useCallback((id: string) => {
+    setActiveCopyId(id)
+  }, [])
+
+  useEffect(() => {
+    const handlePointerDown = () => {
+      setActiveCopyId(null)
+    }
+    window.addEventListener("pointerdown", handlePointerDown)
+    return () => window.removeEventListener("pointerdown", handlePointerDown)
+  }, [])
 
   const isStreaming = status === "streaming" || status === "submitted"
   const toolSize = resolveToolSize(config)
@@ -281,27 +340,11 @@ export const MessageList = memo(function MessageList({
     })
   const showPlanning = isStreaming && !lastAssistantHasContent
 
-  const [planningLabel, setPlanningLabel] = useState(
-    () => PLANNING_LABELS[Math.floor(Math.random() * PLANNING_LABELS.length)]!,
-  )
-  useEffect(() => {
-    if (!showPlanning) return
-    const id = setInterval(() => {
-      setPlanningLabel((prev) => {
-        let next: string
-        do {
-          next =
-            PLANNING_LABELS[Math.floor(Math.random() * PLANNING_LABELS.length)]!
-        } while (next === prev && PLANNING_LABELS.length > 1)
-        return next
-      })
-    }, 4000)
-    return () => clearInterval(id)
-  }, [showPlanning])
+  const planningLabel = "Working..."
 
   // ── Container height tracking (ResizeObserver → CSS var) ──
   const containerRefCallback = useCallback((el: HTMLDivElement | null) => {
-    ;(
+    ; (
       chatContainerRef as React.MutableRefObject<HTMLDivElement | null>
     ).current = el
 
@@ -471,34 +514,16 @@ export const MessageList = memo(function MessageList({
         className,
       )}
     >
-      <div
-        ref={contentWrapperRef}
-        className="mx-auto px-4 py-6"
-        style={{ maxWidth: "var(--an-max-width, 420px)" }}
-      >
+      <div ref={contentWrapperRef} className="mx-auto px-4 py-6 max-w-an">
         {config.showDateDivider && messages.length > 0 && <DateDivider />}
 
-        <div className={densityClass(config.messageDensity)}>
+        <div className="space-y-2">
           {turns.map((turn, turnIndex) => {
             const isLastTurn = turnIndex === turns.length - 1
             const turnKey = turn.userMsg?.id ?? `turn-${turnIndex}`
 
             return (
-              <div
-                key={turnKey}
-                className="relative"
-                style={{
-                  // Last turn fills remaining viewport so user message starts at top
-                  ...(isLastTurn && {
-                    minHeight: "calc(var(--chat-container-height, 0px) - 32px)",
-                  }),
-                  // Non-last turns: content-visibility for perf (skip layout for off-screen)
-                  ...(!isLastTurn && {
-                    contentVisibility: "auto",
-                    containIntrinsicSize: "auto 200px",
-                  }),
-                }}
-              >
+              <div key={turnKey} className="relative">
                 {turn.userMsg &&
                   (() => {
                     const text = (turn.userMsg!.parts ?? [])
@@ -507,15 +532,32 @@ export const MessageList = memo(function MessageList({
                       .join("")
                     const hasImages = (turn.userMsg!.parts ?? []).some(isImagePart)
                     if (!text && !hasImages) return null
+                    const userCreatedAt = (turn.userMsg as { createdAt?: Date | string })
+                      ?.createdAt
+                    const userCopyKey = `user-${turn.userMsg.id}`
+                    const userCopyVisible = activeCopyId === userCopyKey
+                    const userTimestamp = userCreatedAt
+                      ? formatTimestamp(new Date(userCreatedAt))
+                      : undefined
                     return (
                       <div
-                        className={
-                          isSticky ? "sticky top-0 z-10 pb-3" : undefined
-                        }
+                        className={cn(
+                          isSticky ? "sticky top-0 z-10 pb-3" : undefined,
+                          "group/user-message",
+                        )}
                       >
                         <CustomUserMessage
                           message={turn.userMsg}
                           className={classNames?.userMessage}
+                        />
+                        <MessageToolbar
+                          text={text}
+                          timestamp={userTimestamp}
+                          heightClass="h-[28px]"
+                          hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
+                          isVisible={userCopyVisible}
+                          alignClass="justify-end"
+                          onCopied={() => markCopied(userCopyKey)}
                         />
                       </div>
                     )
@@ -638,8 +680,7 @@ function AssistantParts({
           elems.push(
             <div
               key={`${msg.id}-text-${i}`}
-              className="px-0.5 py-1 group/assistant-text"
-              style={{ fontSize: "var(--an-text-size, 14px)" }}
+              className="group/assistant-text text-an"
             >
               <StreamingMarkdown
                 content={text}
@@ -647,11 +688,21 @@ function AssistantParts({
               />
               {shouldShowCopyButton &&
                 (showCopyAlways ? (
-                  <CopyButton text={text} />
+                  <MessageToolbar
+                    text={text}
+                    heightClass="h-[48px] flex items-start"
+                    hoverClass="opacity-100 pointer-events-auto"
+                    isVisible={true}
+                    alignClass="justify-start"
+                  />
                 ) : (
-                  <div className="opacity-0 group-hover/assistant-text:opacity-100 transition-opacity pointer-events-none group-hover/assistant-text:pointer-events-auto">
-                    <CopyButton text={text} />
-                  </div>
+                  <MessageToolbar
+                    text={text}
+                    heightClass="h-[48px] flex items-start"
+                    hoverClass="group-hover/assistant-text:opacity-100 group-hover/assistant-text:pointer-events-auto"
+                    isVisible={false}
+                    alignClass="justify-start"
+                  />
                 ))}
             </div>,
           )

@@ -532,6 +532,9 @@ export default function CustomPage() {
   const isHexColor = (value: string) => /^#(?:[0-9a-fA-F]{3,4}){1,2}$/.test(value);
   const isRgbColor = (value: string) => /^rgba?\(/.test(value.trim());
 
+  console.log("messages", messages);
+
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-4">
