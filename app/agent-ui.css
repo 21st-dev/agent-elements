@@ -214,6 +214,7 @@
   animation: an-shimmer var(--an-shimmer-duration, 2s) linear infinite;
 }
 
+
 /* Scrollbar hide utility */
 .scrollbar-hide {
   -ms-overflow-style: none;

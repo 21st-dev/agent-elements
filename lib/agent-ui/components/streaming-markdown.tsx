@@ -1,4 +1,5 @@
 import { Streamdown, type Components } from "streamdown";
+import { code } from "@streamdown/code";
 import { cn } from "../utils/cn";
 
 function fixNumberedListBreaks(text: string): string {
@@ -38,10 +39,7 @@ export function StreamingMarkdown({
     ),
     p: ({ children, ...props }) => (
       <p
-        className="an-md-p text-sm leading-relaxed"
-        style={{
-          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
-        }}
+        className="an-md-p text-sm leading-relaxed text-an-foreground/80"
         {...props}
       >
         {children}
@@ -49,10 +47,7 @@ export function StreamingMarkdown({
     ),
     ul: ({ children, ...props }) => (
       <ul
-        className="an-md-ul list-disc list-outside space-y-0.5 text-sm mb-2 pl-4"
-        style={{
-          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
-        }}
+        className="an-md-ul list-disc list-outside space-y-0.5 text-sm mb-2 pl-4 text-an-foreground/80"
         {...props}
       >
         {children}
@@ -60,32 +55,19 @@ export function StreamingMarkdown({
     ),
     ol: ({ children, ...props }) => (
       <ol
-        className="an-md-ol list-decimal list-outside space-y-0.5 text-sm mb-2 pl-5"
-        style={{
-          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
-        }}
+        className="an-md-ol list-decimal list-outside space-y-0.5 text-sm mb-2 pl-5 text-an-foreground/80"
         {...props}
       >
         {children}
       </ol>
     ),
     li: ({ children, ...props }) => (
-      <li
-        className="an-md-li text-sm pl-0.5"
-        style={{
-          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
-        }}
-        {...props}
-      >
+      <li className="an-md-li text-sm pl-0.5 text-an-foreground/80" {...props}>
         {children}
       </li>
     ),
     strong: ({ children, ...props }) => (
-      <strong
-        className="font-medium"
-        style={{ color: "var(--an-foreground)" }}
-        {...props}
-      >
+      <strong className="font-medium text-an-foreground" {...props}>
         {children}
       </strong>
     ),
@@ -98,8 +80,7 @@ export function StreamingMarkdown({
           href={href}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="an-md-link hover:underline underline-offset-2"
-          style={{ color: "var(--an-primary-color, #3b82f6)" }}
+          className="an-md-link hover:underline underline-offset-2 text-an-primary-color"
         >
           {children}
         </a>
@@ -107,37 +88,25 @@ export function StreamingMarkdown({
     },
     blockquote: ({ children, ...props }) => (
       <blockquote
-        className="an-md-blockquote pl-3 italic mb-2 text-sm"
-        style={{
-          borderLeft: "2px solid var(--an-border-color)",
-          color: "color-mix(in srgb, var(--an-foreground) 70%, transparent)",
-        }}
+        className="an-md-blockquote pl-3 italic mb-2 text-sm border-l-2 border-an-border-color text-an-foreground/70"
         {...props}
       >
         {children}
       </blockquote>
     ),
     hr: ({ ...props }) => (
-      <hr
-        className="an-md-hr my-4"
-        style={{ borderColor: "var(--an-border-color)" }}
-        {...props}
-      />
+      <hr className="an-md-hr my-4 border-an-border-color" {...props} />
     ),
     table: ({ children, ...props }) => (
-      <div
-        className="overflow-x-auto my-3 rounded-lg"
-        style={{ border: "1px solid var(--an-border-color)" }}
-      >
-        <table className="an-md-table w-full text-xs" {...props}>
+      <div className="overflow-x-auto my-3 border border-an-border-color rounded-xl">
+        <table className="an-md-table w-full text-sm" {...props}>
           {children}
         </table>
       </div>
     ),
     th: ({ children, ...props }) => (
       <th
-        className="text-left font-medium px-3 py-2"
-        style={{ background: "var(--an-background-secondary)" }}
+        className="text-left font-medium px-3 py-2 bg-an-background-secondary"
         {...props}
       >
         {children}
@@ -145,11 +114,7 @@ export function StreamingMarkdown({
     ),
     td: ({ children, ...props }) => (
       <td
-        className="px-3 py-2"
-        style={{
-          borderTop: "1px solid var(--an-border-color)",
-          color: "color-mix(in srgb, var(--an-foreground) 80%, transparent)",
-        }}
+        className="px-3 py-2 border-t border-an-border-color text-an-foreground/80"
         {...props}
       >
         {children}
@@ -166,7 +131,11 @@ export function StreamingMarkdown({
         className,
       )}
     >
-      <Streamdown components={components}>
+      <Streamdown
+        components={components}
+        plugins={{ code }}
+        controls={{ code: false }}
+      >
         {fixNumberedListBreaks(content)}
       </Streamdown>
     </div>
