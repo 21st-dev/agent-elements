@@ -22,6 +22,7 @@
   --an-input-border-radius: var(--an-border-radius);
   --an-tool-border-radius: var(--an-border-radius);
   --an-code-border-radius: var(--an-border-radius);
+  --an-message-radius-inner-offset: 4px;
   --an-max-width: 420px;
 
   /* Layout — --an-message-gap is intentionally unset; density config provides the default */
@@ -159,11 +160,18 @@
   --color-an-diff-removed-bg: var(--an-diff-removed-bg);
   --color-an-diff-removed-border: var(--an-diff-removed-border);
   --color-an-diff-removed-text: var(--an-diff-removed-text);
+  --radius-an-message: var(--an-message-border-radius);
+  --radius-an-message-inner: calc(
+    var(--an-message-border-radius) - var(--an-message-radius-inner-offset)
+  );
   --radius-an-input-border-radius: var(--an-input-border-radius);
   --max-width-an: var(--an-max-width);
   --spacing-an-context-padding: var(--an-context-padding);
+  --spacing-an-user-message-x: 14px;
+  --spacing-an-user-message-y: 10px;
   --text-an: var(--an-text-size);
   --leading-an: var(--an-line-height);
+  --shadow-an-message: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* TextShimmer animation */

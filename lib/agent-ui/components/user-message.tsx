@@ -1,9 +1,6 @@
-import React, { memo } from "react"
+import { memo } from "react"
 import type { UIMessage } from "ai"
 import { cn } from "../utils/cn"
-import { useThemeConfig } from "../theme-config"
-import { ImageThumb } from "./image-thumb"
-
 interface UserMessageProps {
   message: UIMessage
   className?: string
@@ -51,7 +48,6 @@ export const UserMessage = memo(function UserMessage({
   message,
   className,
 }: UserMessageProps) {
-  const config = useThemeConfig()
   const textParts = message.parts?.filter(isTextPart) ?? []
   const text = textParts.map((p) => p.text).join("")
 
@@ -73,40 +69,6 @@ export const UserMessage = memo(function UserMessage({
 
   if (!text && images.length === 0) return null
 
-  if (config.messageStyle === "full-width") {
-    return (
-      <div
-        className={cn("an-user-message w-full text-sm", className)}
-        style={{
-          borderRadius: "var(--an-message-border-radius, 16px)",
-          padding: "var(--an-user-message-padding, 10px 14px)",
-          border: "1px solid var(--an-border-color, #e5e5e5)",
-          background: "var(--an-background, #ffffff)",
-          color: "var(--an-foreground, #1a1a1a)",
-          boxShadow: config.messageShadow
-            ? "0 4px 12px rgba(0,0,0,0.08)"
-            : "none",
-        }}
-      >
-        {images.length > 0 && (
-          <div className="flex gap-2 flex-wrap mb-2">
-            {images.map((url, i) => (
-              <ImageThumb key={i} src={url} />
-            ))}
-          </div>
-        )}
-        {text && (
-          <p
-            className={`leading-relaxed whitespace-pre-wrap wrap-break-word ${config.textContrast === "high" ? "text-foreground/90" : "text-foreground/70"}`}
-          >
-            {text}
-          </p>
-        )}
-      </div>
-    )
-  }
-
-  // bubble-right (default)
   return (
     <div
       className={cn(
@@ -118,34 +80,18 @@ export const UserMessage = memo(function UserMessage({
         images.map((url, i) => (
           <div
             key={i}
-            className="max-w-[200px] p-1.5 bg-foreground/4 shadow-[0_0_0_1px_rgba(128,128,128,0.12)]"
-            style={{ borderRadius: "var(--an-message-border-radius, 16px)" }}
+            className="max-w-[200px] p-1.5 bg-an-foreground/4 rounded-an-message"
           >
             <img
               src={url}
               alt="attachment"
-              className="block object-cover max-w-[184px] max-h-[120px]"
-              style={{
-                borderRadius:
-                  "calc(var(--an-message-border-radius, 16px) - 4px)",
-              }}
+              className="block object-cover max-w-[184px] max-h-[120px] rounded-an-message-inner"
             />
           </div>
         ))}
       {text && (
-        <div style={{ maxWidth: "calc(95% - 40px)", marginInlineStart: 70 }}>
-          <div
-            className="px-3.5 py-1.5 text-sm transition-colors"
-            style={{
-              borderRadius: "var(--an-message-border-radius, 16px)",
-              background: "var(--an-user-message-bg, #f5f5f5)",
-              color:
-                "var(--an-user-message-text, var(--an-foreground, #1a1a1a))",
-              boxShadow: config.messageShadow
-                ? "0 4px 12px rgba(0,0,0,0.08)"
-                : "none",
-            }}
-          >
+        <div className="max-w-[calc(95%-40px)] ms-[70px]">
+          <div className="px-3.5 py-1.5 text-sm transition-colors rounded-an-message bg-an-user-message-bg text-an-user-message-text">
             <p className="leading-5 whitespace-pre-wrap wrap-break-word">
               {text}
             </p>

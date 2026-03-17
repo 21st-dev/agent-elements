@@ -287,7 +287,6 @@ const tiles: Array<{
           images={[{ id: "img-1", filename: "image.png", url: sampleImage }]}
           files={[{ id: "file-1", filename: "notes.txt", size: 1200 }]}
           previewStyle="thumbnail"
-          innerRadius={8}
         />
       ),
     },

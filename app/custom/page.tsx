@@ -320,6 +320,23 @@ function buildConversation(): UIMessage[] {
       createdAt: new Date(),
     } as UIMessage,
     {
+      id: "user-image-question",
+      role: "user",
+      parts: [
+        {
+          type: "data-image",
+          data: {
+            url: "https://i.pinimg.com/736x/9a/32/36/9a3236b862396b65c44938bfc11dd720.jpg",
+          },
+        },
+        {
+          type: "text",
+          text: "Can you describe the mood and color palette in these images, and suggest two design directions inspired by them?",
+        },
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
       id: "assistant-tool-showcase",
       role: "assistant",
       parts: [
