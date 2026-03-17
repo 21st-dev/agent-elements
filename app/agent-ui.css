@@ -214,6 +214,16 @@
   animation: an-shimmer var(--an-shimmer-duration, 2s) linear infinite;
 }
 
+.an-markdown [data-streamdown="code-block-header"] {
+  height: auto;
+  font-size: 13px;
+}
+
+.an-markdown [data-streamdown="code-block"] pre,
+.an-markdown [data-streamdown="code-block"] code {
+  font-size: 13px;
+}
+
 
 /* Scrollbar hide utility */
 .scrollbar-hide {

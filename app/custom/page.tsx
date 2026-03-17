@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { AnAgentChat } from "@/lib/agent-ui";
+import { useTheme } from "next-themes";
 
 type ToolInvocationState = "partial-call" | "call" | "result";
 type TextPart = { type: "text"; text: string };
@@ -172,6 +173,41 @@ const AGENT_UI_VARIABLES = [
   { name: "--an-diff-removed-text", value: "#dc2626" },
   { name: "--an-input-focus-outline", value: "#3b82f6" },
 ];
+
+const COLOR_VAR_NAMES = new Set([
+  "--an-background",
+  "--an-background-secondary",
+  "--an-background-tertiary",
+  "--an-foreground",
+  "--an-foreground-muted",
+  "--an-foreground-subtle",
+  "--an-border-color",
+  "--an-border-color-light",
+  "--an-primary-color",
+  "--an-user-message-bg",
+  "--an-user-message-text",
+  "--an-input-background",
+  "--an-input-border-color",
+  "--an-input-color",
+  "--an-input-placeholder-color",
+  "--an-input-focus-outline",
+  "--an-send-button-bg",
+  "--an-send-button-color",
+  "--an-stop-button-bg",
+  "--an-stop-button-color",
+  "--an-tool-background",
+  "--an-tool-border-color",
+  "--an-tool-color",
+  "--an-tool-color-muted",
+  "--an-code-background",
+  "--an-code-color",
+  "--an-diff-added-bg",
+  "--an-diff-added-border",
+  "--an-diff-added-text",
+  "--an-diff-removed-bg",
+  "--an-diff-removed-border",
+  "--an-diff-removed-text",
+]);
 
 type Config = {
   cssVars: Record<string, string>;
@@ -457,6 +493,8 @@ function buildConversation(): UIMessage[] {
 }
 
 export default function CustomPage() {
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [config, setConfig] = useState<Config>(() => ({
     cssVars: {
       ...AGENT_UI_VARIABLES.reduce<Record<string, string>>((acc, variable) => {
@@ -478,6 +516,10 @@ export default function CustomPage() {
     { id: string; filename: string; url: string; size?: number }[]
   >([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const [messages, setMessages] = useState<UIMessage[]>(() =>
     buildConversation(),
@@ -535,23 +577,54 @@ export default function CustomPage() {
             {PAGE_COPY.headerSubtitle}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setMessages(buildConversation())}
-          className="text-xs border border-neutral-200 rounded-sm px-2 py-1 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
-        >
-          Reset
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              setTheme(
+                theme === "light"
+                  ? "dark"
+                  : theme === "dark"
+                    ? "system"
+                    : "light",
+              )
+            }
+            className="text-xs border border-neutral-200 rounded-sm px-2 py-1 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
+          >
+            Theme: {mounted ? theme ?? "system" : "system"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMessages(buildConversation())}
+            className="text-xs border border-neutral-200 rounded-sm px-2 py-1 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
+          >
+            Reset
+          </button>
+        </div>
       </div>
     ),
-    [config],
+    [mounted, setTheme, theme],
   );
+
+  const baseVars = useMemo(() => {
+    return Object.fromEntries(
+      Object.entries(config.cssVars).filter(
+        ([key]) => !COLOR_VAR_NAMES.has(key),
+      ),
+    );
+  }, [config.cssVars]);
+
+  const lightVars = useMemo(() => {
+    return Object.fromEntries(
+      Object.entries(config.cssVars).filter(([key]) =>
+        COLOR_VAR_NAMES.has(key),
+      ),
+    );
+  }, [config.cssVars]);
 
   const isHexColor = (value: string) =>
     /^#(?:[0-9a-fA-F]{3,4}){1,2}$/.test(value);
   const isRgbColor = (value: string) => /^rgba?\(/.test(value.trim());
-
-  console.log("messages", messages);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -574,8 +647,10 @@ export default function CustomPage() {
                 onSend={handleSend}
                 status={status}
                 onStop={handleStop}
-                colorMode="auto"
-                theme={{ theme: config.cssVars, light: {}, dark: {} }}
+                colorMode={
+                  mounted && resolvedTheme === "dark" ? "dark" : "light"
+                }
+                theme={{ theme: baseVars, light: lightVars, dark: {} }}
                 modelSelector={{
                   models: [
                     { id: "gpt-4o", name: "GPT-4o" },
