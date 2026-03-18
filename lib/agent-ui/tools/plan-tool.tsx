@@ -60,8 +60,7 @@ const StepStatusIcon = ({
   if (isPending && status === "in_progress") {
     return (
       <div
-        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-        style={{ border: "0.5px solid var(--an-foreground-muted)" }}
+        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
       >
         <IconSpinner className="w-2.5 h-2.5" />
       </div>
@@ -72,23 +71,15 @@ const StepStatusIcon = ({
     case "completed":
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{
-            background: "var(--an-background-secondary)",
-            border: "0.5px solid var(--an-border-color)",
-          }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
         >
-          <CheckIcon
-            className="w-2 h-2"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          />
+          <CheckIcon className="w-2 h-2 text-an-tool-color-muted" />
         </div>
       );
     case "in_progress":
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{ border: "0.5px solid var(--an-foreground-muted)" }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
         >
           <IconSpinner className="w-2.5 h-2.5" />
         </div>
@@ -96,23 +87,15 @@ const StepStatusIcon = ({
     case "skipped":
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{
-            background: "var(--an-background-secondary)",
-            border: "0.5px solid var(--an-border-color)",
-          }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
         >
-          <SkipForward
-            className="w-2 h-2"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          />
+          <SkipForward className="w-2 h-2 text-an-tool-color-muted" />
         </div>
       );
     default:
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{ border: "0.5px solid var(--an-foreground-muted)" }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
         />
       );
   }
@@ -126,11 +109,7 @@ const ComplexityBadge = ({
   if (!complexity) return null;
   return (
     <span
-      className="text-[10px] px-1.5 py-0.5 rounded-full"
-      style={{
-        background: "var(--an-background-secondary)",
-        color: "var(--an-tool-color-muted)",
-      }}
+      className="text-[10px] px-1.5 py-0.5 rounded-full bg-an-background-secondary text-an-tool-color-muted"
     >
       {complexity}
     </span>
@@ -179,13 +158,7 @@ export const PlanTool = memo(function PlanTool({
   };
 
   return (
-    <div
-      className="an-tool-plan rounded-lg overflow-hidden mx-2"
-      style={{
-        border: "1px solid var(--an-tool-border-color)",
-        background: "var(--an-tool-background)",
-      }}
-    >
+    <div className="an-tool-plan rounded-lg overflow-hidden mx-2 border border-an-tool-border-color bg-an-tool-background">
       {/* Header */}
       <div
         className="flex items-center justify-between px-2.5 py-2 cursor-pointer"
@@ -193,8 +166,7 @@ export const PlanTool = memo(function PlanTool({
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <PlanIcon
-            className="w-4 h-4 shrink-0"
-            style={{ color: "var(--an-tool-color-muted)" }}
+            className="w-4 h-4 shrink-0 text-an-tool-color-muted"
           />
           <div className="flex flex-col min-w-0 flex-1">
             {isPending ? (
@@ -206,18 +178,12 @@ export const PlanTool = memo(function PlanTool({
                 {getHeaderTitle()}
               </TextShimmer>
             ) : (
-              <span
-                className="text-xs font-medium truncate"
-                style={{ color: "var(--an-tool-color)" }}
-              >
+              <span className="text-xs font-medium truncate text-an-tool-color">
                 {getHeaderTitle()}
               </span>
             )}
             {plan.summary && !isExpanded && (
-              <span
-                className="text-[11px] truncate"
-                style={{ color: "var(--an-tool-color-muted)", opacity: 0.6 }}
-              >
+              <span className="text-[11px] truncate text-an-tool-color-muted/60">
                 {plan.summary}
               </span>
             )}
@@ -227,10 +193,7 @@ export const PlanTool = memo(function PlanTool({
         <div className="flex items-center gap-2 shrink-0 ml-2">
           {isPending && <IconSpinner className="w-3 h-3" />}
           {totalSteps > 0 && !isPending && (
-            <span
-              className="text-xs"
-              style={{ color: "var(--an-tool-color-muted)" }}
-            >
+            <span className="text-xs text-an-tool-color-muted">
               {completedCount}/{totalSteps}
             </span>
           )}
@@ -239,15 +202,15 @@ export const PlanTool = memo(function PlanTool({
               className={cn(
                 "absolute inset-0 w-4 h-4 transition-opacity duration-200",
                 isExpanded ? "opacity-0" : "opacity-100",
+                "text-an-tool-color-muted",
               )}
-              style={{ color: "var(--an-tool-color-muted)" }}
             />
             <CollapseIcon
               className={cn(
                 "absolute inset-0 w-4 h-4 transition-opacity duration-200",
                 isExpanded ? "opacity-100" : "opacity-0",
+                "text-an-tool-color-muted",
               )}
-              style={{ color: "var(--an-tool-color-muted)" }}
             />
           </div>
         </div>
@@ -255,45 +218,25 @@ export const PlanTool = memo(function PlanTool({
 
       {/* Expanded content */}
       {isExpanded && (
-        <div style={{ borderTop: "1px solid var(--an-tool-border-color)" }}>
+        <div className="border-t border-an-tool-border-color">
           {plan.summary && (
-            <div
-              className="px-2.5 py-2 text-xs"
-              style={{
-                color: "var(--an-tool-color-muted)",
-                borderBottom: "1px solid var(--an-tool-border-color)",
-              }}
-            >
+            <div className="px-2.5 py-2 text-xs text-an-tool-color-muted border-b border-an-tool-border-color">
               {plan.summary}
             </div>
           )}
 
           {totalSteps > 0 && (
-            <div
-              className="px-2.5 py-2"
-              style={{ borderBottom: "1px solid var(--an-tool-border-color)" }}
-            >
+            <div className="px-2.5 py-2 border-b border-an-tool-border-color">
               <div className="flex items-center justify-between mb-1.5">
-                <span
-                  className="text-xs"
-                  style={{ color: "var(--an-tool-color-muted)" }}
-                >
+                <span className="text-xs text-an-tool-color-muted">
                   {getProgressText()}
                 </span>
               </div>
-              <div
-                className="h-1.5 rounded-full overflow-hidden"
-                style={{ background: "var(--an-background-secondary)" }}
-              >
-                <div
-                  className="h-full transition-all duration-300 ease-out"
-                  style={{
-                    width: `${(completedCount / totalSteps) * 100}%`,
-                    background: "var(--an-tool-color-muted)",
-                    opacity: 0.5,
-                  }}
-                />
-              </div>
+              <progress
+                className="h-1.5 w-full overflow-hidden rounded-full bg-an-background-secondary accent-an-tool-color-muted"
+                value={completedCount}
+                max={totalSteps}
+              />
             </div>
           )}
 
@@ -301,14 +244,10 @@ export const PlanTool = memo(function PlanTool({
             {steps.map((step, idx) => (
               <div
                 key={step.id}
-                className="px-2.5 py-2"
-                style={{
-                  borderBottom:
-                    idx !== steps.length - 1
-                      ? "1px solid var(--an-tool-border-color)"
-                      : undefined,
-                  opacity: idx !== steps.length - 1 ? undefined : undefined,
-                }}
+                className={cn(
+                  "px-2.5 py-2",
+                  idx !== steps.length - 1 && "border-b border-an-tool-border-color",
+                )}
               >
                 <div className="flex items-start gap-2">
                   <StepStatusIcon status={step.status} isPending={isPending} />
@@ -320,27 +259,18 @@ export const PlanTool = memo(function PlanTool({
                           (step.status === "completed" ||
                             step.status === "skipped") &&
                             "line-through",
-                        )}
-                        style={{
-                          color:
-                            step.status === "completed" ||
+                          step.status === "completed" ||
                             step.status === "skipped"
-                              ? "var(--an-tool-color-muted)"
-                              : "var(--an-tool-color)",
-                        }}
+                            ? "text-an-tool-color-muted"
+                            : "text-an-tool-color",
+                        )}
                       >
                         {step.title}
                       </span>
                       <ComplexityBadge complexity={step.estimatedComplexity} />
                     </div>
                     {step.description && (
-                      <p
-                        className="text-[11px] mt-0.5 leading-relaxed"
-                        style={{
-                          color: "var(--an-tool-color-muted)",
-                          opacity: 0.7,
-                        }}
-                      >
+                      <p className="text-[11px] mt-0.5 leading-relaxed text-an-tool-color-muted/70">
                         {step.description}
                       </p>
                     )}
@@ -349,11 +279,7 @@ export const PlanTool = memo(function PlanTool({
                         {step.files.map((file, fileIdx) => (
                           <span
                             key={fileIdx}
-                            className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-sm"
-                            style={{
-                              background: "var(--an-background-secondary)",
-                              color: "var(--an-tool-color-muted)",
-                            }}
+                            className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-sm bg-an-background-secondary text-an-tool-color-muted"
                           >
                             <FileCode2 className="w-2.5 h-2.5" />
                             {file.split("/").pop()}
@@ -368,34 +294,16 @@ export const PlanTool = memo(function PlanTool({
           </div>
 
           {plan.status === "awaiting_approval" && (
-            <div
-              className="px-2.5 py-2"
-              style={{
-                borderTop: "1px solid var(--an-tool-border-color)",
-                background: "var(--an-background-secondary)",
-              }}
-            >
-              <span
-                className="text-xs"
-                style={{ color: "var(--an-tool-color-muted)" }}
-              >
+            <div className="px-2.5 py-2 border-t border-an-tool-border-color bg-an-background-secondary">
+              <span className="text-xs text-an-tool-color-muted">
                 Awaiting your approval to proceed
               </span>
             </div>
           )}
 
           {plan.status === "completed" && (
-            <div
-              className="px-2.5 py-2"
-              style={{
-                borderTop: "1px solid var(--an-tool-border-color)",
-                background: "var(--an-background-secondary)",
-              }}
-            >
-              <span
-                className="text-xs"
-                style={{ color: "var(--an-tool-color-muted)" }}
-              >
+            <div className="px-2.5 py-2 border-t border-an-tool-border-color bg-an-background-secondary">
+              <span className="text-xs text-an-tool-color-muted">
                 Plan completed successfully
               </span>
             </div>

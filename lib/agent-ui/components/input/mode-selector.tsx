@@ -3,6 +3,23 @@ import { ChevronDown } from "../../icons/tool-icons";
 import { PopoverShell } from "./popover-shell";
 import { ToggleSwitch } from "./toggle-switch";
 
+const radiusClass = (value?: number) => {
+  switch (value) {
+    case 4:
+      return "rounded-[4px]";
+    case 6:
+      return "rounded-[6px]";
+    case 8:
+      return "rounded-[8px]";
+    case 10:
+      return "rounded-[10px]";
+    case 12:
+      return "rounded-[12px]";
+    default:
+      return "rounded-md";
+  }
+};
+
 function AgentModeIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -92,8 +109,9 @@ export function InlineModeSelector({
       <button
         type="button"
         onClick={() => modes.length > 1 && setOpen(!open)}
-        className="flex items-center gap-1.5 h-7 px-2.5 text-[12px] leading-4 text-foreground/40 hover:bg-foreground/4 transition-colors cursor-pointer"
-        style={{ borderRadius: `${innerRadius ?? 6}px` }}
+        className={`flex items-center gap-1.5 h-7 px-2.5 text-[12px] leading-4 text-foreground/40 hover:bg-foreground/4 transition-colors cursor-pointer ${radiusClass(
+          innerRadius,
+        )}`}
       >
         <ActiveIcon className="shrink-0" />
         <span className="font-medium">{defaultModeLabel}</span>
@@ -159,8 +177,9 @@ export function SettingsPopover({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="size-7 flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer"
-        style={{ borderRadius: `${innerRadius ?? 6}px` }}
+        className={`size-7 flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer ${radiusClass(
+          innerRadius,
+        )}`}
       >
         <svg
           width="16"
@@ -201,7 +220,6 @@ export function SettingsPopover({
           </span>
           <ToggleSwitch
             checked={canMakeChanges}
-            color="var(--an-send-button-bg, rgb(35 131 226))"
           />
         </div>
       </PopoverShell>

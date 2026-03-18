@@ -263,10 +263,7 @@ export const McpTool = memo(function McpTool({
   if (isInterrupted && !part.output) {
     return (
       <div className={cn("an-tool-mcp flex items-center", s.container)}>
-        <span
-          className={s.text}
-          style={{ color: "var(--an-tool-color-muted)" }}
-        >
+        <span className={cn(s.text, "text-an-tool-color-muted")}>
           {mcpInfo.displayName} interrupted
         </span>
       </div>
@@ -285,8 +282,10 @@ export const McpTool = memo(function McpTool({
       >
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <div
-            className={cn("flex items-center gap-1.5 min-w-0", s.text)}
-            style={{ color: "var(--an-tool-color-muted)" }}
+            className={cn(
+              "flex items-center gap-1.5 min-w-0 text-an-tool-color-muted",
+              s.text,
+            )}
           >
             <span className="font-medium whitespace-nowrap shrink-0">
               {isPending ? (
@@ -303,19 +302,13 @@ export const McpTool = memo(function McpTool({
             </span>
 
             {subtitle && (
-              <span
-                className="font-normal truncate min-w-0"
-                style={{ opacity: 0.6 }}
-              >
+              <span className="font-normal truncate min-w-0 opacity-60">
                 {subtitle}
               </span>
             )}
 
             {resultCount && (
-              <span
-                className="font-normal whitespace-nowrap shrink-0"
-                style={{ opacity: 0.4 }}
-              >
+              <span className="font-normal whitespace-nowrap shrink-0 opacity-40">
                 {resultCount}
               </span>
             )}
@@ -335,13 +328,7 @@ export const McpTool = memo(function McpTool({
       </div>
 
       {isExpanded && hasExpandableContent && (
-        <div
-          className="mb-1 rounded-md overflow-hidden"
-          style={{
-            border: "1px solid var(--an-tool-border-color)",
-            background: "var(--an-tool-background)",
-          }}
-        >
+        <div className="mb-1 rounded-md overflow-hidden border border-an-tool-border-color bg-an-tool-background">
           {part.input && Object.keys(part.input).length > 0 && (
             <div className="px-2.5 py-1.5 space-y-0.5">
               {Object.entries(part.input)
@@ -352,20 +339,12 @@ export const McpTool = memo(function McpTool({
                     className="flex items-baseline gap-1.5 text-[10px]"
                   >
                     <span
-                      className="font-mono shrink-0"
-                      style={{
-                        color: "var(--an-tool-color-muted)",
-                        opacity: 0.5,
-                      }}
+                      className="font-mono shrink-0 text-an-tool-color-muted/50"
                     >
                       {key}:
                     </span>
                     <span
-                      className="font-mono truncate"
-                      style={{
-                        color: "var(--an-tool-color-muted)",
-                        opacity: 0.7,
-                      }}
+                      className="font-mono truncate text-an-tool-color-muted/70"
                     >
                       {typeof value === "string"
                         ? value.length > 120
@@ -382,13 +361,13 @@ export const McpTool = memo(function McpTool({
             <div
               className={cn(
                 "px-2.5 py-1.5 max-h-[200px] overflow-y-auto",
-                part.input && Object.keys(part.input).length > 0 && "border-t",
+                part.input &&
+                  Object.keys(part.input).length > 0 &&
+                  "border-t border-an-tool-border-color",
               )}
-              style={{ borderColor: "var(--an-tool-border-color)" }}
             >
               <pre
-                className="text-[10px] font-mono leading-relaxed whitespace-pre-wrap wrap-break-word"
-                style={{ color: "var(--an-tool-color)" }}
+                className="text-[10px] font-mono leading-relaxed whitespace-pre-wrap wrap-break-word text-an-tool-color"
                 dangerouslySetInnerHTML={{ __html: highlightedOutput }}
               />
             </div>

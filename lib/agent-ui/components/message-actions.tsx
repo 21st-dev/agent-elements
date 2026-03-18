@@ -30,14 +30,13 @@ export const MessageActions = memo(function MessageActions({
     >
       <button
         onClick={handleCopy}
-        className="p-1 rounded-sm transition-colors"
-        style={{ color: "var(--an-foreground-muted)" }}
+        className="p-1 rounded-sm transition-colors text-an-foreground-muted"
         title={copied ? "Copied!" : "Copy message"}
       >
         {copied ? (
-          <Check className="w-3.5 h-3.5" style={{ color: "#22c55e" }} />
+          <Check className="w-3.5 h-3.5 text-green-500" />
         ) : (
-          <Copy className="w-3.5 h-3.5" style={{ opacity: 0.5 }} />
+          <Copy className="w-3.5 h-3.5 opacity-50" />
         )}
       </button>
     </div>

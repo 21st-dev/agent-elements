@@ -4,19 +4,16 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
 }
 
-export function IconSpinner({ className, style, ...rest }: IconProps) {
+export function IconSpinner({ className, ...rest }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
       width="16"
       height="16"
       fill="none"
-      className={className}
-      style={{
-        animation: "an-spinner-rotate 1s linear infinite",
-        willChange: "transform",
-        ...style,
-      }}
+      className={
+        className ?? "animate-spin will-change-transform text-muted-foreground"
+      }
       {...rest}
     >
       <circle

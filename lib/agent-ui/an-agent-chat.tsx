@@ -23,7 +23,6 @@ export function AgentChat({
   modeSelector,
   attachments,
   className,
-  style,
 }: AgentChatProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -59,13 +58,6 @@ export function AgentChat({
           classNames?.root,
           className,
         )}
-        style={{
-          fontFamily: "var(--an-font-family)",
-          fontSize: "var(--an-text-size)",
-          color: "var(--an-foreground)",
-          backgroundColor: "var(--an-background)",
-          ...style,
-        }}
       >
         {shouldShowChrome && <WindowChrome />}
 
@@ -78,10 +70,7 @@ export function AgentChat({
         />
 
         {error && (
-          <div
-            className="an-error px-4 py-2 text-sm"
-            style={{ color: "#ef4444" }}
-          >
+          <div className="an-error px-4 py-2 text-sm text-red-500">
             {error.message}
           </div>
         )}

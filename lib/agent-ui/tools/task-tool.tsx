@@ -155,24 +155,12 @@ export const TaskTool = memo(function TaskTool({
               </span>
             )}
             {subtitle && (
-              <span
-                className="min-w-0 flex-1 truncate font-normal"
-                style={{
-                  color:
-                    "color-mix(in srgb, var(--an-foreground-muted) 60%, transparent)",
-                }}
-              >
+              <span className="min-w-0 flex-1 truncate font-normal text-an-foreground-muted/60">
                 {subtitle}
               </span>
             )}
             {elapsedTimeDisplay && (
-              <span
-                className="font-normal tabular-nums shrink-0"
-                style={{
-                  color:
-                    "color-mix(in srgb, var(--an-foreground-muted) 60%, transparent)",
-                }}
-              >
+              <span className="font-normal tabular-nums shrink-0 text-an-foreground-muted/60">
                 {elapsedTimeDisplay}
               </span>
             )}
@@ -193,13 +181,7 @@ export const TaskTool = memo(function TaskTool({
       {hasNestedTools && isExpanded && (
         <div className="relative">
           {isPending && nestedTools.length > MAX_VISIBLE_TOOLS && (
-            <div
-              className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(to bottom, var(--an-background), transparent)",
-              }}
-            />
+            <div className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none bg-gradient-to-b from-an-background to-transparent" />
           )}
           <div
             ref={scrollRef}
@@ -207,13 +189,8 @@ export const TaskTool = memo(function TaskTool({
               "space-y-0",
               isPending &&
                 nestedTools.length > MAX_VISIBLE_TOOLS &&
-                "overflow-y-auto",
+                "overflow-y-auto max-h-[120px]",
             )}
-            style={
-              isPending && nestedTools.length > MAX_VISIBLE_TOOLS
-                ? { maxHeight: `${MAX_VISIBLE_TOOLS * TOOL_HEIGHT_PX}px` }
-                : undefined
-            }
           >
             {nestedTools.map((nestedPart, idx) => {
               const nestedMeta = toolRegistry[nestedPart.type];

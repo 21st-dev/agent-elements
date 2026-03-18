@@ -134,8 +134,9 @@ export function ThinkingStreaming({
                 : tokens.slice(0, visibleCount).map((token, i) => (
                     <span
                       key={i}
-                      className="transition-opacity duration-200"
-                      style={{ opacity: i < visibleCount - 2 ? 1 : 0.5 }}
+                      className={`transition-opacity duration-200 ${
+                        i < visibleCount - 2 ? "opacity-100" : "opacity-50"
+                      }`}
                     >
                       {token}
                     </span>

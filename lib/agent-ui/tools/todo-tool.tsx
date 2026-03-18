@@ -135,8 +135,7 @@ const ProgressCircle = ({
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      className={className}
-      style={{ color: "var(--an-tool-color-muted)" }}
+      className={cn("text-an-tool-color-muted", className)}
     >
       <circle
         cx={cx}
@@ -162,13 +161,9 @@ const TodoStatusIcon = ({
   if (isPending && status === "in_progress") {
     return (
       <div
-        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-        style={{ background: "var(--an-foreground)" }}
+        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground"
       >
-        <IconArrowRight
-          className="w-2 h-2"
-          style={{ color: "var(--an-background)" }}
-        />
+        <IconArrowRight className="w-2 h-2 text-an-background" />
       </div>
     );
   }
@@ -177,35 +172,23 @@ const TodoStatusIcon = ({
     case "completed":
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{
-            background: "var(--an-background-secondary)",
-            border: "0.5px solid var(--an-border-color)",
-          }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
         >
-          <CheckIcon
-            className="w-2 h-2"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          />
+          <CheckIcon className="w-2 h-2 text-an-tool-color-muted" />
         </div>
       );
     case "in_progress":
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{ background: "var(--an-foreground)" }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground"
         >
-          <IconArrowRight
-            className="w-2 h-2"
-            style={{ color: "var(--an-background)" }}
-          />
+          <IconArrowRight className="w-2 h-2 text-an-background" />
         </div>
       );
     default:
       return (
         <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0"
-          style={{ border: "0.5px solid var(--an-foreground-muted)" }}
+          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
         />
       );
   }
@@ -241,24 +224,20 @@ const TodoListItem = memo(function TodoListItem({
     <div
       className={cn(
         "flex items-center gap-2 px-2.5 py-1.5",
-        !isLast && "border-b",
+        !isLast && "border-b border-an-border-color",
       )}
-      style={{ borderColor: !isLast ? "var(--an-border-color)" : undefined }}
     >
       <TodoStatusIcon status={todo.status} isPending={isPending} />
       <span
         className={cn(
           "text-xs truncate",
           todo.status === "completed" && "line-through",
-        )}
-        style={{
-          color:
-            isPending ||
+          isPending ||
             todo.status === "completed" ||
             todo.status === "pending"
-              ? "var(--an-tool-color-muted)"
-              : "var(--an-tool-color)",
-        }}
+            ? "text-an-tool-color-muted"
+            : "text-an-tool-color",
+        )}
       >
         {todo.content}
       </span>
@@ -288,10 +267,7 @@ export const TodoTool = memo(function TodoTool({
     return (
       <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <span
-            className="text-xs"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          >
+          <span className="text-xs text-an-tool-color-muted">
             {isPending ? (
               <TextShimmer
                 as="span"
@@ -322,10 +298,7 @@ export const TodoTool = memo(function TodoTool({
     return (
       <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <div
-            className="text-xs flex items-center gap-1.5 min-w-0"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          >
+          <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
             <span className="font-medium whitespace-nowrap shrink-0">
               {isPending ? (
                 <TextShimmer
@@ -370,10 +343,7 @@ export const TodoTool = memo(function TodoTool({
     return (
       <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <div
-            className="text-xs flex items-center gap-1.5 min-w-0"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          >
+          <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
             <span className="font-medium whitespace-nowrap shrink-0">
               {isPending ? (
                 <TextShimmer
@@ -387,10 +357,7 @@ export const TodoTool = memo(function TodoTool({
                 summaryTitle
               )}
             </span>
-            <div
-              className="flex items-center gap-1 font-normal truncate min-w-0"
-              style={{ opacity: 0.6 }}
-            >
+            <div className="flex items-center gap-1 font-normal truncate min-w-0 opacity-60">
               {visibleItems.map((c, idx) => (
                 <TodoChangeItem
                   key={idx}
@@ -432,29 +399,15 @@ export const TodoTool = memo(function TodoTool({
     <div className="an-tool-todo mx-2">
       {/* Header */}
       <div
-        className="rounded-t-lg px-2.5 py-1.5 cursor-pointer"
-        style={{
-          border: "1px solid var(--an-tool-border-color)",
-          borderBottom: "none",
-          background: "var(--an-tool-background)",
-        }}
+        className="rounded-t-lg px-2.5 py-1.5 cursor-pointer border border-an-tool-border-color border-b-0 bg-an-tool-background"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-1.5">
           <PlanIcon
-            className="w-3.5 h-3.5 shrink-0"
-            style={{ color: "var(--an-tool-color-muted)" }}
+            className="w-3.5 h-3.5 shrink-0 text-an-tool-color-muted"
           />
-          <span
-            className="text-xs font-medium"
-            style={{ color: "var(--an-tool-color)" }}
-          >
-            To-dos
-          </span>
-          <span
-            className="text-xs truncate flex-1"
-            style={{ color: "var(--an-tool-color-muted)" }}
-          >
+          <span className="text-xs font-medium text-an-tool-color">To-dos</span>
+          <span className="text-xs truncate flex-1 text-an-tool-color-muted">
             {displayTodos[0]?.content || "To-do list"}
           </span>
           <div className="relative w-4 h-4 shrink-0">
@@ -462,28 +415,22 @@ export const TodoTool = memo(function TodoTool({
               className={cn(
                 "absolute inset-0 w-4 h-4 transition-opacity duration-200",
                 isExpanded ? "opacity-0" : "opacity-100",
+                "text-an-tool-color-muted",
               )}
-              style={{ color: "var(--an-tool-color-muted)" }}
             />
             <CollapseIcon
               className={cn(
                 "absolute inset-0 w-4 h-4 transition-opacity duration-200",
                 isExpanded ? "opacity-100" : "opacity-0",
+                "text-an-tool-color-muted",
               )}
-              style={{ color: "var(--an-tool-color-muted)" }}
             />
           </div>
         </div>
       </div>
 
       {/* Bottom block */}
-      <div
-        className="rounded-b-lg"
-        style={{
-          border: "1px solid var(--an-tool-border-color)",
-          background: "var(--an-tool-background)",
-        }}
-      >
+      <div className="rounded-b-lg border border-an-tool-border-color bg-an-tool-background">
         {/* Collapsed view */}
         {!isExpanded && (
           <div
@@ -492,16 +439,9 @@ export const TodoTool = memo(function TodoTool({
           >
             {completedCount === totalTodos && totalTodos > 0 ? (
               <div
-                className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
-                style={{
-                  background: "var(--an-background-secondary)",
-                  border: "0.5px solid var(--an-border-color)",
-                }}
+                className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
               >
-                <CheckIcon
-                  className="w-2.5 h-2.5"
-                  style={{ color: "var(--an-tool-color-muted)" }}
-                />
+                <CheckIcon className="w-2.5 h-2.5 text-an-tool-color-muted" />
               </div>
             ) : (
               <ProgressCircle
@@ -513,10 +453,7 @@ export const TodoTool = memo(function TodoTool({
             )}
             <div className="flex items-center gap-1.5 min-w-0 flex-1">
               {currentTask && (
-                <span
-                  className="text-xs truncate"
-                  style={{ color: "var(--an-tool-color-muted)" }}
-                >
+                <span className="text-xs truncate text-an-tool-color-muted">
                   {currentTask.status === "in_progress"
                     ? currentTask.activeForm || currentTask.content
                     : currentTask.content}
@@ -525,18 +462,12 @@ export const TodoTool = memo(function TodoTool({
               {!currentTask &&
                 completedCount === totalTodos &&
                 totalTodos > 0 && (
-                  <span
-                    className="text-xs truncate"
-                    style={{ color: "var(--an-tool-color-muted)" }}
-                  >
+                  <span className="text-xs truncate text-an-tool-color-muted">
                     {displayTodos[totalTodos - 1]?.content}
                   </span>
                 )}
             </div>
-            <span
-              className="text-xs tabular-nums shrink-0"
-              style={{ color: "var(--an-tool-color-muted)" }}
-            >
+            <span className="text-xs tabular-nums shrink-0 text-an-tool-color-muted">
               {currentTaskIndex}/{totalTodos}
             </span>
           </div>

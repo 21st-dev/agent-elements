@@ -49,8 +49,9 @@ export function ToolRowBase({
   return (
     <>
       <div
-        className={`group flex items-center ${s.container} rounded-md w-fit select-none`}
-        style={{ cursor: canToggle ? "pointer" : "default" }}
+        className={`group flex items-center ${s.container} rounded-md w-fit select-none ${
+          canToggle ? "cursor-pointer" : "cursor-default"
+        }`}
         onClick={canToggle ? onToggleExpand : undefined}
       >
         {icon && (
@@ -73,13 +74,7 @@ export function ToolRowBase({
             )}
           </span>
           {detail && (
-            <span
-              className="font-normal truncate min-w-0"
-              style={{
-                color:
-                  "color-mix(in srgb, var(--an-foreground-muted) 60%, transparent)",
-              }}
-            >
+            <span className="font-normal truncate min-w-0 text-an-foreground-muted/60">
               {detail}
             </span>
           )}

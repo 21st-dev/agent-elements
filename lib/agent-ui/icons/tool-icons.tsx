@@ -72,8 +72,9 @@ export function ChevronRightIcon({ expanded }: { expanded: boolean }) {
       height="16"
       viewBox="0 0 16 16"
       fill="currentColor"
-      className="shrink-0 text-muted-foreground transition-transform duration-150"
-      style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
+      className={`shrink-0 text-muted-foreground transition-transform duration-150 ${
+        expanded ? "rotate-90" : "rotate-0"
+      }`}
     >
       <path d="M6.722 3.238a.625.625 0 1 0-.884.884L9.716 8l-3.878 3.878a.625.625 0 0 0 .884.884l4.32-4.32a.625.625 0 0 0 0-.884z" />
     </svg>

@@ -239,7 +239,7 @@ export const InputBar = memo(function InputBar({
             <div className="flex items-center gap-1">
               {!attachRight && showAttach && onAttach && (
                 <AttachmentButton
-                  style={config.attachmentButtonStyle}
+                  variant={config.attachmentButtonStyle}
                   onClick={onAttach}
                 />
               )}
@@ -291,7 +291,7 @@ export const InputBar = memo(function InputBar({
                 ))}
               {attachRight && showAttach && onAttach && (
                 <AttachmentButton
-                  style={config.attachmentButtonStyle}
+                  variant={config.attachmentButtonStyle}
                   onClick={onAttach}
                 />
               )}
@@ -307,8 +307,8 @@ export const InputBar = memo(function InputBar({
                 className="cursor-pointer"
               >
                 <SendButtonUnified
-                  style={config.sendButtonStyle}
-                  stopStyle={config.stopButtonStyle}
+                  variant={config.sendButtonStyle}
+                  stopVariant={config.stopButtonStyle}
                   isTyping={hasInput && !disabled}
                   isStreaming={isStreaming}
                 />

@@ -1,17 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-const OVERLAY_STYLES: React.CSSProperties = {
-  borderRadius: 10,
-  border: "1px solid var(--an-border-color)",
-  background: "var(--an-background)",
-  color: "var(--an-foreground)",
-  boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-  fontSize: "var(--an-text-size-sm, 14px)",
-  zIndex: 50,
-  overflow: "auto",
-};
-
 export function PopoverShell({
   open,
   onClose,
@@ -37,8 +26,7 @@ export function PopoverShell({
             exit={{ opacity: 0 }}
           />
           <motion.div
-            className={`absolute bottom-full ${anchor === "right" ? "right-0" : "left-0"} mb-2 ${width} overflow-hidden`}
-            style={OVERLAY_STYLES}
+            className={`absolute bottom-full ${anchor === "right" ? "right-0" : "left-0"} mb-2 ${width} overflow-auto rounded-[10px] border border-an-border-color bg-an-background text-an-foreground shadow-[0_4px_12px_rgba(0,0,0,0.1)] text-sm z-50`}
             initial={{ opacity: 0, scale: 0.95, y: 4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 4 }}

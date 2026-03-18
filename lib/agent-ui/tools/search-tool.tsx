@@ -101,10 +101,9 @@ export function SearchGroupRich({
             {sourceTabs.map((tab, i) => (
               <div
                 key={tab.source}
-                className="inline-flex items-center gap-1 sm:gap-1.5 h-7 px-2 sm:px-3 rounded-full text-[13px] leading-5 shrink-0"
-                style={{
-                  background: i === 0 ? "rgba(128,128,128,0.1)" : "transparent",
-                }}
+                className={`inline-flex items-center gap-1 sm:gap-1.5 h-7 px-2 sm:px-3 rounded-full text-[13px] leading-5 shrink-0 ${
+                  i === 0 ? "bg-foreground/10" : "bg-transparent"
+                }`}
               >
                 <span className="text-muted-foreground">
                   <SourceIcon source={tab.source} size={14} />

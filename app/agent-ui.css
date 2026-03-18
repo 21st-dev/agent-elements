@@ -84,6 +84,13 @@
   --an-diff-removed-text: #dc2626;
 }
 
+.an-root {
+  font-family: var(--an-font-family);
+  font-size: var(--an-text-size);
+  color: var(--an-foreground);
+  background-color: var(--an-background);
+}
+
 /* Dark mode defaults */
 .dark {
   --an-background: #0a0a0a;

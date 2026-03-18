@@ -3,16 +3,16 @@ import { PaperclipIcon } from "../../icons/shared-icons";
 import { useThemeConfig } from "../../theme-config";
 
 interface AttachmentButtonProps {
-  style?: "plus-circle" | "paperclip" | "hidden";
+  variant?: "plus-circle" | "paperclip" | "hidden";
   onClick?: () => void;
 }
 
 export const AttachmentButton = memo(function AttachmentButton({
-  style,
+  variant,
   onClick,
 }: AttachmentButtonProps) {
   const config = useThemeConfig();
-  const effectiveStyle = style ?? config.attachmentButtonStyle;
+  const effectiveStyle = variant ?? config.attachmentButtonStyle;
 
   if (effectiveStyle === "hidden") return null;
 
