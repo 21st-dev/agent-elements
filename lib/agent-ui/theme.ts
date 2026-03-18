@@ -27,6 +27,12 @@ export function applyTheme(
   const resolvedMode = resolveColorMode(colorMode);
 
   const colorVars = resolvedMode === "dark" ? theme.dark : theme.light;
+  const inactiveVars = resolvedMode === "dark" ? theme.light : theme.dark;
+  for (const key of Object.keys(inactiveVars)) {
+    if (!(key in colorVars)) {
+      element.style.removeProperty(key);
+    }
+  }
   for (const [key, value] of Object.entries(colorVars)) {
     element.style.setProperty(key, value);
   }

@@ -167,7 +167,7 @@ export const InputBar = memo(function InputBar({
       <div className="mx-auto max-w-(--an-max-width,420px)">
         <div
           className={cn(
-            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-[0px_2px_6px_0px_rgba(25,25,25,0.029),0px_0px_0px_1px_#2a1c0012]",
+            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-2xs ring-1 ring-foreground/10",
             isDragOver && "ring-2 ring-an-primary-color",
           )}
           onClick={handleContainerClick}
