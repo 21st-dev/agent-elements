@@ -5,7 +5,6 @@ import type { ToolSize } from "../types/tool-styles";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { TerminalIcon } from "../icons/tool-icons";
 import { ToolRowBase } from "./tool-row-base";
-import { useThemeConfig } from "../theme-config";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,

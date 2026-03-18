@@ -1,4 +1,4 @@
-import { useThemeConfig } from "../../theme-config";
+import { AGENT_UI_DEFAULTS } from "../../defaults";
 
 export function SendButtonUnified({
   variant,
@@ -11,9 +11,8 @@ export function SendButtonUnified({
   isTyping: boolean;
   isStreaming: boolean;
 }) {
-  const config = useThemeConfig();
-  const effectiveStyle = variant ?? config.sendButtonStyle;
-  const effectiveStopStyle = stopVariant ?? config.stopButtonStyle;
+  const effectiveStyle = variant ?? AGENT_UI_DEFAULTS.sendButtonStyle;
+  const effectiveStopStyle = stopVariant ?? AGENT_UI_DEFAULTS.stopButtonStyle;
 
   if (isStreaming) {
     if (effectiveStopStyle === "pill-text") {

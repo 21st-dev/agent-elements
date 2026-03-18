@@ -2,7 +2,7 @@ import { memo, useState, useCallback, useRef, useEffect } from "react";
 import type { ChatStatus } from "ai";
 import type { ModelOption } from "../types";
 import { cn } from "../utils/cn";
-import { useThemeConfig } from "../theme-config";
+import { AGENT_UI_DEFAULTS } from "../defaults";
 import { SendButtonUnified } from "./input/send-button";
 import { AttachmentButton } from "./input/attachment-button";
 import { ModelPopover, ModelBadge } from "./input/model-selector";
@@ -95,7 +95,7 @@ export const InputBar = memo(function InputBar({
     [isControlled, controlledOnChange],
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const config = useThemeConfig();
+  const config = AGENT_UI_DEFAULTS;
 
   const isStreaming = status === "streaming" || status === "submitted";
   const isTyping = typingAnimation?.isActive ?? false;

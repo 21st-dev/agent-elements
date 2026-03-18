@@ -4,7 +4,7 @@ import type { ToolSize } from "../types/tool-styles";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { SpinnerIcon16, CheckIcon16 } from "../icons/tool-icons";
 import { ToolRowBase } from "./tool-row-base";
-import { useThemeConfig } from "../theme-config";
+import { AGENT_UI_DEFAULTS } from "../defaults";
 
 export function GenericToolRow({
   step,
@@ -61,7 +61,7 @@ export const GenericTool = memo(function GenericTool({
   showIcon?: boolean;
   size?: ToolSize;
 }) {
-  const config = useThemeConfig();
+  const config = AGENT_UI_DEFAULTS;
   const resolvedSize =
     size ?? (config.toolCallStyle === "compact" ? "compact" : "normal");
   const Icon = icon;

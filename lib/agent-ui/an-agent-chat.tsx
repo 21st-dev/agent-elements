@@ -1,10 +1,10 @@
-import React, { useRef, useEffect, useMemo } from "react";
+import React, { useRef, useEffect } from "react";
 import { MessageList } from "./components/message-list";
 import { InputBar } from "./components/input-bar";
 import { WindowChrome } from "./components/window-chrome";
 import { applyTheme } from "./theme";
 import { cn } from "./utils/cn";
-import { ThemeConfigContext, extractThemeConfig } from "./theme-config";
+import { AGENT_UI_DEFAULTS } from "./defaults";
 import type { AgentChatProps } from "./types";
 
 export function AgentChat({
@@ -44,55 +44,52 @@ export function AgentChat({
     }
   }, [theme, colorMode]);
 
-  const themeConfig = useMemo(() => extractThemeConfig(theme), [theme]);
-
   const ResolvedInputBar = slots?.InputBar ?? InputBar;
-  const shouldShowChrome = showWindowChrome ?? themeConfig.showWindowChrome;
+  const shouldShowChrome =
+    showWindowChrome ?? AGENT_UI_DEFAULTS.showWindowChrome;
 
   return (
-    <ThemeConfigContext.Provider value={themeConfig}>
-      <div
-        ref={rootRef}
-        className={cn(
-          "an-root flex flex-col h-full min-h-0",
-          classNames?.root,
-          className,
-        )}
-      >
-        {shouldShowChrome && <WindowChrome />}
+    <div
+      ref={rootRef}
+      className={cn(
+        "an-root flex flex-col h-full min-h-0",
+        classNames?.root,
+        className,
+      )}
+    >
+      {shouldShowChrome && <WindowChrome />}
 
-        <MessageList
-          messages={messages}
-          status={status}
-          classNames={classNames}
-          slots={slots}
-          toolRenderers={toolRenderers}
-        />
+      <MessageList
+        messages={messages}
+        status={status}
+        classNames={classNames}
+        slots={slots}
+        toolRenderers={toolRenderers}
+      />
 
-        {error && (
-          <div className="an-error px-4 py-2 text-sm text-red-500">
-            {error.message}
-          </div>
-        )}
+      {error && (
+        <div className="an-error px-4 py-2 text-sm text-red-500">
+          {error.message}
+        </div>
+      )}
 
-        <ResolvedInputBar
-          onSend={onSend}
-          status={status}
-          onStop={onStop}
-          placeholder={themeConfig.inputBarPlaceholder}
-          className={classNames?.inputBar}
-          modelSelector={modelSelector}
-          modeSelector={modeSelector}
-          onAttach={attachments?.onAttach}
-          attachedImages={attachments?.images}
-          attachedFiles={attachments?.files}
-          onRemoveImage={attachments?.onRemoveImage}
-          onRemoveFile={attachments?.onRemoveFile}
-          onPaste={attachments?.onPaste}
-          isDragOver={attachments?.isDragOver}
-        />
-      </div>
-    </ThemeConfigContext.Provider>
+      <ResolvedInputBar
+        onSend={onSend}
+        status={status}
+        onStop={onStop}
+        placeholder={AGENT_UI_DEFAULTS.inputBarPlaceholder}
+        className={classNames?.inputBar}
+        modelSelector={modelSelector}
+        modeSelector={modeSelector}
+        onAttach={attachments?.onAttach}
+        attachedImages={attachments?.images}
+        attachedFiles={attachments?.files}
+        onRemoveImage={attachments?.onRemoveImage}
+        onRemoveFile={attachments?.onRemoveFile}
+        onPaste={attachments?.onPaste}
+        isDragOver={attachments?.isDragOver}
+      />
+    </div>
   );
 }
 

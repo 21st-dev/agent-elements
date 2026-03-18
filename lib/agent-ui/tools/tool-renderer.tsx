@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { toolRegistry, parseMcpToolType } from "./tool-registry";
 import { getToolStatus } from "../utils/format-tool";
-import { useThemeConfig } from "../theme-config";
+import { AGENT_UI_DEFAULTS } from "../defaults";
 import { GenericTool } from "./generic-tool";
 import { BashTool } from "./bash-tool";
 import { EditTool } from "./edit-tool";
@@ -37,7 +37,7 @@ export const ToolRenderer = memo(function ToolRenderer({
   toolRenderers,
 }: ToolRendererProps) {
   const partType = part.type as string;
-  const config = useThemeConfig();
+  const config = AGENT_UI_DEFAULTS;
   const showIcon = config.showToolIcons;
 
   // Specialized tool components with variant dispatch

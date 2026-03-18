@@ -5,7 +5,7 @@ import { GenericTool } from "./generic-tool";
 import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus } from "../utils/format-tool";
 import { cn } from "../utils/cn";
-import { useThemeConfig } from "../theme-config";
+import { AGENT_UI_DEFAULTS } from "../defaults";
 import { TOOL_ROW_STYLES } from "../types/tool-styles";
 
 interface TaskToolProps {
@@ -32,7 +32,7 @@ export const TaskTool = memo(function TaskTool({
   nestedTools = [],
   chatStatus,
 }: TaskToolProps) {
-  const config = useThemeConfig();
+  const config = AGENT_UI_DEFAULTS;
   const toolSize = config.toolCallStyle === "compact" ? "compact" : "normal";
   const s = TOOL_ROW_STYLES[toolSize];
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);

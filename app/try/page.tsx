@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { AnAgentChat } from "@/lib/agent-ui";
 
@@ -174,14 +174,14 @@ const buildFallbackResponses = (markdownText: string) => [
               " export function ChatInput() {",
               "-  // TODO: wire key handlers",
               "+  const handleKeyDown = (event) => {",
-              "+    if (event.key === \"Enter\" && !event.shiftKey) {",
+              '+    if (event.key === "Enter" && !event.shiftKey) {',
               "+      event.preventDefault();",
               "+      onSubmit();",
               "+    }",
               "+  }",
               "   return (",
-              "-    <textarea placeholder=\"TODO\" />",
-              "+    <textarea onKeyDown={handleKeyDown} placeholder=\"Message\" />",
+              '-    <textarea placeholder="TODO" />',
+              '+    <textarea onKeyDown={handleKeyDown} placeholder="Message" />',
               "   );",
               " }",
             ],
@@ -242,36 +242,36 @@ function createAssistantResponse(
   ) {
     parts.push(
       textPart("I will update the implementation and share the diff."),
-        toolInvocation(
-          "Edit",
-          {
-            file_path: "/project/sandbox/repo/src/lib/jwt.ts",
-            old_string: "// TODO",
-            new_string: "export function signJwt() {}",
-          },
-          "result",
-          {
-            structuredPatch: [
-              {
-                lines: [
-                  " import { sign } from \"jose\";",
-                  "",
-                  " export type JwtPayload = {",
-                  "   sub: string;",
-                  "   exp: number;",
-                  " }",
-                  "",
-                  "-// TODO",
-                  "+export function signJwt(payload: JwtPayload, secret: string) {",
-                  "+  return sign(payload, secret, {",
-                  "+    algorithm: \"HS256\",",
-                  "+  });",
-                  "+}",
-                ],
-              },
-            ],
-          },
-        ),
+      toolInvocation(
+        "Edit",
+        {
+          file_path: "/project/sandbox/repo/src/lib/jwt.ts",
+          old_string: "// TODO",
+          new_string: "export function signJwt() {}",
+        },
+        "result",
+        {
+          structuredPatch: [
+            {
+              lines: [
+                ' import { sign } from "jose";',
+                "",
+                " export type JwtPayload = {",
+                "   sub: string;",
+                "   exp: number;",
+                " }",
+                "",
+                "-// TODO",
+                "+export function signJwt(payload: JwtPayload, secret: string) {",
+                "+  return sign(payload, secret, {",
+                '+    algorithm: "HS256",',
+                "+  });",
+                "+}",
+              ],
+            },
+          ],
+        },
+      ),
       textPart("Updated the JWT utility and kept the surface small."),
     );
   } else if (

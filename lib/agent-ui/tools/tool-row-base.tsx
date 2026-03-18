@@ -47,7 +47,7 @@ export function ToolRowBase({
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-0">
       <div
         className={`group flex items-center ${s.container} rounded-md w-fit select-none ${
           canToggle ? "cursor-pointer" : "cursor-default"
@@ -105,6 +105,6 @@ export function ToolRowBase({
           )}
         </AnimatePresence>
       )}
-    </>
+    </div>
   );
 }

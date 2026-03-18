@@ -6,12 +6,7 @@ export { createAgentChat, createAnChat } from "./create-an-chat";
 
 // Theme
 export { applyTheme } from "./theme";
-export {
-  useThemeConfig,
-  extractThemeConfig,
-  ThemeConfigContext,
-  DEFAULT_THEME_CONFIG,
-} from "./theme-config";
+export { AGENT_UI_DEFAULTS } from "./defaults";
 
 // Components
 export { MessageList } from "./components/message-list";
@@ -111,7 +106,7 @@ export type {
   AnAgentChatProps,
   CustomToolRendererProps,
 } from "./types";
-export type { ChatThemeConfig, AnThemeConfig } from "./theme-config";
+export type { AgentUiConfig } from "./defaults";
 export type { TimelineStep, StepState } from "./types/timeline";
 export type { ToolSize } from "./types/tool-styles";
 export type { SourceType } from "./icons/source-icons";

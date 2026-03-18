@@ -7,7 +7,6 @@ import { SourceIcon } from "../icons/source-icons";
 import { SEARCH_RESULT_SETS } from "../data/search-results";
 import { ToolTimer } from "./tool-timer";
 import { ToolRowBase } from "./tool-row-base";
-import { useThemeConfig } from "../theme-config";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,

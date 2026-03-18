@@ -1,6 +1,6 @@
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
-import type { ChatThemeConfig } from "../theme-config";
+import type { AgentUiConfig } from "../defaults";
 import React from "react";
 import {
   ThinkingCollapsed,
@@ -13,7 +13,7 @@ import { ActionRow } from "./action-row";
 import { GenericToolRow } from "./generic-tool";
 import { ToolTimer } from "./tool-timer";
 
-export function resolveToolSize(config: ChatThemeConfig): ToolSize {
+export function resolveToolSize(config: AgentUiConfig): ToolSize {
   return config.toolCallStyle === "compact" ? "compact" : "normal";
 }
 
@@ -26,7 +26,7 @@ function routeToolCall(
   step: Extract<TimelineStep, { type: "tool-call" }>,
   state: StepState,
   onComplete: () => void,
-  config: ChatThemeConfig,
+  config: AgentUiConfig,
   actionIndex: number,
 ): React.ReactNode {
   const showIcon = config.showToolIcons;

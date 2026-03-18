@@ -10,7 +10,7 @@ import React, {
 } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
-import { useThemeConfig } from "../theme-config";
+import { AGENT_UI_DEFAULTS, type AgentUiConfig } from "../defaults";
 import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
 import { DateDivider } from "./date-divider";
@@ -320,7 +320,7 @@ export const MessageList = memo(function MessageList({
   const prevScrollTopRef = useRef(0);
   const [activeCopyId, setActiveCopyId] = useState<string | null>(null);
 
-  const config = useThemeConfig();
+  const config = AGENT_UI_DEFAULTS;
   const CustomUserMessage = slots?.UserMessage || UserMessage;
   const CustomToolRenderer = slots?.ToolRenderer || DefaultToolRenderer;
 
@@ -631,7 +631,7 @@ function AssistantParts({
   msg: UIMessage;
   isLast: boolean;
   isStreaming: boolean;
-  config: ReturnType<typeof useThemeConfig>;
+  config: AgentUiConfig;
   toolSize: "normal" | "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;

@@ -437,8 +437,8 @@ function ComponentCard({
     align === "stretch"
       ? ""
       : align === "bottom"
-        ? "flex items-end justify-center"
-        : "flex items-center justify-center";
+        ? "flex flex-col items-end justify-center"
+        : "flex flex-col items-center justify-center";
 
   return (
     <div className="aspect-square overflow-hidden bg-background relative">

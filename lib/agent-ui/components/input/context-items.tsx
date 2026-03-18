@@ -1,6 +1,6 @@
 import { ImageThumbInput } from "./image-thumb-input";
 import { FileChip } from "./file-chip";
-import type { ChatThemeConfig } from "../../theme-config";
+import type { AgentUiConfig } from "../../defaults";
 
 export interface AttachedImage {
   id: string;
@@ -18,7 +18,7 @@ export interface AttachedFile {
 interface ContextItemsProps {
   images: AttachedImage[];
   files: AttachedFile[];
-  previewStyle: ChatThemeConfig["attachmentPreviewStyle"];
+  previewStyle: AgentUiConfig["attachmentPreviewStyle"];
   onRemoveImage?: (id: string) => void;
   onRemoveFile?: (id: string) => void;
 }

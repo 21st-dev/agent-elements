@@ -421,6 +421,18 @@ function buildConversation(): UIMessage[] {
           { title: "Example", content: "..." },
         ),
         toolInvocation(
+          "Grep",
+          { pattern: "auth", path: "/project/sandbox/repo/src" },
+          "result",
+          { numFiles: 6 },
+        ),
+        toolInvocation(
+          "Thinking",
+          { thought: "Checking the code path for regressions." },
+          "result",
+          { status: "done" },
+        ),
+        toolInvocation(
           "TodoWrite",
           {
             action: "add",

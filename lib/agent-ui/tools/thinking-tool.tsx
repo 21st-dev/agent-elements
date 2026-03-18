@@ -6,7 +6,7 @@ import { useToolComplete } from "../hooks/use-tool-complete";
 import { useStreamingText } from "../hooks/use-streaming-text";
 import { LightbulbIcon } from "../icons/tool-icons";
 import { ToolRowBase } from "./tool-row-base";
-import { useThemeConfig } from "../theme-config";
+import { AGENT_UI_DEFAULTS } from "../defaults";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
@@ -181,7 +181,7 @@ export const ThinkingTool = memo(function ThinkingTool({
   onComplete?: () => void;
   size?: ToolSize;
 }) {
-  const config = useThemeConfig();
+  const config = AGENT_UI_DEFAULTS;
   const display = variant ?? config.thinkingDisplay;
   const iconVisible = showIcon ?? config.showToolIcons;
   const toolSize =
