@@ -34,7 +34,7 @@ export function EditToolDiffCard({
       : "Edited";
 
   return (
-    <div className="rounded-lg border border-border bg-muted/30 overflow-hidden my-0.5">
+    <div className="rounded-lg border border-border bg-muted/30 overflow-hidden">
       <div className="flex items-center justify-between pl-2.5 pr-2 h-7">
         <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
           {showIcon && (

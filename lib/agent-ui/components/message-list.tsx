@@ -884,5 +884,9 @@ function AssistantParts({
     toolRenderers,
   ]);
 
+  if (elements.length > 1) {
+    return <div className="flex flex-col gap-5">{elements}</div>;
+  }
+
   return <>{elements}</>;
 }

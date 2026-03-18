@@ -51,29 +51,6 @@ function toolInvocation(
   } as ToolPartBase;
 }
 
-function planToolPart() {
-  return {
-    type: "tool-PlanWrite",
-    toolCallId: `plan-${Math.random().toString(36).slice(2, 8)}`,
-    state: "output-available",
-    input: {
-      action: "create",
-      plan: {
-        id: "plan-try",
-        title: "Agent chat improvements",
-        summary: "Implement the change and validate the behavior",
-        steps: [
-          { id: "s1", title: "Audit current UI", status: "completed" },
-          { id: "s2", title: "Implement update", status: "in_progress" },
-          { id: "s3", title: "Verify output", status: "pending" },
-        ],
-        status: "in_progress",
-      },
-    },
-    output: { success: true },
-  } as ToolPartBase;
-}
-
 const DEFAULT_MARKDOWN_DEMO_TEXT = [
   "## Markdown showcase",
   "",
@@ -152,6 +129,7 @@ const AGENT_UI_VARIABLES = [
   { name: "--an-input-border-color", value: "#e4e4e7" },
   { name: "--an-input-color", value: "#1a1a1a" },
   { name: "--an-input-placeholder-color", value: "#a3a3a3" },
+  { name: "--an-input-focus-outline", value: "#3b82f6" },
   { name: "--an-send-button-bg", value: "#3b82f6" },
   { name: "--an-send-button-color", value: "#ffffff" },
   { name: "--an-stop-button-bg", value: "#1a1a1a" },
@@ -174,11 +152,6 @@ const AGENT_UI_VARIABLES = [
 
 const buildFallbackResponses = (markdownText: string) => [
   () => [
-    textPart("I can sketch a plan and map out the next steps."),
-    planToolPart(),
-    textPart("Want me to proceed with step two?"),
-  ],
-  () => [
     textPart("I can inspect the code and propose a patch."),
     toolInvocation(
       "Read",
@@ -194,7 +167,27 @@ const buildFallbackResponses = (markdownText: string) => [
         new_string: "Updated",
       },
       "result",
-      { structuredPatch: [{ lines: ["-TODO", "+Updated"] }] },
+      {
+        structuredPatch: [
+          {
+            lines: [
+              " export function ChatInput() {",
+              "-  // TODO: wire key handlers",
+              "+  const handleKeyDown = (event) => {",
+              "+    if (event.key === \"Enter\" && !event.shiftKey) {",
+              "+      event.preventDefault();",
+              "+      onSubmit();",
+              "+    }",
+              "+  }",
+              "   return (",
+              "-    <textarea placeholder=\"TODO\" />",
+              "+    <textarea onKeyDown={handleKeyDown} placeholder=\"Message\" />",
+              "   );",
+              " }",
+            ],
+          },
+        ],
+      },
     ),
     textPart("I kept the change minimal and localized."),
   ],
@@ -249,20 +242,36 @@ function createAssistantResponse(
   ) {
     parts.push(
       textPart("I will update the implementation and share the diff."),
-      toolInvocation(
-        "Edit",
-        {
-          file_path: "/project/sandbox/repo/src/lib/jwt.ts",
-          old_string: "// TODO",
-          new_string: "export function signJwt() {}",
-        },
-        "result",
-        {
-          structuredPatch: [
-            { lines: ["-// TODO", "+export function signJwt() {}"] },
-          ],
-        },
-      ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/src/lib/jwt.ts",
+            old_string: "// TODO",
+            new_string: "export function signJwt() {}",
+          },
+          "result",
+          {
+            structuredPatch: [
+              {
+                lines: [
+                  " import { sign } from \"jose\";",
+                  "",
+                  " export type JwtPayload = {",
+                  "   sub: string;",
+                  "   exp: number;",
+                  " }",
+                  "",
+                  "-// TODO",
+                  "+export function signJwt(payload: JwtPayload, secret: string) {",
+                  "+  return sign(payload, secret, {",
+                  "+    algorithm: \"HS256\",",
+                  "+  });",
+                  "+}",
+                ],
+              },
+            ],
+          },
+        ),
       textPart("Updated the JWT utility and kept the surface small."),
     );
   } else if (

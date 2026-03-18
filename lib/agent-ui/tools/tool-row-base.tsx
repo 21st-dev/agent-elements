@@ -47,7 +47,7 @@ export function ToolRowBase({
   };
 
   return (
-    <div>
+    <>
       <div
         className={`group flex items-center ${s.container} rounded-md w-fit select-none`}
         style={{ cursor: canToggle ? "pointer" : "default" }}
@@ -110,6 +110,6 @@ export function ToolRowBase({
           )}
         </AnimatePresence>
       )}
-    </div>
+    </>
   );
 }
