@@ -214,14 +214,47 @@
   animation: an-shimmer var(--an-shimmer-duration, 2s) linear infinite;
 }
 
+.an-markdown pre code {
+  counter-reset: none !important;
+}
+
+.an-markdown pre code > span::before {
+  content: none !important;
+  display: none !important;
+}
+
+.an-markdown pre code > span {
+  padding-left: 0 !important;
+}
+
+.an-markdown [data-streamdown="code-block"] {
+  padding: 0;
+  border: 1px solid var(--an-border-color);
+  border-radius: var(--an-code-border-radius);
+  background: transparent;
+  gap: 0;
+}
+
 .an-markdown [data-streamdown="code-block-header"] {
+  padding: 0 0 0 10px;
   height: auto;
-  font-size: 13px;
+  font-size: 10px;
+  height: 28px;
+  background: transparent;
+}
+
+.an-markdown [data-streamdown="code-block-body"] {
+  margin: 0;
+  padding-top: 0;
+  background: transparent;
+  border: transparent;
+  overflow-x: auto;
 }
 
 .an-markdown [data-streamdown="code-block"] pre,
 .an-markdown [data-streamdown="code-block"] code {
-  font-size: 13px;
+  font-size: 12px;
+  background: transparent;
 }
 
 

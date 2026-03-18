@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   {
-    files: ["lib/agent-ui/**/*.{ts,tsx}"] ,
+    files: ["lib/agent-ui/**/*.{ts,tsx}"],
     rules: {
       "@next/next/no-img-element": "off",
     },
