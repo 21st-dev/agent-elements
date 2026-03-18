@@ -76,7 +76,7 @@ export function BashToolTerminalCard({
           </svg>
         )}
       </div>
-      <div className="border-t border-border px-2.5 py-1.5 font-mono text-[10px] leading-[16px] overflow-hidden">
+      <div className="border-t border-border px-2.5 py-1.5 font-mono text-[10px] leading-[16px] overflow-hidden bg-background">
         <div className="break-all">
           <span className="text-amber-600 dark:text-amber-400">$ </span>
           <span className="text-foreground">{command}</span>

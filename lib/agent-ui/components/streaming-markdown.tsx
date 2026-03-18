@@ -1,5 +1,5 @@
 import { Streamdown, type Components } from "streamdown";
-import { code } from "@streamdown/code";
+import { createCodePlugin } from "@streamdown/code";
 import { cn } from "../utils/cn";
 
 function fixNumberedListBreaks(text: string): string {
@@ -11,6 +11,10 @@ interface StreamingMarkdownProps {
   className?: string;
   textContrast?: "normal" | "high";
 }
+
+const code = createCodePlugin({
+  themes: ["github-light", "github-dark"],
+});
 
 export function StreamingMarkdown({
   content,

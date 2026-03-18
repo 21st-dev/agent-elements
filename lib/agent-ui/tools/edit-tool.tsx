@@ -32,11 +32,20 @@ export function EditToolDiffCard({
     : isPending
       ? "Editing"
       : "Edited";
+  const [isExpanded, setIsExpanded] = React.useState(false);
+  const [canExpand, setCanExpand] = React.useState(false);
+  const diffContainerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const el = diffContainerRef.current;
+    if (!el || isExpanded) return;
+    setCanExpand(el.scrollHeight > el.clientHeight + 1);
+  }, [isExpanded, step.diffLines]);
 
   return (
-    <div className="rounded-lg border border-border bg-muted/30 overflow-hidden">
-      <div className="flex items-center justify-between pl-2.5 pr-2 h-7">
-        <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
+    <div className="rounded-lg border border-border overflow-hidden">
+      <div className="flex items-center justify-between pl-2.5 pr-2 h-7 border-border border-b bg-muted/30">
+        <div className="flex items-center gap-1.5 min-w-0 overflow-hidden bg-background">
           {showIcon && (
             <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />
           )}
@@ -92,24 +101,48 @@ export function EditToolDiffCard({
         </div>
       </div>
       {step.diffLines && step.diffLines.length > 0 && (
-        <div className="border-t border-border font-mono text-[10px] leading-[18px] max-h-[72px] overflow-y-auto overscroll-contain">
-          {step.diffLines.map((line, i) => (
-            <div
-              key={i}
-              className={`px-2.5 ${
-                line.type === "add"
-                  ? "bg-green-500/10 dark:bg-green-500/15 border-l-2 border-green-500/50 text-green-700 dark:text-green-300"
-                  : line.type === "remove"
-                    ? "bg-red-500/10 dark:bg-red-500/15 border-l-2 border-red-500/50 text-red-700 dark:text-red-300"
-                    : "border-l-2 border-transparent text-muted-foreground"
-              }`}
-            >
-              <span className="select-none opacity-50 mr-2">
-                {line.type === "add" ? "+" : line.type === "remove" ? "-" : " "}
-              </span>
-              {line.content}
+        <div>
+          <div
+            ref={diffContainerRef}
+            className={`overflow-hidden rounded-md bg-background p-3 text-[12px] font-mono ${
+              isExpanded
+                ? "max-h-none"
+                : "max-h-[180px] overflow-y-auto overscroll-contain"
+            }`}
+          >
+            {step.diffLines.map((line, i) => (
+              <div
+                key={i}
+                className={`px-2 ${
+                  line.type === "add"
+                    ? "bg-an-diff-added-bg border-l-2 border-an-diff-added-border text-an-diff-added-text"
+                    : line.type === "remove"
+                      ? "bg-an-diff-removed-bg border-l-2 border-an-diff-removed-border text-an-diff-removed-text"
+                      : "border-l-2 border-transparent text-muted-foreground"
+                }`}
+              >
+                <span className="mr-2 select-none opacity-50">
+                  {line.type === "add"
+                    ? "+"
+                    : line.type === "remove"
+                      ? "-"
+                      : " "}
+                </span>
+                {line.content}
+              </div>
+            ))}
+          </div>
+          {(canExpand || isExpanded) && (
+            <div className="flex justify-center border-t border-border py-1">
+              <button
+                type="button"
+                onClick={() => setIsExpanded((prev) => !prev)}
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {isExpanded ? "Collapse" : "Expand"}
+              </button>
             </div>
-          ))}
+          )}
         </div>
       )}
     </div>

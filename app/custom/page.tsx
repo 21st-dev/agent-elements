@@ -325,7 +325,27 @@ function buildConversation(): UIMessage[] {
             new_string: CONVERSATION_CONFIG.editNewString,
           },
           "result",
-          { structuredPatch: [{ lines: ["-old", "+new"] }] },
+          {
+            structuredPatch: [
+              {
+                lines: [
+                  " import { decodeJwt } from \"jose\";",
+                  "",
+                  " export type JwtPayload = {",
+                  "   sub: string;",
+                  "   exp: number;",
+                  " }",
+                  "",
+                  "-// TODO",
+                  "+export function signJwt(payload: JwtPayload, secret: string) {",
+                  "+  return decodeJwt(payload, secret, {",
+                  "+    algorithm: \"HS256\",",
+                  "+  });",
+                  "+}",
+                ],
+              },
+            ],
+          },
         ),
       ],
       createdAt: new Date(),
@@ -388,7 +408,8 @@ function buildConversation(): UIMessage[] {
           "Write",
           {
             file_path: "/project/sandbox/repo/README.md",
-            content: "# Demo\n\nUpdated content.",
+            content:
+              "# Demo\n\nUpdated content.\n\n## Highlights\n- Fast iteration\n- Strong defaults\n- Clear examples\n\n```ts\nexport const demo = {\n  ready: true,\n  version: \"1.0.0\",\n};\n```\n",
           },
           "result",
           { success: true },
