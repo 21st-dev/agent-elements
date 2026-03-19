@@ -1,4 +1,5 @@
 import React, { memo } from "react";
+import { MultiFileDiff, type FileContents } from "@pierre/diffs/react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
@@ -15,134 +16,114 @@ export function EditToolDiffCard({
   state,
   onComplete,
   showIcon,
+  input,
+  output,
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
   showIcon: boolean;
+  input?: Record<string, unknown>;
+  output?: Record<string, unknown>;
 }) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
   const fileName = step.filePath?.split("/").pop() ?? step.toolDetail;
   const isWrite = step.toolName === "Write";
-  const actionLabel = isWrite
-    ? isPending
-      ? "Creating"
-      : "Created"
-    : isPending
-      ? "Editing"
-      : "Edited";
-  const [isExpanded, setIsExpanded] = React.useState(false);
-  const [canExpand, setCanExpand] = React.useState(false);
-  const diffContainerRef = React.useRef<HTMLDivElement>(null);
+  const [themeType, setThemeType] = React.useState<"light" | "dark">("light");
 
   React.useEffect(() => {
-    const el = diffContainerRef.current;
-    if (!el || isExpanded) return;
-    setCanExpand(el.scrollHeight > el.clientHeight + 1);
-  }, [isExpanded, step.diffLines]);
+    if (typeof window === "undefined") return;
+    const updateTheme = () =>
+      setThemeType(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      );
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  const diffFiles = React.useMemo(() => {
+    const fileLabel = fileName || "file";
+    const oldFromInput =
+      typeof input?.old_string === "string" ? input.old_string : undefined;
+    const newFromInput =
+      typeof input?.new_string === "string" ? input.new_string : undefined;
+    const oldFromOutput =
+      typeof output?.old_content === "string" ? output.old_content : undefined;
+    const newFromOutput =
+      typeof output?.content === "string" ? output.content : undefined;
+
+    const fallbackOld = step.diffLines
+      ?.filter((line) => line.type !== "add")
+      .map((line) => line.content)
+      .join("\n");
+    const fallbackNew = step.diffLines
+      ?.filter((line) => line.type !== "remove")
+      .map((line) => line.content)
+      .join("\n");
+
+    const oldContents = oldFromInput ?? oldFromOutput ?? fallbackOld ?? "";
+    const newContents = newFromInput ?? newFromOutput ?? fallbackNew ?? "";
+
+    if (!oldContents && !newContents) return null;
+
+    const oldFile: FileContents = {
+      name: fileLabel,
+      contents: oldContents,
+    };
+    const newFile: FileContents = {
+      name: fileLabel,
+      contents: newContents,
+    };
+
+    return { oldFile, newFile };
+  }, [fileName, input, output, step.diffLines]);
 
   return (
-    <div className="rounded-an-tool-border-radius border border-border overflow-hidden">
-      <div className="flex items-center justify-between pl-2.5 pr-2 h-7 border-border border-b bg-muted/30">
-        <div className="flex items-center gap-1.5 min-w-0 overflow-hidden bg-background">
+    <div className="rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background overflow-hidden">
+      <div className="flex items-center justify-between px-2.5 py-2 border-b border-an-tool-border-color">
+        <div className="flex items-center gap-1.5 min-w-0">
           {showIcon && (
             <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />
           )}
           {isPending ? (
-            <TextShimmer
-              as="span"
-              duration={1.2}
-              className="inline-flex items-center text-xs leading-none h-4 m-0 truncate"
-            >
-              {actionLabel} {fileName}
+            <TextShimmer as="span" duration={1.2} className="text-xs">
+              {isWrite ? "Creating" : "Editing"} {fileName}
             </TextShimmer>
           ) : (
-            <span className="text-xs text-muted-foreground truncate">
-              {actionLabel} <span>{fileName}</span>
+            <span className="text-xs text-an-tool-color-muted truncate">
+              {isWrite ? "Created" : "Edited"} {fileName}
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          {step.diffStats && !isPending && (
-            <span className="text-[10px] font-mono">
-              {step.diffStats.includes("+") && (
-                <span className="text-green-600 dark:text-green-400">
-                  {step.diffStats.split(" ")[0]}
-                </span>
-              )}
-              {step.diffStats.includes("-") && (
-                <span className="text-red-600 dark:text-red-400 ml-1">
-                  {step.diffStats
-                    .split(" ")
-                    .find((s: string) => s.startsWith("-"))}
-                </span>
-              )}
-            </span>
-          )}
-          {isPending && (
-            <svg
-              className="w-3 h-3 text-muted-foreground animate-spin"
-              viewBox="0 0 16 16"
-              fill="none"
-            >
-              <circle
-                cx="8"
-                cy="8"
-                r="6"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeDasharray="28"
-                strokeDashoffset="7"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
-        </div>
+        {step.diffStats && !isPending && (
+          <span className="text-[11px] font-mono text-an-tool-color-muted">
+            {step.diffStats}
+          </span>
+        )}
       </div>
-      {step.diffLines && step.diffLines.length > 0 && (
-        <div>
-          <div
-            ref={diffContainerRef}
-            className={`overflow-hidden rounded-an-tool-border-radius bg-background p-3 text-[12px] font-mono ${
-              isExpanded
-                ? "max-h-none"
-                : "max-h-[180px] overflow-y-auto overscroll-contain"
-            }`}
-          >
-            {step.diffLines.map((line, i) => (
-              <div
-                key={i}
-                className={`px-2 ${
-                  line.type === "add"
-                    ? "bg-an-diff-added-bg border-l-2 border-an-diff-added-border text-an-diff-added-text"
-                    : line.type === "remove"
-                      ? "bg-an-diff-removed-bg border-l-2 border-an-diff-removed-border text-an-diff-removed-text"
-                      : "border-l-2 border-transparent text-muted-foreground"
-                }`}
-              >
-                <span className="mr-2 select-none opacity-50">
-                  {line.type === "add"
-                    ? "+"
-                    : line.type === "remove"
-                      ? "-"
-                      : " "}
-                </span>
-                {line.content}
-              </div>
-            ))}
-          </div>
-          {(canExpand || isExpanded) && (
-            <div className="flex justify-center border-t border-border py-1">
-              <button
-                type="button"
-                onClick={() => setIsExpanded((prev) => !prev)}
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {isExpanded ? "Collapse" : "Expand"}
-              </button>
-            </div>
-          )}
+      {diffFiles && (
+        <div className="an-edit-diff text-[12px]">
+          <MultiFileDiff
+            oldFile={diffFiles.oldFile}
+            newFile={diffFiles.newFile}
+            className="an-edit-diff"
+            options={{
+              theme: { dark: "github-dark", light: "github-light" },
+              themeType,
+              diffStyle: "unified",
+              disableFileHeader: true,
+            }}
+          />
         </div>
       )}
     </div>
@@ -229,6 +210,8 @@ export const EditTool = memo(function EditTool({
       state={stepState}
       onComplete={noop}
       showIcon={showIcon}
+      input={part.input ?? part.args}
+      output={part.output ?? part.result}
     />
   );
 });

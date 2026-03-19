@@ -234,6 +234,15 @@
   padding-left: 0 !important;
 }
 
+
+/* Diff */
+.an-edit-diff,
+.an-edit-diff pre,
+.an-edit-diff code {
+  font-size: 12px;
+}
+
+
 .an-markdown [data-streamdown="code-block"] {
   padding: 0;
   border: 1px solid var(--an-border-color);

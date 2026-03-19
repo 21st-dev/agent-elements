@@ -292,6 +292,12 @@ function buildConversation(): UIMessage[] {
                   "-const { results, sourceTabs } = SEARCH_RESULT_SETS[source]",
                   "+const results = props.results ?? input.results ?? []",
                   "+const sourceTabs = props.sourceTabs ?? input.sourceTabs ?? []",
+                  "+const hasResults = results.length > 0",
+                  "+const hasTabs = sourceTabs.length > 0",
+                  "+",
+                  "+if (!hasResults && !hasTabs) {",
+                  "+  return { results: [], sourceTabs: [] }",
+                  "+}",
                 ],
               },
             ],
@@ -365,6 +371,72 @@ function buildConversation(): UIMessage[] {
           },
           "result",
           { success: true },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/README.md",
+            old_string: "## Search tool",
+            new_string: "## Search tool (real results)",
+          },
+          "result",
+          {
+            old_content:
+              "# Demo\n\n## Search tool\nUse the tool with the default props.\n\n```tsx\n<SearchTool part={part} />\n```\n\n## Notes\n- Results are mocked\n",
+            content:
+              "# Demo\n\n## Search tool (real results)\nPass in results and tabs from your search backend.\n\n### Response shape\n- results: { title, url, snippet? }[]\n- sourceTabs: { source, label, count }[]\n\n```tsx\nconst results = [\n  { title: \"Flight SFO→NRT\", url: \"google.com/flights\" },\n];\nconst tabs = [\n  { source: \"google\", label: \"Google\", count: 1 },\n];\n\n<SearchTool part={part} results={results} sourceTabs={tabs} />\n```\n\n## Notes\n- Results now come from props\n",
+            structuredPatch: [
+              {
+                lines: [
+                  "-## Search tool",
+                  "+## Search tool (real results)",
+                  " ",
+                  "+### Response shape",
+                  "+- results: { title, url, snippet? }[]",
+                  "+- sourceTabs: { source, label, count }[]",
+                  " ",
+                  "-<SearchTool part={part} />",
+                  "+<SearchTool part={part} results={results} sourceTabs={tabs} />",
+                  "+",
+                  "+### Example",
+                  "+```tsx",
+                  "+const results = [",
+                  "+  { title: \"Flight SFO→NRT\", url: \"google.com/flights\" },",
+                  "+];",
+                  "+const tabs = [",
+                  "+  { source: \"google\", label: \"Google\", count: 1 },",
+                  "+];",
+                  "+",
+                  "+<SearchTool part={part} results={results} sourceTabs={tabs} />",
+                  "+```",
+                ],
+              },
+            ],
+          },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+            old_string: "SEARCH_RESULT_SETS",
+            new_string: "props",
+          },
+          "result",
+          {
+            structuredPatch: [
+              {
+                lines: [
+                  "-const { results, sourceTabs } = SEARCH_RESULT_SETS[source]",
+                  "+const results = props.results ?? input.results ?? []",
+                  "+const sourceTabs = props.sourceTabs ?? input.sourceTabs ?? []",
+                  "+const hasResults = results.length > 0",
+                  "+const hasTabs = sourceTabs.length > 0",
+                  "+",
+                  "+if (!hasResults && !hasTabs) return null",
+                ],
+              },
+            ],
+          },
         ),
         toolInvocation(
           "WebFetch",
@@ -598,6 +670,166 @@ function buildConversation(): UIMessage[] {
         }),
         textPart("Repo cloned and tool loaded."),
       ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-failure",
+      role: "user",
+      parts: [textPart("Tests are failing on CI, can you check?")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-failure",
+      role: "assistant",
+      parts: [
+        textPart("I will run the failing suite and inspect the output."),
+        toolInvocation(
+          "BashOutput",
+          { command: "pnpm test search", exitCode: 1 },
+          "result",
+          "FAIL SearchTool renders results",
+        ),
+        toolInvocation(
+          "Read",
+          { file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx" },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Read",
+          { file_path: "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx" },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+            old_string: "if (!hasResults && !hasTabs)",
+            new_string: "if (!hasResults && !hasTabs) return null",
+          },
+          "result",
+          {
+            old_content:
+              "const source = toolSteps[0]?.searchSource ?? \"web\";\nconst { results, sourceTabs } = SEARCH_RESULT_SETS[source];\n\nif (!hasResults && !hasTabs) {\n  return { results: [], sourceTabs: [] };\n}\n\nreturn { results, sourceTabs };\n",
+            content:
+              "const results = props.results ?? input.results ?? [];\nconst sourceTabs = props.sourceTabs ?? input.sourceTabs ?? [];\nconst hasResults = results.length > 0;\nconst hasTabs = sourceTabs.length > 0;\n\nif (!hasResults && !hasTabs) return null;\n\nreturn { results, sourceTabs };\n",
+            structuredPatch: [
+              {
+                lines: [
+                  "-if (!hasResults && !hasTabs) {",
+                  "-  return { results: [], sourceTabs: [] }",
+                  "-}",
+                  "+if (!hasResults && !hasTabs) return null",
+                  " ",
+                  "+const initialResults = props.results ?? []",
+                  "+const resolvedResults = initialResults.length ? initialResults : input.results ?? []",
+                  "+const resolvedTabs = props.sourceTabs ?? input.sourceTabs ?? []",
+                ],
+              },
+            ],
+          },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/lib/agent-ui/tools/edit-tool.tsx",
+            old_string: "diffStyle",
+            new_string: "diffStyle: \"unified\"",
+          },
+          "result",
+          {
+            old_content:
+              "options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType }}\n",
+            content:
+              "options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType, diffStyle: \"unified\", disableFileHeader: true }}\n",
+            structuredPatch: [
+              {
+                lines: [
+                  "-options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType }}",
+                  "+options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType, diffStyle: \"unified\", disableFileHeader: true }}",
+                ],
+              },
+            ],
+          },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx",
+            old_string: "tool-WebSearch",
+            new_string: "tool-Grep",
+          },
+          "result",
+          {
+            structuredPatch: [
+              {
+                lines: [
+                  "-case \"tool-WebSearch\":",
+                  "+case \"tool-WebSearch\":",
+                  "+case \"tool-Grep\":",
+                  "+case \"tool-Glob\":",
+                  " ",
+                  "+return (",
+                  "+  <SearchTool",
+                  "+    part={part}",
+                  "+    chatStatus={chatStatus}",
+                  "+    variant=\"rich-group\"",
+                  "+    showIcon={showIcon}",
+                  "+  />",
+                  "+)",
+                ],
+              },
+            ],
+          },
+        ),
+        toolInvocation(
+          "BashOutput",
+          { command: "pnpm test search", exitCode: 0 },
+          "result",
+          "Search tests passed",
+        ),
+        textPart("Fix applied and the suite is green."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-design",
+      role: "user",
+      parts: [
+        {
+          type: "data-image",
+          data: {
+            url: "https://i.pinimg.com/736x/9a/32/36/9a3236b862396b65c44938bfc11dd720.jpg",
+          },
+        },
+        {
+          type: "text",
+          text: "Can you derive a UI palette from this and suggest two themes?",
+        },
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-design",
+      role: "assistant",
+      parts: [
+        textPart(
+          "Theme A: Warm neutrals with graphite accents.\nTheme B: Cool slate with soft blue highlights.",
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-markdown",
+      role: "user",
+      parts: [textPart("Show me the updated markdown doc snippet." )],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-markdown",
+      role: "assistant",
+      parts: [textPart(DEFAULT_MARKDOWN_DEMO_TEXT)],
       createdAt: new Date(),
     } as UIMessage,
   ];
