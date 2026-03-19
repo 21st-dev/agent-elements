@@ -51,7 +51,6 @@ export function EditToolDiffCard({
     };
   }, []);
 
-
   const diffFiles = React.useMemo(() => {
     const fileLabel = fileName || "file";
     const oldFromOutput =
@@ -93,10 +92,9 @@ export function EditToolDiffCard({
     return { oldFile, newFile };
   }, [fileName, input, output, step.diffLines]);
 
-
   return (
     <div className="rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background overflow-hidden">
-      <div className="flex items-center justify-between px-2.5 py-2 border-b border-an-tool-border-color">
+      <div className="flex items-center justify-between px-2.5 py-0 border-b border-an-tool-border-color h-7">
         <div className="flex items-center gap-1.5 min-w-0">
           {showIcon && (
             <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />

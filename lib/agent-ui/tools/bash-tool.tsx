@@ -36,7 +36,7 @@ export function BashToolTerminalCard({
   const summary = extractCommandSummary(command);
 
   return (
-    <div className="rounded-an-tool-border-radius border border-border bg-muted/30 overflow-hidden">
+    <div className="rounded-an-tool-border-radius border border-border bg-an-tool-background overflow-hidden">
       <div className="flex items-center justify-between pl-2.5 pr-2 h-7">
         <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
           {showIcon && (
@@ -75,7 +75,7 @@ export function BashToolTerminalCard({
           </svg>
         )}
       </div>
-      <div className="border-t border-border px-2.5 py-1.5 font-mono text-[10px] leading-[16px] overflow-hidden bg-background">
+      <div className="border-t border-border px-2.5 py-1.5 font-mono text-[12px] leading-[16px] overflow-hidden bg-background">
         <div className="break-all">
           <span className="text-amber-600 dark:text-amber-400">$ </span>
           <span className="text-foreground">{command}</span>

@@ -78,8 +78,8 @@ export function SearchGroupRich({
           ) : undefined
         }
       >
-        <div className="mt-2 rounded-an-tool-border-radius overflow-hidden bg-muted/30 border border-border">
-          <div className="px-3.5 pt-3 pb-1 border-b border-border bg-muted/30">
+        <div className="mt-2 rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">
+          <div className="px-3.5 pt-3 pb-1 border-b border-border bg-an-tool-background">
             <div className="flex items-center gap-1 min-w-0">
               <span className="text-[14px] leading-5 text-muted-foreground shrink-0">
                 Searched for
