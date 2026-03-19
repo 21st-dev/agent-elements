@@ -130,8 +130,7 @@ const AGENT_UI_VARIABLES = [
   { name: "--an-border-radius", value: "16px" },
   { name: "--an-message-border-radius", value: "var(--an-border-radius)" },
   { name: "--an-input-border-radius", value: "var(--an-border-radius)" },
-  { name: "--an-tool-border-radius", value: "var(--an-border-radius)" },
-  { name: "--an-code-border-radius", value: "var(--an-border-radius)" },
+  { name: "--an-tool-border-radius", value: "10px" },
   { name: "--an-user-message-padding", value: "10px 14px" },
   { name: "--an-input-padding", value: "12px 16px" },
   { name: "--an-send-button-size", value: "32px" },
@@ -451,6 +450,153 @@ function buildConversation(): UIMessage[] {
           [{ type: "text", text: '[{"id":1,"title":"Design"}]' }],
         ),
         textPart("I can wire these sources once you confirm the schema."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-exports",
+      role: "user",
+      parts: [
+        textPart(
+          "Can you find where SearchTool is exported and update the docs?",
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-exports",
+      role: "assistant",
+      parts: [
+        textPart("Checking exports and updating docs."),
+        toolInvocation(
+          "Glob",
+          { pattern: "**/index.ts", path: "/project/sandbox/repo/lib" },
+          "result",
+          { numFiles: 4 },
+        ),
+        toolInvocation(
+          "Read",
+          { file_path: "/project/sandbox/repo/lib/agent-ui/index.ts" },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Edit",
+          {
+            file_path: "/project/sandbox/repo/README.md",
+            old_string: "## Search tool",
+            new_string: "## Search tool (real results)",
+          },
+          "result",
+          {
+            structuredPatch: [
+              { lines: ["-## Search tool", "+## Search tool (real results)"] },
+            ],
+          },
+        ),
+        toolInvocation(
+          "BashOutput",
+          { command: "pnpm lint", exitCode: 0 },
+          "result",
+          "Lint passed",
+        ),
+        textPart("Docs updated and lint is clean."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-plan-followup",
+      role: "user",
+      parts: [textPart("Can you draft a short plan and a todo list?")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-plan-followup",
+      role: "assistant",
+      parts: [
+        textPart("Here is a quick plan and a checklist."),
+        planToolPart(
+          "Search tool cleanup",
+          "Replace mock data with real props and update docs.",
+          [
+            { id: "p1", title: "Locate usage", status: "completed" },
+            { id: "p2", title: "Update SearchTool", status: "in_progress" },
+            { id: "p3", title: "Refresh docs", status: "pending" },
+          ],
+        ),
+        toolInvocation(
+          "TodoWrite",
+          {
+            action: "add",
+            todos: [
+              { id: "t3", content: "Expose results props", status: "pending" },
+              { id: "t4", content: "Document usage", status: "pending" },
+            ],
+          },
+          "result",
+          { success: true },
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-notebook",
+      role: "user",
+      parts: [textPart("I also need a notebook cell updated.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-notebook",
+      role: "assistant",
+      parts: [
+        textPart("Updating the notebook cell output."),
+        toolInvocation(
+          "NotebookEdit",
+          {
+            file_path: "/project/sandbox/repo/notebook.ipynb",
+            cell_id: "cell-1",
+            edit: "Replace output cell",
+          },
+          "result",
+          { success: true },
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-shell",
+      role: "user",
+      parts: [textPart("Stop the stuck shell process.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-shell",
+      role: "assistant",
+      parts: [
+        toolInvocation("KillShell", { pid: 1234 }, "result", { success: true }),
+        toolInvocation("ExitPlanMode", { reason: "Done" }, "result", {
+          success: true,
+        }),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-clone",
+      role: "user",
+      parts: [textPart("Clone the repo so I can reproduce.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-clone",
+      role: "assistant",
+      parts: [
+        toolInvocation("cloning", { repo: "github.com/org/repo" }, "result", {
+          success: true,
+        }),
+        toolInvocation("Skill", { skill: "frontend-design" }, "result", {
+          loaded: true,
+        }),
+        textPart("Repo cloned and tool loaded."),
       ],
       createdAt: new Date(),
     } as UIMessage,

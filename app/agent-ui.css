@@ -20,8 +20,7 @@
   --an-border-radius: 16px;
   --an-message-border-radius: var(--an-border-radius);
   --an-input-border-radius: var(--an-border-radius);
-  --an-tool-border-radius: var(--an-border-radius);
-  --an-code-border-radius: var(--an-border-radius);
+  --an-tool-border-radius: 10px;
   --an-message-radius-inner-offset: 4px;
   --an-max-width: 420px;
 
@@ -172,6 +171,7 @@
     var(--an-message-border-radius) - var(--an-message-radius-inner-offset)
   );
   --radius-an-input-border-radius: var(--an-input-border-radius);
+  --radius-an-tool-border-radius: var(--an-tool-border-radius);
   --max-width-an: var(--an-max-width);
   --spacing-an-context-padding: var(--an-context-padding);
   --spacing-an-user-message-x: 14px;
@@ -237,7 +237,7 @@
 .an-markdown [data-streamdown="code-block"] {
   padding: 0;
   border: 1px solid var(--an-border-color);
-  border-radius: var(--an-code-border-radius);
+  border-radius: var(--an-tool-border-radius);
   background: transparent;
   gap: 0;
 }

@@ -150,7 +150,7 @@ export const PlanTool = memo(function PlanTool({
   };
 
   return (
-    <div className="an-tool-plan rounded-lg overflow-hidden mx-2 border border-an-tool-border-color bg-an-tool-background">
+    <div className="an-tool-plan rounded-an-tool-border-radius overflow-hidden mx-2 border border-an-tool-border-color bg-an-tool-background">
       {/* Header */}
       <div
         className="flex items-center justify-between px-2.5 py-2 cursor-pointer"

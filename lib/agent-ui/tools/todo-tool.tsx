@@ -255,7 +255,7 @@ export const TodoTool = memo(function TodoTool({
   // Streaming placeholder
   if (isStreaming || newTodos.length === 0) {
     return (
-      <div className="an-tool-todo flex items-start gap-1.5 rounded-md px-2">
+      <div className="an-tool-todo rounded-an-tool-border-radius flex items-start gap-1.5 px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <span className="text-sm text-an-tool-color-muted">
             {isPending ? (
@@ -286,7 +286,7 @@ export const TodoTool = memo(function TodoTool({
         : change.todo.content;
 
     return (
-      <div className="an-tool-todo flex items-start gap-1.5 rounded-md px-2">
+      <div className="an-tool-todo rounded-an-tool-border-radius flex items-start gap-1.5 px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
             <span className="font-medium whitespace-nowrap shrink-0">
@@ -331,7 +331,7 @@ export const TodoTool = memo(function TodoTool({
     const remainingCount = changes.items.length - MAX_VISIBLE_ITEMS;
 
     return (
-      <div className="an-tool-todo flex items-start gap-1.5 rounded-md px-2">
+      <div className="an-tool-todo rounded-an-tool-border-radius flex items-start gap-1.5 px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
             <span className="font-medium whitespace-nowrap shrink-0">
@@ -389,7 +389,7 @@ export const TodoTool = memo(function TodoTool({
     <div className="an-tool-todo mx-2">
       {/* Header */}
       <div
-        className="rounded-t-lg px-2.5 py-1.5 cursor-pointer border border-an-tool-border-color border-b-0 bg-an-tool-background"
+        className="rounded-t-an-tool-border-radius px-2.5 py-1.5 cursor-pointer border border-an-tool-border-color border-b-0 bg-an-tool-background"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-1.5">
@@ -418,7 +418,7 @@ export const TodoTool = memo(function TodoTool({
       </div>
 
       {/* Bottom block */}
-      <div className="rounded-b-lg border border-an-tool-border-color bg-an-tool-background">
+      <div className="rounded-b-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background">
         {/* Collapsed view */}
         {!isExpanded && (
           <div

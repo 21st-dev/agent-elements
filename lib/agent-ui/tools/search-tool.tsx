@@ -78,7 +78,7 @@ export function SearchGroupRich({
           ) : undefined
         }
       >
-        <div className="mt-2 rounded-lg overflow-hidden bg-muted/30 border border-border">
+        <div className="mt-2 rounded-an-tool-border-radius overflow-hidden bg-muted/30 border border-border">
           <div className="px-3.5 pt-3 pb-1 border-b border-border bg-muted/30">
             <div className="flex items-center gap-1 min-w-0">
               <span className="text-[14px] leading-5 text-muted-foreground shrink-0">
@@ -124,7 +124,7 @@ export function SearchGroupRich({
               {results.map((result, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-2 px-2 py-1 min-h-[28px] rounded-md hover:bg-muted/50 cursor-default"
+                  className="flex items-center gap-2 px-2 py-1 min-h-[28px] rounded-an-tool-border-radius hover:bg-muted/50 cursor-default"
                 >
                   <div className="flex items-center justify-center w-5 h-5 shrink-0 text-muted-foreground">
                     <SourceIcon source={result.source} size={14} />

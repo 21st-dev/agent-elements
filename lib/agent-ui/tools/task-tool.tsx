@@ -101,7 +101,7 @@ export const TaskTool = memo(function TaskTool({
     return (
       <div
         className={cn(
-          "an-tool-task group flex items-center rounded-md w-fit select-none",
+          "an-tool-task group flex items-center rounded-an-tool-border-radius w-fit select-none",
           s.container,
         )}
       >
@@ -125,7 +125,7 @@ export const TaskTool = memo(function TaskTool({
       <div
         onClick={hasNestedTools ? () => setIsExpanded(!isExpanded) : undefined}
         className={cn(
-          "group flex max-w-full items-center rounded-md select-none",
+          "group flex max-w-full items-center rounded-an-tool-border-radius select-none",
           s.container,
           hasNestedTools && "cursor-pointer",
         )}
@@ -199,7 +199,7 @@ export const TaskTool = memo(function TaskTool({
                   <div
                     key={idx}
                     className={cn(
-                      "group flex items-center rounded-md w-fit select-none",
+                      "group flex items-center rounded-an-tool-border-radius w-fit select-none",
                       s.container,
                     )}
                   >

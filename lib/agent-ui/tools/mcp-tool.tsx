@@ -328,7 +328,7 @@ export const McpTool = memo(function McpTool({
       </div>
 
       {isExpanded && hasExpandableContent && (
-        <div className="mb-1 rounded-md overflow-hidden border border-an-tool-border-color bg-an-tool-background">
+        <div className="mb-1 rounded-an-tool-border-radius overflow-hidden border border-an-tool-border-color bg-an-tool-background">
           {part.input && Object.keys(part.input).length > 0 && (
             <div className="px-2.5 py-1.5 space-y-0.5">
               {Object.entries(part.input)

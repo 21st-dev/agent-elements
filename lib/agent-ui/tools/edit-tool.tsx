@@ -43,7 +43,7 @@ export function EditToolDiffCard({
   }, [isExpanded, step.diffLines]);
 
   return (
-    <div className="rounded-lg border border-border overflow-hidden">
+    <div className="rounded-an-tool-border-radius border border-border overflow-hidden">
       <div className="flex items-center justify-between pl-2.5 pr-2 h-7 border-border border-b bg-muted/30">
         <div className="flex items-center gap-1.5 min-w-0 overflow-hidden bg-background">
           {showIcon && (
@@ -104,7 +104,7 @@ export function EditToolDiffCard({
         <div>
           <div
             ref={diffContainerRef}
-            className={`overflow-hidden rounded-md bg-background p-3 text-[12px] font-mono ${
+            className={`overflow-hidden rounded-an-tool-border-radius bg-background p-3 text-[12px] font-mono ${
               isExpanded
                 ? "max-h-none"
                 : "max-h-[180px] overflow-y-auto overscroll-contain"

@@ -102,7 +102,7 @@ export function StreamingMarkdown({
       <hr className="an-md-hr my-4 border-an-border-color" {...props} />
     ),
     table: ({ children, ...props }) => (
-      <div className="overflow-x-auto my-3 border border-an-border-color rounded-xl">
+      <div className="overflow-x-auto my-3 border border-an-border-color an-tool-card">
         <table className="an-md-table w-full text-sm" {...props}>
           {children}
         </table>

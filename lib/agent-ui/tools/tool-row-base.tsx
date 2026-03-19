@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { ToolSize } from "../types/tool-styles";
@@ -51,9 +50,9 @@ export function ToolRowBase({
     <div className="flex flex-col gap-0">
       <div
         className={cn(
-          "group flex items-center rounded-md w-fit select-none",
+          "group flex items-center rounded-an-tool-border-radius w-fit select-none",
           s.container,
-          canToggle ? "cursor-pointer" : "cursor-default"
+          canToggle ? "cursor-pointer" : "cursor-default",
         )}
         onClick={canToggle ? onToggleExpand : undefined}
       >
@@ -61,7 +60,7 @@ export function ToolRowBase({
           <div
             className={cn(
               "flex items-center justify-center shrink-0",
-              s.iconContainer
+              s.iconContainer,
             )}
           >
             {icon}
@@ -71,10 +70,10 @@ export function ToolRowBase({
           className={cn(
             "flex items-center gap-1.5 min-w-0",
             s.text,
-            s.textColor
+            s.textColor,
           )}
         >
-          <span className="font-medium whitespace-nowrap shrink-0">
+          <span className="font-[450] whitespace-nowrap shrink-0">
             {isAnimating && shimmerLabel ? (
               <TextShimmer as="span" duration={1.2} className={s.shimmerClass}>
                 {shimmerLabel}
@@ -95,13 +94,15 @@ export function ToolRowBase({
             className={cn(
               showChevronOnHoverOnly &&
                 !expanded &&
-                "opacity-0 group-hover:opacity-100 transition-opacity"
+                "opacity-0 group-hover:opacity-100 transition-opacity",
             )}
           >
             <IconChevronRight
-              className={`shrink-0 text-muted-foreground transition-transform duration-150 ${
-                expanded ? "rotate-90" : "rotate-0"
-              }`}
+              className={cn(
+                "shrink-0 text-muted-foreground transition-transform duration-150",
+                "size-3.5",
+                expanded ? "rotate-90" : "rotate-0",
+              )}
             />
           </div>
         )}
