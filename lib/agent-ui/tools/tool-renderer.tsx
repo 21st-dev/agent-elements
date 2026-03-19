@@ -10,6 +10,7 @@ import { PlanTool } from "./plan-tool";
 import { TaskTool } from "./task-tool";
 import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
+import { SearchTool } from "./search-tool";
 import type { CustomToolRendererProps } from "../types";
 
 interface ToolRendererProps {
@@ -64,8 +65,17 @@ export const ToolRenderer = memo(function ToolRenderer({
         />
       );
     case "tool-WebSearch":
+    case "tool-Grep":
+    case "tool-Glob":
       if (config.searchDisplay === "hidden") return null;
-      break;
+      return (
+        <SearchTool
+          part={part}
+          chatStatus={chatStatus}
+          variant={config.searchDisplay === "minimal" ? "minimal" : "rich-group"}
+          showIcon={showIcon}
+        />
+      );
     case "tool-PlanWrite":
       return <PlanTool part={part} chatStatus={chatStatus} />;
     case "tool-TodoWrite":

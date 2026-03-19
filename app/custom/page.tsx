@@ -244,108 +244,79 @@ const CONVERSATION_CONFIG = {
 };
 
 function buildConversation(): UIMessage[] {
-  const steps = parsePlanSteps(CONVERSATION_CONFIG.planStepsText);
   return [
     {
-      id: "assistant-intro",
-      role: "assistant",
-      parts: [textPart(CONVERSATION_CONFIG.assistantIntro)],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "user-plan",
+      id: "user-question",
       role: "user",
-      parts: [textPart(CONVERSATION_CONFIG.promptPlan)],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "assistant-plan",
-      role: "assistant",
       parts: [
-        textPart("Here is a plan that covers the update."),
-        planToolPart(
-          CONVERSATION_CONFIG.planTitle,
-          CONVERSATION_CONFIG.planSummary,
-          steps,
+        textPart(
+          "why do we use SEARCH_RESULT_SETS in search-tool.tsx i want real props please",
         ),
       ],
       createdAt: new Date(),
     } as UIMessage,
     {
-      id: "user-search",
-      role: "user",
-      parts: [textPart(CONVERSATION_CONFIG.promptSearch)],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "assistant-search",
+      id: "assistant-response",
       role: "assistant",
       parts: [
-        textPart("I searched the repo and summarized the matches."),
-        toolInvocation(
-          "Grep",
-          {
-            pattern: CONVERSATION_CONFIG.searchPattern,
-            path: CONVERSATION_CONFIG.searchPath,
-          },
-          "result",
-          { numFiles: 6 },
+        textPart(
+          "Got it — I will swap the hardcoded SEARCH_RESULT_SETS for real props and keep a safe fallback when results are missing.",
         ),
         toolInvocation(
-          "WebSearch",
-          { query: CONVERSATION_CONFIG.webQuery },
+          "Thinking",
+          { thought: "Scan search tool usage and shape of results." },
           "result",
-          { results: [{ title: "Reference", url: "https://example.com" }] },
+          { status: "done" },
         ),
-      ],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "user-edit",
-      role: "user",
-      parts: [textPart(CONVERSATION_CONFIG.promptEdit)],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "assistant-edit",
-      role: "assistant",
-      parts: [
-        textPart("I reviewed the file and applied the patch."),
         toolInvocation(
           "Read",
-          { file_path: CONVERSATION_CONFIG.readFilePath },
+          { file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx" },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Read",
+          { file_path: "/project/sandbox/repo/lib/agent-ui/data/search-results.ts" },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Read",
+          { file_path: "/project/sandbox/repo/lib/agent-ui/types/timeline.ts" },
+          "result",
+          { content: "..." },
+        ),
+        toolInvocation(
+          "Read",
+          { file_path: "/project/sandbox/repo/lib/agent-ui/utils/tool-adapters.ts" },
           "result",
           { content: "..." },
         ),
         toolInvocation(
           "Edit",
           {
-            file_path: CONVERSATION_CONFIG.editFilePath,
-            old_string: CONVERSATION_CONFIG.editOldString,
-            new_string: CONVERSATION_CONFIG.editNewString,
+            file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+            old_string: "SEARCH_RESULT_SETS",
+            new_string: "props",
           },
           "result",
           {
             structuredPatch: [
               {
                 lines: [
-                  " import { decodeJwt } from \"jose\";",
-                  "",
-                  " export type JwtPayload = {",
-                  "   sub: string;",
-                  "   exp: number;",
-                  " }",
-                  "",
-                  "-// TODO",
-                  "+export function signJwt(payload: JwtPayload, secret: string) {",
-                  "+  return decodeJwt(payload, secret, {",
-                  "+    algorithm: \"HS256\",",
-                  "+  });",
-                  "+}",
+                  "-const { results, sourceTabs } = SEARCH_RESULT_SETS[source]",
+                  "+const results = props.results ?? input.results ?? []",
+                  "+const sourceTabs = props.sourceTabs ?? input.sourceTabs ?? []",
                 ],
               },
             ],
           },
+        ),
+        textPart(
+          "I removed the mock data dependency so SearchTool can consume real results.",
+        ),
+        textPart(
+          "Here is the new usage pattern:\n\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: \"google\", title: \"Flight SFO→NRT\", date: \"google.com/flights\" }]}\n  sourceTabs={[{ source: \"google\", label: \"Google\", count: 1 }]}\n/>\n```",
         ),
       ],
       createdAt: new Date(),
@@ -353,7 +324,7 @@ function buildConversation(): UIMessage[] {
     {
       id: "user-run",
       role: "user",
-      parts: [textPart(CONVERSATION_CONFIG.promptRun)],
+      parts: [textPart("Can you run tests to be safe?")],
       createdAt: new Date(),
     } as UIMessage,
     {
@@ -361,55 +332,51 @@ function buildConversation(): UIMessage[] {
       role: "assistant",
       parts: [
         textPart("Running the command now."),
-        toolInvocation(
-          "Bash",
-          { command: CONVERSATION_CONFIG.bashCommand },
-          "result",
-          "OK",
+        toolInvocation("Bash", { command: "pnpm test" }, "result", "OK"),
+        textPart("All tests passed."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-followup",
+      role: "user",
+      parts: [
+        textPart(
+          "Can you share a quick summary and the updated API shape so I can use it?",
         ),
       ],
       createdAt: new Date(),
     } as UIMessage,
     {
-      id: "user-markdown",
-      role: "user",
-      parts: [textPart(CONVERSATION_CONFIG.promptMarkdown)],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "assistant-markdown",
+      id: "assistant-summary",
       role: "assistant",
-      parts: [textPart(CONVERSATION_CONFIG.markdownDemoText)],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "user-image-question",
-      role: "user",
       parts: [
-        {
-          type: "data-image",
-          data: {
-            url: "https://i.pinimg.com/736x/9a/32/36/9a3236b862396b65c44938bfc11dd720.jpg",
-          },
-        },
-        {
-          type: "text",
-          text: "Can you describe the mood and color palette in these images, and suggest two design directions inspired by them?",
-        },
+        textPart(
+          "Summary:\n- SearchTool now accepts real results and sourceTabs\n- The mock data fallback is removed from the public API\n- Tool adapters still populate search metadata\n",
+        ),
+        textPart(
+          "Usage example:\n\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: \"google\", title: \"Flight SFO→NRT\", date: \"google.com/flights\" }]}\n  sourceTabs={[{ source: \"google\", label: \"Google\", count: 1 }]}\n/>\n```",
+        ),
       ],
       createdAt: new Date(),
     } as UIMessage,
     {
-      id: "assistant-tool-showcase",
+      id: "user-docs",
+      role: "user",
+      parts: [textPart("Can you update the README with this example?")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-docs",
       role: "assistant",
       parts: [
-        textPart("Tool renderer showcase:"),
+        textPart("Sure — adding a small README snippet."),
         toolInvocation(
           "Write",
           {
             file_path: "/project/sandbox/repo/README.md",
             content:
-              "# Demo\n\nUpdated content.\n\n## Highlights\n- Fast iteration\n- Strong defaults\n- Clear examples\n\n```ts\nexport const demo = {\n  ready: true,\n  version: \"1.0.0\",\n};\n```\n",
+              "# Demo\n\nUpdated content.\n\n## Search tool\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: \"google\", title: \"Flight SFO→NRT\", date: \"google.com/flights\" }]}\n  sourceTabs={[{ source: \"google\", label: \"Google\", count: 1 }]}\n/>\n```\n",
           },
           "result",
           { success: true },
@@ -420,18 +387,19 @@ function buildConversation(): UIMessage[] {
           "result",
           { title: "Example", content: "..." },
         ),
-        toolInvocation(
-          "Grep",
-          { pattern: "auth", path: "/project/sandbox/repo/src" },
-          "result",
-          { numFiles: 6 },
-        ),
-        toolInvocation(
-          "Thinking",
-          { thought: "Checking the code path for regressions." },
-          "result",
-          { status: "done" },
-        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-tracking",
+      role: "user",
+      parts: [textPart("Can you add a todo so we remember to wire real data?")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-tracking",
+      role: "assistant",
+      parts: [
         toolInvocation(
           "TodoWrite",
           {
@@ -439,13 +407,13 @@ function buildConversation(): UIMessage[] {
             todos: [
               {
                 id: "t1",
-                content: "Update UI",
+                content: "Wire SearchTool to live results",
                 status: "pending",
                 priority: "high",
               },
               {
                 id: "t2",
-                content: "Verify rendering",
+                content: "Add source tab mapping",
                 status: "pending",
                 priority: "medium",
               },
@@ -454,32 +422,21 @@ function buildConversation(): UIMessage[] {
           "result",
           { success: true },
         ),
-        toolInvocation("ExitPlanMode", { reason: "Done" }, "result", {
-          success: true,
-        }),
-        toolInvocation(
-          "NotebookEdit",
-          {
-            file_path: "/project/sandbox/repo/notebook.ipynb",
-            cell_id: "cell-1",
-            edit: "Replace output cell",
-          },
-          "result",
-          { success: true },
-        ),
-        toolInvocation(
-          "BashOutput",
-          { command: "pnpm test", exitCode: 0 },
-          "result",
-          "Tests passed",
-        ),
-        toolInvocation("KillShell", { pid: 1234 }, "result", { success: true }),
-        toolInvocation("Skill", { skill: "frontend-design" }, "result", {
-          loaded: true,
-        }),
-        toolInvocation("cloning", { repo: "github.com/org/repo" }, "result", {
-          success: true,
-        }),
+        textPart("Added to the task list."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-extras",
+      role: "user",
+      parts: [textPart("Can you also check other sources quickly?")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-extras",
+      role: "assistant",
+      parts: [
+        textPart("I will scan the repo and summarize."),
         toolInvocation(
           "Task",
           { subagent_type: "explore", description: "Scan repo" },
@@ -507,18 +464,7 @@ function buildConversation(): UIMessage[] {
           "result",
           [{ type: "text", text: '[{"id":1,"title":"Design"}]' }],
         ),
-      ],
-      createdAt: new Date(),
-    } as UIMessage,
-    {
-      id: "assistant-thinking",
-      role: "assistant",
-      parts: [
-        toolInvocation(
-          "Thinking",
-          { thought: CONVERSATION_CONFIG.thinkingText },
-          "call",
-        ),
+        textPart("I can wire these sources once you confirm the schema."),
       ],
       createdAt: new Date(),
     } as UIMessage,

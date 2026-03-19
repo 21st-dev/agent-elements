@@ -160,9 +160,7 @@ const TodoStatusIcon = ({
 }) => {
   if (isPending && status === "in_progress") {
     return (
-      <div
-        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground"
-      >
+      <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground">
         <IconArrowRight className="w-2 h-2 text-an-background" />
       </div>
     );
@@ -171,25 +169,19 @@ const TodoStatusIcon = ({
   switch (status) {
     case "completed":
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
-        >
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color">
           <CheckIcon className="w-2 h-2 text-an-tool-color-muted" />
         </div>
       );
     case "in_progress":
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground"
-        >
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground">
           <IconArrowRight className="w-2 h-2 text-an-background" />
         </div>
       );
     default:
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
-        />
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60" />
       );
   }
 };
@@ -230,11 +222,9 @@ const TodoListItem = memo(function TodoListItem({
       <TodoStatusIcon status={todo.status} isPending={isPending} />
       <span
         className={cn(
-          "text-xs truncate",
+          "text-sm truncate",
           todo.status === "completed" && "line-through",
-          isPending ||
-            todo.status === "completed" ||
-            todo.status === "pending"
+          isPending || todo.status === "completed" || todo.status === "pending"
             ? "text-an-tool-color-muted"
             : "text-an-tool-color",
         )}
@@ -267,12 +257,12 @@ export const TodoTool = memo(function TodoTool({
     return (
       <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <span className="text-xs text-an-tool-color-muted">
+          <span className="text-sm text-an-tool-color-muted">
             {isPending ? (
               <TextShimmer
                 as="span"
                 duration={1.2}
-                className="inline-flex items-center text-xs leading-none h-4 m-0"
+                className="inline-flex items-center text-sm leading-none h-4 m-0"
               >
                 {isCreation ? "Creating to-do list..." : "Updating to-dos..."}
               </TextShimmer>
@@ -403,9 +393,7 @@ export const TodoTool = memo(function TodoTool({
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-1.5">
-          <PlanIcon
-            className="w-3.5 h-3.5 shrink-0 text-an-tool-color-muted"
-          />
+          <PlanIcon className="w-3.5 h-3.5 shrink-0 text-an-tool-color-muted" />
           <span className="text-xs font-medium text-an-tool-color">To-dos</span>
           <span className="text-xs truncate flex-1 text-an-tool-color-muted">
             {displayTodos[0]?.content || "To-do list"}
@@ -438,9 +426,7 @@ export const TodoTool = memo(function TodoTool({
             onClick={() => setIsExpanded(true)}
           >
             {completedCount === totalTodos && totalTodos > 0 ? (
-              <div
-                className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
-              >
+              <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color">
                 <CheckIcon className="w-2.5 h-2.5 text-an-tool-color-muted" />
               </div>
             ) : (
