@@ -1,5 +1,9 @@
 import React, { memo, useState } from "react";
-import { Circle, SkipForward, FileCode2 } from "lucide-react";
+import {
+  IconCircle as Circle,
+  IconPlayerSkipForward as SkipForward,
+  IconFileCode as FileCode2,
+} from "@tabler/icons-react";
 import {
   IconSpinner,
   ExpandIcon,
@@ -59,9 +63,7 @@ const StepStatusIcon = ({
 }) => {
   if (isPending && status === "in_progress") {
     return (
-      <div
-        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
-      >
+      <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60">
         <IconSpinner className="w-2.5 h-2.5" />
       </div>
     );
@@ -70,33 +72,25 @@ const StepStatusIcon = ({
   switch (status) {
     case "completed":
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
-        >
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color">
           <CheckIcon className="w-2 h-2 text-an-tool-color-muted" />
         </div>
       );
     case "in_progress":
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
-        >
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60">
           <IconSpinner className="w-2.5 h-2.5" />
         </div>
       );
     case "skipped":
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color"
-        >
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color">
           <SkipForward className="w-2 h-2 text-an-tool-color-muted" />
         </div>
       );
     default:
       return (
-        <div
-          className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60"
-        />
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60" />
       );
   }
 };
@@ -108,9 +102,7 @@ const ComplexityBadge = ({
 }) => {
   if (!complexity) return null;
   return (
-    <span
-      className="text-[10px] px-1.5 py-0.5 rounded-full bg-an-background-secondary text-an-tool-color-muted"
-    >
+    <span className="text-[10px] px-1.5 rounded-full bg-an-background-secondary text-an-tool-color-muted">
       {complexity}
     </span>
   );
@@ -165,9 +157,7 @@ export const PlanTool = memo(function PlanTool({
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <PlanIcon
-            className="w-4 h-4 shrink-0 text-an-tool-color-muted"
-          />
+          <PlanIcon className="w-4 h-4 shrink-0 text-an-tool-color-muted" />
           <div className="flex flex-col min-w-0 flex-1">
             {isPending ? (
               <TextShimmer
@@ -246,7 +236,8 @@ export const PlanTool = memo(function PlanTool({
                 key={step.id}
                 className={cn(
                   "px-2.5 py-2",
-                  idx !== steps.length - 1 && "border-b border-an-tool-border-color",
+                  idx !== steps.length - 1 &&
+                    "border-b border-an-tool-border-color",
                 )}
               >
                 <div className="flex items-start gap-2">
@@ -279,7 +270,7 @@ export const PlanTool = memo(function PlanTool({
                         {step.files.map((file, fileIdx) => (
                           <span
                             key={fileIdx}
-                            className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-sm bg-an-background-secondary text-an-tool-color-muted"
+                            className="inline-flex items-center gap-1 text-[10px] px-1.5 rounded-sm bg-an-background-secondary text-an-tool-color-muted"
                           >
                             <FileCode2 className="w-2.5 h-2.5" />
                             {file.split("/").pop()}

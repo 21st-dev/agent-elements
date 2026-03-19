@@ -1,4 +1,4 @@
-import { SearchIcon } from "./tool-icons";
+import { IconSearch } from "@tabler/icons-react";
 
 export type SourceType =
   | "google"
@@ -157,6 +157,6 @@ export function SourceIcon({
         </svg>
       );
     default:
-      return <SearchIcon />;
+      return <IconSearch className="w-4 h-4 shrink-0 text-muted-foreground" />;
   }
 }

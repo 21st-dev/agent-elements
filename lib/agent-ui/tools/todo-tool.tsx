@@ -1,5 +1,5 @@
 import React, { memo, useState, useMemo } from "react";
-import { Circle } from "lucide-react";
+import { IconCircle as Circle } from "@tabler/icons-react";
 import {
   IconSpinner,
   ExpandIcon,
@@ -255,7 +255,7 @@ export const TodoTool = memo(function TodoTool({
   // Streaming placeholder
   if (isStreaming || newTodos.length === 0) {
     return (
-      <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
+      <div className="an-tool-todo flex items-start gap-1.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <span className="text-sm text-an-tool-color-muted">
             {isPending ? (
@@ -286,7 +286,7 @@ export const TodoTool = memo(function TodoTool({
         : change.todo.content;
 
     return (
-      <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
+      <div className="an-tool-todo flex items-start gap-1.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
             <span className="font-medium whitespace-nowrap shrink-0">
@@ -331,7 +331,7 @@ export const TodoTool = memo(function TodoTool({
     const remainingCount = changes.items.length - MAX_VISIBLE_ITEMS;
 
     return (
-      <div className="an-tool-todo flex items-start gap-1.5 py-0.5 rounded-md px-2">
+      <div className="an-tool-todo flex items-start gap-1.5 rounded-md px-2">
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
             <span className="font-medium whitespace-nowrap shrink-0">

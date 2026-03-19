@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, ImageOff } from "lucide-react";
+import { IconX as X, IconPhotoOff as ImageOff } from "@tabler/icons-react";
 
 interface ImageThumbInputProps {
   id: string;

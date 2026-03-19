@@ -11,10 +11,10 @@ export const TOOL_ROW_STYLES = {
     expandedPl: "pl-6",
   },
   compact: {
-    container: "gap-1.5 py-0.5",
-    text: "text-xs",
+    container: "gap-1.5",
+    text: "text-sm",
     textColor: "text-muted-foreground",
-    shimmerClass: "inline-flex items-center text-xs leading-none h-4 m-0",
+    shimmerClass: "inline-flex items-center text-sm leading-none h-4 m-0",
     iconContainer: "w-3.5 h-3.5",
     /** pl that aligns expanded content under the label when icon is shown (icon w-3.5 + gap-1.5 = 20px) */
     expandedPl: "pl-5",

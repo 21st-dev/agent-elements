@@ -1,5 +1,5 @@
 import React, { memo, useState, useEffect, useRef } from "react";
-import { ChevronRight } from "lucide-react";
+import { IconChevronRight as ChevronRight } from "@tabler/icons-react";
 import { toolRegistry } from "./tool-registry";
 import { GenericTool } from "./generic-tool";
 import { TextShimmer } from "../components/text-shimmer";

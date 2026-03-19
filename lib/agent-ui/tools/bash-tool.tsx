@@ -3,7 +3,7 @@ import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
 import { useToolComplete } from "../hooks/use-tool-complete";
-import { TerminalIcon } from "../icons/tool-icons";
+import { IconTerminal2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
 import {
   mapToolInvocationToStep,
@@ -40,7 +40,7 @@ export function BashToolTerminalCard({
       <div className="flex items-center justify-between pl-2.5 pr-2 h-7">
         <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
           {showIcon && (
-            <TerminalIcon className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
+            <IconTerminal2 className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
           )}
           {isPending ? (
             <TextShimmer
@@ -110,7 +110,7 @@ export function BashToolMinimal({
       size={size}
       icon={
         showIcon ? (
-          <TerminalIcon className="w-full h-full shrink-0 text-muted-foreground" />
+          <IconTerminal2 className="w-full h-full shrink-0 text-muted-foreground" />
         ) : undefined
       }
       shimmerLabel="Bash"

@@ -68,15 +68,15 @@ export { loadGoogleFont } from "./utils/load-google-font";
 
 // Icons
 export {
-  LightbulbIcon,
-  SparklesIcon,
-  SearchIcon,
-  TerminalIcon,
-  ChevronRightIcon,
-  SpinnerIcon16,
-  CheckIcon16,
-  ChevronDown,
-} from "./icons/tool-icons";
+  IconBulb,
+  IconSparkles,
+  IconSearch,
+  IconTerminal2,
+  IconChevronRight,
+  IconLoader2,
+  IconCheck,
+  IconChevronDown,
+} from "@tabler/icons-react";
 export { SourceIcon } from "./icons/source-icons";
 export { FileExtIcon } from "./icons/file-ext-icon";
 export { PaperclipIcon } from "./icons/shared-icons";

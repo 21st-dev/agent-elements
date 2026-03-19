@@ -24,7 +24,7 @@ import { resolveToolSize, routeToolCall } from "../tools/tool-router";
 import { SearchGroupRich, SearchGroupMinimal } from "../tools/search-tool";
 import { ToolTimer } from "../tools/tool-timer";
 import { ToolRowBase } from "../tools/tool-row-base";
-import { SpinnerIcon16 } from "../icons/tool-icons";
+import { IconLoader2 } from "@tabler/icons-react";
 import { ToolRenderer as DefaultToolRenderer } from "../tools/tool-renderer";
 import { normalizeAssistantToolParts } from "../utils/tool-part-normalizer";
 
@@ -602,7 +602,7 @@ export const MessageList = memo(function MessageList({
                     size={toolSize}
                     icon={
                       config.showToolIcons ? (
-                        <SpinnerIcon16 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
+                        <IconLoader2 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
                       ) : undefined
                     }
                     shimmerLabel={planningLabel}

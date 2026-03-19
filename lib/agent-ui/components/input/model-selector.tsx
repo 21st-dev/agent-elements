@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { ModelOption } from "../../types";
-import { ChevronDown } from "../../icons/tool-icons";
+import { IconChevronDown } from "@tabler/icons-react";
 import { PopoverShell } from "./popover-shell";
 
 export function ModelPopover({
@@ -30,7 +30,7 @@ export function ModelPopover({
             </span>
           )}
         </span>
-        <ChevronDown />
+        <IconChevronDown className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
       </button>
 
       <PopoverShell open={open} onClose={() => setOpen(false)} anchor="right">

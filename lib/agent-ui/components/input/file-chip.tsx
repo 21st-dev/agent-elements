@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { X, FileText, FileCode, FileJson, ImageIcon } from "lucide-react";
+import {
+  IconX as X,
+  IconFileText as FileText,
+  IconFileCode as FileCode,
+  IconFileTypeJs as FileJson,
+  IconPhoto as ImageIcon,
+} from "@tabler/icons-react";
 
 interface FileChipProps {
   id: string;

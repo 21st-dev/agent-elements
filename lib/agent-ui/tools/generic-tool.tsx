@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
 import { useToolComplete } from "../hooks/use-tool-complete";
-import { SpinnerIcon16, CheckIcon16 } from "../icons/tool-icons";
+import { IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
 import { AGENT_UI_DEFAULTS } from "../defaults";
 
@@ -28,9 +28,9 @@ export function GenericToolRow({
       icon={
         showIcon ? (
           isPending ? (
-            <SpinnerIcon16 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
+            <IconLoader2 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
           ) : (
-            <CheckIcon16 className="w-full h-full shrink-0 text-muted-foreground" />
+            <IconCheck className="w-full h-full shrink-0 text-muted-foreground" />
           )
         ) : undefined
       }
@@ -74,9 +74,9 @@ export const GenericTool = memo(function GenericTool({
           <Icon className="w-full h-full shrink-0 text-muted-foreground" />
         ) : showIcon ? (
           isPending ? (
-            <SpinnerIcon16 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
+            <IconLoader2 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
           ) : (
-            <CheckIcon16 className="w-full h-full shrink-0 text-muted-foreground" />
+            <IconCheck className="w-full h-full shrink-0 text-muted-foreground" />
           )
         ) : undefined
       }

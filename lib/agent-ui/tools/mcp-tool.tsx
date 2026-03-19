@@ -1,5 +1,5 @@
 import React, { memo, useState, useMemo } from "react";
-import { ChevronRight } from "lucide-react";
+import { IconChevronRight as ChevronRight } from "@tabler/icons-react";
 import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 import type { McpToolInfo } from "./tool-registry";

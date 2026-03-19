@@ -2,7 +2,7 @@ import React, { memo, useState, useMemo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
 import type { SourceType } from "../icons/source-icons";
-import { SearchIcon } from "../icons/tool-icons";
+import { IconSearch } from "@tabler/icons-react";
 import { SourceIcon } from "../icons/source-icons";
 import type { SearchResult } from "../data/search-results";
 import { ToolTimer } from "./tool-timer";
@@ -59,7 +59,7 @@ export function SearchGroupRich({
         size={size}
         icon={
           showIcon ? (
-            <SearchIcon className="w-full h-full shrink-0 text-muted-foreground" />
+            <IconSearch className="w-full h-full shrink-0 text-muted-foreground" />
           ) : undefined
         }
         shimmerLabel="Searching..."
@@ -175,7 +175,7 @@ export function SearchGroupMinimal({
         size={size}
         icon={
           showIcon ? (
-            <SearchIcon className="w-full h-full shrink-0 text-muted-foreground" />
+            <IconSearch className="w-full h-full shrink-0 text-muted-foreground" />
           ) : undefined
         }
         shimmerLabel="Search"

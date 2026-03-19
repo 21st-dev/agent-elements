@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { ToolSize } from "../types/tool-styles";
 import { TOOL_ROW_STYLES } from "../types/tool-styles";
-import { ChevronRightIcon } from "../icons/tool-icons";
+import { IconChevronRight } from "@tabler/icons-react";
+import { cn } from "../utils/cn";
 
 interface ToolRowBaseProps {
   size?: ToolSize;
@@ -49,20 +50,29 @@ export function ToolRowBase({
   return (
     <div className="flex flex-col gap-0">
       <div
-        className={`group flex items-center ${s.container} rounded-md w-fit select-none ${
+        className={cn(
+          "group flex items-center rounded-md w-fit select-none",
+          s.container,
           canToggle ? "cursor-pointer" : "cursor-default"
-        }`}
+        )}
         onClick={canToggle ? onToggleExpand : undefined}
       >
         {icon && (
           <div
-            className={`flex items-center justify-center ${s.iconContainer} shrink-0`}
+            className={cn(
+              "flex items-center justify-center shrink-0",
+              s.iconContainer
+            )}
           >
             {icon}
           </div>
         )}
         <div
-          className={`${s.text} ${s.textColor} flex items-center gap-1.5 min-w-0`}
+          className={cn(
+            "flex items-center gap-1.5 min-w-0",
+            s.text,
+            s.textColor
+          )}
         >
           <span className="font-medium whitespace-nowrap shrink-0">
             {isAnimating && shimmerLabel ? (
@@ -82,13 +92,17 @@ export function ToolRowBase({
         </div>
         {expandable && (isComplete || expanded) && (
           <div
-            className={
-              showChevronOnHoverOnly && !expanded
-                ? "opacity-0 group-hover:opacity-100 transition-opacity"
-                : ""
-            }
+            className={cn(
+              showChevronOnHoverOnly &&
+                !expanded &&
+                "opacity-0 group-hover:opacity-100 transition-opacity"
+            )}
           >
-            <ChevronRightIcon expanded={expanded} />
+            <IconChevronRight
+              className={`shrink-0 text-muted-foreground transition-transform duration-150 ${
+                expanded ? "rotate-90" : "rotate-0"
+              }`}
+            />
           </div>
         )}
       </div>
@@ -98,7 +112,7 @@ export function ToolRowBase({
           {expanded && children && (
             <motion.div
               {...expandMotionProps}
-              className={`overflow-hidden ${icon ? s.expandedPl : ""}`}
+              className={cn("overflow-hidden", icon && s.expandedPl)}
             >
               {children}
             </motion.div>

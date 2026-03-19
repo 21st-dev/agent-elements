@@ -1,18 +1,18 @@
 import type React from "react";
 import {
-  Search,
-  Eye,
-  FolderSearch,
-  GitBranch,
-  Terminal,
-  XCircle,
-  FileCode2,
-  Sparkles,
-  Globe,
-  FilePlus,
-  ListTodo,
-  LogOut,
-} from "lucide-react";
+  IconSearch as Search,
+  IconEye as Eye,
+  IconFolderSearch as FolderSearch,
+  IconGitBranch as GitBranch,
+  IconTerminal2 as Terminal,
+  IconCircleX as XCircle,
+  IconFileCode as FileCode2,
+  IconSparkles as Sparkles,
+  IconGlobe as Globe,
+  IconFilePlus as FilePlus,
+  IconChecklist as ListTodo,
+  IconLogout as LogOut,
+} from "@tabler/icons-react";
 import { IconSpinner } from "../icons";
 
 export type ToolVariant = "simple" | "collapsible";

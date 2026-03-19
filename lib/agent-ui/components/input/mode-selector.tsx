@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronDown } from "../../icons/tool-icons";
+import { IconChevronDown } from "@tabler/icons-react";
 import { PopoverShell } from "./popover-shell";
 import { ToggleSwitch } from "./toggle-switch";
 
@@ -115,7 +115,9 @@ export function InlineModeSelector({
       >
         <ActiveIcon className="shrink-0" />
         <span className="font-medium">{defaultModeLabel}</span>
-        {modes.length > 1 && <ChevronDown />}
+        {modes.length > 1 && (
+          <IconChevronDown className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
+        )}
       </button>
 
       {modes.length > 1 && (
@@ -266,7 +268,9 @@ export function ModeSelector({
       >
         <ActiveIcon className="shrink-0" />
         <span className="font-medium">{active?.label ?? "Agent"}</span>
-        {modes.length > 1 && <ChevronDown />}
+        {modes.length > 1 && (
+          <IconChevronDown className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
+        )}
       </button>
 
       {modes.length > 1 && (

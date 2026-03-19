@@ -11,7 +11,6 @@ type ToolPartBase = Extract<
   UIMessage["parts"][number],
   { type: `tool-${string}` }
 >;
-type AssistantPart = TextPart | ToolPartBase;
 
 const textPart = (text: string): TextPart => ({ type: "text", text });
 
@@ -220,29 +219,6 @@ const PAGE_COPY = {
   headerSubtitle: "This script includes plan, tools, markdown, and code.",
 };
 
-const CONVERSATION_CONFIG = {
-  assistantIntro: "Hi! This walkthrough uses every component in the chat UI.",
-  thinkingText: "Build a full demo conversation and expose every control.",
-  promptPlan: "Draft a plan to update the chat UI.",
-  planTitle: "Agent UI expansion",
-  planSummary: "Cover the requested changes and verify rendering.",
-  planStepsText:
-    "completed: Audit current UI\nin_progress: Implement update\npending: Verify output",
-  promptSearch: "Search for auth usage and summarize.",
-  searchPattern: "auth",
-  searchPath: "/project/sandbox/repo/src",
-  webQuery: "JWT refresh token rotation",
-  promptEdit: "Update the jwt helper to include a new export.",
-  readFilePath: "/project/sandbox/repo/src/lib/jwt.ts",
-  editFilePath: "/project/sandbox/repo/src/lib/jwt.ts",
-  editOldString: "// TODO",
-  editNewString: "export function signJwt() {}",
-  promptRun: "Run the test suite.",
-  bashCommand: "pnpm test",
-  promptMarkdown: "Show me the markdown demo.",
-  markdownDemoText: DEFAULT_MARKDOWN_DEMO_TEXT,
-};
-
 function buildConversation(): UIMessage[] {
   return [
     {
@@ -270,13 +246,19 @@ function buildConversation(): UIMessage[] {
         ),
         toolInvocation(
           "Read",
-          { file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx" },
+          {
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+          },
           "result",
           { content: "..." },
         ),
         toolInvocation(
           "Read",
-          { file_path: "/project/sandbox/repo/lib/agent-ui/data/search-results.ts" },
+          {
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/data/search-results.ts",
+          },
           "result",
           { content: "..." },
         ),
@@ -288,14 +270,18 @@ function buildConversation(): UIMessage[] {
         ),
         toolInvocation(
           "Read",
-          { file_path: "/project/sandbox/repo/lib/agent-ui/utils/tool-adapters.ts" },
+          {
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/utils/tool-adapters.ts",
+          },
           "result",
           { content: "..." },
         ),
         toolInvocation(
           "Edit",
           {
-            file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
             old_string: "SEARCH_RESULT_SETS",
             new_string: "props",
           },
@@ -316,7 +302,7 @@ function buildConversation(): UIMessage[] {
           "I removed the mock data dependency so SearchTool can consume real results.",
         ),
         textPart(
-          "Here is the new usage pattern:\n\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: \"google\", title: \"Flight SFO→NRT\", date: \"google.com/flights\" }]}\n  sourceTabs={[{ source: \"google\", label: \"Google\", count: 1 }]}\n/>\n```",
+          'Here is the new usage pattern:\n\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: "google", title: "Flight SFO→NRT", date: "google.com/flights" }]}\n  sourceTabs={[{ source: "google", label: "Google", count: 1 }]}\n/>\n```',
         ),
       ],
       createdAt: new Date(),
@@ -355,7 +341,7 @@ function buildConversation(): UIMessage[] {
           "Summary:\n- SearchTool now accepts real results and sourceTabs\n- The mock data fallback is removed from the public API\n- Tool adapters still populate search metadata\n",
         ),
         textPart(
-          "Usage example:\n\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: \"google\", title: \"Flight SFO→NRT\", date: \"google.com/flights\" }]}\n  sourceTabs={[{ source: \"google\", label: \"Google\", count: 1 }]}\n/>\n```",
+          'Usage example:\n\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: "google", title: "Flight SFO→NRT", date: "google.com/flights" }]}\n  sourceTabs={[{ source: "google", label: "Google", count: 1 }]}\n/>\n```',
         ),
       ],
       createdAt: new Date(),
@@ -376,7 +362,7 @@ function buildConversation(): UIMessage[] {
           {
             file_path: "/project/sandbox/repo/README.md",
             content:
-              "# Demo\n\nUpdated content.\n\n## Search tool\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: \"google\", title: \"Flight SFO→NRT\", date: \"google.com/flights\" }]}\n  sourceTabs={[{ source: \"google\", label: \"Google\", count: 1 }]}\n/>\n```\n",
+              '# Demo\n\nUpdated content.\n\n## Search tool\n```tsx\n<SearchTool\n  part={part}\n  results={[{ source: "google", title: "Flight SFO→NRT", date: "google.com/flights" }]}\n  sourceTabs={[{ source: "google", label: "Google", count: 1 }]}\n/>\n```\n',
           },
           "result",
           { success: true },
@@ -570,7 +556,7 @@ export default function CustomPage() {
             }
             className="text-xs border border-neutral-200 rounded-sm px-2 py-1 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
           >
-            Theme: {mounted ? theme ?? "system" : "system"}
+            Theme: {mounted ? (theme ?? "system") : "system"}
           </button>
           <button
             type="button"

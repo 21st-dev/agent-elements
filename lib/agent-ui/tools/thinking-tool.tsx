@@ -4,7 +4,7 @@ import type { ToolSize } from "../types/tool-styles";
 import { TOOL_ROW_STYLES } from "../types/tool-styles";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { useStreamingText } from "../hooks/use-streaming-text";
-import { LightbulbIcon } from "../icons/tool-icons";
+import { IconBulb } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
 import { AGENT_UI_DEFAULTS } from "../defaults";
 import {
@@ -36,7 +36,7 @@ export function ThinkingCollapsed({
       size={size}
       icon={
         showIcon ? (
-          <LightbulbIcon className="w-full h-full shrink-0 text-muted-foreground" />
+          <IconBulb className="w-full h-full shrink-0 text-muted-foreground" />
         ) : undefined
       }
       shimmerLabel="Thinking..."
@@ -105,7 +105,7 @@ export function ThinkingStreaming({
       size={size}
       icon={
         showIcon ? (
-          <LightbulbIcon className="w-full h-full shrink-0 text-muted-foreground" />
+          <IconBulb className="w-full h-full shrink-0 text-muted-foreground" />
         ) : undefined
       }
       shimmerLabel="Thinking"
