@@ -1,6 +1,5 @@
 import React, { memo } from "react";
 import { PaperclipIcon } from "../../icons/shared-icons";
-import { AGENT_UI_DEFAULTS } from "../../defaults";
 
 interface AttachmentButtonProps {
   variant?: "plus-circle" | "paperclip" | "hidden";
@@ -11,7 +10,7 @@ export const AttachmentButton = memo(function AttachmentButton({
   variant,
   onClick,
 }: AttachmentButtonProps) {
-  const effectiveStyle = variant ?? AGENT_UI_DEFAULTS.attachmentButtonStyle;
+  const effectiveStyle = variant ?? "hidden";
 
   if (effectiveStyle === "hidden") return null;
 

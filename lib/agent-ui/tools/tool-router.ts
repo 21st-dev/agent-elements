@@ -1,6 +1,12 @@
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
-import type { AgentUiConfig } from "../defaults";
+type ToolRouterConfig = {
+  toolCallStyle: "normal" | "compact";
+  showToolIcons: boolean;
+  thinkingDisplay: "collapsed" | "streaming" | "hidden";
+  codeActionDisplay: "diff-card" | "minimal" | "hidden";
+  bashDisplay: "terminal-card" | "minimal" | "hidden";
+};
 import React from "react";
 import {
   ThinkingCollapsed,
@@ -13,7 +19,7 @@ import { ActionRow } from "./action-row";
 import { GenericToolRow } from "./generic-tool";
 import { ToolTimer } from "./tool-timer";
 
-export function resolveToolSize(config: AgentUiConfig): ToolSize {
+export function resolveToolSize(config: ToolRouterConfig): ToolSize {
   return config.toolCallStyle === "compact" ? "compact" : "normal";
 }
 
@@ -26,7 +32,7 @@ function routeToolCall(
   step: Extract<TimelineStep, { type: "tool-call" }>,
   state: StepState,
   onComplete: () => void,
-  config: AgentUiConfig,
+  config: ToolRouterConfig,
   actionIndex: number,
 ): React.ReactNode {
   const showIcon = config.showToolIcons;

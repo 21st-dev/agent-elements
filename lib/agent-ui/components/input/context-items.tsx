@@ -1,6 +1,5 @@
 import { ImageThumbInput } from "./image-thumb-input";
 import { FileChip } from "./file-chip";
-import type { AgentUiConfig } from "../../defaults";
 
 export interface AttachedImage {
   id: string;
@@ -18,7 +17,7 @@ export interface AttachedFile {
 interface ContextItemsProps {
   images: AttachedImage[];
   files: AttachedFile[];
-  previewStyle: AgentUiConfig["attachmentPreviewStyle"];
+  previewStyle: "thumbnail" | "chip" | "hidden";
   onRemoveImage?: (id: string) => void;
   onRemoveFile?: (id: string) => void;
 }

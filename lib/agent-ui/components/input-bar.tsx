@@ -2,7 +2,29 @@ import { memo, useState, useCallback, useRef, useEffect } from "react";
 import type { ChatStatus } from "ai";
 import type { ModelOption } from "../types";
 import { cn } from "../utils/cn";
-import { AGENT_UI_DEFAULTS } from "../defaults";
+type InputConfig = {
+  inputBarPlaceholder: string;
+  attachmentButtonStyle: "plus-circle" | "paperclip" | "hidden";
+  attachmentButtonPosition: "left" | "right";
+  modelSelectorPosition: "input-bar" | "hidden";
+  modelSelectorSide: "left" | "right";
+  modeSelectorPosition: "inline" | "popover" | "hidden";
+  attachmentPreviewStyle: "thumbnail" | "chip" | "hidden";
+  sendButtonStyle: "circle-icon" | "pill-text" | "minimal";
+  stopButtonStyle: "circle-square" | "pill-text";
+};
+
+const DEFAULT_INPUT_CONFIG: InputConfig = {
+  inputBarPlaceholder: "Send a message...",
+  attachmentButtonStyle: "hidden",
+  attachmentButtonPosition: "left",
+  modelSelectorPosition: "hidden",
+  modelSelectorSide: "right",
+  modeSelectorPosition: "hidden",
+  attachmentPreviewStyle: "thumbnail",
+  sendButtonStyle: "circle-icon",
+  stopButtonStyle: "circle-square",
+};
 import { SendButtonUnified } from "./input/send-button";
 import { AttachmentButton } from "./input/attachment-button";
 import { ModelPopover, ModelBadge } from "./input/model-selector";
@@ -95,7 +117,7 @@ export const InputBar = memo(function InputBar({
     [isControlled, controlledOnChange],
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const config = AGENT_UI_DEFAULTS;
+  const config = DEFAULT_INPUT_CONFIG;
 
   const isStreaming = status === "streaming" || status === "submitted";
   const isTyping = typingAnimation?.isActive ?? false;

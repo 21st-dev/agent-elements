@@ -4,7 +4,6 @@ import { InputBar } from "./components/input-bar";
 import { WindowChrome } from "./components/window-chrome";
 import { applyTheme } from "./theme";
 import { cn } from "./utils/cn";
-import { AGENT_UI_DEFAULTS } from "./defaults";
 import type { AgentChatProps } from "./types";
 
 export function AgentChat({
@@ -45,8 +44,7 @@ export function AgentChat({
   }, [theme, colorMode]);
 
   const ResolvedInputBar = slots?.InputBar ?? InputBar;
-  const shouldShowChrome =
-    showWindowChrome ?? AGENT_UI_DEFAULTS.showWindowChrome;
+  const shouldShowChrome = showWindowChrome ?? false;
 
   return (
     <div
@@ -77,7 +75,7 @@ export function AgentChat({
         onSend={onSend}
         status={status}
         onStop={onStop}
-        placeholder={AGENT_UI_DEFAULTS.inputBarPlaceholder}
+        placeholder="Send a message..."
         className={classNames?.inputBar}
         modelSelector={modelSelector}
         modeSelector={modeSelector}

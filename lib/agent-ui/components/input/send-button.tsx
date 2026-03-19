@@ -1,4 +1,3 @@
-import { AGENT_UI_DEFAULTS } from "../../defaults";
 
 export function SendButtonUnified({
   variant,
@@ -11,8 +10,8 @@ export function SendButtonUnified({
   isTyping: boolean;
   isStreaming: boolean;
 }) {
-  const effectiveStyle = variant ?? AGENT_UI_DEFAULTS.sendButtonStyle;
-  const effectiveStopStyle = stopVariant ?? AGENT_UI_DEFAULTS.stopButtonStyle;
+  const effectiveStyle = variant ?? "circle-icon";
+  const effectiveStopStyle = stopVariant ?? "circle-square";
 
   if (isStreaming) {
     if (effectiveStopStyle === "pill-text") {

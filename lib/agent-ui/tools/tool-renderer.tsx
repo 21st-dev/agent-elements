@@ -1,7 +1,21 @@
 import React, { memo } from "react";
 import { toolRegistry, parseMcpToolType } from "./tool-registry";
 import { getToolStatus } from "../utils/format-tool";
-import { AGENT_UI_DEFAULTS } from "../defaults";
+type ToolRenderConfig = {
+  bashDisplay: "terminal-card" | "minimal" | "hidden";
+  codeActionDisplay: "diff-card" | "minimal" | "hidden";
+  searchDisplay: "rich-group" | "minimal" | "hidden";
+  thinkingDisplay: "collapsed" | "streaming" | "hidden";
+  showToolIcons: boolean;
+};
+
+const DEFAULT_TOOL_RENDER_CONFIG: ToolRenderConfig = {
+  bashDisplay: "terminal-card",
+  codeActionDisplay: "diff-card",
+  searchDisplay: "rich-group",
+  thinkingDisplay: "collapsed",
+  showToolIcons: false,
+};
 import { GenericTool } from "./generic-tool";
 import { BashTool } from "./bash-tool";
 import { EditTool } from "./edit-tool";
@@ -38,7 +52,7 @@ export const ToolRenderer = memo(function ToolRenderer({
   toolRenderers,
 }: ToolRendererProps) {
   const partType = part.type as string;
-  const config = AGENT_UI_DEFAULTS;
+  const config = DEFAULT_TOOL_RENDER_CONFIG;
   const showIcon = config.showToolIcons;
 
   // Specialized tool components with variant dispatch

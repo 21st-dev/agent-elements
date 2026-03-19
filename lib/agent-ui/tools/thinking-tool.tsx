@@ -6,7 +6,11 @@ import { useToolComplete } from "../hooks/use-tool-complete";
 import { useStreamingText } from "../hooks/use-streaming-text";
 import { IconBulb } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
-import { AGENT_UI_DEFAULTS } from "../defaults";
+const DEFAULT_THINKING_CONFIG = {
+  thinkingDisplay: "collapsed" as const,
+  showToolIcons: false,
+  toolCallStyle: "compact" as const,
+};
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
@@ -181,7 +185,7 @@ export const ThinkingTool = memo(function ThinkingTool({
   onComplete?: () => void;
   size?: ToolSize;
 }) {
-  const config = AGENT_UI_DEFAULTS;
+  const config = DEFAULT_THINKING_CONFIG;
   const display = variant ?? config.thinkingDisplay;
   const iconVisible = showIcon ?? config.showToolIcons;
   const toolSize =

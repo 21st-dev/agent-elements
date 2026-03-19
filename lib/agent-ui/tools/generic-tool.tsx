@@ -4,7 +4,9 @@ import type { ToolSize } from "../types/tool-styles";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
-import { AGENT_UI_DEFAULTS } from "../defaults";
+const DEFAULT_GENERIC_TOOL_CONFIG = {
+  toolCallStyle: "compact" as const,
+};
 
 export function GenericToolRow({
   step,
@@ -61,7 +63,7 @@ export const GenericTool = memo(function GenericTool({
   showIcon?: boolean;
   size?: ToolSize;
 }) {
-  const config = AGENT_UI_DEFAULTS;
+  const config = DEFAULT_GENERIC_TOOL_CONFIG;
   const resolvedSize =
     size ?? (config.toolCallStyle === "compact" ? "compact" : "normal");
   const Icon = icon;

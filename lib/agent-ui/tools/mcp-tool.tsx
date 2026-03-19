@@ -4,7 +4,9 @@ import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 import type { McpToolInfo } from "./tool-registry";
 import { cn } from "../utils/cn";
-import { AGENT_UI_DEFAULTS } from "../defaults";
+const DEFAULT_MCP_CONFIG = {
+  toolCallStyle: "compact" as const,
+};
 import { TOOL_ROW_STYLES } from "../types/tool-styles";
 
 interface McpToolProps {
@@ -218,7 +220,7 @@ export const McpTool = memo(function McpTool({
   mcpInfo,
   chatStatus,
 }: McpToolProps) {
-  const config = AGENT_UI_DEFAULTS;
+  const config = DEFAULT_MCP_CONFIG;
   const toolSize = config.toolCallStyle === "compact" ? "compact" : "normal";
   const s = TOOL_ROW_STYLES[toolSize];
   const [isExpanded, setIsExpanded] = useState(false);

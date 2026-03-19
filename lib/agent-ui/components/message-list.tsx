@@ -10,7 +10,37 @@ import React, {
 } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
-import { AGENT_UI_DEFAULTS, type AgentUiConfig } from "../defaults";
+type MessageConfig = {
+  messageStyle: "bubble-right" | "full-width";
+  messageDensity: "relaxed" | "compact" | "dense";
+  thinkingDisplay: "collapsed" | "streaming" | "hidden";
+  codeActionDisplay: "diff-card" | "minimal" | "hidden";
+  bashDisplay: "terminal-card" | "minimal" | "hidden";
+  searchDisplay: "rich-group" | "minimal" | "hidden";
+  showToolIcons: boolean;
+  messageShadow: boolean;
+  stickyUserMessages: boolean;
+  showDateDivider: boolean;
+  toolCallStyle: "normal" | "compact";
+  textContrast: "normal" | "high";
+  showCopyButton: boolean;
+};
+
+const DEFAULT_MESSAGE_CONFIG: MessageConfig = {
+  messageStyle: "bubble-right",
+  messageDensity: "relaxed",
+  thinkingDisplay: "collapsed",
+  codeActionDisplay: "diff-card",
+  bashDisplay: "terminal-card",
+  searchDisplay: "rich-group",
+  showToolIcons: false,
+  messageShadow: false,
+  stickyUserMessages: false,
+  showDateDivider: false,
+  toolCallStyle: "compact",
+  textContrast: "normal",
+  showCopyButton: true,
+};
 import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
 import { DateDivider } from "./date-divider";
@@ -320,7 +350,7 @@ export const MessageList = memo(function MessageList({
   const prevScrollTopRef = useRef(0);
   const [activeCopyId, setActiveCopyId] = useState<string | null>(null);
 
-  const config = AGENT_UI_DEFAULTS;
+  const config = DEFAULT_MESSAGE_CONFIG;
   const CustomUserMessage = slots?.UserMessage || UserMessage;
   const CustomToolRenderer = slots?.ToolRenderer || DefaultToolRenderer;
 
@@ -631,7 +661,7 @@ function AssistantParts({
   msg: UIMessage;
   isLast: boolean;
   isStreaming: boolean;
-  config: AgentUiConfig;
+  config: MessageConfig;
   toolSize: "normal" | "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
