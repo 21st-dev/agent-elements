@@ -34,10 +34,10 @@ export function EditToolDiffCard({
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    const updateTheme = () =>
-      setThemeType(
-        document.documentElement.classList.contains("dark") ? "dark" : "light",
-      );
+    const updateTheme = () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      setThemeType(isDark ? "dark" : "light");
+    };
     updateTheme();
 
     const observer = new MutationObserver(updateTheme);
@@ -51,16 +51,21 @@ export function EditToolDiffCard({
     };
   }, []);
 
+
   const diffFiles = React.useMemo(() => {
     const fileLabel = fileName || "file";
-    const oldFromInput =
-      typeof input?.old_string === "string" ? input.old_string : undefined;
-    const newFromInput =
-      typeof input?.new_string === "string" ? input.new_string : undefined;
     const oldFromOutput =
       typeof output?.old_content === "string" ? output.old_content : undefined;
     const newFromOutput =
       typeof output?.content === "string" ? output.content : undefined;
+    const oldFromInput =
+      !oldFromOutput && typeof input?.old_string === "string"
+        ? input.old_string
+        : undefined;
+    const newFromInput =
+      !newFromOutput && typeof input?.new_string === "string"
+        ? input.new_string
+        : undefined;
 
     const fallbackOld = step.diffLines
       ?.filter((line) => line.type !== "add")
@@ -88,6 +93,7 @@ export function EditToolDiffCard({
     return { oldFile, newFile };
   }, [fileName, input, output, step.diffLines]);
 
+
   return (
     <div className="rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background overflow-hidden">
       <div className="flex items-center justify-between px-2.5 py-2 border-b border-an-tool-border-color">
@@ -106,8 +112,21 @@ export function EditToolDiffCard({
           )}
         </div>
         {step.diffStats && !isPending && (
-          <span className="text-[11px] font-mono text-an-tool-color-muted">
-            {step.diffStats}
+          <span className="text-[11px] font-mono text-an-tool-color-muted inline-flex gap-2">
+            {step.diffStats.split(" ").map((token) => (
+              <span
+                key={token}
+                className={
+                  token.startsWith("+")
+                    ? "text-an-diff-added-text"
+                    : token.startsWith("-")
+                      ? "text-an-diff-removed-text"
+                      : undefined
+                }
+              >
+                {token}
+              </span>
+            ))}
           </span>
         )}
       </div>

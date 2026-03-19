@@ -81,6 +81,10 @@
   --an-diff-removed-bg: rgba(239, 68, 68, 0.1);
   --an-diff-removed-border: rgba(239, 68, 68, 0.5);
   --an-diff-removed-text: #dc2626;
+
+  --diffs-dark-bg: var(--an-background);
+  --diffs-light-bg: var(--an-background);
+  --diffs-bg: var(--an-background);
 }
 
 .an-root {
@@ -241,7 +245,6 @@
 .an-edit-diff code {
   font-size: 12px;
 }
-
 
 .an-markdown [data-streamdown="code-block"] {
   padding: 0;

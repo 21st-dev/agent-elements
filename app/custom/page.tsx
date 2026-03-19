@@ -14,6 +14,37 @@ type ToolPartBase = Extract<
 
 const textPart = (text: string): TextPart => ({ type: "text", text });
 
+let toolInvocationCounter = 0;
+
+function buildContentsFromPatch(
+  patches: Array<{ lines?: string[] }> = [],
+): { old_content: string; content: string } | null {
+  const oldLines: string[] = [];
+  const newLines: string[] = [];
+  for (const patch of patches) {
+    for (const line of patch.lines ?? []) {
+      if (line.startsWith("+")) {
+        newLines.push(line.slice(1));
+        continue;
+      }
+      if (line.startsWith("-")) {
+        oldLines.push(line.slice(1));
+        continue;
+      }
+      if (line.startsWith(" ")) {
+        const content = line.slice(1);
+        oldLines.push(content);
+        newLines.push(content);
+      }
+    }
+  }
+  if (!oldLines.length && !newLines.length) return null;
+  return {
+    old_content: oldLines.join("\n"),
+    content: newLines.join("\n"),
+  };
+}
+
 function toolInvocation(
   toolName: string,
   args: Record<string, unknown> | undefined,
@@ -29,12 +60,29 @@ function toolInvocation(
   const input = mappedState === "input-streaming" ? args : (args ?? {});
   const output =
     mappedState === "output-available" ? (result ?? null) : undefined;
+  if (
+    output &&
+    typeof output === "object" &&
+    !Array.isArray(output) &&
+    !("old_content" in output) &&
+    !("content" in output) &&
+    "structuredPatch" in output
+  ) {
+    const patchContent = buildContentsFromPatch(
+      (output as { structuredPatch?: Array<{ lines?: string[] }> })
+        .structuredPatch,
+    );
+    if (patchContent) {
+      Object.assign(output as Record<string, unknown>, patchContent);
+    }
+  }
   return {
     type: `tool-${toolName}` as const,
-    toolCallId: `${toolName}-${Math.random().toString(36).slice(2, 8)}`,
+    toolCallId: `${toolName}-${++toolInvocationCounter}`,
     state: mappedState,
     input,
     output,
+    result: output,
   } as ToolPartBase;
 }
 
@@ -384,7 +432,7 @@ function buildConversation(): UIMessage[] {
             old_content:
               "# Demo\n\n## Search tool\nUse the tool with the default props.\n\n```tsx\n<SearchTool part={part} />\n```\n\n## Notes\n- Results are mocked\n",
             content:
-              "# Demo\n\n## Search tool (real results)\nPass in results and tabs from your search backend.\n\n### Response shape\n- results: { title, url, snippet? }[]\n- sourceTabs: { source, label, count }[]\n\n```tsx\nconst results = [\n  { title: \"Flight SFO→NRT\", url: \"google.com/flights\" },\n];\nconst tabs = [\n  { source: \"google\", label: \"Google\", count: 1 },\n];\n\n<SearchTool part={part} results={results} sourceTabs={tabs} />\n```\n\n## Notes\n- Results now come from props\n",
+              '# Demo\n\n## Search tool (real results)\nPass in results and tabs from your search backend.\n\n### Response shape\n- results: { title, url, snippet? }[]\n- sourceTabs: { source, label, count }[]\n\n```tsx\nconst results = [\n  { title: "Flight SFO→NRT", url: "google.com/flights" },\n];\nconst tabs = [\n  { source: "google", label: "Google", count: 1 },\n];\n\n<SearchTool part={part} results={results} sourceTabs={tabs} />\n```\n\n## Notes\n- Results now come from props\n',
             structuredPatch: [
               {
                 lines: [
@@ -401,10 +449,10 @@ function buildConversation(): UIMessage[] {
                   "+### Example",
                   "+```tsx",
                   "+const results = [",
-                  "+  { title: \"Flight SFO→NRT\", url: \"google.com/flights\" },",
+                  '+  { title: "Flight SFO→NRT", url: "google.com/flights" },',
                   "+];",
                   "+const tabs = [",
-                  "+  { source: \"google\", label: \"Google\", count: 1 },",
+                  '+  { source: "google", label: "Google", count: 1 },',
                   "+];",
                   "+",
                   "+<SearchTool part={part} results={results} sourceTabs={tabs} />",
@@ -417,12 +465,17 @@ function buildConversation(): UIMessage[] {
         toolInvocation(
           "Edit",
           {
-            file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
             old_string: "SEARCH_RESULT_SETS",
             new_string: "props",
           },
           "result",
           {
+            old_content:
+              'const source = toolSteps[0]?.searchSource ?? "web";\nconst { results, sourceTabs } = SEARCH_RESULT_SETS[source];\n\nconst totalResults = results.length;\n\nreturn { results, sourceTabs };\n',
+            content:
+              "const results = props.results ?? input.results ?? [];\nconst sourceTabs = props.sourceTabs ?? input.sourceTabs ?? [];\nconst hasResults = results.length > 0;\nconst hasTabs = sourceTabs.length > 0;\n\nif (!hasResults && !hasTabs) return null;\n\nconst totalResults = results.length;\n\nreturn { results, sourceTabs };\n",
             structuredPatch: [
               {
                 lines: [
@@ -691,27 +744,34 @@ function buildConversation(): UIMessage[] {
         ),
         toolInvocation(
           "Read",
-          { file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx" },
+          {
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+          },
           "result",
           { content: "..." },
         ),
         toolInvocation(
           "Read",
-          { file_path: "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx" },
+          {
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx",
+          },
           "result",
           { content: "..." },
         ),
         toolInvocation(
           "Edit",
           {
-            file_path: "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
             old_string: "if (!hasResults && !hasTabs)",
             new_string: "if (!hasResults && !hasTabs) return null",
           },
           "result",
           {
             old_content:
-              "const source = toolSteps[0]?.searchSource ?? \"web\";\nconst { results, sourceTabs } = SEARCH_RESULT_SETS[source];\n\nif (!hasResults && !hasTabs) {\n  return { results: [], sourceTabs: [] };\n}\n\nreturn { results, sourceTabs };\n",
+              'const source = toolSteps[0]?.searchSource ?? "web";\nconst { results, sourceTabs } = SEARCH_RESULT_SETS[source];\n\nif (!hasResults && !hasTabs) {\n  return { results: [], sourceTabs: [] };\n}\n\nreturn { results, sourceTabs };\n',
             content:
               "const results = props.results ?? input.results ?? [];\nconst sourceTabs = props.sourceTabs ?? input.sourceTabs ?? [];\nconst hasResults = results.length > 0;\nconst hasTabs = sourceTabs.length > 0;\n\nif (!hasResults && !hasTabs) return null;\n\nreturn { results, sourceTabs };\n",
             structuredPatch: [
@@ -735,19 +795,19 @@ function buildConversation(): UIMessage[] {
           {
             file_path: "/project/sandbox/repo/lib/agent-ui/tools/edit-tool.tsx",
             old_string: "diffStyle",
-            new_string: "diffStyle: \"unified\"",
+            new_string: 'diffStyle: "unified"',
           },
           "result",
           {
             old_content:
-              "options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType }}\n",
+              'options={{ theme: { dark: "github-dark", light: "github-light" }, themeType }}\n',
             content:
-              "options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType, diffStyle: \"unified\", disableFileHeader: true }}\n",
+              'options={{ theme: { dark: "github-dark", light: "github-light" }, themeType, diffStyle: "unified", disableFileHeader: true }}\n',
             structuredPatch: [
               {
                 lines: [
-                  "-options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType }}",
-                  "+options={{ theme: { dark: \"github-dark\", light: \"github-light\" }, themeType, diffStyle: \"unified\", disableFileHeader: true }}",
+                  '-options={{ theme: { dark: "github-dark", light: "github-light" }, themeType }}',
+                  '+options={{ theme: { dark: "github-dark", light: "github-light" }, themeType, diffStyle: "unified", disableFileHeader: true }}',
                 ],
               },
             ],
@@ -756,7 +816,8 @@ function buildConversation(): UIMessage[] {
         toolInvocation(
           "Edit",
           {
-            file_path: "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx",
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx",
             old_string: "tool-WebSearch",
             new_string: "tool-Grep",
           },
@@ -765,16 +826,16 @@ function buildConversation(): UIMessage[] {
             structuredPatch: [
               {
                 lines: [
-                  "-case \"tool-WebSearch\":",
-                  "+case \"tool-WebSearch\":",
-                  "+case \"tool-Grep\":",
-                  "+case \"tool-Glob\":",
+                  '-case "tool-WebSearch":',
+                  '+case "tool-WebSearch":',
+                  '+case "tool-Grep":',
+                  '+case "tool-Glob":',
                   " ",
                   "+return (",
                   "+  <SearchTool",
                   "+    part={part}",
                   "+    chatStatus={chatStatus}",
-                  "+    variant=\"rich-group\"",
+                  '+    variant="rich-group"',
                   "+    showIcon={showIcon}",
                   "+  />",
                   "+)",
@@ -823,7 +884,7 @@ function buildConversation(): UIMessage[] {
     {
       id: "user-markdown",
       role: "user",
-      parts: [textPart("Show me the updated markdown doc snippet." )],
+      parts: [textPart("Show me the updated markdown doc snippet.")],
       createdAt: new Date(),
     } as UIMessage,
     {
