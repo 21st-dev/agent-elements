@@ -1,16 +1,13 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { AnAgentChat } from "@/lib/agent-ui";
 
 type ToolInvocationState = "partial-call" | "call" | "result";
 
 type TextPart = { type: "text"; text: string };
-type ToolPartBase = Extract<
-  UIMessage["parts"][number],
-  { type: `tool-${string}` }
->;
+type ToolPartBase = Extract<UIMessage["parts"][number], { type: `tool-${string}` }>;
 type AssistantPart = TextPart | ToolPartBase;
 type StreamStep =
   | { kind: "text"; chunks: string[] }
@@ -95,59 +92,24 @@ const DEFAULT_MARKDOWN_DEMO_TEXT = [
   "demo output and confirm the renderer behaves well across elements.",
 ].join("\n");
 
-const AGENT_UI_VARIABLES = [
-  { name: "--an-font-family", value: "system-ui, sans-serif" },
-  { name: "--an-text-size", value: "14px" },
-  { name: "--an-text-size-sm", value: "13px" },
-  { name: "--an-text-size-xs", value: "11px" },
-  { name: "--an-line-height", value: "1.6" },
-  { name: "--an-font-weight", value: "400" },
-  { name: "--an-font-weight-medium", value: "500" },
-  { name: "--an-font-weight-semibold", value: "600" },
-  { name: "--an-border-radius", value: "16px" },
-  { name: "--an-message-border-radius", value: "var(--an-border-radius)" },
-  { name: "--an-input-border-radius", value: "var(--an-border-radius)" },
-  { name: "--an-tool-border-radius", value: "var(--an-tool-radius)" },
-  { name: "--an-user-message-padding", value: "10px 14px" },
-  { name: "--an-input-padding", value: "12px 16px" },
-  { name: "--an-send-button-size", value: "32px" },
-  { name: "--an-stop-button-size", value: "32px" },
-  { name: "--an-send-button-border-radius", value: "9999px" },
-  { name: "--an-background", value: "#ffffff" },
-  { name: "--an-background-secondary", value: "#f0f0f0" },
-  { name: "--an-background-tertiary", value: "#f8f8f8" },
-  { name: "--an-foreground", value: "#1a1a1a" },
-  { name: "--an-foreground-muted", value: "#737373" },
-  { name: "--an-foreground-subtle", value: "#a3a3a3" },
-  { name: "--an-border-color", value: "#e4e4e7" },
-  { name: "--an-border-color-light", value: "#ededf0" },
-  { name: "--an-primary-color", value: "#3b82f6" },
-  { name: "--an-user-message-bg", value: "#f5f5f5" },
-  { name: "--an-user-message-text", value: "#1a1a1a" },
-  { name: "--an-input-background", value: "#ffffff" },
-  { name: "--an-input-border-color", value: "#e4e4e7" },
-  { name: "--an-input-color", value: "#1a1a1a" },
-  { name: "--an-input-placeholder-color", value: "#a3a3a3" },
-  { name: "--an-input-focus-outline", value: "#3b82f6" },
-  { name: "--an-send-button-bg", value: "#3b82f6" },
-  { name: "--an-send-button-color", value: "#ffffff" },
-  { name: "--an-stop-button-bg", value: "#1a1a1a" },
-  { name: "--an-stop-button-color", value: "#ffffff" },
-  { name: "--an-tool-background", value: "#f7f7f8" },
-  { name: "--an-tool-border-color", value: "#e4e4e7" },
-  { name: "--an-tool-color", value: "#1a1a1a" },
-  { name: "--an-tool-color-muted", value: "#737373" },
-  { name: "--an-code-background", value: "#1e1e1e" },
-  { name: "--an-code-color", value: "#d4d4d4" },
-  { name: "--an-code-font-family", value: "ui-monospace, monospace" },
-  { name: "--an-code-font-size", value: "13px" },
-  { name: "--an-diff-added-bg", value: "rgba(34, 197, 94, 0.1)" },
-  { name: "--an-diff-added-border", value: "rgba(34, 197, 94, 0.5)" },
-  { name: "--an-diff-added-text", value: "#15803d" },
-  { name: "--an-diff-removed-bg", value: "rgba(239, 68, 68, 0.1)" },
-  { name: "--an-diff-removed-border", value: "rgba(239, 68, 68, 0.5)" },
-  { name: "--an-diff-removed-text", value: "#dc2626" },
-];
+const CONFIG = {
+  headerTitle: "Mocked chat responses",
+  headerSubtitle: "Try: \"search auth\", \"edit jwt\", \"run tests\", \"markdown demo\"",
+  introTitle: "Try Agent Chat",
+  introSubtitle: "Interact with AnAgentChat using mocked tool responses.",
+  initialAssistantText: "Hi! Try asking me to search, edit, or run a command.",
+  markdownDemoText: DEFAULT_MARKDOWN_DEMO_TEXT,
+  chatHeightClass: "h-[560px]",
+  fallbackMode: "cycle" as "cycle" | "fixed",
+  fixedFallbackIndex: 0,
+  streamDelayMs: 3000,
+  toolStepDelayMs: 300,
+  textChunkBaseDelayMs: 500,
+  textChunkStaggerMs: 450,
+  chunkMin: 3,
+  chunkMax: 5,
+  chunkChars: 80,
+};
 
 const buildFallbackResponses = (markdownText: string) => [
   () => [
@@ -304,33 +266,6 @@ function createAssistantResponse(
 }
 
 export default function TryPage() {
-  const [config, setConfig] = useState(() => ({
-    headerTitle: "Mocked chat responses",
-    headerSubtitle:
-      "Try: “search auth”, “edit jwt”, “run tests”, “markdown demo”",
-    introTitle: "Try Agent Chat",
-    introSubtitle: "Interact with AnAgentChat using mocked tool responses.",
-    initialAssistantText:
-      "Hi! Try asking me to search, edit, or run a command.",
-    markdownDemoText: DEFAULT_MARKDOWN_DEMO_TEXT,
-    chatHeight: 560,
-    fallbackMode: "cycle" as "cycle" | "fixed",
-    fixedFallbackIndex: 0,
-    streamDelayMs: 3000,
-    toolStepDelayMs: 300,
-    textChunkBaseDelayMs: 500,
-    textChunkStaggerMs: 450,
-    chunkMin: 3,
-    chunkMax: 5,
-    chunkChars: 80,
-    cssVars: AGENT_UI_VARIABLES.reduce<Record<string, string>>(
-      (acc, variable) => {
-        acc[variable.name] = variable.value;
-        return acc;
-      },
-      {},
-    ),
-  }));
   const [messages, setMessages] = useState<UIMessage[]>([
     {
       id: "try-hello",
@@ -338,7 +273,7 @@ export default function TryPage() {
       parts: [
         {
           type: "text",
-          text: "Hi! Try asking me to search, edit, or run a command.",
+          text: CONFIG.initialAssistantText,
         },
       ],
       createdAt: new Date(),
@@ -373,15 +308,15 @@ export default function TryPage() {
     if (timerRef.current) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       const fallbackIndex =
-        config.fallbackMode === "fixed"
-          ? config.fixedFallbackIndex
+        CONFIG.fallbackMode === "fixed"
+          ? CONFIG.fixedFallbackIndex
           : fallbackIndexRef.current;
       const response = createAssistantResponse(
         message.content,
         fallbackIndex,
-        config.markdownDemoText,
+        CONFIG.markdownDemoText,
       );
-      if (config.fallbackMode === "cycle") {
+      if (CONFIG.fallbackMode === "cycle") {
         fallbackIndexRef.current = fallbackIndexRef.current + 1;
       }
 
@@ -394,10 +329,10 @@ export default function TryPage() {
       const steps: StreamStep[] = response.parts.map((part): StreamStep => {
         if (isTextPart(part)) {
           const chunkCount = Math.min(
-            config.chunkMax,
+            CONFIG.chunkMax,
             Math.max(
-              config.chunkMin,
-              Math.round(part.text.length / config.chunkChars),
+              CONFIG.chunkMin,
+              Math.round(part.text.length / CONFIG.chunkChars),
             ),
           );
           return { kind: "text", chunks: chunkText(part.text, chunkCount) };
@@ -421,7 +356,7 @@ export default function TryPage() {
             ),
           );
           stepIndex += 1;
-          const timer = window.setTimeout(runNextStep, config.toolStepDelayMs);
+          const timer = window.setTimeout(runNextStep, CONFIG.toolStepDelayMs);
           streamTimersRef.current.push(timer);
           return;
         }
@@ -464,19 +399,19 @@ export default function TryPage() {
                 stepIndex += 1;
                 const nextTimer = window.setTimeout(
                   runNextStep,
-                  config.toolStepDelayMs,
+                  CONFIG.toolStepDelayMs,
                 );
                 streamTimersRef.current.push(nextTimer);
               }
             },
-            config.textChunkBaseDelayMs + index * config.textChunkStaggerMs,
+            CONFIG.textChunkBaseDelayMs + index * CONFIG.textChunkStaggerMs,
           );
           streamTimersRef.current.push(timer);
         });
       };
 
       runNextStep();
-    }, config.streamDelayMs);
+    }, CONFIG.streamDelayMs);
   };
 
   const handleStop = () => {
@@ -498,7 +433,7 @@ export default function TryPage() {
         parts: [
           {
             type: "text",
-            text: config.initialAssistantText,
+            text: CONFIG.initialAssistantText,
           },
         ],
         createdAt: new Date(),
@@ -506,41 +441,35 @@ export default function TryPage() {
     ]);
   };
 
-  const header = useMemo(
-    () => (
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="text-sm text-gray-500">{config.headerTitle}</div>
-          <div className="text-xs text-gray-400">{config.headerSubtitle}</div>
-        </div>
-        <button
-          type="button"
-          onClick={handleReset}
-          className="text-xs border border-neutral-200 rounded-sm px-2 py-1 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
-        >
-          Reset
-        </button>
-      </div>
-    ),
-    [config.headerTitle, config.headerSubtitle],
-  );
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-5xl mx-auto px-6 py-10 space-y-4">
-        <div>
-          <h1 className="text-lg font-medium text-gray-900">
-            {config.introTitle}
+    <div className="min-h-screen bg-background">
+      <div className="max-w-5xl mx-auto px-6 py-10 space-y-6">
+        <div className="space-y-1">
+          <h1 className="text-lg font-semibold text-an-foreground">
+            {CONFIG.introTitle}
           </h1>
-          <p className="text-sm text-gray-500">{config.introSubtitle}</p>
+          <p className="text-sm text-muted-foreground">{CONFIG.introSubtitle}</p>
         </div>
-        <div className="space-y-2">
-          {header}
-          <div className="an-root" style={config.cssVars}>
-            <div
-              className="border border-neutral-200 rounded-lg overflow-hidden bg-white"
-              style={{ height: `${config.chatHeight}px` }}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-sm text-muted-foreground">
+                {CONFIG.headerTitle}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {CONFIG.headerSubtitle}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="text-xs border border-border rounded-md px-2 py-1 bg-background text-muted-foreground hover:text-an-foreground transition-colors"
             >
+              Reset
+            </button>
+          </div>
+          <div className="an-root">
+            <div className={`border border-border rounded-lg overflow-hidden bg-background ${CONFIG.chatHeightClass}`}>
               <AnAgentChat
                 messages={messages}
                 onSend={handleSend}
@@ -548,274 +477,6 @@ export default function TryPage() {
                 onStop={handleStop}
                 colorMode="auto"
               />
-            </div>
-          </div>
-          <div className="border border-neutral-200 rounded-lg bg-white p-4 space-y-4">
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-              Playground Controls
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Intro title
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  value={config.introTitle}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      introTitle: event.target.value,
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Intro subtitle
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  value={config.introSubtitle}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      introSubtitle: event.target.value,
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Header title
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  value={config.headerTitle}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      headerTitle: event.target.value,
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Header subtitle
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  value={config.headerSubtitle}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      headerSubtitle: event.target.value,
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1 sm:col-span-2">
-                Initial assistant message
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  value={config.initialAssistantText}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      initialAssistantText: event.target.value,
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Chat height (px)
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={320}
-                  max={900}
-                  value={config.chatHeight}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      chatHeight: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Stream delay (ms)
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={0}
-                  value={config.streamDelayMs}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      streamDelayMs: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Tool step delay (ms)
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={0}
-                  value={config.toolStepDelayMs}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      toolStepDelayMs: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Text base delay (ms)
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={0}
-                  value={config.textChunkBaseDelayMs}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      textChunkBaseDelayMs: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Text stagger (ms)
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={0}
-                  value={config.textChunkStaggerMs}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      textChunkStaggerMs: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Chunk min
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={1}
-                  value={config.chunkMin}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      chunkMin: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Chunk max
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={1}
-                  value={config.chunkMax}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      chunkMax: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Chunk chars
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={20}
-                  value={config.chunkChars}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      chunkChars: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Fallback mode
-                <select
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  value={config.fallbackMode}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      fallbackMode: event.target.value as "cycle" | "fixed",
-                    }))
-                  }
-                >
-                  <option value="cycle">Cycle</option>
-                  <option value="fixed">Fixed</option>
-                </select>
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1">
-                Fixed fallback index
-                <input
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm"
-                  type="number"
-                  min={0}
-                  max={3}
-                  value={config.fixedFallbackIndex}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      fixedFallbackIndex: Number(event.target.value),
-                    }))
-                  }
-                />
-              </label>
-              <label className="text-xs text-gray-600 flex flex-col gap-1 sm:col-span-2">
-                Markdown demo text
-                <textarea
-                  className="border border-neutral-200 rounded-sm px-2 py-1 text-sm min-h-[120px]"
-                  value={config.markdownDemoText}
-                  onChange={(event) =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      markdownDemoText: event.target.value,
-                    }))
-                  }
-                />
-              </label>
-            </div>
-          </div>
-          <div className="border border-neutral-200 rounded-lg bg-white p-4 space-y-4">
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-              Agent UI CSS variables
-            </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {AGENT_UI_VARIABLES.map((variable) => (
-                <label
-                  key={variable.name}
-                  className="text-xs text-gray-600 flex flex-col gap-1"
-                >
-                  <span className="font-mono text-[11px] text-gray-500">
-                    {variable.name}
-                  </span>
-                  <input
-                    className="border border-neutral-200 rounded-sm px-2 py-1 text-sm font-mono"
-                    value={config.cssVars[variable.name] ?? ""}
-                    onChange={(event) =>
-                      setConfig((prev) => ({
-                        ...prev,
-                        cssVars: {
-                          ...prev.cssVars,
-                          [variable.name]: event.target.value,
-                        },
-                      }))
-                    }
-                  />
-                </label>
-              ))}
             </div>
           </div>
         </div>
