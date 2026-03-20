@@ -1,14 +1,6 @@
-import React, { memo, useState, useMemo } from "react";
+import React, { memo, useMemo } from "react";
 import { IconCircle as Circle } from "@tabler/icons-react";
-import {
-  IconSpinner,
-  ExpandIcon,
-  CollapseIcon,
-  CheckIcon,
-  PlanIcon,
-  IconArrowRight,
-  IconDoubleChevronRight,
-} from "../icons";
+import { IconSpinner, CheckIcon, IconArrowRight, IconDoubleChevronRight } from "../icons";
 import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 import { cn } from "../utils/cn";
@@ -89,68 +81,6 @@ const STATUS_ICONS = {
   pending: Circle,
 } as const;
 
-const ProgressCircle = ({
-  completed,
-  total,
-  size = 16,
-  className,
-}: {
-  completed: number;
-  total: number;
-  size?: number;
-  className?: string;
-}) => {
-  const cx = size / 2;
-  const cy = size / 2;
-  const outerRadius = (size - 1) / 2;
-  const innerRadius = outerRadius - 1.5;
-
-  const segments = [];
-  for (let i = 0; i < total; i++) {
-    const startAngle = (i / total) * 360 - 90;
-    const endAngle = ((i + 1) / total) * 360 - 90;
-    const gap = total > 1 ? 4 : 0;
-    const adjustedStartAngle = startAngle + gap / 2;
-    const adjustedEndAngle = endAngle - gap / 2;
-    const startRad = (adjustedStartAngle * Math.PI) / 180;
-    const endRad = (adjustedEndAngle * Math.PI) / 180;
-    const x1 = cx + innerRadius * Math.cos(startRad);
-    const y1 = cy + innerRadius * Math.sin(startRad);
-    const x2 = cx + innerRadius * Math.cos(endRad);
-    const y2 = cy + innerRadius * Math.sin(endRad);
-    const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
-    const pathData = `M ${cx} ${cy} L ${x1} ${y1} A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
-    segments.push(
-      <path
-        key={i}
-        d={pathData}
-        fill={i < completed ? "currentColor" : "transparent"}
-        opacity={i < completed ? 0.7 : 0.15}
-      />,
-    );
-  }
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      className={cn("text-an-tool-color-muted", className)}
-    >
-      <circle
-        cx={cx}
-        cy={cy}
-        r={outerRadius}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={0.5}
-        opacity={0.3}
-      />
-      {segments}
-    </svg>
-  );
-};
-
 const TodoStatusIcon = ({
   status,
   isPending,
@@ -160,8 +90,8 @@ const TodoStatusIcon = ({
 }) => {
   if (isPending && status === "in_progress") {
     return (
-      <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground">
-        <IconArrowRight className="w-2 h-2 text-an-background" />
+      <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60">
+        <IconArrowRight className="w-2 h-2 text-an-foreground-muted/70" />
       </div>
     );
   }
@@ -169,14 +99,14 @@ const TodoStatusIcon = ({
   switch (status) {
     case "completed":
       return (
-        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color">
-          <CheckIcon className="w-2 h-2 text-an-tool-color-muted" />
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/40">
+          <CheckIcon className="w-2 h-2 text-an-foreground-muted/70" />
         </div>
       );
     case "in_progress":
       return (
-        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-an-foreground">
-          <IconArrowRight className="w-2 h-2 text-an-background" />
+        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60">
+          <IconArrowRight className="w-2 h-2 text-an-foreground-muted/70" />
         </div>
       );
     default:
@@ -196,8 +126,10 @@ const TodoChangeItem = memo(function TodoChangeItem({
   const StatusIcon = STATUS_ICONS[change.newStatus] || STATUS_ICONS.pending;
   return (
     <div className="flex items-center gap-1 shrink-0">
-      <StatusIcon className="w-3 h-3" />
-      <span className="truncate">{change.todo.content}</span>
+      <StatusIcon className="w-3 h-3 text-an-foreground/60" />
+      <span className="truncate text-sm text-an-foreground/80">
+        {change.todo.content}
+      </span>
       {showSeparator && <span className="mx-0.5">,</span>}
     </div>
   );
@@ -215,18 +147,19 @@ const TodoListItem = memo(function TodoListItem({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 px-2.5 py-1.5",
-        !isLast && "border-b border-an-border-color",
+        "flex items-start gap-2",
       )}
     >
-      <TodoStatusIcon status={todo.status} isPending={isPending} />
+      <div className="mt-[2px]">
+        <TodoStatusIcon status={todo.status} isPending={isPending} />
+      </div>
       <span
         className={cn(
-          "text-sm truncate",
+          "text-sm",
           todo.status === "completed" && "line-through",
           isPending || todo.status === "completed" || todo.status === "pending"
-            ? "text-an-tool-color-muted"
-            : "text-an-tool-color",
+            ? "text-an-foreground/60"
+            : "text-an-foreground/80",
         )}
       >
         {todo.content}
@@ -239,7 +172,6 @@ export const TodoTool = memo(function TodoTool({
   part,
   chatStatus,
 }: TodoToolProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
   const { isPending } = getToolStatus(part, chatStatus);
 
   const isStreaming = part.state === "input-streaming";
@@ -255,227 +187,69 @@ export const TodoTool = memo(function TodoTool({
   // Streaming placeholder
   if (isStreaming || newTodos.length === 0) {
     return (
-      <div className=" rounded-an-tool-border-radius flex items-start gap-1.5 px-2">
-        <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <span className="text-sm text-an-tool-color-muted">
-            {isPending ? (
-              <TextShimmer
-                as="span"
-                duration={1.2}
-                className="inline-flex items-center text-sm leading-none h-4 m-0"
-              >
-                {isCreation ? "Creating to-do list..." : "Updating to-dos..."}
-              </TextShimmer>
-            ) : isCreation ? (
-              "Creating to-do list..."
-            ) : (
-              "Updating to-dos..."
-            )}
-          </span>
+      <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
+        <div className="text-an-foreground/60">
+          {isPending ? (
+            <TextShimmer
+              as="span"
+              duration={1.2}
+              className="inline-flex items-center text-sm leading-none h-4 m-0"
+            >
+              {isCreation ? "Creating to-do list..." : "Updating to-dos..."}
+            </TextShimmer>
+          ) : isCreation ? (
+            "Creating to-do list..."
+          ) : (
+            "Updating to-dos..."
+          )}
         </div>
       </div>
     );
   }
 
-  // Single update - compact display
+  // Single update - show full list for clarity
   if (changes.type === "single") {
-    const change = changes.items[0];
-    const titleText =
-      change.newStatus === "in_progress" && change.todo.activeForm
-        ? change.todo.activeForm
-        : change.todo.content;
-
     return (
-      <div className=" rounded-an-tool-border-radius flex items-start gap-1.5 px-2">
-        <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
-            <span className="font-medium whitespace-nowrap shrink-0">
-              {isPending ? (
-                <TextShimmer
-                  as="span"
-                  duration={1.2}
-                  className="inline-flex items-center text-xs leading-none h-4 m-0"
-                >
-                  {getStatusVerb(change.newStatus, titleText)}
-                </TextShimmer>
-              ) : (
-                getStatusVerb(change.newStatus, titleText)
-              )}
-            </span>
-          </div>
-        </div>
+      <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
+        {newTodos.map((todo, idx) => (
+          <TodoListItem
+            key={idx}
+            todo={todo}
+            isPending={isPending}
+            isLast={idx === newTodos.length - 1}
+          />
+        ))}
       </div>
     );
   }
 
-  // Multiple updates - compact summary
+  // Multiple updates - show full list for clarity
   if (changes.type === "multiple") {
-    const completedChanges = changes.items.filter(
-      (c) => c.newStatus === "completed",
-    ).length;
-    const startedChanges = changes.items.filter(
-      (c) => c.newStatus === "in_progress",
-    ).length;
-
-    let summaryTitle = "Updated to-dos";
-    if (completedChanges > 0 && startedChanges === 0) {
-      summaryTitle = `Finished ${completedChanges} ${completedChanges === 1 ? "task" : "tasks"}`;
-    } else if (startedChanges > 0 && completedChanges === 0) {
-      summaryTitle = `Started ${startedChanges} ${startedChanges === 1 ? "task" : "tasks"}`;
-    } else if (completedChanges > 0 && startedChanges > 0) {
-      summaryTitle = `Updated ${changes.items.length} ${changes.items.length === 1 ? "task" : "tasks"}`;
-    }
-
-    const MAX_VISIBLE_ITEMS = 3;
-    const visibleItems = changes.items.slice(0, MAX_VISIBLE_ITEMS);
-    const remainingCount = changes.items.length - MAX_VISIBLE_ITEMS;
-
     return (
-      <div className=" rounded-an-tool-border-radius flex items-start gap-1.5 px-2">
-        <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <div className="text-xs flex items-center gap-1.5 min-w-0 text-an-tool-color-muted">
-            <span className="font-medium whitespace-nowrap shrink-0">
-              {isPending ? (
-                <TextShimmer
-                  as="span"
-                  duration={1.2}
-                  className="inline-flex items-center text-xs leading-none h-4 m-0"
-                >
-                  {summaryTitle}
-                </TextShimmer>
-              ) : (
-                summaryTitle
-              )}
-            </span>
-            <div className="flex items-center gap-1 font-normal truncate min-w-0 opacity-60">
-              {visibleItems.map((c, idx) => (
-                <TodoChangeItem
-                  key={idx}
-                  change={c}
-                  showSeparator={idx < visibleItems.length - 1}
-                />
-              ))}
-              {remainingCount > 0 && (
-                <span className="whitespace-nowrap shrink-0">
-                  +{remainingCount} more
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
+      <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
+        {newTodos.map((todo, idx) => (
+          <TodoListItem
+            key={idx}
+            todo={todo}
+            isPending={isPending}
+            isLast={idx === newTodos.length - 1}
+          />
+        ))}
       </div>
     );
   }
 
-  // Creation - full expandable list
   const displayTodos = newTodos;
-  const completedCount = displayTodos.filter(
-    (t) => t.status === "completed",
-  ).length;
-  const inProgressCount = displayTodos.filter(
-    (t) => t.status === "in_progress",
-  ).length;
-  const totalTodos = displayTodos.length;
-  const visualProgress = completedCount + inProgressCount;
-
-  const currentTask =
-    displayTodos.find((t) => t.status === "in_progress") ||
-    displayTodos.find((t) => t.status === "pending");
-  const currentTaskIndex = currentTask
-    ? displayTodos.findIndex((t) => t === currentTask) + 1
-    : completedCount;
-
   return (
-    <div>
-      {/* Header */}
-      <div
-        className="rounded-t-an-tool-border-radius px-2.5 py-1.5 cursor-pointer border border-an-tool-border-color border-b-0 bg-an-tool-background"
-        onClick={() => setIsExpanded(!isExpanded)}
-      >
-        <div className="flex items-center gap-1.5">
-          <PlanIcon className="w-3.5 h-3.5 shrink-0 text-an-tool-color-muted" />
-          <span className="text-xs font-medium text-an-tool-color">To-dos</span>
-          <span className="text-xs truncate flex-1 text-an-tool-color-muted">
-            {displayTodos[0]?.content || "To-do list"}
-          </span>
-          <div className="relative w-4 h-4 shrink-0">
-            <ExpandIcon
-              className={cn(
-                "absolute inset-0 w-4 h-4 transition-opacity duration-200",
-                isExpanded ? "opacity-0" : "opacity-100",
-                "text-an-tool-color-muted",
-              )}
-            />
-            <CollapseIcon
-              className={cn(
-                "absolute inset-0 w-4 h-4 transition-opacity duration-200",
-                isExpanded ? "opacity-100" : "opacity-0",
-                "text-an-tool-color-muted",
-              )}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom block */}
-      <div className="rounded-b-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background">
-        {/* Collapsed view */}
-        {!isExpanded && (
-          <div
-            className="flex items-center gap-2.5 px-2.5 py-1.5 cursor-pointer"
-            onClick={() => setIsExpanded(true)}
-          >
-            {completedCount === totalTodos && totalTodos > 0 ? (
-              <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 bg-an-background-secondary border border-an-border-color">
-                <CheckIcon className="w-2.5 h-2.5 text-an-tool-color-muted" />
-              </div>
-            ) : (
-              <ProgressCircle
-                completed={visualProgress}
-                total={totalTodos}
-                size={16}
-                className="shrink-0"
-              />
-            )}
-            <div className="flex items-center gap-1.5 min-w-0 flex-1">
-              {currentTask && (
-                <span className="text-xs truncate text-an-tool-color-muted">
-                  {currentTask.status === "in_progress"
-                    ? currentTask.activeForm || currentTask.content
-                    : currentTask.content}
-                </span>
-              )}
-              {!currentTask &&
-                completedCount === totalTodos &&
-                totalTodos > 0 && (
-                  <span className="text-xs truncate text-an-tool-color-muted">
-                    {displayTodos[totalTodos - 1]?.content}
-                  </span>
-                )}
-            </div>
-            <span className="text-xs tabular-nums shrink-0 text-an-tool-color-muted">
-              {currentTaskIndex}/{totalTodos}
-            </span>
-          </div>
-        )}
-
-        {/* Expanded view */}
-        {isExpanded && (
-          <div
-            className="max-h-[300px] overflow-y-auto cursor-pointer"
-            onClick={() => setIsExpanded(false)}
-          >
-            {displayTodos.map((todo, idx) => (
-              <TodoListItem
-                key={idx}
-                todo={todo}
-                isPending={isPending}
-                isLast={idx === displayTodos.length - 1}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+    <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
+      {displayTodos.map((todo, idx) => (
+        <TodoListItem
+          key={idx}
+          todo={todo}
+          isPending={isPending}
+          isLast={idx === displayTodos.length - 1}
+        />
+      ))}
     </div>
   );
 }, areToolPropsEqual);

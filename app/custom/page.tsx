@@ -114,7 +114,17 @@ function parsePlanSteps(input: string): PlanStep[] {
   });
 }
 
-function planToolPart(title: string, summary: string, steps: PlanStep[]) {
+function planToolPart(
+  title: string,
+  summary: string,
+  steps: PlanStep[],
+  status:
+    | "draft"
+    | "awaiting_approval"
+    | "approved"
+    | "in_progress"
+    | "completed" = "in_progress",
+) {
   return {
     type: "tool-PlanWrite",
     toolCallId: `plan-${Math.random().toString(36).slice(2, 8)}`,
@@ -126,7 +136,7 @@ function planToolPart(title: string, summary: string, steps: PlanStep[]) {
         title,
         summary,
         steps,
-        status: "in_progress",
+        status,
       },
     },
     output: { success: true },
@@ -639,7 +649,9 @@ function buildConversation(): UIMessage[] {
       id: "assistant-plan-followup",
       role: "assistant",
       parts: [
-        textPart("Here's a quick plan. If you want a to-do list after this, ask and I will add it."),
+        textPart(
+          "Here's a quick plan. Let me know if you want a to-do list after this.",
+        ),
         planToolPart(
           "Search tool cleanup",
           "Replace mock data with real props and update docs.",
@@ -648,6 +660,54 @@ function buildConversation(): UIMessage[] {
             { id: "p2", title: "Update SearchTool", status: "in_progress" },
             { id: "p3", title: "Refresh docs", status: "pending" },
           ],
+          "awaiting_approval",
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-plan-approve",
+      role: "user",
+      parts: [textPart("Looks good. Go ahead.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-plan-approve",
+      role: "assistant",
+      parts: [
+        planToolPart(
+          "Search tool cleanup",
+          "Approved and moving into implementation.",
+          [
+            { id: "p1", title: "Locate usage", status: "completed" },
+            { id: "p2", title: "Update SearchTool", status: "in_progress" },
+            { id: "p3", title: "Refresh docs", status: "pending" },
+          ],
+          "in_progress",
+        ),
+        textPart("Starting with the SearchTool update now."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-plan-complete",
+      role: "user",
+      parts: [textPart("All set. Did we finish the plan?")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-plan-complete",
+      role: "assistant",
+      parts: [
+        planToolPart(
+          "Search tool cleanup",
+          "Wrap-up: real props wired and docs refreshed.",
+          [
+            { id: "p1", title: "Locate usage", status: "completed" },
+            { id: "p2", title: "Update SearchTool", status: "completed" },
+            { id: "p3", title: "Refresh docs", status: "completed" },
+          ],
+          "completed",
         ),
       ],
       createdAt: new Date(),
@@ -675,6 +735,82 @@ function buildConversation(): UIMessage[] {
           { success: true },
         ),
         textPart("Added the follow-up items to the task list."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-todo-progress",
+      role: "user",
+      parts: [textPart("Mark the first item as done.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-todo-progress",
+      role: "assistant",
+      parts: [
+        toolInvocation(
+          "TodoWrite",
+          {
+            action: "update",
+            todos: [
+              {
+                id: "t3",
+                content: "Expose results props",
+                status: "completed",
+              },
+              { id: "t4", content: "Document usage", status: "pending" },
+            ],
+          },
+          "result",
+          {
+            oldTodos: [
+              { id: "t3", content: "Expose results props", status: "pending" },
+              { id: "t4", content: "Document usage", status: "pending" },
+            ],
+          },
+        ),
+        textPart("Marked it complete."),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-todo-finish",
+      role: "user",
+      parts: [textPart("Update the remaining items too.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-todo-finish",
+      role: "assistant",
+      parts: [
+        toolInvocation(
+          "TodoWrite",
+          {
+            action: "update",
+            todos: [
+              {
+                id: "t3",
+                content: "Expose results props",
+                status: "completed",
+              },
+              { id: "t4", content: "Document usage", status: "completed" },
+              { id: "t5", content: "Add usage snippet", status: "completed" },
+            ],
+          },
+          "result",
+          {
+            oldTodos: [
+              {
+                id: "t3",
+                content: "Expose results props",
+                status: "completed",
+              },
+              { id: "t4", content: "Document usage", status: "pending" },
+              { id: "t5", content: "Add usage snippet", status: "pending" },
+            ],
+          },
+        ),
+        textPart("All items updated."),
       ],
       createdAt: new Date(),
     } as UIMessage,
