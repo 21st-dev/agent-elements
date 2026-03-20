@@ -2,7 +2,7 @@ import React, { memo, useState, useMemo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { ToolSize } from "../types/tool-styles";
 import type { SourceType } from "../icons/source-icons";
-import { IconSearch } from "@tabler/icons-react";
+import { IconSearch, IconFileText } from "@tabler/icons-react";
 import { SourceIcon } from "../icons/source-icons";
 import type { SearchResult } from "../data/search-results";
 import { ToolTimer } from "./tool-timer";
@@ -11,6 +11,7 @@ import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
 } from "../utils/tool-adapters";
+import { cn } from "../utils/cn";
 
 export function SearchGroupRich({
   toolSteps,
@@ -79,61 +80,30 @@ export function SearchGroupRich({
         }
       >
         <div className="mt-2 rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">
-          <div className="px-3.5 pt-3 pb-1 border-b border-border bg-an-tool-background">
-            <div className="flex items-center gap-1 min-w-0">
-              <span className="text-[14px] leading-5 text-muted-foreground shrink-0">
-                Searched for
-              </span>
-              <span className="text-[14px] leading-5 text-foreground truncate min-w-0 font-medium">
-                &ldquo;{searchQuery}&rdquo;
-              </span>
-            </div>
+          <div className="flex items-center px-2.5 py-0 border-b border-an-tool-border-color h-7 text-xs gap-1">
+            <span className="text-foreground font-medium">Searched for</span>{" "}
+            <span className="text-muted-foreground truncate">
+              &ldquo;{searchQuery}&rdquo;
+            </span>
           </div>
-          {sourceTabs.length > 0 && (
-            <div className="flex items-center gap-0.5 px-2 py-2 overflow-x-auto bg-background border-b border-border">
-              {sourceTabs.map((tab, i) => (
-                <div
-                  key={tab.source}
-                  className={`inline-flex items-center gap-1 sm:gap-1.5 h-7 px-2 sm:px-3 rounded-full text-[13px] leading-5 shrink-0 ${
-                    i === 0
-                      ? "bg-muted"
-                      : "bg-transparent text-muted-foreground"
-                  }`}
-                >
-                  <span className="text-muted-foreground">
-                    <SourceIcon source={tab.source} size={14} />
-                  </span>
-                  <span
-                    className={
-                      i === 0
-                        ? "text-foreground font-medium"
-                        : "text-muted-foreground"
-                    }
-                  >
-                    {tab.label}
-                  </span>
-                  <span className="text-[11px] leading-4 font-medium text-muted-foreground">
-                    {tab.count}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
           <div className="max-h-[200px] overflow-y-auto bg-background">
-            <div className="flex flex-col gap-px p-1">
+            <div className="flex flex-col gap-1 p-1">
               {results.map((result, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-2 px-2 py-1 min-h-[28px] rounded-an-tool-border-radius hover:bg-muted/50 cursor-default"
+                  className={cn(
+                    "flex items-center gap-2 px-2 py-1 rounded-[calc(var(--an-tool-border-radius)-4px)] cursor-default",
+                    "hover:bg-muted/50",
+                  )}
                 >
-                  <div className="flex items-center justify-center w-5 h-5 shrink-0 text-muted-foreground">
-                    <SourceIcon source={result.source} size={14} />
+                  <div className="flex items-center justify-center w-4 h-4 shrink-0 text-muted-foreground">
+                    <IconFileText className="w-4 h-4" />
                   </div>
-                  <span className="text-[13px] leading-5 text-foreground/80 truncate flex-1 min-w-0">
+                  <span className="text-sm text-foreground/90 truncate flex-1 min-w-0">
                     {result.title}
                   </span>
-                  <span className="text-[11px] leading-4 text-muted-foreground shrink-0 whitespace-nowrap">
-                    {result.date}
+                  <span className="text-xs text-muted-foreground shrink-0 whitespace-nowrap">
+                    {result.date || result.source}
                   </span>
                 </div>
               ))}
