@@ -309,7 +309,21 @@ export const toolRegistry: Record<string, ToolMeta> = {
     title: (part) => {
       const isPending =
         part.state !== "output-available" && part.state !== "output-error";
-      return isPending ? "Getting output" : "Got output";
+      return isPending ? "Getting output" : "Command output";
+    },
+    subtitle: (part) => {
+      const output = part.output;
+      if (typeof output === "string" && output.trim()) return output.trim();
+      const command = part.input?.command || "";
+      if (!command) return "";
+      let normalized = command.replace(/\\\s*\n\s*/g, " ").trim();
+      normalized = normalized.replace(
+        /\/(?:Users|home|root)\/[^\s"']+/g,
+        (match: string) => getDisplayPath(match),
+      );
+      return normalized.length > 50
+        ? normalized.slice(0, 47) + "..."
+        : normalized;
     },
     variant: "simple",
   },
@@ -318,13 +332,22 @@ export const toolRegistry: Record<string, ToolMeta> = {
     title: (part) => {
       const isPending =
         part.state !== "output-available" && part.state !== "output-error";
-      return isPending ? "Stopping shell" : "Stopped shell";
+      return isPending ? "Stopping shell" : "Shell stopped";
+    },
+    subtitle: (part) => {
+      const pid = part.input?.pid;
+      return typeof pid === "number" ? `pid ${pid}` : "";
     },
     variant: "simple",
   },
   "tool-cloning": {
     icon: GitBranch,
-    title: () => "Cloning repo",
+    title: (part) => {
+      const isPending =
+        part.state !== "output-available" && part.state !== "output-error";
+      return isPending ? "Cloning repo" : "Repo cloned";
+    },
+    subtitle: (part) => part.input?.repo ?? "",
     variant: "simple",
   },
   "tool-Thinking": {

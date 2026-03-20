@@ -572,11 +572,20 @@ function buildConversation(): UIMessage[] {
         toolInvocation("ListMcpResources", { server: "mcp" }, "result", {
           resources: [{ uri: "mcp://resource/1", name: "Resource 1" }],
         }),
+        toolInvocation("ListMcpResourcesTool", { server: "mcp" }, "result", {
+          resources: [{ uri: "mcp://resource/2", name: "Resource 2" }],
+        }),
         toolInvocation(
           "ReadMcpResource",
           { uri: "mcp://resource/1" },
           "result",
           { contents: "Example payload" },
+        ),
+        toolInvocation(
+          "ReadMcpResourceTool",
+          { uri: "mcp://resource/2" },
+          "result",
+          { contents: "Another payload" },
         ),
         toolInvocation(
           "mcp__notion__search",
@@ -607,7 +616,40 @@ function buildConversation(): UIMessage[] {
           "Glob",
           { pattern: "**/index.ts", path: "/project/sandbox/repo/lib" },
           "result",
-          { numFiles: 4 },
+          {
+            results: [
+              { source: "code", title: "lib/agent-ui/index.ts", date: "" },
+              { source: "code", title: "lib/agent-ui/tools/index.ts", date: "" },
+              { source: "code", title: "lib/agent-ui/components/index.ts", date: "" },
+              { source: "code", title: "lib/agent-ui/hooks/index.ts", date: "" },
+            ],
+            tabs: [{ source: "code", label: "Code", count: 4 }],
+          },
+        ),
+        toolInvocation(
+          "Grep",
+          { pattern: "SearchTool", path: "/project/sandbox/repo/lib" },
+          "result",
+          {
+            results: [
+              {
+                source: "code",
+                title: "lib/agent-ui/tools/search-tool.tsx",
+                date: "definition",
+              },
+              {
+                source: "code",
+                title: "lib/agent-ui/tools/tool-renderer.tsx",
+                date: "renderer",
+              },
+              {
+                source: "code",
+                title: "lib/agent-ui/data/component-showcase.tsx",
+                date: "preview",
+              },
+            ],
+            tabs: [{ source: "code", label: "Code", count: 3 }],
+          },
         ),
         toolInvocation(
           "Read",
