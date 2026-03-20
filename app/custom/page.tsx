@@ -632,14 +632,14 @@ function buildConversation(): UIMessage[] {
     {
       id: "user-plan-followup",
       role: "user",
-      parts: [textPart("Can you draft a short plan and a todo list?")],
+      parts: [textPart("Can you draft a short plan?")],
       createdAt: new Date(),
     } as UIMessage,
     {
       id: "assistant-plan-followup",
       role: "assistant",
       parts: [
-        textPart("Here is a quick plan and a checklist."),
+        textPart("Here's a quick plan. If you want a to-do list after this, ask and I will add it."),
         planToolPart(
           "Search tool cleanup",
           "Replace mock data with real props and update docs.",
@@ -649,6 +649,19 @@ function buildConversation(): UIMessage[] {
             { id: "p3", title: "Refresh docs", status: "pending" },
           ],
         ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-plan-todo",
+      role: "user",
+      parts: [textPart("Yes, add a to-do list too.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-plan-todo",
+      role: "assistant",
+      parts: [
         toolInvocation(
           "TodoWrite",
           {
@@ -661,6 +674,7 @@ function buildConversation(): UIMessage[] {
           "result",
           { success: true },
         ),
+        textPart("Added the follow-up items to the task list."),
       ],
       createdAt: new Date(),
     } as UIMessage,
