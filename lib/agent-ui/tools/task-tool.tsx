@@ -8,7 +8,16 @@ import { cn } from "../utils/cn";
 const DEFAULT_TASK_CONFIG = {
   toolCallStyle: "compact" as const,
 };
-import { TOOL_ROW_STYLES } from "../types/tool-styles";
+const TOOL_ROW_STYLES = {
+  compact: {
+    container: "gap-1.5",
+    text: "text-sm",
+    textColor: "text-muted-foreground",
+    shimmerClass: "inline-flex items-center text-sm leading-none h-4 m-0",
+    iconContainer: "w-3.5 h-3.5",
+    expandedPl: "pl-5",
+  },
+} as const;
 
 interface TaskToolProps {
   part: any;
@@ -35,7 +44,7 @@ export const TaskTool = memo(function TaskTool({
   chatStatus,
 }: TaskToolProps) {
   const config = DEFAULT_TASK_CONFIG;
-  const toolSize = config.toolCallStyle === "compact" ? "compact" : "normal";
+  const toolSize = "compact" as const;
   const s = TOOL_ROW_STYLES[toolSize];
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
   const [isExpanded, setIsExpanded] = useState(false);

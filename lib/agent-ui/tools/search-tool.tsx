@@ -1,6 +1,6 @@
 import React, { memo, useState, useMemo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
+type ToolSize = "compact";
 import type { SourceType } from "../icons/source-icons";
 import { IconSearch, IconFileText } from "@tabler/icons-react";
 import { SourceIcon } from "../icons/source-icons";
@@ -18,7 +18,7 @@ export function SearchGroupRich({
   stepStates,
   onStepComplete,
   showIcon,
-  size = "normal",
+  size = "compact",
   results = [],
   sourceTabs = [],
 }: {
@@ -58,26 +58,12 @@ export function SearchGroupRich({
 
       <ToolRowBase
         size={size}
-        icon={
-          showIcon ? (
-            <IconSearch className="w-full h-full shrink-0 text-muted-foreground" />
-          ) : undefined
-        }
         shimmerLabel="Searching..."
         completeLabel={`Found ${totalResults} results`}
         isAnimating={anyAnimating}
         expandable={true}
         expanded={expanded}
         onToggleExpand={() => setExpanded((v) => !v)}
-        trailingContent={
-          allComplete ? (
-            <span className="flex items-center gap-0.5 shrink-0 text-muted-foreground">
-              {headerSources.map((src) => (
-                <SourceIcon key={src} source={src} size={14} />
-              ))}
-            </span>
-          ) : undefined
-        }
       >
         <div className="mt-2 rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">
           <div className="flex items-center px-2.5 py-0 border-b border-an-tool-border-color h-7 text-xs gap-1">
@@ -143,11 +129,6 @@ export function SearchGroupMinimal({
       ))}
       <ToolRowBase
         size={size}
-        icon={
-          showIcon ? (
-            <IconSearch className="w-full h-full shrink-0 text-muted-foreground" />
-          ) : undefined
-        }
         shimmerLabel="Search"
         completeLabel="Search"
         isAnimating={anyAnimating}

@@ -619,9 +619,21 @@ function buildConversation(): UIMessage[] {
           {
             results: [
               { source: "code", title: "lib/agent-ui/index.ts", date: "" },
-              { source: "code", title: "lib/agent-ui/tools/index.ts", date: "" },
-              { source: "code", title: "lib/agent-ui/components/index.ts", date: "" },
-              { source: "code", title: "lib/agent-ui/hooks/index.ts", date: "" },
+              {
+                source: "code",
+                title: "lib/agent-ui/tools/index.ts",
+                date: "",
+              },
+              {
+                source: "code",
+                title: "lib/agent-ui/components/index.ts",
+                date: "",
+              },
+              {
+                source: "code",
+                title: "lib/agent-ui/hooks/index.ts",
+                date: "",
+              },
             ],
             tabs: [{ source: "code", label: "Code", count: 4 }],
           },

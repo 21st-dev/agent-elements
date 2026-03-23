@@ -1,7 +1,7 @@
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
+export type ToolSize = "compact";
 type ToolRouterConfig = {
-  toolCallStyle: "normal" | "compact";
+  toolCallStyle?: "compact";
   showToolIcons: boolean;
   thinkingDisplay: "collapsed" | "streaming" | "hidden";
   codeActionDisplay: "diff-card" | "minimal" | "hidden";
@@ -20,7 +20,7 @@ import { GenericToolRow } from "./generic-tool";
 import { ToolTimer } from "./tool-timer";
 
 export function resolveToolSize(config: ToolRouterConfig): ToolSize {
-  return config.toolCallStyle === "compact" ? "compact" : "normal";
+  return "compact";
 }
 
 export { routeToolCall };

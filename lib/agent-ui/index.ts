@@ -106,7 +106,7 @@ export type {
   CustomToolRendererProps,
 } from "./types";
 export type { TimelineStep, StepState } from "./types/timeline";
-export type { ToolSize } from "./types/tool-styles";
+export type { ToolSize } from "./tools/tool-router";
 export type { SourceType } from "./icons/source-icons";
 export type {
   AttachedImage,

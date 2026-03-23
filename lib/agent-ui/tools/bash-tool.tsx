@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
+type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { IconTerminal2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";

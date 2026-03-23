@@ -1,5 +1,5 @@
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
+type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
@@ -17,7 +17,7 @@ export function ActionRow({
   onComplete,
   index,
   showIcon,
-  size = "normal",
+  size = "compact",
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;

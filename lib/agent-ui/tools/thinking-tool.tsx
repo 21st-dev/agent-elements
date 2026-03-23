@@ -1,7 +1,12 @@
 import React, { memo, useState, useEffect, useRef } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
-import { TOOL_ROW_STYLES } from "../types/tool-styles";
+type ToolSize = "compact";
+const TOOL_ROW_STYLES = {
+  compact: {
+    text: "text-sm",
+    textColor: "text-muted-foreground",
+  },
+} as const;
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { useStreamingText } from "../hooks/use-streaming-text";
 import { IconBulb } from "@tabler/icons-react";
@@ -23,7 +28,7 @@ export function ThinkingCollapsed({
   state,
   onComplete,
   showIcon,
-  size = "normal",
+  size = "compact",
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
@@ -188,9 +193,7 @@ export const ThinkingTool = memo(function ThinkingTool({
   const config = DEFAULT_THINKING_CONFIG;
   const display = variant ?? config.thinkingDisplay;
   const iconVisible = showIcon ?? config.showToolIcons;
-  const toolSize =
-    size ??
-    ((config.toolCallStyle === "compact" ? "compact" : "normal") as ToolSize);
+  const toolSize = "compact" as const;
 
   let step: Extract<TimelineStep, { type: "tool-call" }>;
   let stepState: StepState;

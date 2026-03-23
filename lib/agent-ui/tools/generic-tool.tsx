@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
+type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
@@ -64,8 +64,7 @@ export const GenericTool = memo(function GenericTool({
   size?: ToolSize;
 }) {
   const config = DEFAULT_GENERIC_TOOL_CONFIG;
-  const resolvedSize =
-    size ?? (config.toolCallStyle === "compact" ? "compact" : "normal");
+  const resolvedSize = "compact" as const;
   const Icon = icon;
 
   return (

@@ -21,7 +21,7 @@ type MessageConfig = {
   messageShadow: boolean;
   stickyUserMessages: boolean;
   showDateDivider: boolean;
-  toolCallStyle: "normal" | "compact";
+  toolCallStyle?: "compact";
   textContrast: "normal" | "high";
   showCopyButton: boolean;
 };
@@ -662,7 +662,7 @@ function AssistantParts({
   isLast: boolean;
   isStreaming: boolean;
   config: MessageConfig;
-  toolSize: "normal" | "compact";
+  toolSize: "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
 }) {

@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { MultiFileDiff, type FileContents } from "@pierre/diffs/react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
-import type { ToolSize } from "../types/tool-styles";
+type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { FileExtIcon } from "../icons/file-ext-icon";
 import { ToolRowBase } from "./tool-row-base";

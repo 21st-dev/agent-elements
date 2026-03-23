@@ -1,14 +1,21 @@
 import type { ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { TextShimmer } from "../components/text-shimmer";
-import type { ToolSize } from "../types/tool-styles";
-import { TOOL_ROW_STYLES } from "../types/tool-styles";
+type ToolSize = "compact";
+const TOOL_ROW_STYLES = {
+  compact: {
+    container: "gap-1.5",
+    text: "text-sm",
+    textColor: "text-muted-foreground",
+    shimmerClass: "inline-flex items-center text-sm leading-none h-4 m-0",
+  },
+} as const;
 import { IconChevronRight } from "@tabler/icons-react";
 import { cn } from "../utils/cn";
 
 interface ToolRowBaseProps {
-  size?: ToolSize;
   icon?: ReactNode;
+  size?: ToolSize;
   shimmerLabel?: string;
   completeLabel: string;
   isAnimating: boolean;
@@ -22,8 +29,8 @@ interface ToolRowBaseProps {
 }
 
 export function ToolRowBase({
-  size = "normal",
   icon,
+  size = "compact",
   shimmerLabel,
   completeLabel,
   isAnimating,
@@ -56,23 +63,12 @@ export function ToolRowBase({
         )}
         onClick={canToggle ? onToggleExpand : undefined}
       >
-        {icon && (
-          <div
-            className={cn(
-              "flex items-center justify-center shrink-0",
-              s.iconContainer,
-            )}
-          >
-            {icon}
-          </div>
-        )}
-        <div
-          className={cn(
-            "flex items-center gap-1.5 min-w-0",
-            s.text,
-            s.textColor,
+        <div className={cn("flex items-center gap-1.5 min-w-0", s.text, s.textColor)}>
+          {icon && (
+            <span className="flex items-center justify-center size-3.5 shrink-0">
+              {icon}
+            </span>
           )}
-        >
           <span className="font-[450] whitespace-nowrap shrink-0">
             {isAnimating && shimmerLabel ? (
               <TextShimmer as="span" duration={1.2} className={s.shimmerClass}>
@@ -111,10 +107,7 @@ export function ToolRowBase({
       {expandable && (
         <AnimatePresence>
           {expanded && children && (
-            <motion.div
-              {...expandMotionProps}
-              className={cn("overflow-hidden", icon && s.expandedPl)}
-            >
+            <motion.div {...expandMotionProps} className="overflow-hidden">
               {children}
             </motion.div>
           )}
