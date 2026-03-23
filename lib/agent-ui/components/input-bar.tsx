@@ -132,7 +132,11 @@ export const InputBar = memo(function InputBar({
   const effectivePlaceholder = placeholder ?? config.inputBarPlaceholder;
 
   // Attachment visibility from config
-  const showAttach = config.attachmentButtonStyle !== "hidden";
+  const attachmentVariant =
+    config.attachmentButtonStyle === "hidden"
+      ? "plus-circle"
+      : config.attachmentButtonStyle;
+  const showAttach = Boolean(onAttach);
   const attachRight = config.attachmentButtonPosition === "right";
 
   // Model selector visibility from config
@@ -261,7 +265,7 @@ export const InputBar = memo(function InputBar({
             <div className="flex items-center gap-1">
               {!attachRight && showAttach && onAttach && (
                 <AttachmentButton
-                  variant={config.attachmentButtonStyle}
+                  variant={attachmentVariant}
                   onClick={onAttach}
                 />
               )}
@@ -313,7 +317,7 @@ export const InputBar = memo(function InputBar({
                 ))}
               {attachRight && showAttach && onAttach && (
                 <AttachmentButton
-                  variant={config.attachmentButtonStyle}
+                  variant={attachmentVariant}
                   onClick={onAttach}
                 />
               )}

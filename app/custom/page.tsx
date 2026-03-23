@@ -1134,6 +1134,9 @@ export default function CustomPage() {
   const [attachedImages, setAttachedImages] = useState<
     { id: string; filename: string; url: string; size?: number }[]
   >([]);
+  const [attachedFiles, setAttachedFiles] = useState<
+    { id: string; filename: string; size?: number }[]
+  >([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -1146,13 +1149,25 @@ export default function CustomPage() {
   const status: ChatStatus = "ready";
 
   const handleSend = (message: { role: "user"; content: string }) => {
+    const imageParts = attachedImages.map((image) => ({
+      type: "image" as const,
+      url: image.url,
+    }));
     const userMessage: UIMessage = {
       id: `user-${Date.now()}`,
       role: "user",
-      parts: [textPart(message.content)],
+      parts: [textPart(message.content), ...imageParts],
       createdAt: new Date(),
     } as UIMessage;
     setMessages((prev) => [...prev, userMessage]);
+
+    if (attachedImages.length > 0) {
+      attachedImages.forEach((image) => URL.revokeObjectURL(image.url));
+      setAttachedImages([]);
+    }
+    if (attachedFiles.length > 0) {
+      setAttachedFiles([]);
+    }
   };
 
   const handleStop = () => {
@@ -1173,8 +1188,18 @@ export default function CustomPage() {
         size: file.size,
         url: URL.createObjectURL(file),
       }));
+    const otherFiles = files
+      .filter((file) => !file.type.startsWith("image/"))
+      .map((file) => ({
+        id: `${file.name}-${file.size}-${Date.now()}`,
+        filename: file.name,
+        size: file.size,
+      }));
     if (images.length) {
       setAttachedImages((prev) => [...prev, ...images]);
+    }
+    if (otherFiles.length) {
+      setAttachedFiles((prev) => [...prev, ...otherFiles]);
     }
     event.target.value = "";
   };
@@ -1185,6 +1210,10 @@ export default function CustomPage() {
       if (target) URL.revokeObjectURL(target.url);
       return prev.filter((image) => image.id !== id);
     });
+  };
+
+  const handleRemoveFile = (id: string) => {
+    setAttachedFiles((prev) => prev.filter((file) => file.id !== id));
   };
 
   const header = useMemo(
@@ -1291,9 +1320,9 @@ export default function CustomPage() {
                 attachments={{
                   onAttach: handleAttach,
                   images: attachedImages,
-                  files: [],
+                  files: attachedFiles,
                   onRemoveImage: handleRemoveImage,
-                  onRemoveFile: () => {},
+                  onRemoveFile: handleRemoveFile,
                   onPaste: () => {},
                   isDragOver: false,
                 }}
@@ -1302,7 +1331,6 @@ export default function CustomPage() {
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/*"
               multiple
               className="hidden"
               onChange={handleFileChange}
