@@ -25,6 +25,7 @@ import { TaskTool } from "./task-tool";
 import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
 import { SearchTool } from "./search-tool";
+import { ApproveTool } from "./approve-tool";
 import type { CustomToolRendererProps } from "../types";
 
 interface ToolRendererProps {
@@ -94,6 +95,8 @@ export const ToolRenderer = memo(function ToolRenderer({
       return <PlanTool part={part} chatStatus={chatStatus} />;
     case "tool-TodoWrite":
       return <TodoTool part={part} chatStatus={chatStatus} />;
+    case "tool-Approve":
+      return <ApproveTool part={part} chatStatus={chatStatus} />;
     case "tool-Task":
     case "tool-Agent":
       return (

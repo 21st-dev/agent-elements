@@ -921,6 +921,33 @@ function buildConversation(): UIMessage[] {
       createdAt: new Date(),
     } as UIMessage,
     {
+      id: "user-approve",
+      role: "user",
+      parts: [textPart("Before you run it, ask me for approval.")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-approve",
+      role: "assistant",
+      parts: [
+        toolInvocation(
+          "Approve",
+          {
+            title: "Run command?",
+            detail: "command: echo",
+            command:
+              "echo \"Hello Julien, this is what an approval card looks like!\"",
+            cwd: "~/.../21st-sdk-react",
+            rejectLabel: "Reject",
+            approveLabel: "Run",
+          },
+          "result",
+          { success: true, status: "approved" },
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
       id: "user-clone",
       role: "user",
       parts: [textPart("Clone the repo so I can reproduce.")],
@@ -1106,6 +1133,33 @@ function buildConversation(): UIMessage[] {
       id: "assistant-markdown",
       role: "assistant",
       parts: [textPart(DEFAULT_MARKDOWN_DEMO_TEXT)],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "user-approve-last",
+      role: "user",
+      parts: [textPart("Show me the approval card UI")],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
+      id: "assistant-approve-last",
+      role: "assistant",
+      parts: [
+        toolInvocation(
+          "Approve",
+          {
+            title: "Run command?",
+            detail: "command: echo",
+            command:
+              "echo \"Hello Julien, this is what an approval card looks like!\"",
+            cwd: "~/.../21st-sdk-react",
+            rejectLabel: "Reject",
+            approveLabel: "Run",
+          },
+          "result",
+          { success: false, status: "rejected" },
+        ),
+      ],
       createdAt: new Date(),
     } as UIMessage,
   ];

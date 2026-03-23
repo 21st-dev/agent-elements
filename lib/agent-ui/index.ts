@@ -48,6 +48,7 @@ export { PlanTool } from "./tools/plan-tool";
 export { TaskTool } from "./tools/task-tool";
 export { McpTool } from "./tools/mcp-tool";
 export { ThinkingTool } from "./tools/thinking-tool";
+export { ApproveTool } from "./tools/approve-tool";
 export { GenericTool } from "./tools/generic-tool";
 export { ToolRowBase } from "./tools/tool-row-base";
 export { ToolTimer } from "./tools/tool-timer";
