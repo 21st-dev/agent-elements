@@ -588,10 +588,21 @@ function buildConversation(): UIMessage[] {
           { contents: "Another payload" },
         ),
         toolInvocation(
-          "mcp__notion__search",
-          { query: "design system" },
+          "mcp__slack__post_message",
+          { channel: "#design", text: "Shared initial findings." },
           "result",
-          [{ type: "text", text: '[{"id":1,"title":"Design"}]' }],
+          { type: "text", text: "Message sent to #design" },
+        ),
+        toolInvocation(
+          "mcp__notion__search",
+          { query: "design system, tokens, theming" },
+          "result",
+          [
+            {
+              type: "text",
+              text: '[{"id":1,"title":"Design system overview"},{"id":2,"title":"Token inventory"},{"id":3,"title":"Theme rollout"}]',
+            },
+          ],
         ),
         textPart("I can wire these sources once you confirm the schema."),
       ],

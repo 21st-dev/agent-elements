@@ -1,22 +1,11 @@
 import React, { memo, useState, useMemo } from "react";
-import { IconChevronRight as ChevronRight } from "@tabler/icons-react";
 import { TextShimmer } from "../components/text-shimmer";
+import { Streamdown } from "streamdown";
+import { createCodePlugin } from "@streamdown/code";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 import type { McpToolInfo } from "./tool-registry";
 import { cn } from "../utils/cn";
-const DEFAULT_MCP_CONFIG = {
-  toolCallStyle: "compact" as const,
-};
-const TOOL_ROW_STYLES = {
-  compact: {
-    container: "gap-1.5",
-    text: "text-sm",
-    textColor: "text-muted-foreground",
-    shimmerClass: "inline-flex items-center text-sm leading-none h-4 m-0",
-    iconContainer: "w-3.5 h-3.5",
-    expandedPl: "pl-5",
-  },
-} as const;
+import { ToolRowBase } from "./tool-row-base";
 
 interface McpToolProps {
   part: any;
@@ -199,39 +188,15 @@ function formatOutputForDisplay(output: any): string {
   return text.length > 3000 ? text.slice(0, 3000) + "\n..." : text;
 }
 
-function colorizeJson(json: string): string {
-  return json
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(
-      /"([^"\\]|\\.)*"\s*:/g,
-      (m) =>
-        `<span style="color:var(--an-code-keyword)">${m.slice(0, -1)}</span>:`,
-    )
-    .replace(/:\s*"([^"\\]|\\.)*"/g, (m) => {
-      const colon = m.indexOf('"');
-      return (
-        m.slice(0, colon) +
-        `<span style="color:var(--an-code-string)">${m.slice(colon)}</span>`
-      );
-    })
-    .replace(/:\s*(-?\d+\.?\d*)/g, (m, n) =>
-      m.replace(n, `<span style="color:#d97706">${n}</span>`),
-    )
-    .replace(/:\s*(true|false|null)\b/g, (m, v) =>
-      m.replace(v, `<span style="color:var(--an-code-keyword)">${v}</span>`),
-    );
-}
+const code = createCodePlugin({
+  themes: ["github-light", "github-dark"],
+});
 
 export const McpTool = memo(function McpTool({
   part,
   mcpInfo,
   chatStatus,
 }: McpToolProps) {
-  const config = DEFAULT_MCP_CONFIG;
-  const toolSize = "compact" as const;
-  const s = TOOL_ROW_STYLES[toolSize];
   const [isExpanded, setIsExpanded] = useState(false);
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
 
@@ -247,11 +212,6 @@ export const McpTool = memo(function McpTool({
     return getCompletedTitle(mcpInfo);
   }, [part.state, isPending, mcpInfo]);
 
-  const resultCount = useMemo(() => {
-    if (isPending) return null;
-    return getResultCount(unwrappedOutput);
-  }, [isPending, unwrappedOutput]);
-
   const subtitle = useMemo(() => {
     if (part.state === "input-streaming") return "";
     return formatMcpArgs(part.input);
@@ -262,127 +222,55 @@ export const McpTool = memo(function McpTool({
     return formatOutputForDisplay(part.output);
   }, [part.output]);
 
-  const highlightedOutput = useMemo(() => {
+  const codeBlock = useMemo(() => {
     if (!displayOutput) return null;
-    return colorizeJson(displayOutput);
+    const trimmed = displayOutput.trim();
+    if (!trimmed) return null;
+    const language =
+      trimmed.startsWith("{") || trimmed.startsWith("[") ? "json" : "text";
+    return `\`\`\`${language}\n${displayOutput}\n\`\`\``;
   }, [displayOutput]);
 
-  const hasExpandableContent =
-    ((part.input && Object.keys(part.input).length > 0) || !!part.output) &&
-    !isPending;
+  const hasExpandableContent = !!codeBlock && !isPending;
 
   if (isInterrupted && !part.output) {
     return (
-      <div className={cn("an-tool-mcp flex items-center", s.container)}>
-        <span className={cn(s.text, "text-an-tool-color-muted")}>
-          {mcpInfo.displayName} interrupted
-        </span>
-      </div>
+      <span className="text-sm text-an-tool-color-muted">
+        {mcpInfo.displayName} interrupted
+      </span>
     );
   }
 
   return (
     <div className="an-tool-mcp">
-      <div
-        onClick={() => hasExpandableContent && setIsExpanded(!isExpanded)}
-        className={cn(
-          "group flex items-start",
-          s.container,
-          hasExpandableContent && "cursor-pointer",
-        )}
-      >
-        <div className="flex-1 min-w-0 flex items-center gap-1.5">
-          <div
-            className={cn(
-              "flex items-center gap-1.5 min-w-0 text-an-tool-color-muted",
-              s.text,
-            )}
-          >
-            <span className="font-medium whitespace-nowrap shrink-0">
-              {isPending ? (
-                <TextShimmer
-                  as="span"
-                  duration={1.2}
-                  className={s.shimmerClass}
-                >
-                  {title}
-                </TextShimmer>
-              ) : (
-                title
-              )}
-            </span>
-
-            {subtitle && (
-              <span className="font-normal truncate min-w-0 opacity-60">
-                {subtitle}
-              </span>
-            )}
-
-            {resultCount && (
-              <span className="font-normal whitespace-nowrap shrink-0 opacity-40">
-                {resultCount}
-              </span>
-            )}
-
-            {hasExpandableContent && (
-              <ChevronRight
-                className={cn(
-                  toolSize === "compact" ? "w-3.5 h-3.5" : "w-4 h-4",
-                  "transition-transform duration-200 ease-out shrink-0",
-                  isExpanded && "rotate-90",
-                  !isExpanded && "opacity-0 group-hover:opacity-100",
-                )}
-              />
-            )}
-          </div>
-        </div>
-      </div>
-
-      {isExpanded && hasExpandableContent && (
-        <div className="mb-1 rounded-an-tool-border-radius overflow-hidden border border-an-tool-border-color bg-an-tool-background">
-          {part.input && Object.keys(part.input).length > 0 && (
-            <div className="px-2.5 py-1.5 space-y-0.5">
-              {Object.entries(part.input)
-                .filter(([, v]) => v !== undefined && v !== null && v !== "")
-                .map(([key, value]) => (
-                  <div
-                    key={key}
-                    className="flex items-baseline gap-1.5 text-[10px]"
-                  >
-                    <span
-                      className="font-mono shrink-0 text-an-tool-color-muted/50"
-                    >
-                      {key}:
-                    </span>
-                    <span
-                      className="font-mono truncate text-an-tool-color-muted/70"
-                    >
-                      {typeof value === "string"
-                        ? value.length > 120
-                          ? value.slice(0, 117) + "..."
-                          : value
-                        : JSON.stringify(value)}
-                    </span>
-                  </div>
-                ))}
-            </div>
+      <ToolRowBase
+        shimmerLabel={title}
+        completeLabel={title}
+        isAnimating={isPending}
+        detail={subtitle || undefined}
+        trailingContent={undefined}
+        expandable={hasExpandableContent}
+        expanded={isExpanded}
+        onToggleExpand={() => setIsExpanded((v) => !v)}
+      />
+      {codeBlock && (
+        <div
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+            isExpanded
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0",
           )}
-
-          {highlightedOutput && (
+        >
+          <div className="min-h-0 overflow-hidden">
             <div
-              className={cn(
-                "px-2.5 py-1.5 max-h-[200px] overflow-y-auto",
-                part.input &&
-                  Object.keys(part.input).length > 0 &&
-                  "border-t border-an-tool-border-color",
-              )}
+              className={cn("an-markdown text-[12px]", isExpanded && "pt-2")}
             >
-              <pre
-                className="text-[10px] font-mono leading-relaxed whitespace-pre-wrap wrap-break-word text-an-tool-color"
-                dangerouslySetInnerHTML={{ __html: highlightedOutput }}
-              />
+              <Streamdown plugins={{ code }} controls={{ code: false }}>
+                {codeBlock}
+              </Streamdown>
             </div>
-          )}
+          </div>
         </div>
       )}
     </div>

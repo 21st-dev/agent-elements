@@ -63,7 +63,13 @@ export function ToolRowBase({
         )}
         onClick={canToggle ? onToggleExpand : undefined}
       >
-        <div className={cn("flex items-center gap-1.5 min-w-0", s.text, s.textColor)}>
+        <div
+          className={cn(
+            "flex items-center gap-1.5 min-w-0",
+            s.text,
+            s.textColor,
+          )}
+        >
           {icon && (
             <span className="flex items-center justify-center size-3.5 shrink-0">
               {icon}
