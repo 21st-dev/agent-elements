@@ -74,6 +74,7 @@ interface InputBarProps {
   value?: string;
   onChange?: (value: string) => void;
   disabled?: boolean;
+  autoFocus?: boolean;
 
   // Typing animation
   typingAnimation?: {
@@ -101,6 +102,7 @@ export const InputBar = memo(function InputBar({
   value: controlledValue,
   onChange: controlledOnChange,
   disabled,
+  autoFocus,
   modelSelector,
   modeSelector,
   typingAnimation,
@@ -119,7 +121,10 @@ export const InputBar = memo(function InputBar({
     [isControlled, controlledOnChange],
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const config = DEFAULT_INPUT_CONFIG;
+  const config = {
+    ...DEFAULT_INPUT_CONFIG,
+    modeSelectorPosition: modeSelector ? "inline" : "hidden",
+  };
 
   const isStreaming = status === "streaming" || status === "submitted";
   const isTyping = typingAnimation?.isActive ?? false;
@@ -160,6 +165,11 @@ export const InputBar = memo(function InputBar({
     el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden";
     el.style.overflowX = "hidden";
   }, [input]);
+
+  useEffect(() => {
+    if (!autoFocus) return;
+    textareaRef.current?.focus();
+  }, [autoFocus]);
 
   const handleSubmit = useCallback(() => {
     const trimmed = input.trim();

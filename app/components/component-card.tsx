@@ -31,18 +31,20 @@ export function ComponentCard({
     <div
       id={id ?? componentIdFromName(name)}
       className={cn(
-        "aspect-square overflow-hidden bg-background relative",
+        "aspect-square overflow-hidden bg-background relative flex",
         className,
       )}
     >
-      <div className="absolute left-3 top-2 text-[11px] text-muted-foreground">
-        {name}
-      </div>
       <div
-        className={cn("an-root w-full h-full", pad, "pt-7", alignClass, contentClassName)}
+        className={cn(
+          "an-root w-full flex-1 min-h-0",
+          pad,
+          alignClass,
+          contentClassName,
+        )}
         style={{ "--an-max-width": "100%" } as React.CSSProperties}
       >
-        <div className="w-full">{children}</div>
+        {children}
       </div>
     </div>
   );

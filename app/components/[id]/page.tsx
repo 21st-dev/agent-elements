@@ -57,26 +57,41 @@ export default async function ComponentPage({
           Agent UI component preview.
         </p>
       </div>
-      <ComponentCard
-        name={component.name}
-        className="aspect-[4/3] min-h-[320px] max-w-3xl border border-border"
-        contentClassName="max-w-none"
-      >
-        <ComponentPreview name={component.name} />
-      </ComponentCard>
-      {codeBlock && (
-        <div className="space-y-2">
-          <div className="text-sm font-semibold text-an-foreground">
-            How to use
+      <div className="rounded-an-tool-border-radius border border-border bg-background overflow-hidden w-full">
+        <ComponentCard
+          name={component.name}
+          className="w-full min-h-[200px] aspect-auto"
+          contentClassName="max-w-none"
+        >
+          <div className="w-full h-full flex items-center justify-center">
+            <div
+              className="mx-auto max-w-(--an-max-width,420px) w-full"
+              style={{ "--an-max-width": "420px" } as React.CSSProperties}
+            >
+              <ComponentPreview name={component.name} />
+            </div>
           </div>
-          <DocCodeBlock code={codeBlock.content} language="tsx" />
-        </div>
-      )}
+        </ComponentCard>
+        {codeBlock && (
+          <div className="border-t border-border px-3 py-2">
+            <DocCodeBlock
+              code={codeBlock.content}
+              language="tsx"
+              variant="plain"
+            />
+          </div>
+        )}
+      </div>
       <div className="space-y-2">
         <div className="text-sm font-semibold text-an-foreground">
           Installation
         </div>
-        <DocCodeBlock code="npm install 21st-sdk-react" language="bash" />
+        <DocCodeBlock
+          code="npm install 21st-sdk-react"
+          language="bash"
+          className="p-3"
+          variant="default"
+        />
       </div>
       {usageBlock && (
         <div className="space-y-2">
@@ -101,10 +116,10 @@ export default async function ComponentPage({
                 <ComponentExamplePreview previewId={block.previewId} />
               </div>
               <div className="border-t border-border px-3 py-2">
-                <DocCodeBlock code={block.code} language="tsx" />
-              </div>
+              <DocCodeBlock code={block.code} language="tsx" variant="plain" />
             </div>
-          ))}
+          </div>
+        ))}
         </div>
       )}
     </div>

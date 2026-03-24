@@ -10,6 +10,9 @@ const sampleImage =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23e2e8f0'/><circle cx='40' cy='40' r='18' fill='%2394a3b8'/></svg>";
 
 export function ComponentExamplePreview({ previewId }: { previewId: string }) {
+  if (previewId === "InputBar/outline") {
+    return <InputBarFocusPreview />;
+  }
   if (previewId === "InputBar/basic") {
     return <InputBar onSend={noop} status="ready" onStop={noop} />;
   }
@@ -51,4 +54,12 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   );
   if (!component) return null;
   return <>{component.node}</>;
+}
+
+function InputBarFocusPreview() {
+  return (
+    <div style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties}>
+      <InputBar onSend={noop} status="ready" onStop={noop} autoFocus />
+    </div>
+  );
 }
