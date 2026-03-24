@@ -1,3 +1,5 @@
+"use client";
+
 import { memo, useState, useCallback, useRef, useEffect } from "react";
 import type { ChatStatus } from "ai";
 import type { ModelOption } from "../types";

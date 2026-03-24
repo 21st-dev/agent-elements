@@ -1,28 +1,42 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
-import { useParams } from "next/navigation";
 import {
-  COMPONENT_SHOWCASES,
+  COMPONENT_DOCS,
+  buildComponentBlocks,
+  type ComponentTextBlock,
   componentIdFromName,
-} from "@/lib/agent-ui/data/component-showcase";
+} from "@/lib/agent-ui/data/component-docs";
 import { ComponentCard } from "@/app/components/component-card";
+import { DocCodeBlock } from "@/app/components/doc-code-block";
+import { ComponentPreview } from "@/app/components/component-preview";
+import { ComponentExamplePreview } from "@/app/components/component-example-preview";
 
-export default function ComponentPage() {
-  const params = useParams();
-  const rawId = params?.id;
-  const id = Array.isArray(rawId) ? rawId[0] : rawId;
-  const component = COMPONENT_SHOWCASES.find(
-    (item) => componentIdFromName(item.name) === id,
+export default async function ComponentPage({
+  params,
+}: {
+  params: Promise<{ id: string | string[] }>;
+}) {
+  const resolvedParams = await params;
+  const rawId = Array.isArray(resolvedParams.id)
+    ? resolvedParams.id[0]
+    : resolvedParams.id;
+  const normalizedId = (rawId ?? "").toLowerCase();
+  const collapsedId = normalizedId.replace(/[^a-z0-9]/g, "");
+  const component = COMPONENT_DOCS.find((item) => {
+    const base = componentIdFromName(item.name);
+    return base === normalizedId || base.replace(/[^a-z0-9]/g, "") === collapsedId;
+  });
+  const blocks = component ? component.blocks ?? buildComponentBlocks(component.name) : [];
+  const codeBlock = blocks.find(
+    (block): block is ComponentTextBlock => block.type === "code",
   );
+  const usageBlock = blocks.find(
+    (block): block is ComponentTextBlock => block.type === "usage",
+  );
+  const exampleBlocks = blocks.filter((block) => block.type === "example");
 
   if (!component) {
     return (
       <div className="flex flex-col gap-3 max-w-3xl">
-        <Link href="/" className="text-sm text-muted-foreground hover:text-an-foreground">
-          Back to overview
-        </Link>
         <h1 className="text-2xl font-semibold text-an-foreground">
           Component not found
         </h1>
@@ -34,11 +48,8 @@ export default function ComponentPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto max-w-5xl px-8 py-12 flex flex-col gap-6">
       <div className="space-y-1">
-        <Link href="/" className="text-sm text-muted-foreground hover:text-an-foreground">
-          Back to overview
-        </Link>
         <h1 className="text-2xl font-semibold text-an-foreground">
           {component.name}
         </h1>
@@ -48,13 +59,54 @@ export default function ComponentPage() {
       </div>
       <ComponentCard
         name={component.name}
-        align={component.align}
-        pad={component.pad}
         className="aspect-[4/3] min-h-[320px] max-w-3xl border border-border"
         contentClassName="max-w-none"
       >
-        {component.node}
+        <ComponentPreview name={component.name} />
       </ComponentCard>
+      {codeBlock && (
+        <div className="space-y-2">
+          <div className="text-sm font-semibold text-an-foreground">
+            How to use
+          </div>
+          <DocCodeBlock code={codeBlock.content} language="tsx" />
+        </div>
+      )}
+      <div className="space-y-2">
+        <div className="text-sm font-semibold text-an-foreground">
+          Installation
+        </div>
+        <DocCodeBlock code="npm install 21st-sdk-react" language="bash" />
+      </div>
+      {usageBlock && (
+        <div className="space-y-2">
+          <div className="text-sm font-semibold text-an-foreground">Usage</div>
+          <div className="text-sm text-muted-foreground whitespace-pre-wrap">
+            {usageBlock.content}
+          </div>
+        </div>
+      )}
+      {exampleBlocks.length > 0 && (
+        <div className="space-y-3">
+          <div className="text-sm font-semibold text-an-foreground">Examples</div>
+          {exampleBlocks.map((block) => (
+            <div
+              key={block.title}
+              className="rounded-an-tool-border-radius border border-border bg-background overflow-hidden"
+            >
+              <div className="px-3 py-2 text-sm font-medium text-an-foreground border-b border-border">
+                {block.title}
+              </div>
+              <div className="p-4 bg-background">
+                <ComponentExamplePreview previewId={block.previewId} />
+              </div>
+              <div className="border-t border-border px-3 py-2">
+                <DocCodeBlock code={block.code} language="tsx" />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

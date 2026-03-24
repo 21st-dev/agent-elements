@@ -40,6 +40,9 @@ export const ApproveTool = memo(function ApproveTool({
     return part.input?.rejectLabel ?? "Reject";
   }, [part.input]);
 
+  const approveText = decision === "approved" ? "Approved" : approveLabel;
+  const rejectText = decision === "rejected" ? "Rejected" : rejectLabel;
+
   const handleApprove = () => {
     if (decision) return;
     setDecision("approved");
@@ -93,7 +96,7 @@ export const ApproveTool = memo(function ApproveTool({
             disabled={Boolean(decision)}
             className="text-xs px-2.5 py-1 rounded-sm border border-border text-muted-foreground disabled:opacity-60"
           >
-            {rejectLabel}
+            {rejectText}
           </button>
           <button
             type="button"
@@ -101,7 +104,7 @@ export const ApproveTool = memo(function ApproveTool({
             disabled={Boolean(decision)}
             className="text-xs px-2.5 py-1 rounded-sm bg-an-primary-color text-an-send-button-color disabled:opacity-60"
           >
-            {approveLabel}
+            {approveText}
           </button>
         </div>
       </div>

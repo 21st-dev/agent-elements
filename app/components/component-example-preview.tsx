@@ -1,0 +1,54 @@
+"use client";
+
+import React from "react";
+import { InputBar } from "@/lib/agent-ui";
+import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
+import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
+
+const noop = () => {};
+const sampleImage =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23e2e8f0'/><circle cx='40' cy='40' r='18' fill='%2394a3b8'/></svg>";
+
+export function ComponentExamplePreview({ previewId }: { previewId: string }) {
+  if (previewId === "InputBar/basic") {
+    return <InputBar onSend={noop} status="ready" onStop={noop} />;
+  }
+  if (previewId === "InputBar/attachments") {
+    return (
+      <InputBar
+        onSend={noop}
+        status="ready"
+        onStop={noop}
+        onAttach={noop}
+        attachedImages={[{ id: "img-3", filename: "input.png", url: sampleImage }]}
+        attachedFiles={[{ id: "file-3", filename: "spec.md", size: 3200 }]}
+        onRemoveImage={noop}
+        onRemoveFile={noop}
+      />
+    );
+  }
+  if (previewId === "InputBar/mode") {
+    return (
+      <InputBar
+        onSend={noop}
+        status="ready"
+        onStop={noop}
+        modeSelector={{
+          modes: [
+            { id: "assist", label: "Assist" },
+            { id: "code", label: "Code" },
+            { id: "plan", label: "Plan" },
+          ],
+          activeMode: "assist",
+          onModeChange: noop,
+        }}
+      />
+    );
+  }
+
+  const component = COMPONENT_SHOWCASES.find(
+    (item) => componentIdFromName(item.name) === componentIdFromName(previewId),
+  );
+  if (!component) return null;
+  return <>{component.node}</>;
+}

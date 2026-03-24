@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useEffect } from "react";
 import { MessageList } from "./components/message-list";
 import { InputBar } from "./components/input-bar";

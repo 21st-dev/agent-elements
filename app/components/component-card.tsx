@@ -1,9 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/agent-ui/utils/cn";
-import {
-  type CardAlign,
-  componentIdFromName,
-} from "@/lib/agent-ui/data/component-showcase";
+import { type CardAlign } from "@/lib/agent-ui/data/component-showcase";
+import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
 
 export function ComponentCard({
   name,
