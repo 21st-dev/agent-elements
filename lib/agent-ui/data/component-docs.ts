@@ -103,6 +103,21 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   }}
 />`,
       },
+      {
+        type: "example",
+        title: "Info bar",
+        previewId: "InputBar/info",
+        code: `<InputBar
+  onSend={handleSend}
+  status="ready"
+  onStop={handleStop}
+  infoBar={{
+    title: "Syncing workspace",
+    description: "We will keep watching for changes.",
+    onClose: () => {},
+  }}
+/>`,
+      },
     ],
   },
   { name: "UserMessage" },

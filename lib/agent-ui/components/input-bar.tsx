@@ -4,6 +4,7 @@ import { memo, useState, useCallback, useRef, useEffect } from "react";
 import type { ChatStatus } from "ai";
 import type { ModelOption } from "../types";
 import { cn } from "../utils/cn";
+import { CloseIcon } from "../icons/shared-icons";
 type InputConfig = {
   inputBarPlaceholder: string;
   attachmentButtonStyle: "plus-circle" | "paperclip" | "hidden";
@@ -84,6 +85,12 @@ interface InputBarProps {
     isActive: boolean;
     onComplete: () => void;
   };
+
+  infoBar?: {
+    title?: string;
+    description?: string;
+    onClose?: () => void;
+  };
 }
 
 export const InputBar = memo(function InputBar({
@@ -106,8 +113,10 @@ export const InputBar = memo(function InputBar({
   modelSelector,
   modeSelector,
   typingAnimation,
+  infoBar,
 }: InputBarProps) {
   const [internalInput, setInternalInput] = useState("");
+  const [isInfoBarOpen, setIsInfoBarOpen] = useState(true);
   const isControlled = controlledValue !== undefined;
   const input = isControlled ? controlledValue : internalInput;
   const setInput = useCallback(
@@ -125,6 +134,12 @@ export const InputBar = memo(function InputBar({
     ...DEFAULT_INPUT_CONFIG,
     modeSelectorPosition: modeSelector ? "inline" : "hidden",
   };
+
+  useEffect(() => {
+    if (infoBar && (infoBar.title || infoBar.description)) {
+      setIsInfoBarOpen(true);
+    }
+  }, [infoBar?.title, infoBar?.description]);
 
   const isStreaming = status === "streaming" || status === "submitted";
   const isTyping = typingAnimation?.isActive ?? false;
@@ -178,6 +193,11 @@ export const InputBar = memo(function InputBar({
     setInput("");
   }, [input, isStreaming, disabled, onSend, setInput]);
 
+  const handleInfoBarClose = useCallback(() => {
+    setIsInfoBarOpen(false);
+    infoBar?.onClose?.();
+  }, [infoBar]);
+
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === "Enter" && !e.shiftKey) {
@@ -205,151 +225,194 @@ export const InputBar = memo(function InputBar({
       <div className="mx-auto max-w-(--an-max-width,420px)">
         <div
           className={cn(
-            "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-2xs ring-1 ring-foreground/10",
-            isDragOver && "ring-2 ring-an-primary-color",
+            "flex flex-col gap-0",
+            infoBar && (infoBar.title || infoBar.description)
+              ? "bg-an-background-tertiary rounded-an-input-border-radius"
+              : null,
           )}
-          onClick={handleContainerClick}
         >
-          {/* Context items (attached images/files) */}
+          {infoBar && (infoBar.title || infoBar.description) && (
+            <div
+              className={cn(
+                "flex items-center justify-between gap-3 px-3 h-[34px] rounded-t-an-input-border-radius",
+                "transition-all duration-150 ease-out overflow-hidden",
+                isInfoBarOpen
+                  ? "opacity-100 max-h-[34px]"
+                  : "opacity-0 max-h-0",
+              )}
+            >
+              <div className="min-w-0 truncate text-xs text-an-foreground">
+                {infoBar.title && (
+                  <span className="font-medium">{infoBar.title}</span>
+                )}
+                {infoBar.description && (
+                  <span className="text-an-foreground-muted/80">
+                    {infoBar.title
+                      ? ` ${infoBar.description}`
+                      : infoBar.description}
+                  </span>
+                )}
+              </div>
+              {infoBar.onClose && (
+                <button
+                  type="button"
+                  onClick={handleInfoBarClose}
+                  className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-an-foreground-muted/70 hover:text-an-foreground hover:bg-an-background-secondary"
+                  aria-label="Close"
+                >
+                  <CloseIcon className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          )}
           <div
             className={cn(
-              "grid transition-[grid-template-rows] duration-200 ease-out grid-rows-[0fr]",
-              hasContextItems &&
-                config.attachmentPreviewStyle !== "hidden" &&
-                "grid-rows-[1fr]",
+              "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-2xs ring-1 ring-foreground/10",
+              isDragOver && "ring-2 ring-an-primary-color",
             )}
+            onClick={handleContainerClick}
           >
-            <div className="overflow-hidden">
-              <ContextItems
-                images={attachedImages}
-                files={attachedFiles}
-                previewStyle={config.attachmentPreviewStyle}
-                onRemoveImage={onRemoveImage}
-                onRemoveFile={onRemoveFile}
-              />
-            </div>
-          </div>
-
-          {/* Typing animation image */}
-          {isTyping && typingAnimation?.image && showImage && (
-            <div className="flex gap-2 flex-wrap px-3 pt-3">
-              <div className="relative overflow-hidden shrink-0 w-16 h-16 rounded-md">
-                <img
-                  src={typingAnimation.image}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Text input or typing animation text */}
-          <div className="pt-3 pb-0 pr-3 pl-3.5 min-h-[44px]">
-            {isTyping ? (
-              <div className="w-full text-an-foreground-muted text-an leading-an">
-                <span>{displayedText}</span>
-                <span className="inline-block w-[2px] h-[1em] ml-px align-text-bottom bg-an-foreground animate-an-blink" />
-              </div>
-            ) : (
-              <>
-                <textarea
-                  ref={textareaRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  onPaste={onPaste}
-                  placeholder={effectivePlaceholder}
-                  disabled={disabled}
-                  rows={1}
-                  className={cn(
-                    "peer w-full resize-none bg-transparent border-0 outline-none text-an leading-an text-an-foreground placeholder:text-an-input-placeholder-color",
-                    "overflow-hidden",
-                    disabled && "opacity-50 cursor-not-allowed",
-                  )}
-                />
-                <div className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20 ease-in-out" />
-              </>
-            )}
-          </div>
-
-          {/* Toolbar */}
-          <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-2">
-            <div className="flex items-center gap-1">
-              {!attachRight && showAttach && onAttach && (
-                <AttachmentButton
-                  variant={attachmentVariant}
-                  onClick={onAttach}
-                />
+            {/* Context items (attached images/files) */}
+            <div
+              className={cn(
+                "grid transition-[grid-template-rows] duration-200 ease-out grid-rows-[0fr]",
+                hasContextItems &&
+                  config.attachmentPreviewStyle !== "hidden" &&
+                  "grid-rows-[1fr]",
               )}
-              {hasModes &&
-                modeSelector &&
-                config.modeSelectorPosition !== "hidden" && (
-                  <ModeSelector
-                    modes={modeSelector.modes}
-                    activeMode={modeSelector.activeMode}
-                    onModeChange={modeSelector.onModeChange}
-                    display={
-                      config.modeSelectorPosition === "popover"
-                        ? "popover"
-                        : "inline"
-                    }
+            >
+              <div className="overflow-hidden">
+                <ContextItems
+                  images={attachedImages}
+                  files={attachedFiles}
+                  previewStyle={config.attachmentPreviewStyle}
+                  onRemoveImage={onRemoveImage}
+                  onRemoveFile={onRemoveFile}
+                />
+              </div>
+            </div>
+
+            {/* Typing animation image */}
+            {isTyping && typingAnimation?.image && showImage && (
+              <div className="flex gap-2 flex-wrap px-3 pt-3">
+                <div className="relative overflow-hidden shrink-0 w-16 h-16 rounded-md">
+                  <img
+                    src={typingAnimation.image}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Text input or typing animation text */}
+            <div className="pt-3 pb-0 pr-3 pl-3.5 min-h-[44px]">
+              {isTyping ? (
+                <div className="w-full text-an-foreground-muted text-an leading-an">
+                  <span>{displayedText}</span>
+                  <span className="inline-block w-[2px] h-[1em] ml-px align-text-bottom bg-an-foreground animate-an-blink" />
+                </div>
+              ) : (
+                <>
+                  <textarea
+                    ref={textareaRef}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    onPaste={onPaste}
+                    placeholder={effectivePlaceholder}
+                    disabled={disabled}
+                    rows={1}
+                    className={cn(
+                      "peer w-full resize-none bg-transparent border-0 outline-none text-an leading-an text-an-foreground placeholder:text-an-input-placeholder-color",
+                      "overflow-hidden",
+                      disabled && "opacity-50 cursor-not-allowed",
+                    )}
+                  />
+                  <div className="pointer-events-none absolute inset-0 rounded-an-input-border-radius outline-2 outline-an-input-focus-outline opacity-0 transition-opacity duration-75 peer-focus-visible:opacity-100 peer-focus:opacity-100 z-20 ease-in-out" />
+                </>
+              )}
+            </div>
+
+            {/* Toolbar */}
+            <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-2">
+              <div className="flex items-center gap-1">
+                {!attachRight && showAttach && onAttach && (
+                  <AttachmentButton
+                    variant={attachmentVariant}
+                    onClick={onAttach}
                   />
                 )}
-              {modelLeft &&
-                showModelSelector &&
-                modelSelector &&
-                (modelCount > 1 ? (
-                  <ModelPopover
-                    models={modelSelector.models}
-                    activeModelId={modelSelector.activeModelId}
-                    onModelChange={modelSelector.onModelChange}
+                {hasModes &&
+                  modeSelector &&
+                  config.modeSelectorPosition !== "hidden" && (
+                    <ModeSelector
+                      modes={modeSelector.modes}
+                      activeMode={modeSelector.activeMode}
+                      onModeChange={modeSelector.onModeChange}
+                      display={
+                        config.modeSelectorPosition === "popover"
+                          ? "popover"
+                          : "inline"
+                      }
+                    />
+                  )}
+                {modelLeft &&
+                  showModelSelector &&
+                  modelSelector &&
+                  (modelCount > 1 ? (
+                    <ModelPopover
+                      models={modelSelector.models}
+                      activeModelId={modelSelector.activeModelId}
+                      onModelChange={modelSelector.onModelChange}
+                    />
+                  ) : (
+                    <ModelBadge
+                      models={modelSelector.models}
+                      activeModelId={modelSelector.activeModelId}
+                    />
+                  ))}
+              </div>
+              <div className="flex items-center gap-1">
+                {!modelLeft &&
+                  showModelSelector &&
+                  modelSelector &&
+                  (modelCount > 1 ? (
+                    <ModelPopover
+                      models={modelSelector.models}
+                      activeModelId={modelSelector.activeModelId}
+                      onModelChange={modelSelector.onModelChange}
+                    />
+                  ) : (
+                    <ModelBadge
+                      models={modelSelector.models}
+                      activeModelId={modelSelector.activeModelId}
+                    />
+                  ))}
+                {attachRight && showAttach && onAttach && (
+                  <AttachmentButton
+                    variant={attachmentVariant}
+                    onClick={onAttach}
                   />
-                ) : (
-                  <ModelBadge
-                    models={modelSelector.models}
-                    activeModelId={modelSelector.activeModelId}
+                )}
+                {/* Send / Stop button */}
+                <div
+                  onClick={() => {
+                    if (isStreaming) {
+                      onStop();
+                    } else if (hasInput) {
+                      handleSubmit();
+                    }
+                  }}
+                  className="cursor-pointer"
+                >
+                  <SendButtonUnified
+                    variant={config.sendButtonStyle}
+                    stopVariant={config.stopButtonStyle}
+                    isTyping={hasInput && !disabled}
+                    isStreaming={isStreaming}
                   />
-                ))}
-            </div>
-            <div className="flex items-center gap-1">
-              {!modelLeft &&
-                showModelSelector &&
-                modelSelector &&
-                (modelCount > 1 ? (
-                  <ModelPopover
-                    models={modelSelector.models}
-                    activeModelId={modelSelector.activeModelId}
-                    onModelChange={modelSelector.onModelChange}
-                  />
-                ) : (
-                  <ModelBadge
-                    models={modelSelector.models}
-                    activeModelId={modelSelector.activeModelId}
-                  />
-                ))}
-              {attachRight && showAttach && onAttach && (
-                <AttachmentButton
-                  variant={attachmentVariant}
-                  onClick={onAttach}
-                />
-              )}
-              {/* Send / Stop button */}
-              <div
-                onClick={() => {
-                  if (isStreaming) {
-                    onStop();
-                  } else if (hasInput) {
-                    handleSubmit();
-                  }
-                }}
-                className="cursor-pointer"
-              >
-                <SendButtonUnified
-                  variant={config.sendButtonStyle}
-                  stopVariant={config.stopButtonStyle}
-                  isTyping={hasInput && !disabled}
-                  isStreaming={isStreaming}
-                />
+                </div>
               </div>
             </div>
           </div>

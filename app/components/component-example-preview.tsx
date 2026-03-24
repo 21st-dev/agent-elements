@@ -48,6 +48,20 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       />
     );
   }
+  if (previewId === "InputBar/info") {
+    return (
+      <InputBar
+        onSend={noop}
+        status="ready"
+        onStop={noop}
+        infoBar={{
+          title: "Syncing workspace",
+          description: "We will keep watching for changes.",
+          onClose: noop,
+        }}
+      />
+    );
+  }
 
   const component = COMPONENT_SHOWCASES.find(
     (item) => componentIdFromName(item.name) === componentIdFromName(previewId),
