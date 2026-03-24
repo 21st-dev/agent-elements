@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import type { ModelOption } from "../../types";
+import type { ModelOption } from "../types";
 import { IconChevronDown } from "@tabler/icons-react";
-import { PopoverShell } from "./popover-shell";
+import { PopoverShell } from "../components/input/popover-shell";
 
 export function ModelPopover({
   models,

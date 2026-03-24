@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { PaperclipIcon } from "../../icons/shared-icons";
+import { PaperclipIcon } from "../icons/shared-icons";
 
 interface AttachmentButtonProps {
   variant?: "plus-circle" | "paperclip" | "hidden";

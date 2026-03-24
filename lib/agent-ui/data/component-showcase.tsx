@@ -246,7 +246,10 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
   { name: "StreamingMarkdown", node: <StreamingMarkdown content="**Agent UI** _preview_." /> },
-  { name: "MessageActions", node: <MessageActions content="Copy me" /> },
+  {
+    name: "MessageActions",
+    node: <MessageActions content="Copy me" className="opacity-100" />,
+  },
   { name: "WindowChrome", node: <WindowChrome /> },
   { name: "DateDivider", node: <DateDivider /> },
   { name: "ImageThumb", node: <ImageThumb src={sampleImage} /> },

@@ -12,19 +12,19 @@ export { MessageList } from "./components/message-list";
 export { InputBar } from "./components/input-bar";
 export { UserMessage } from "./components/user-message";
 export { StreamingMarkdown } from "./components/streaming-markdown";
-export { MessageActions } from "./components/message-actions";
-export { WindowChrome } from "./components/window-chrome";
-export { DateDivider } from "./components/date-divider";
-export { ImageThumb } from "./components/image-thumb";
+export { MessageActions } from "./archive/message-actions";
+export { WindowChrome } from "./archive/window-chrome";
+export { DateDivider } from "./archive/date-divider";
+export { ImageThumb } from "./archive/image-thumb";
 
 // Input components
-export { AttachmentButton } from "./components/input/attachment-button";
-export { ModelPopover, ModelBadge } from "./components/input/model-selector";
+export { AttachmentButton } from "./archive/attachment-button";
+export { ModelPopover, ModelBadge } from "./archive/model-selector";
 export {
   ModeSelector,
   InlineModeSelector,
   SettingsPopover,
-} from "./components/input/mode-selector";
+} from "./archive/mode-selector";
 export { SendButtonUnified } from "./components/input/send-button";
 export { PopoverShell } from "./components/input/popover-shell";
 export { ToggleSwitch } from "./components/input/toggle-switch";

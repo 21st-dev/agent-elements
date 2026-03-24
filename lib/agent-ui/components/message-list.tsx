@@ -43,7 +43,7 @@ const DEFAULT_MESSAGE_CONFIG: MessageConfig = {
 };
 import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
-import { DateDivider } from "./date-divider";
+import { DateDivider } from "../archive/date-divider";
 import type { CustomToolRendererProps } from "../types";
 import type { TimelineStep, StepState } from "../types/timeline";
 import {

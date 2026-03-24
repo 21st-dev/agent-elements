@@ -29,9 +29,9 @@ const DEFAULT_INPUT_CONFIG: InputConfig = {
   stopButtonStyle: "circle-square",
 };
 import { SendButtonUnified } from "./input/send-button";
-import { AttachmentButton } from "./input/attachment-button";
-import { ModelPopover, ModelBadge } from "./input/model-selector";
-import { ModeSelector } from "./input/mode-selector";
+import { AttachmentButton } from "../archive/attachment-button";
+import { ModelPopover, ModelBadge } from "../archive/model-selector";
+import { ModeSelector } from "../archive/mode-selector";
 import {
   ContextItems,
   type AttachedImage,

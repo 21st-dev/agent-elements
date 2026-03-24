@@ -3,7 +3,7 @@
 import React, { useRef, useEffect } from "react";
 import { MessageList } from "./components/message-list";
 import { InputBar } from "./components/input-bar";
-import { WindowChrome } from "./components/window-chrome";
+import { WindowChrome } from "./archive/window-chrome";
 import { applyTheme } from "./theme";
 import { cn } from "./utils/cn";
 import type { AgentChatProps } from "./types";

@@ -8,16 +8,6 @@ const COMPONENT_ITEMS = [
   "InputBar",
   "UserMessage",
   "StreamingMarkdown",
-  "MessageActions",
-  "WindowChrome",
-  "DateDivider",
-  "ImageThumb",
-  "AttachmentButton",
-  "ModelPopover",
-  "ModelBadge",
-  "ModeSelector",
-  "InlineModeSelector",
-  "SettingsPopover",
   "SendButtonUnified",
   "ToggleSwitch",
   "ContextItems",
@@ -34,6 +24,19 @@ const COMPONENT_ITEMS = [
   "McpTool",
   "ThinkingTool",
   "GenericTool",
+];
+
+const ARCHIVE_ITEMS = [
+  "MessageActions",
+  "WindowChrome",
+  "DateDivider",
+  "ImageThumb",
+  "AttachmentButton",
+  "ModelPopover",
+  "ModelBadge",
+  "ModeSelector",
+  "InlineModeSelector",
+  "SettingsPopover",
 ];
 
 const componentIdFromName = (name: string) => name.toLowerCase();
@@ -54,6 +57,13 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     title: "Components",
     items: COMPONENT_ITEMS.map((label) => ({
+      label,
+      href: `/components/${componentIdFromName(label)}`,
+    })),
+  },
+  {
+    title: "Archive",
+    items: ARCHIVE_ITEMS.map((label) => ({
       label,
       href: `/components/${componentIdFromName(label)}`,
     })),
