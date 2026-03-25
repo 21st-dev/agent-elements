@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { InputBar } from "@/lib/agent-ui";
+import React, { useEffect, useState } from "react";
+import { InputBar, UserMessage, StreamingMarkdown } from "@/lib/agent-ui";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
 import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
@@ -82,6 +82,21 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       />
     );
   }
+  if (previewId === "StreamingMarkdown/release") {
+    return <StreamingMarkdown content={streamingReleaseContent} />;
+  }
+  if (previewId === "StreamingMarkdown/table") {
+    return <StreamingMarkdown content={streamingTableContent} />;
+  }
+  if (previewId === "StreamingMarkdown/streaming") {
+    return <StreamingMarkdownStreamingPreview />;
+  }
+  if (previewId === "UserMessage/basic") {
+    return <UserMessage message={userTextMessage} />;
+  }
+  if (previewId === "UserMessage/images") {
+    return <UserMessage message={userImageMessage} />;
+  }
 
   const component = COMPONENT_SHOWCASES.find(
     (item) => componentIdFromName(item.name) === componentIdFromName(previewId),
@@ -94,6 +109,49 @@ function InputBarFocusPreview() {
   return (
     <div style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties}>
       <InputBar onSend={noop} status="ready" onStop={noop} autoFocus />
+    </div>
+  );
+}
+
+function StreamingMarkdownStreamingPreview() {
+  const [content, setContent] = useState("");
+  const [isStreaming, setIsStreaming] = useState(false);
+
+  const runStream = () => {
+    setContent("");
+    setIsStreaming(true);
+    let i = 0;
+    const tick = () => {
+      i += 1;
+      setContent(streamingFullContent.slice(0, i));
+      if (i >= streamingFullContent.length) {
+        setIsStreaming(false);
+        return;
+      }
+      window.setTimeout(tick, 18);
+    };
+    window.setTimeout(tick, 120);
+  };
+
+  useEffect(() => {
+    runStream();
+  }, []);
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <div className="text-xs text-muted-foreground">
+          {isStreaming ? "Streaming..." : "Idle"}
+        </div>
+        <button
+          type="button"
+          onClick={runStream}
+          className="text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors"
+        >
+          Replay
+        </button>
+      </div>
+      <StreamingMarkdown content={content} />
     </div>
   );
 }
@@ -124,3 +182,67 @@ const timestampMessages: Array<UIMessage & { createdAt?: Date }> = [
     parts: [{ type: "text", text: "Here is the summary." }],
   },
 ];
+
+const userTextMessage: UIMessage = {
+  id: "user-text-1",
+  role: "user",
+  parts: [{ type: "text", text: "Share the latest status." }],
+};
+
+const userImageMessage: UIMessage = {
+  id: "user-image-1",
+  role: "user",
+  parts: [
+    { type: "text", text: "Here is the screenshot." },
+    { type: "data-image", data: { url: sampleImage } },
+  ],
+};
+
+const streamingReleaseContent = [
+  "# Release notes",
+  "",
+  "- Added streaming markdown",
+  "- Improved tool rendering",
+  "",
+  "## Example",
+  "",
+  "Use \"StreamingMarkdown\" to render assistant text as it streams.",
+  "",
+  "```ts",
+  "console.log(\"Hello from markdown\");",
+  "```",
+].join("\n");
+
+const streamingTableContent = [
+  "",
+  "| Tool | Status |",
+  "| --- | --- |",
+  "| Search | Ready |",
+  "| Bash | Ready |",
+  "",
+  "",
+  "Visit [docs](https://example.com) for details.",
+].join("\n");
+
+const streamingFullContent = [
+  "### Working plan",
+  "",
+  "- Parse input context",
+  "- Extract constraints",
+  "- Draft outline",
+  "",
+  "#### Draft",
+  "We will deliver a tight summary, then provide supporting details.",
+  "",
+  "```ts",
+  "const steps = [\"parse\", \"outline\", \"draft\"];",
+  "```",
+  "",
+  "| Step | Status |",
+  "| --- | --- |",
+  "| Parse | Done |",
+  "| Outline | Done |",
+  "| Draft | Running |",
+  "",
+  "Final answer coming next...",
+].join("\n");

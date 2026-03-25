@@ -82,6 +82,21 @@ const modes = [
   { id: "plan", label: "Plan" },
 ];
 
+const streamingMarkdownContent = [
+  "# Release notes",
+  "",
+  "- Added streaming markdown",
+  "- Improved tool rendering",
+  "",
+  "## Example",
+  "",
+  "Use \"StreamingMarkdown\" to render assistant text as it streams.",
+  "",
+  "```ts",
+  "console.log(\"Hello from markdown\");",
+  "```",
+].join("\n");
+
 const bashPart = {
   type: "tool-Bash",
   toolCallId: "bash-1",
@@ -245,7 +260,10 @@ export const COMPONENT_SHOWCASES: Array<{
     ),
   },
   { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
-  { name: "StreamingMarkdown", node: <StreamingMarkdown content="**Agent UI** _preview_." /> },
+  {
+    name: "StreamingMarkdown",
+    node: <StreamingMarkdown content={streamingMarkdownContent} />,
+  },
   {
     name: "MessageActions",
     node: <MessageActions content="Copy me" className="opacity-100" />,

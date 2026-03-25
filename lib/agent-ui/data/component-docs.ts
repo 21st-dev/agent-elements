@@ -152,49 +152,219 @@ export function Example() {
         type: "example",
         title: "Focus outline",
         previewId: "InputBar/outline",
-        code: `<div style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties }>
-  <InputBar
-    onSend={handleSend}
-    status="ready"
-    onStop={handleStop}
-    autoFocus
-  />
-</div>`,
+        code: `<div style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties }>\n  <InputBar\n    onSend={handleSend}\n    status=\"ready\"\n    onStop={handleStop}\n    autoFocus\n  />\n</div>`,
       },
       {
         type: "example",
         title: "Mode selector (inline)",
         previewId: "InputBar/mode",
-        code: `<InputBar
-  onSend={handleSend}
-  status="ready"
-  onStop={handleStop}
-  modeSelector={{
-    modes,
-    activeMode,
-    onModeChange,
-  }}
-/>`,
+        code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  modeSelector={{\n    modes,\n    activeMode,\n    onModeChange,\n  }}\n/>`,
       },
       {
         type: "example",
         title: "Info bar",
         previewId: "InputBar/info",
-        code: `<InputBar
-  onSend={handleSend}
-  status="ready"
-  onStop={handleStop}
-  infoBar={{
-    title: "Syncing workspace",
-    description: "We will keep watching for changes.",
-    onClose: () => {},
-  }}
-/>`,
+        code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  infoBar={{\n    title: \"Syncing workspace\",\n    description: \"We will keep watching for changes.\",\n    onClose: () => {},\n  }}\n/>`,
       },
     ],
   },
-  { name: "UserMessage" },
-  { name: "StreamingMarkdown" },
+  {
+    name: "UserMessage",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { UserMessage } from "@/lib/agent-ui";
+import type { UIMessage } from "ai";
+
+const message: UIMessage = {
+  id: "user-1",
+  role: "user",
+  parts: [{ type: "text", text: "Share the latest status." }],
+};
+
+export function Example() {
+  return <UserMessage message={message} />;
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "UserMessage renders the user-side bubble for a single UIMessage. It reads text parts and image parts (image, data-image, or file with image/*) and ignores empty content.",
+      },
+      {
+        type: "example",
+        title: "Text only",
+        previewId: "UserMessage/basic",
+        code: `const message: UIMessage = {
+  id: "user-1",
+  role: "user",
+  parts: [{ type: "text", text: "Share the latest status." }],
+};
+
+<UserMessage message={message} />`,
+      },
+      {
+        type: "example",
+        title: "With image",
+        previewId: "UserMessage/images",
+        code: `const message: UIMessage = {
+  id: "user-2",
+  role: "user",
+  parts: [
+    { type: "text", text: "Here is the screenshot." },
+    { type: "data-image", data: { url: imageUrl } },
+  ],
+};
+
+<UserMessage message={message} />`,
+      },
+    ],
+  },
+  {
+    name: "StreamingMarkdown",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { StreamingMarkdown } from \"@/lib/agent-ui\";\n\n" +
+          "const content = [\n" +
+          "  \"# Release notes\",\n" +
+          "  \"\",\n" +
+          "  \"- Added streaming markdown\",\n" +
+          "  \"- Improved tool rendering\",\n" +
+          "  \"\",\n" +
+          "  \"## Example\",\n" +
+          "  \"\",\n" +
+          "  \"Use \\\"StreamingMarkdown\\\" to render assistant text as it streams.\",\n" +
+          "  \"\",\n" +
+          "  \"```ts\",\n" +
+          "  \"console.log(\\\"Hello from markdown\\\");\",\n" +
+          "  \"```\",\n" +
+          "].join(\\\"\\n\\\");\n\n" +
+          "export function Example() {\n" +
+          "  return <StreamingMarkdown content={content} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "StreamingMarkdown renders assistant text with markdown styling during streaming updates. It supports headings, lists, tables, blockquotes, and code fences (via the Streamdown code plugin), plus external links with proper target/rel handling.",
+      },
+      {
+        type: "example",
+        title: "Release note snippet",
+        previewId: "StreamingMarkdown/release",
+        code:
+          "const content = [\n" +
+          "  \"# Release notes\",\n" +
+          "  \"\",\n" +
+          "  \"- Added streaming markdown\",\n" +
+          "  \"- Improved tool rendering\",\n" +
+          "  \"\",\n" +
+          "  \"## Example\",\n" +
+          "  \"\",\n" +
+          "  \"Use \\\"StreamingMarkdown\\\" to render assistant text as it streams.\",\n" +
+          "  \"\",\n" +
+          "  \"```ts\",\n" +
+          "  \"console.log(\\\"Hello from markdown\\\");\",\n" +
+          "  \"```\",\n" +
+          "].join(\\\"\\n\\\");\n\n" +
+          "<StreamingMarkdown content={content} />",
+      },
+      {
+        type: "example",
+        title: "Tables + links",
+        previewId: "StreamingMarkdown/table",
+        code:
+          "const content = [\n" +
+          "  \"| Tool | Status |\",\n" +
+          "  \"| --- | --- |\",\n" +
+          "  \"| Search | Ready |\",\n" +
+          "  \"| Bash | Ready |\",\n" +
+          "  \"\",\n" +
+          "  \"Visit [docs](https://example.com) for details.\",\n" +
+          "].join(\\\"\\n\\\");\n\n" +
+          "<StreamingMarkdown content={content} />",
+      },
+      {
+        type: "example",
+        title: "Streaming update",
+        previewId: "StreamingMarkdown/streaming",
+        code:
+          "import { useEffect, useState } from \"react\";\n" +
+          "\n" +
+          "const fullContent = [\n" +
+          "  \"### Working plan\",\n" +
+          "  \"\",\n" +
+          "  \"- Parse input context\",\n" +
+          "  \"- Extract constraints\",\n" +
+          "  \"- Draft outline\",\n" +
+          "  \"\",\n" +
+          "  \"#### Draft\",\n" +
+          "  \"We will deliver a tight summary, then provide supporting details.\",\n" +
+          "  \"\",\n" +
+          "  \"```ts\",\n" +
+          "  \"const steps = [\\\"parse\\\", \\\"outline\\\", \\\"draft\\\"];\",\n" +
+          "  \"```\",\n" +
+          "  \"\",\n" +
+          "  \"| Step | Status |\",\n" +
+          "  \"| --- | --- |\",\n" +
+          "  \"| Parse | Done |\",\n" +
+          "  \"| Outline | Done |\",\n" +
+          "  \"| Draft | Running |\",\n" +
+          "  \"\",\n" +
+          "  \"Final answer coming next...\",\n" +
+          "].join(\\\"\\n\\\");\n" +
+          "\n" +
+          "export function Example() {\n" +
+          "  const [content, setContent] = useState(\\\"\\\");\n" +
+          "  const [isStreaming, setIsStreaming] = useState(false);\n" +
+          "\n" +
+          "  const runStream = () => {\n" +
+          "    setContent(\\\"\\\");\n" +
+          "    setIsStreaming(true);\n" +
+          "    let i = 0;\n" +
+          "    const tick = () => {\n" +
+          "      i += 1;\n" +
+          "      setContent(fullContent.slice(0, i));\n" +
+          "      if (i >= fullContent.length) {\n" +
+          "        setIsStreaming(false);\n" +
+          "        return;\n" +
+          "      }\n" +
+          "      setTimeout(tick, 18);\n" +
+          "    };\n" +
+          "    setTimeout(tick, 120);\n" +
+          "  };\n" +
+          "\n" +
+          "  useEffect(() => {\n" +
+          "    runStream();\n" +
+          "  }, []);\n" +
+          "\n" +
+          "  return (\n" +
+          "    <div className=\\\"space-y-2\\\">\n" +
+          "      <div className=\\\"flex items-center justify-between\\\">\n" +
+          "        <div className=\\\"text-xs text-muted-foreground\\\">\n" +
+          "          {isStreaming ? \\\"Streaming...\\\" : \\\"Idle\\\"}\n" +
+          "        </div>\n" +
+          "        <button\n" +
+          "          type=\\\"button\\\"\n" +
+          "          onClick={runStream}\n" +
+          "          className=\\\"text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors\\\"\n" +
+          "        >\n" +
+          "          Replay\n" +
+          "        </button>\n" +
+          "      </div>\n" +
+          "      <StreamingMarkdown content={content} />\n" +
+          "    </div>\n" +
+          "  );\n" +
+          "}",
+      },
+    ],
+  },
   { name: "MessageActions" },
   { name: "WindowChrome" },
   { name: "DateDivider" },

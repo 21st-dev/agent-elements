@@ -730,40 +730,40 @@ function AssistantParts({
             !isCurrentlyStreaming &&
             text.trim() &&
             i === lastTextIndex;
-           const showCopyAlways = isLast && !isCurrentlyStreaming;
-           const copyKey = `assistant-${msg.id}-${i}`;
-           const isCopyVisible = activeCopyId === copyKey;
-           elems.push(
-             <div
-               key={`${msg.id}-text-${i}`}
-               className="group/assistant-text text-an"
-             >
-               <StreamingMarkdown
-                 content={text}
-                 className="leading-relaxed [&_p]:leading-relaxed"
-               />
-                {shouldShowCopyButton &&
-                  (showCopyAlways ? (
-                    <MessageToolbar
-                      text={text}
-                      heightClass="h-[48px] flex items-start"
-                      hoverClass="opacity-100 pointer-events-auto"
-                      isVisible={true}
-                      alignClass="justify-start"
-                      onCopied={() => onCopy(copyKey)}
-                    />
-                  ) : (
-                   <MessageToolbar
-                     text={text}
-                     heightClass="h-[48px] flex items-start"
-                      hoverClass="group-hover/assistant-text:opacity-100 group-hover/assistant-text:pointer-events-auto"
-                      isVisible={isCopyVisible}
-                      alignClass="justify-start"
-                      onCopied={() => onCopy(copyKey)}
-                   />
-                 ))}
-             </div>,
-           );
+          const showCopyAlways = isLast && !isCurrentlyStreaming;
+          const copyKey = `assistant-${msg.id}-${i}`;
+          const isCopyVisible = activeCopyId === copyKey;
+          elems.push(
+            <div
+              key={`${msg.id}-text-${i}`}
+              className="group/assistant-text text-an"
+            >
+              <StreamingMarkdown
+                content={text}
+                className="leading-relaxed [&_p]:leading-relaxed"
+              />
+              {shouldShowCopyButton &&
+                (showCopyAlways ? (
+                  <MessageToolbar
+                    text={text}
+                    heightClass="h-[48px] flex items-start"
+                    hoverClass="opacity-100 pointer-events-auto"
+                    isVisible={true}
+                    alignClass="justify-start"
+                    onCopied={() => onCopy(copyKey)}
+                  />
+                ) : (
+                  <MessageToolbar
+                    text={text}
+                    heightClass="h-[48px] flex items-start"
+                    hoverClass="group-hover/assistant-text:opacity-100 group-hover/assistant-text:pointer-events-auto"
+                    isVisible={isCopyVisible}
+                    alignClass="justify-start"
+                    onCopied={() => onCopy(copyKey)}
+                  />
+                ))}
+            </div>,
+          );
         }
         i++;
         continue;
