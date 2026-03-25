@@ -283,7 +283,7 @@ function buildConversation(): UIMessage[] {
       role: "user",
       parts: [
         textPart(
-          "why do we use SEARCH_RESULT_SETS in search-tool.tsx i want real props please",
+          "why do we use mock search results in search-tool.tsx i want real props please",
         ),
       ],
       createdAt: new Date(),
@@ -293,7 +293,7 @@ function buildConversation(): UIMessage[] {
       role: "assistant",
       parts: [
         textPart(
-          "Got it — I will swap the hardcoded SEARCH_RESULT_SETS for real props and keep a safe fallback when results are missing.",
+          "Got it — I will swap the hardcoded mock results for real props and keep a safe fallback when results are missing.",
         ),
         toolInvocation(
           "Thinking",
@@ -306,15 +306,6 @@ function buildConversation(): UIMessage[] {
           {
             file_path:
               "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
-          },
-          "result",
-          { content: "..." },
-        ),
-        toolInvocation(
-          "Read",
-          {
-            file_path:
-              "/project/sandbox/repo/lib/agent-ui/data/search-results.ts",
           },
           "result",
           { content: "..." },
@@ -339,7 +330,7 @@ function buildConversation(): UIMessage[] {
           {
             file_path:
               "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
-            old_string: "SEARCH_RESULT_SETS",
+            old_string: "mock results",
             new_string: "props",
           },
           "result",
@@ -347,7 +338,7 @@ function buildConversation(): UIMessage[] {
             structuredPatch: [
               {
                 lines: [
-                  "-const { results, sourceTabs } = SEARCH_RESULT_SETS[source]",
+                  "-const { results, sourceTabs } = mockResults[source]",
                   "+const results = props.results ?? input.results ?? []",
                   "+const sourceTabs = props.sourceTabs ?? input.sourceTabs ?? []",
                   "+const hasResults = results.length > 0",
@@ -477,19 +468,19 @@ function buildConversation(): UIMessage[] {
           {
             file_path:
               "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
-            old_string: "SEARCH_RESULT_SETS",
+            old_string: "mockResults",
             new_string: "props",
           },
           "result",
           {
             old_content:
-              'const source = toolSteps[0]?.searchSource ?? "web";\nconst { results, sourceTabs } = SEARCH_RESULT_SETS[source];\n\nconst totalResults = results.length;\n\nreturn { results, sourceTabs };\n',
+              'const source = toolSteps[0]?.searchSource ?? "web";\nconst { results, sourceTabs } = mockResults[source];\n\nconst totalResults = results.length;\n\nreturn { results, sourceTabs };\n',
             content:
               "const results = props.results ?? input.results ?? [];\nconst sourceTabs = props.sourceTabs ?? input.sourceTabs ?? [];\nconst hasResults = results.length > 0;\nconst hasTabs = sourceTabs.length > 0;\n\nif (!hasResults && !hasTabs) return null;\n\nconst totalResults = results.length;\n\nreturn { results, sourceTabs };\n",
             structuredPatch: [
               {
                 lines: [
-                  "-const { results, sourceTabs } = SEARCH_RESULT_SETS[source]",
+                  "-const { results, sourceTabs } = mockResults[source]",
                   "+const results = props.results ?? input.results ?? []",
                   "+const sourceTabs = props.sourceTabs ?? input.sourceTabs ?? []",
                   "+const hasResults = results.length > 0",
@@ -1013,7 +1004,7 @@ function buildConversation(): UIMessage[] {
           "result",
           {
             old_content:
-              'const source = toolSteps[0]?.searchSource ?? "web";\nconst { results, sourceTabs } = SEARCH_RESULT_SETS[source];\n\nif (!hasResults && !hasTabs) {\n  return { results: [], sourceTabs: [] };\n}\n\nreturn { results, sourceTabs };\n',
+              'const source = toolSteps[0]?.searchSource ?? "web";\nconst { results, sourceTabs } = mockResults[source];\n\nif (!hasResults && !hasTabs) {\n  return { results: [], sourceTabs: [] };\n}\n\nreturn { results, sourceTabs };\n',
             content:
               "const results = props.results ?? input.results ?? [];\nconst sourceTabs = props.sourceTabs ?? input.sourceTabs ?? [];\nconst hasResults = results.length > 0;\nconst hasTabs = sourceTabs.length > 0;\n\nif (!hasResults && !hasTabs) return null;\n\nreturn { results, sourceTabs };\n",
             structuredPatch: [

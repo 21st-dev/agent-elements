@@ -727,8 +727,157 @@ export function Example() {
       },
     ],
   },
-  { name: "WriteTool" },
-  { name: "SearchTool" },
+  {
+    name: "WriteTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { WriteTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-Write\",\n" +
+          "  toolCallId: \"write-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { file_path: \"/app/new.tsx\" },\n" +
+          "  output: { content: \"export const Demo = () => null\\n\" },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <WriteTool part={part} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "WriteTool renders file creation diffs using the EditTool diff card. Provide input.file_path and output.content (or input.content) to render the added lines.",
+      },
+      {
+        type: "example",
+        title: "Write diff",
+        previewId: "WriteTool/diff",
+        code: "<WriteTool part={part} variant=\"diff-card\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Minimal row",
+        previewId: "WriteTool/minimal",
+        code: "<WriteTool part={part} variant=\"minimal\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Pending write",
+        previewId: "WriteTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-Write\",\n" +
+          "  toolCallId: \"write-2\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { file_path: \"/app/new.tsx\", content: \"export const Demo = () => null\\n\" },\n" +
+          "};\n\n" +
+          "<WriteTool part={pendingPart} showIcon />",
+      },
+      {
+        type: "example",
+        title: "Missing file path",
+        previewId: "WriteTool/missing-path",
+        code:
+          "const noPathPart = {\n" +
+          "  type: \"tool-Write\",\n" +
+          "  toolCallId: \"write-3\",\n" +
+          "  state: \"output-available\",\n" +
+          "  output: { content: \"export const Demo = () => null\\n\" },\n" +
+          "};\n\n" +
+          "<WriteTool part={noPathPart} showIcon />",
+      },
+    ],
+  },
+  {
+    name: "SearchTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { SearchTool } from \"@/lib/agent-ui\";\n\n" +
+          "const mockResults = {\n" +
+          "  results: [\n" +
+          "    { source: \"google\", title: \"United UA837 SFO→NRT · $1,105 economy\", date: \"google.com/flights\" },\n" +
+          "    { source: \"expedia\", title: \"SFO–Tokyo · 14 results from $1,089\", date: \"expedia.com\" },\n" +
+          "  ],\n" +
+          "  tabs: [\n" +
+          "    { source: \"google\", label: \"Google\", count: 5 },\n" +
+          "    { source: \"expedia\", label: \"Expedia\", count: 4 },\n" +
+          "  ],\n" +
+          "};\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-WebSearch\",\n" +
+          "  toolCallId: \"search-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { query: \"best flights to Tokyo\" },\n" +
+          "  output: mockResults,\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <SearchTool part={part} showIcon />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "SearchTool renders grouped search results with a collapsible card. Provide a tool part with input.query/pattern and output.results plus output.tabs. Use variant=\"minimal\" for the compact timeline row.",
+      },
+      {
+        type: "example",
+        title: "Rich results",
+        previewId: "SearchTool/rich",
+        code: "<SearchTool part={part} variant=\"rich-group\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Minimal row",
+        previewId: "SearchTool/minimal",
+        code: "<SearchTool part={part} variant=\"minimal\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Pending search",
+        previewId: "SearchTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-WebSearch\",\n" +
+          "  toolCallId: \"search-2\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { query: \"redis sliding window rate limiting\" },\n" +
+          "};\n\n" +
+          "<SearchTool part={pendingPart} showIcon />",
+      },
+      {
+        type: "example",
+        title: "Alt source set",
+        previewId: "SearchTool/alt",
+        code:
+          "const altResults = {\n" +
+          "  results: [\n" +
+          "    { source: \"arxiv\", title: \"Quantum error correction below threshold · Acharya 2024\", date: \"arxiv.org\" },\n" +
+          "    { source: \"scholar\", title: \"Utility of quantum computing · Kim et al · 567 cites\", date: \"scholar.google.com\" },\n" +
+          "  ],\n" +
+          "  tabs: [\n" +
+          "    { source: \"arxiv\", label: \"arXiv\", count: 3 },\n" +
+          "    { source: \"scholar\", label: \"Scholar\", count: 2 },\n" +
+          "  ],\n" +
+          "};\n\n" +
+          "const altPart = {\n" +
+          "  type: \"tool-WebSearch\",\n" +
+          "  toolCallId: \"search-3\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { query: \"quantum error correction\" },\n" +
+          "  output: altResults,\n" +
+          "};\n\n" +
+          "<SearchTool part={altPart} showIcon />",
+      },
+    ],
+  },
   { name: "TodoTool" },
   { name: "PlanTool" },
   { name: "TaskTool" },

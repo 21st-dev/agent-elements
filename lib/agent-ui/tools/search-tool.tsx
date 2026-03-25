@@ -4,7 +4,7 @@ type ToolSize = "compact";
 import type { SourceType } from "../icons/source-icons";
 import { IconSearch, IconFileText } from "@tabler/icons-react";
 import { SourceIcon } from "../icons/source-icons";
-import type { SearchResult } from "../data/search-results";
+type SearchResult = { source: SourceType; title: string; date: string };
 import { ToolTimer } from "./tool-timer";
 import { ToolRowBase } from "./tool-row-base";
 import {

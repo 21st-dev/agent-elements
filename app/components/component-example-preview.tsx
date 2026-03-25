@@ -11,6 +11,8 @@ import {
   TextShimmer,
   BashTool,
   EditTool,
+  WriteTool,
+  SearchTool,
 } from "@/lib/agent-ui";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
@@ -203,6 +205,30 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "EditTool/missing-path") {
     return <EditTool part={editToolMissingPathPart} showIcon />;
+  }
+  if (previewId === "WriteTool/diff") {
+    return <WriteTool part={writeToolPart} showIcon />;
+  }
+  if (previewId === "WriteTool/minimal") {
+    return <WriteTool part={writeToolPart} variant="minimal" showIcon />;
+  }
+  if (previewId === "WriteTool/pending") {
+    return <WriteTool part={writeToolPendingPart} showIcon />;
+  }
+  if (previewId === "WriteTool/missing-path") {
+    return <WriteTool part={writeToolMissingPathPart} showIcon />;
+  }
+  if (previewId === "SearchTool/rich") {
+    return <SearchTool part={searchToolPart} showIcon />;
+  }
+  if (previewId === "SearchTool/minimal") {
+    return <SearchTool part={searchToolPart} variant="minimal" showIcon />;
+  }
+  if (previewId === "SearchTool/pending") {
+    return <SearchTool part={searchToolPendingPart} showIcon />;
+  }
+  if (previewId === "SearchTool/alt") {
+    return <SearchTool part={searchToolAltPart} showIcon />;
   }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
@@ -403,6 +429,102 @@ const editToolMissingPathPart = {
   toolCallId: "edit-4",
   state: "output-available",
   input: { old_string: "foo", new_string: "bar" },
+};
+
+const writeToolPart = {
+  type: "tool-Write",
+  toolCallId: "write-1",
+  state: "output-available",
+  input: { file_path: "/app/new.tsx" },
+  output: { content: "export const Demo = () => null\n" },
+};
+
+const writeToolPendingPart = {
+  type: "tool-Write",
+  toolCallId: "write-2",
+  state: "input-streaming",
+  input: {
+    file_path: "/app/new.tsx",
+    content: "export const Demo = () => null\n",
+  },
+};
+
+const writeToolMissingPathPart = {
+  type: "tool-Write",
+  toolCallId: "write-3",
+  state: "output-available",
+  output: { content: "export const Demo = () => null\n" },
+};
+
+const searchResultsDefault = {
+  results: [
+    {
+      source: "google",
+      title: "United UA837 SFO→NRT · $1,105 economy",
+      date: "google.com/flights",
+    },
+    {
+      source: "expedia",
+      title: "SFO–Tokyo · 14 results from $1,089",
+      date: "expedia.com",
+    },
+    {
+      source: "google",
+      title: "ANA NH7 Direct SFO→NRT · $1,240 rt",
+      date: "google.com/flights",
+    },
+  ],
+  tabs: [
+    { source: "google", label: "Google", count: 5 },
+    { source: "expedia", label: "Expedia", count: 4 },
+  ],
+};
+
+const searchResultsAlt = {
+  results: [
+    {
+      source: "arxiv",
+      title: "Quantum error correction below threshold · Acharya 2024",
+      date: "arxiv.org",
+    },
+    {
+      source: "arxiv",
+      title: "Interferometric parity measurement · Aghaee 2025",
+      date: "arxiv.org",
+    },
+    {
+      source: "scholar",
+      title: "Utility of quantum computing · Kim et al · 567 cites",
+      date: "scholar.google.com",
+    },
+  ],
+  tabs: [
+    { source: "arxiv", label: "arXiv", count: 3 },
+    { source: "scholar", label: "Scholar", count: 2 },
+  ],
+};
+
+const searchToolPart = {
+  type: "tool-WebSearch",
+  toolCallId: "search-1",
+  state: "output-available",
+  input: { query: "best flights to Tokyo" },
+  output: searchResultsDefault,
+};
+
+const searchToolPendingPart = {
+  type: "tool-WebSearch",
+  toolCallId: "search-2",
+  state: "input-streaming",
+  input: { query: "redis sliding window rate limiting" },
+};
+
+const searchToolAltPart = {
+  type: "tool-WebSearch",
+  toolCallId: "search-3",
+  state: "output-available",
+  input: { query: "quantum error correction" },
+  output: searchResultsAlt,
 };
 
 const thumbnailImages = [

@@ -152,12 +152,36 @@ const writePart = {
   output: { content: "export const Demo = () => null" },
 };
 
+const searchResultsDefault = {
+  results: [
+    {
+      source: "google",
+      title: "United UA837 SFO→NRT · $1,105 economy",
+      date: "google.com/flights",
+    },
+    {
+      source: "expedia",
+      title: "SFO–Tokyo · 14 results from $1,089",
+      date: "expedia.com",
+    },
+    {
+      source: "google",
+      title: "ANA NH7 Direct SFO→NRT · $1,240 rt",
+      date: "google.com/flights",
+    },
+  ],
+  tabs: [
+    { source: "google", label: "Google", count: 5 },
+    { source: "expedia", label: "Expedia", count: 4 },
+  ],
+};
+
 const searchPart = {
   type: "tool-WebSearch",
   toolCallId: "search-1",
   state: "output-available",
-  input: { query: "Tailwind CSS v4" },
-  output: { results: [] },
+  input: { query: "best flights to Tokyo" },
+  output: searchResultsDefault,
 };
 
 const todoPart = {
