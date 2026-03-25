@@ -9,6 +9,7 @@ import {
   FileChip,
   ImageThumbInput,
   TextShimmer,
+  BashTool,
 } from "@/lib/agent-ui";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
@@ -175,6 +176,15 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       </div>
     );
   }
+  if (previewId === "BashTool/terminal") {
+    return <BashTool part={bashToolPart} showIcon />;
+  }
+  if (previewId === "BashTool/minimal") {
+    return <BashTool part={bashToolPart} variant="minimal" showIcon />;
+  }
+  if (previewId === "BashTool/pending") {
+    return <BashTool part={bashToolPendingPart} showIcon />;
+  }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
   }
@@ -307,6 +317,21 @@ const streamingTableContent = [
   "",
   "Visit [docs](https://example.com) for details.",
 ].join("\n");
+
+const bashToolPart = {
+  type: "tool-Bash",
+  toolCallId: "bash-1",
+  state: "output-available",
+  input: { command: "ls -la" },
+  output: { stdout: "app\nlib\nREADME.md" },
+};
+
+const bashToolPendingPart = {
+  type: "tool-Bash",
+  toolCallId: "bash-2",
+  state: "input-streaming",
+  input: { command: "git status" },
+};
 
 const thumbnailImages = [
   {

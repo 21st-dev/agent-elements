@@ -562,7 +562,60 @@ export function Example() {
       },
     ],
   },
-  { name: "BashTool" },
+  {
+    name: "BashTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { BashTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-Bash\",\n" +
+          "  toolCallId: \"bash-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { command: \"ls -la\" },\n" +
+          "  output: { stdout: \"app\\nlib\\nREADME.md\" },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <BashTool part={part} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "BashTool renders a tool-call card for command execution. Provide a tool part with input.command and optional output.stdout, and choose the terminal-card or minimal variant.",
+      },
+      {
+        type: "example",
+        title: "Terminal card",
+        previewId: "BashTool/terminal",
+        code:
+          "<BashTool part={part} variant=\"terminal-card\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Minimal row",
+        previewId: "BashTool/minimal",
+        code:
+          "<BashTool part={part} variant=\"minimal\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Running state",
+        previewId: "BashTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-Bash\",\n" +
+          "  toolCallId: \"bash-2\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { command: \"git status\" },\n" +
+          "};\n\n" +
+          "<BashTool part={pendingPart} showIcon />",
+      },
+    ],
+  },
   { name: "EditTool" },
   { name: "WriteTool" },
   { name: "SearchTool" },
