@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { InputBar, UserMessage, StreamingMarkdown } from "@/lib/agent-ui";
+import {
+  InputBar,
+  UserMessage,
+  StreamingMarkdown,
+  ContextItems,
+  FileChip,
+  ImageThumbInput,
+  TextShimmer,
+} from "@/lib/agent-ui";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
 import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
@@ -9,7 +17,7 @@ import { MessageList } from "@/lib/agent-ui";
 
 const noop = () => {};
 const sampleImage =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23e2e8f0'/><circle cx='40' cy='40' r='18' fill='%2394a3b8'/></svg>";
+  "https://bookface-images.s3.us-west-2.amazonaws.com/logos/be01a565268eca83f355d987df976e910f16117f.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAQC4NIECAHUL43LJA%2F20260325%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260325T085434Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN7%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCIH2JP9BXYK4FgJzD%2FjpNXrN%2BtfTDg%2B%2F%2FMUGQTvpxxJyeAiBHa4E3JK%2BFQYh1hm2PiX4iEnMM6UPwDFgjR2tODbp4tyruAwim%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDAwNjIwMTgxMTA3MiIM0D2mga0PlkqMDl%2BfKsIDa3HXlbOXJMD3tcNTFYgKLMMTqay00xADEJyvOBVRAzWWqSGfl2OYdLvyXoIUlh8%2BTui5GVNrV7MunX7eWmMgFHXZCUeT%2ByaqcX%2BX9Z85b1wEKbWOTcy1R9my0ck7iqHXSU6ULrjaSC5qa4%2Brmid5nrC3e8x9XZaB8OvtkkPlt8k%2Fws%2Bq%2FcOCXaHPZZqqdk%2FjDzAtxBv94fOZNGuVY7K%2FC1FFQTwaW%2B7VI3lPG9EcG94Atc3QcK1ZCnoFbeTavVijUgGxFP2gbw%2FTK2tLvRUH32%2BnDy46pZ2K%2Bnr0sQ72MRTMEeZpAv6kujp9li4htH88nFvNExQUu0912alF2RX9rupbOeXh%2B%2Fb5OzGR8p5XIcFU5xVTX2uEDdf8ue2Rh08mVHGWmniIdrlku%2Fb%2FUe9%2FHBIX49%2Bpktii%2F9v%2F%2FfnVtC%2BO%2BAUfc6U0Ki%2FxbnLW3l%2FOqCZW0rDkIsZanJTQGIqYvFRCFX%2Fr%2BKY8zqZavQzpv62X9AAHJ%2F%2Fyzpl4qemr0mYM%2BtRF3g45T1GjwQSAqWAStlAfzAxmo6m2ZlySYIA6bYiMOVDcGlzaRr5tdpoMh9pdfkPGf4LG4xklfMAmlx5Bh%2BumMJfgjc4GOqYBfZnxfqHi76ukZnQsEULdEg3mhw7Fd8F53HHZQnDMd%2Fx%2FII0o7b9V6XXzIfKVxKdcfbhCj6XrWczL%2Ft2z1LsCVL4b5PcFt7BWmNrUpyeZXVgIluvUvA3mdMMtCksejw%2F%2BolTYDXrqkvGVGixjGazjkpzwut4pVEUtXezsBgWXjtgec8CpM7BU6u2%2FJEe9TVcQbbCmNT9jbK4M97FoZEShhtuOljgNNw%3D%3D&X-Amz-SignedHeaders=host&X-Amz-Signature=2880e1a6162c1cc91ca527c49512526542bf084ca2257e12bd3505accd752ab4";
 
 export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "InputBar/outline") {
@@ -90,6 +98,82 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "StreamingMarkdown/streaming") {
     return <StreamingMarkdownStreamingPreview />;
+  }
+  if (previewId === "ContextItems/thumbnail") {
+    return (
+      <ContextItems
+        images={thumbnailImages}
+        files={thumbnailFiles}
+        previewStyle="thumbnail"
+      />
+    );
+  }
+  if (previewId === "ContextItems/chips") {
+    return (
+      <ContextItems
+        images={chipImages}
+        files={chipFiles}
+        previewStyle="chip"
+      />
+    );
+  }
+  if (previewId === "FileChip/basic") {
+    return (
+      <div className="flex flex-col gap-2">
+        <FileChip id="file-1" filename="report.pdf" size={23000} />
+        <FileChip
+          id="file-2"
+          filename="design.png"
+          size={120000}
+          isImage
+          url={sampleImage}
+        />
+      </div>
+    );
+  }
+  if (previewId === "ImageThumbInput/basic") {
+    return (
+      <div className="flex items-center gap-2">
+        <ImageThumbInput
+          id="img-1"
+          filename="logo.png"
+          url={sampleImage}
+        />
+        <ImageThumbInput
+          id="img-2"
+          filename="logo-broken.png"
+          url="https://example.com/404.png"
+        />
+      </div>
+    );
+  }
+  if (previewId === "TextShimmer/inline") {
+    return (
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-foreground/70">Status</span>
+        <TextShimmer as="span" duration={1.4} spread={80}>
+          Syncing metadata
+        </TextShimmer>
+      </div>
+    );
+  }
+  if (previewId === "TextShimmer/delayed") {
+    return (
+      <div className="text-sm">
+        <TextShimmer as="span" duration={2.2} spread={140} delay={0.6}>
+          Calculating risk score
+        </TextShimmer>
+      </div>
+    );
+  }
+  if (previewId === "TextShimmer/fast") {
+    return (
+      <div className="text-sm">
+        <TextShimmer as="span" duration={0.9} spread={60}>
+          Rapid sync
+        </TextShimmer>
+      </div>
+    );
   }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
@@ -223,6 +307,39 @@ const streamingTableContent = [
   "",
   "Visit [docs](https://example.com) for details.",
 ].join("\n");
+
+const thumbnailImages = [
+  {
+    id: "img-1",
+    filename: "logo.png",
+    url: sampleImage,
+    size: 128000,
+  },
+  {
+    id: "img-2",
+    filename: "cover.png",
+    url: sampleImage,
+    size: 92000,
+  },
+];
+
+const thumbnailFiles = [
+  { id: "file-1", filename: "notes.md", size: 2400 },
+];
+
+const chipImages = [
+  {
+    id: "img-3",
+    filename: "logo.png",
+    url: sampleImage,
+    size: 128000,
+  },
+];
+
+const chipFiles = [
+  { id: "file-2", filename: "specs.yaml", size: 7800 },
+  { id: "file-3", filename: "brief.pdf", size: 154000 },
+];
 
 const streamingFullContent = [
   "### Working plan",

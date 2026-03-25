@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { cn } from "../utils/cn";
 
 interface TextShimmerProps {
@@ -14,26 +14,23 @@ function TextShimmerComponent({
   children,
   as: Component = "p",
   className,
+  duration = 2,
+  spread = 100,
   delay = 0,
 }: TextShimmerProps) {
-  const [shouldAnimate, setShouldAnimate] = useState(delay === 0);
-
-  useEffect(() => {
-    if (delay > 0) {
-      const timer = setTimeout(() => {
-        setShouldAnimate(true);
-      }, delay * 1_000);
-      return () => clearTimeout(timer);
-    }
-  }, [delay]);
+  const style = {
+    "--an-shimmer-duration": `${duration}s`,
+    "--an-shimmer-spread": `${spread}px`,
+    animationDelay: delay > 0 ? `${delay}s` : undefined,
+    animationDuration: `${duration}s`,
+    animationIterationCount: "infinite",
+    animationTimingFunction: "linear",
+  } as React.CSSProperties;
 
   return (
     <Component
-      className={cn(
-        "an-text-shimmer",
-        shouldAnimate && "an-text-shimmer--active",
-        className,
-      )}
+      className={cn("an-text-shimmer", "an-text-shimmer--active", className)}
+      style={style}
     >
       {children}
     </Component>

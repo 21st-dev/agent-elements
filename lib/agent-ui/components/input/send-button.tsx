@@ -1,5 +1,5 @@
 
-export function SendButtonUnified({
+export function SendButton({
   variant,
   stopVariant,
   isTyping,

@@ -25,13 +25,14 @@ export {
   InlineModeSelector,
   SettingsPopover,
 } from "./archive/mode-selector";
-export { SendButtonUnified } from "./components/input/send-button";
+export { SendButton } from "./components/input/send-button";
 export { PopoverShell } from "./components/input/popover-shell";
-export { ToggleSwitch } from "./components/input/toggle-switch";
+export { ToggleSwitch } from "./archive/toggle-switch";
 export { ContextItems } from "./components/input/context-items";
 export { FileChip } from "./components/input/file-chip";
 export { ImageThumbInput } from "./components/input/image-thumb-input";
 export { useInputTyping } from "./components/input/input-typing";
+export { TextShimmer } from "./components/text-shimmer";
 
 // Tools
 export { ToolRenderer } from "./tools/tool-renderer";

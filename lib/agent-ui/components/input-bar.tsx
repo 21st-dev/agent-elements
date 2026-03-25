@@ -28,7 +28,7 @@ const DEFAULT_INPUT_CONFIG: InputConfig = {
   sendButtonStyle: "circle-icon",
   stopButtonStyle: "circle-square",
 };
-import { SendButtonUnified } from "./input/send-button";
+import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "../archive/attachment-button";
 import { ModelPopover, ModelBadge } from "../archive/model-selector";
 import { ModeSelector } from "../archive/mode-selector";
@@ -406,12 +406,12 @@ export const InputBar = memo(function InputBar({
                   }}
                   className="cursor-pointer"
                 >
-                  <SendButtonUnified
-                    variant={config.sendButtonStyle}
-                    stopVariant={config.stopButtonStyle}
-                    isTyping={hasInput && !disabled}
-                    isStreaming={isStreaming}
-                  />
+                <SendButton
+                  variant={config.sendButtonStyle}
+                  stopVariant={config.stopButtonStyle}
+                  isTyping={hasInput && !disabled}
+                  isStreaming={isStreaming}
+                />
                 </div>
               </div>
             </div>

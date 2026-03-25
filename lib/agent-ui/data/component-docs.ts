@@ -375,12 +375,193 @@ export function Example() {
   { name: "ModeSelector" },
   { name: "InlineModeSelector" },
   { name: "SettingsPopover" },
-  { name: "SendButtonUnified" },
-  { name: "ToggleSwitch" },
-  { name: "ContextItems" },
-  { name: "FileChip" },
-  { name: "ImageThumbInput" },
-  { name: "TextShimmer" },
+  { name: "SendButton" },
+  {
+    name: "ContextItems",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { ContextItems } from "@/lib/agent-ui";
+
+const images = [
+  {
+    id: "img-1",
+    filename: "logo.png",
+    url: "https://bookface-images.s3.us-west-2.amazonaws.com/logos/be01a565268eca83f355d987df976e910f16117f.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAQC4NIECAHUL43LJA%2F20260325%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260325T085434Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN7%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCIH2JP9BXYK4FgJzD%2FjpNXrN%2BtfTDg%2B%2F%2FMUGQTvpxxJyeAiBHa4E3JK%2BFQYh1hm2PiX4iEnMM6UPwDFgjR2tODbp4tyruAwim%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDAwNjIwMTgxMTA3MiIM0D2mga0PlkqMDl%2BfKsIDa3HXlbOXJMD3tcNTFYgKLMMTqay00xADEJyvOBVRAzWWqSGfl2OYdLvyXoIUlh8%2BTui5GVNrV7MunX7eWmMgFHXZCUeT%2ByaqcX%2BX9Z85b1wEKbWOTcy1R9my0ck7iqHXSU6ULrjaSC5qa4%2Brmid5nrC3e8x9XZaB8OvtkkPlt8k%2Fws%2Bq%2FcOCXaHPZZqqdk%2FjDzAtxBv94fOZNGuVY7K%2FC1FFQTwaW%2B7VI3lPG9EcG94Atc3QcK1ZCnoFbeTavVijUgGxFP2gbw%2FTK2tLvRUH32%2BnDy46pZ2K%2Bnr0sQ72MRTMEeZpAv6kujp9li4htH88nFvNExQUu0912alF2RX9rupbOeXh%2B%2Fb5OzGR8p5XIcFU5xVTX2uEDdf8ue2Rh08mVHGWmniIdrlku%2Fb%2FUe9%2FHBIX49%2Bpktii%2F9v%2F%2FfnVtC%2BO%2BAUfc6U0Ki%2FxbnLW3l%2FOqCZW0rDkIsZanJTQGIqYvFRCFX%2Fr%2BKY8zqZavQzpv62X9AAHJ%2F%2Fyzpl4qemr0mYM%2BtRF3g45T1GjwQSAqWAStlAfzAxmo6m2ZlySYIA6bYiMOVDcGlzaRr5tdpoMh9pdfkPGf4LG4xklfMAmlx5Bh%2BumMJfgjc4GOqYBfZnxfqHi76ukZnQsEULdEg3mhw7Fd8F53HHZQnDMd%2Fx%2FII0o7b9V6XXzIfKVxKdcfbhCj6XrWczL%2Ft2z1LsCVL4b5PcFt7BWmNrUpyeZXVgIluvUvA3mdMMtCksejw%2F%2BolTYDXrqkvGVGixjGazjkpzwut4pVEUtXezsBgWXjtgec8CpM7BU6u2%2FJEe9TVcQbbCmNT9jbK4M97FoZEShhtuOljgNNw%3D%3D&X-Amz-SignedHeaders=host&X-Amz-Signature=2880e1a6162c1cc91ca527c49512526542bf084ca2257e12bd3505accd752ab4",
+    size: 128000,
+  },
+];
+
+const files = [
+  { id: "file-1", filename: "notes.md", size: 2400 },
+  { id: "file-2", filename: "specs.yaml", size: 7800 },
+];
+
+export function Example() {
+  return (
+    <ContextItems
+      images={images}
+      files={files}
+      previewStyle="thumbnail"
+      onRemoveImage={() => {}}
+      onRemoveFile={() => {}}
+    />
+  );
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "ContextItems renders the attachment strip used in the InputBar. Provide images and files along with a previewStyle of thumbnail or chip, and optional remove handlers.",
+      },
+      {
+        type: "example",
+        title: "Thumbnail previews",
+        previewId: "ContextItems/thumbnail",
+        code: `<ContextItems
+  images={images}
+  files={files}
+  previewStyle="thumbnail"
+  onRemoveImage={handleRemoveImage}
+  onRemoveFile={handleRemoveFile}
+/>`,
+      },
+      {
+        type: "example",
+        title: "Chip previews",
+        previewId: "ContextItems/chips",
+        code: `<ContextItems
+  images={images}
+  files={files}
+  previewStyle="chip"
+/>`,
+      },
+    ],
+  },
+  {
+    name: "FileChip",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { FileChip } from "@/lib/agent-ui";
+
+export function Example() {
+  return (
+    <FileChip
+      id="file-1"
+      filename="report.pdf"
+      size={23000}
+      onRemove={() => {}}
+    />
+  );
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "FileChip renders a compact attachment pill with an icon, filename, and optional size. Use isImage + url to show a thumbnail, and provide onRemove to show the close control.",
+      },
+      {
+        type: "example",
+        title: "File + image",
+        previewId: "FileChip/basic",
+        code: `<FileChip id="file-1" filename="report.pdf" size={23000} />
+<FileChip
+  id="file-2"
+  filename="design.png"
+  size={120000}
+  isImage
+  url={imageUrl}
+/>`,
+      },
+    ],
+  },
+  {
+    name: "ImageThumbInput",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { ImageThumbInput } from "@/lib/agent-ui";
+
+export function Example() {
+  return (
+    <ImageThumbInput
+      id="img-1"
+      filename="logo.png"
+      url="https://bookface-images.s3.us-west-2.amazonaws.com/logos/be01a565268eca83f355d987df976e910f16117f.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAQC4NIECAHUL43LJA%2F20260325%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260325T085434Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN7%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCIH2JP9BXYK4FgJzD%2FjpNXrN%2BtfTDg%2B%2F%2FMUGQTvpxxJyeAiBHa4E3JK%2BFQYh1hm2PiX4iEnMM6UPwDFgjR2tODbp4tyruAwim%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDAwNjIwMTgxMTA3MiIM0D2mga0PlkqMDl%2BfKsIDa3HXlbOXJMD3tcNTFYgKLMMTqay00xADEJyvOBVRAzWWqSGfl2OYdLvyXoIUlh8%2BTui5GVNrV7MunX7eWmMgFHXZCUeT%2ByaqcX%2BX9Z85b1wEKbWOTcy1R9my0ck7iqHXSU6ULrjaSC5qa4%2Brmid5nrC3e8x9XZaB8OvtkkPlt8k%2Fws%2Bq%2FcOCXaHPZZqqdk%2FjDzAtxBv94fOZNGuVY7K%2FC1FFQTwaW%2B7VI3lPG9EcG94Atc3QcK1ZCnoFbeTavVijUgGxFP2gbw%2FTK2tLvRUH32%2BnDy46pZ2K%2Bnr0sQ72MRTMEeZpAv6kujp9li4htH88nFvNExQUu0912alF2RX9rupbOeXh%2B%2Fb5OzGR8p5XIcFU5xVTX2uEDdf8ue2Rh08mVHGWmniIdrlku%2Fb%2FUe9%2FHBIX49%2Bpktii%2F9v%2F%2FfnVtC%2BO%2BAUfc6U0Ki%2FxbnLW3l%2FOqCZW0rDkIsZanJTQGIqYvFRCFX%2Fr%2BKY8zqZavQzpv62X9AAHJ%2F%2Fyzpl4qemr0mYM%2BtRF3g45T1GjwQSAqWAStlAfzAxmo6m2ZlySYIA6bYiMOVDcGlzaRr5tdpoMh9pdfkPGf4LG4xklfMAmlx5Bh%2BumMJfgjc4GOqYBfZnxfqHi76ukZnQsEULdEg3mhw7Fd8F53HHZQnDMd%2Fx%2FII0o7b9V6XXzIfKVxKdcfbhCj6XrWczL%2Ft2z1LsCVL4b5PcFt7BWmNrUpyeZXVgIluvUvA3mdMMtCksejw%2F%2BolTYDXrqkvGVGixjGazjkpzwut4pVEUtXezsBgWXjtgec8CpM7BU6u2%2FJEe9TVcQbbCmNT9jbK4M97FoZEShhtuOljgNNw%3D%3D&X-Amz-SignedHeaders=host&X-Amz-Signature=2880e1a6162c1cc91ca527c49512526542bf084ca2257e12bd3505accd752ab4"
+      onRemove={() => {}}
+    />
+  );
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "ImageThumbInput renders the square image thumbnail used in the InputBar attachment strip. Provide the image url and optional onRemove handler.",
+      },
+      {
+        type: "example",
+        title: "Thumbnail states",
+        previewId: "ImageThumbInput/basic",
+        code: `<ImageThumbInput id="img-1" filename="logo.png" url={imageUrl} />
+<ImageThumbInput id="img-2" filename="logo-broken.png" url="https://example.com/404.png" />`,
+      },
+    ],
+  },
+  {
+    name: "TextShimmer",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { TextShimmer } from "@/lib/agent-ui";
+
+export function Example() {
+  return (
+    <TextShimmer as="span" duration={1.4} spread={80}>
+      Syncing metadata
+    </TextShimmer>
+  );
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "TextShimmer renders animated shimmer text. Use duration, spread, and delay to tune the motion without JS timers.",
+      },
+      {
+        type: "example",
+        title: "Inline status",
+        previewId: "TextShimmer/inline",
+        code: `<TextShimmer as="span" duration={1.4} spread={80}>
+  Syncing metadata
+</TextShimmer>`,
+      },
+      {
+        type: "example",
+        title: "Delayed shimmer",
+        previewId: "TextShimmer/delayed",
+        code: `<TextShimmer as="span" duration={2.2} spread={140} delay={0.6}>
+  Calculating risk score
+</TextShimmer>`,
+      },
+      {
+        type: "example",
+        title: "Fast shimmer",
+        previewId: "TextShimmer/fast",
+        code: `<TextShimmer as="span" duration={0.9} spread={60}>
+  Rapid sync
+</TextShimmer>`,
+      },
+    ],
+  },
   { name: "BashTool" },
   { name: "EditTool" },
   { name: "WriteTool" },

@@ -207,18 +207,15 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent calc(50% - var(--an-shimmer-spread, 100px)),
-      var(--an-foreground-muted, #737373),
-      transparent calc(50% + var(--an-shimmer-spread, 100px))
-    ),
-    linear-gradient(
-      var(--an-foreground-subtle, #a3a3a3),
-      var(--an-foreground-subtle, #a3a3a3)
-    );
-  background-repeat: no-repeat, padding-box;
+  background-image: linear-gradient(
+    90deg,
+    var(--an-foreground-subtle, #a3a3a3) 0%,
+    var(--an-foreground-subtle, #a3a3a3) 40%,
+    var(--an-foreground-muted, #737373) 50%,
+    var(--an-foreground-subtle, #a3a3a3) 60%,
+    var(--an-foreground-subtle, #a3a3a3) 100%
+  );
+  background-repeat: no-repeat;
 }
 
 .an-text-shimmer--active {

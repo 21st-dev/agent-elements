@@ -8,8 +8,7 @@ const COMPONENT_ITEMS = [
   "InputBar",
   "UserMessage",
   "StreamingMarkdown",
-  "SendButtonUnified",
-  "ToggleSwitch",
+  "SendButton",
   "ContextItems",
   "FileChip",
   "ImageThumbInput",
@@ -37,6 +36,7 @@ const ARCHIVE_ITEMS = [
   "ModeSelector",
   "InlineModeSelector",
   "SettingsPopover",
+  "ToggleSwitch",
 ];
 
 const componentIdFromName = (name: string) => name.toLowerCase();

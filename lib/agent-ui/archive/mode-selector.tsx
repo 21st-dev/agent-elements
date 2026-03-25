@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { IconChevronDown } from "@tabler/icons-react";
 import { PopoverShell } from "../components/input/popover-shell";
-import { ToggleSwitch } from "../components/input/toggle-switch";
+import { ToggleSwitch } from "./toggle-switch";
 
 const radiusClass = (value?: number) => {
   switch (value) {
