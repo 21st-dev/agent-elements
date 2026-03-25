@@ -616,7 +616,117 @@ export function Example() {
       },
     ],
   },
-  { name: "EditTool" },
+  {
+    name: "EditTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { EditTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-Edit\",\n" +
+          "  toolCallId: \"edit-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { file_path: \"/app/page.tsx\" },\n" +
+          "  output: {\n" +
+          "    old_content: \"export const metadata = { title: 'Old' };\\n\\nexport default function Page() {\\n  return <div>Old content</div>;\\n}\\n\",\n" +
+          "    content: \"export const metadata = { title: 'Updated' };\\n\\nexport default function Page() {\\n  return (\\n    <div>\\n      <h1>Release notes</h1>\\n      <p>New layout applied.</p>\\n    </div>\\n  );\\n}\\n\",\n" +
+          "  },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <EditTool part={part} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "EditTool renders a unified diff for file edits. Provide a tool part with input.file_path plus either output.old_content + output.content, input.old_string + input.new_string, or output.structuredPatch for diffs.",
+      },
+      {
+        type: "example",
+        title: "Diff card",
+        previewId: "EditTool/diff",
+        code:
+          "<EditTool part={part} variant=\"diff-card\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Minimal row",
+        previewId: "EditTool/minimal",
+        code:
+          "<EditTool part={part} variant=\"minimal\" showIcon />",
+      },
+      {
+        type: "example",
+        title: "Pending edit",
+        previewId: "EditTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-Edit\",\n" +
+          "  toolCallId: \"edit-2\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: {\n" +
+          "    file_path: \"/app/page.tsx\",\n" +
+          "    old_string: \"const title = 'Old';\\n\",\n" +
+          "    new_string: \"const title = 'Updated';\\n\",\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<EditTool part={pendingPart} showIcon />",
+      },
+      {
+        type: "example",
+        title: "Structured patch",
+        previewId: "EditTool/patch",
+        code:
+          "const patchPart = {\n" +
+          "  type: \"tool-Edit\",\n" +
+          "  toolCallId: \"edit-3\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { file_path: \"/app/page.tsx\" },\n" +
+          "  output: {\n" +
+          "    structuredPatch: [\n" +
+          "      {\n" +
+          "        lines: [\n" +
+          "          \"-const title = 'Old';\",\n" +
+          "          \"+const title = 'Updated';\",\n" +
+          "        ],\n" +
+          "      },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<EditTool part={patchPart} showIcon />",
+      },
+      {
+        type: "example",
+        title: "Write tool",
+        previewId: "EditTool/write",
+        code:
+          "const writePart = {\n" +
+          "  type: \"tool-Write\",\n" +
+          "  toolCallId: \"write-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { file_path: \"/app/new.tsx\" },\n" +
+          "  output: { content: \"export const Demo = () => null\\n\" },\n" +
+          "};\n\n" +
+          "<EditTool part={writePart} showIcon />",
+      },
+      {
+        type: "example",
+        title: "Missing file path",
+        previewId: "EditTool/missing-path",
+        code:
+          "const noPathPart = {\n" +
+          "  type: \"tool-Edit\",\n" +
+          "  toolCallId: \"edit-4\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { old_string: \"foo\", new_string: \"bar\" },\n" +
+          "};\n\n" +
+          "<EditTool part={noPathPart} showIcon />",
+      },
+    ],
+  },
   { name: "WriteTool" },
   { name: "SearchTool" },
   { name: "TodoTool" },

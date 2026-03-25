@@ -111,10 +111,32 @@ const editPart = {
   state: "output-available",
   input: { file_path: "/app/page.tsx" },
   output: {
-    old_content: "const title = 'Old'",
-    content: "const title = 'New'",
+    old_content:
+      "export const metadata = { title: 'Old' };\n\nexport default function Page() {\n  return <div>Old content</div>;\n}\n",
+    content:
+      "export const metadata = { title: 'Updated' };\n\nexport default function Page() {\n  return (\n    <div>\n      <h1>Release notes</h1>\n      <p>New layout applied.</p>\n    </div>\n  );\n}\n",
     structuredPatch: [
-      { lines: ["-const title = 'Old'", "+const title = 'New'"] },
+      {
+        lines: [
+          "-export const metadata = { title: 'Old' };",
+          "+export const metadata = { title: 'Updated' };",
+        ],
+      },
+      {
+        lines: [
+          "-export default function Page() {",
+          "-  return <div>Old content</div>;",
+          "-}",
+          "+export default function Page() {",
+          "+  return (",
+          "+    <div>",
+          "+      <h1>Release notes</h1>",
+          "+      <p>New layout applied.</p>",
+          "+    </div>",
+          "+  );",
+          "+}",
+        ],
+      },
     ],
   },
 };

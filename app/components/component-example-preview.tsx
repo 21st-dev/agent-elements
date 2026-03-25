@@ -10,6 +10,7 @@ import {
   ImageThumbInput,
   TextShimmer,
   BashTool,
+  EditTool,
 } from "@/lib/agent-ui";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
@@ -185,6 +186,24 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "BashTool/pending") {
     return <BashTool part={bashToolPendingPart} showIcon />;
   }
+  if (previewId === "EditTool/diff") {
+    return <EditTool part={editToolPart} showIcon />;
+  }
+  if (previewId === "EditTool/minimal") {
+    return <EditTool part={editToolPart} variant="minimal" showIcon />;
+  }
+  if (previewId === "EditTool/pending") {
+    return <EditTool part={editToolPendingPart} showIcon />;
+  }
+  if (previewId === "EditTool/patch") {
+    return <EditTool part={editToolPatchPart} showIcon />;
+  }
+  if (previewId === "EditTool/write") {
+    return <EditTool part={editToolWritePart} showIcon />;
+  }
+  if (previewId === "EditTool/missing-path") {
+    return <EditTool part={editToolMissingPathPart} showIcon />;
+  }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
   }
@@ -331,6 +350,59 @@ const bashToolPendingPart = {
   toolCallId: "bash-2",
   state: "input-streaming",
   input: { command: "git status" },
+};
+
+const editToolPart = {
+  type: "tool-Edit",
+  toolCallId: "edit-1",
+  state: "output-available",
+  input: { file_path: "/app/page.tsx" },
+  output: {
+    old_content:
+      "export const metadata = { title: 'Old' };\n\nexport default function Page() {\n  return <div>Old content</div>;\n}\n",
+    content:
+      "export const metadata = { title: 'Updated' };\n\nexport default function Page() {\n  return (\n    <div>\n      <h1>Release notes</h1>\n      <p>New layout applied.</p>\n    </div>\n  );\n}\n",
+  },
+};
+
+const editToolPendingPart = {
+  type: "tool-Edit",
+  toolCallId: "edit-2",
+  state: "input-streaming",
+  input: {
+    file_path: "/app/page.tsx",
+    old_string: "const title = 'Old';\n",
+    new_string: "const title = 'Updated';\n",
+  },
+};
+
+const editToolPatchPart = {
+  type: "tool-Edit",
+  toolCallId: "edit-3",
+  state: "output-available",
+  input: { file_path: "/app/page.tsx" },
+  output: {
+    structuredPatch: [
+      {
+        lines: ["-const title = 'Old';", "+const title = 'Updated';"],
+      },
+    ],
+  },
+};
+
+const editToolWritePart = {
+  type: "tool-Write",
+  toolCallId: "write-1",
+  state: "output-available",
+  input: { file_path: "/app/new.tsx" },
+  output: { content: "export const Demo = () => null\n" },
+};
+
+const editToolMissingPathPart = {
+  type: "tool-Edit",
+  toolCallId: "edit-4",
+  state: "output-available",
+  input: { old_string: "foo", new_string: "bar" },
 };
 
 const thumbnailImages = [
