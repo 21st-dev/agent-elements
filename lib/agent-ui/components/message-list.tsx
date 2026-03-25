@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
+
 type MessageConfig = {
   messageStyle: "bubble-right" | "full-width";
   messageDensity: "relaxed" | "compact" | "dense";
@@ -622,6 +623,8 @@ export const MessageList = memo(function MessageList({
                       toolSize={toolSize}
                       ToolRendererComponent={CustomToolRenderer}
                       toolRenderers={toolRenderers}
+                      activeCopyId={activeCopyId}
+                      onCopy={markCopied}
                     />
                   );
                 })}
@@ -657,6 +660,8 @@ function AssistantParts({
   toolSize,
   ToolRendererComponent,
   toolRenderers,
+  activeCopyId,
+  onCopy,
 }: {
   msg: UIMessage;
   isLast: boolean;
@@ -665,6 +670,8 @@ function AssistantParts({
   toolSize: "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
+  activeCopyId: string | null;
+  onCopy: (id: string) => void;
 }) {
   const parts = useMemo(
     () => normalizeAssistantToolParts(msg.parts ?? []) as unknown[],
@@ -723,36 +730,40 @@ function AssistantParts({
             !isCurrentlyStreaming &&
             text.trim() &&
             i === lastTextIndex;
-          const showCopyAlways = isLast && !isCurrentlyStreaming;
-          elems.push(
-            <div
-              key={`${msg.id}-text-${i}`}
-              className="group/assistant-text text-an"
-            >
-              <StreamingMarkdown
-                content={text}
-                className="leading-relaxed [&_p]:leading-relaxed"
-              />
-              {shouldShowCopyButton &&
-                (showCopyAlways ? (
-                  <MessageToolbar
-                    text={text}
-                    heightClass="h-[48px] flex items-start"
-                    hoverClass="opacity-100 pointer-events-auto"
-                    isVisible={true}
-                    alignClass="justify-start"
-                  />
-                ) : (
-                  <MessageToolbar
-                    text={text}
-                    heightClass="h-[48px] flex items-start"
-                    hoverClass="group-hover/assistant-text:opacity-100 group-hover/assistant-text:pointer-events-auto"
-                    isVisible={false}
-                    alignClass="justify-start"
-                  />
-                ))}
-            </div>,
-          );
+           const showCopyAlways = isLast && !isCurrentlyStreaming;
+           const copyKey = `assistant-${msg.id}-${i}`;
+           const isCopyVisible = activeCopyId === copyKey;
+           elems.push(
+             <div
+               key={`${msg.id}-text-${i}`}
+               className="group/assistant-text text-an"
+             >
+               <StreamingMarkdown
+                 content={text}
+                 className="leading-relaxed [&_p]:leading-relaxed"
+               />
+                {shouldShowCopyButton &&
+                  (showCopyAlways ? (
+                    <MessageToolbar
+                      text={text}
+                      heightClass="h-[48px] flex items-start"
+                      hoverClass="opacity-100 pointer-events-auto"
+                      isVisible={true}
+                      alignClass="justify-start"
+                      onCopied={() => onCopy(copyKey)}
+                    />
+                  ) : (
+                   <MessageToolbar
+                     text={text}
+                     heightClass="h-[48px] flex items-start"
+                      hoverClass="group-hover/assistant-text:opacity-100 group-hover/assistant-text:pointer-events-auto"
+                      isVisible={isCopyVisible}
+                      alignClass="justify-start"
+                      onCopied={() => onCopy(copyKey)}
+                   />
+                 ))}
+             </div>,
+           );
         }
         i++;
         continue;
@@ -912,6 +923,8 @@ function AssistantParts({
     toolSize,
     ToolRendererComponent,
     toolRenderers,
+    activeCopyId,
+    onCopy,
   ]);
 
   if (elements.length > 1) {

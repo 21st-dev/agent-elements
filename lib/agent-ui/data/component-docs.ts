@@ -48,7 +48,80 @@ export const buildComponentBlocks = (name: string): ComponentBlock[] => [
 ];
 
 export const COMPONENT_DOCS: ComponentDoc[] = [
-  { name: "MessageList" },
+  {
+    name: "MessageList",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { MessageList } from "@/lib/agent-ui";
+import type { UIMessage } from "ai";
+
+const messages: UIMessage[] = [
+  {
+    id: "msg-1",
+    role: "user",
+    parts: [{ type: "text", text: "Share the latest status." }],
+    createdAt: new Date(),
+  },
+  {
+    id: "msg-2",
+    role: "assistant",
+    parts: [{ type: "text", text: "All systems are green." }],
+  },
+];
+
+export function Example() {
+  return <MessageList messages={messages} status="ready" />;
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "MessageList renders the full chat transcript. Pass UIMessage entries via messages and the current ChatStatus via status. Optional slots, classNames, and toolRenderers let you customize per-message rendering and tool UI.",
+      },
+      {
+        type: "example",
+        title: "Basic transcript",
+        previewId: "MessageList/basic",
+        code: `const messages: UIMessage[] = [
+  {
+    id: "msg-1",
+    role: "user",
+    parts: [{ type: "text", text: "Share the latest status." }],
+  },
+  {
+    id: "msg-2",
+    role: "assistant",
+    parts: [{ type: "text", text: "All systems are green." }],
+  },
+];
+
+<MessageList messages={messages} status="ready" />`,
+      },
+      {
+        type: "example",
+        title: "With timestamps",
+        previewId: "MessageList/timestamps",
+        code: `const messages: UIMessage[] = [
+  {
+    id: "msg-1",
+    role: "user",
+    parts: [{ type: "text", text: "Can you summarize this?" }],
+    createdAt: new Date(),
+  },
+  {
+    id: "msg-2",
+    role: "assistant",
+    parts: [{ type: "text", text: "Here is the summary." }],
+  },
+];
+
+<MessageList messages={messages} status="ready" />`,
+      },
+    ],
+  },
   {
     name: "InputBar",
     blocks: [

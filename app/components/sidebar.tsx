@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
 
 export function Sidebar() {
+  const pathname = usePathname();
   return (
     <aside className="w-60 shrink-0 border-r border-border bg-background/95">
       <div className="sticky top-0 h-screen overflow-y-auto px-4 py-6">
@@ -19,7 +23,11 @@ export function Sidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block text-sm text-foreground/80 hover:text-foreground transition-colors"
+                    className={`block text-sm px-2 py-1 -mx-2 rounded-md transition-colors ${
+                      pathname === item.href
+                        ? "bg-muted text-foreground"
+                        : "text-foreground/80 hover:text-foreground"
+                    }`}
                   >
                     {item.label}
                   </Link>
