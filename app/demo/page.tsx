@@ -166,7 +166,7 @@ function buildConversation(): UIMessage[] {
       id: "demo-assistant-3",
       role: "assistant",
       parts: [
-        textPart("Adding the info banner to InputBar."),
+        textPart("Adding the info banner to InputBar and wiring the close action."),
         toolPart("Edit", {
           toolCallId: "edit-1",
           state: "output-available",
@@ -184,6 +184,56 @@ function buildConversation(): UIMessage[] {
                   '+    <span className="desc">We will keep watching for changes.</span>',
                   '+    <button aria-label="Close">x</button>',
                   "+  </div>",
+                ],
+              },
+            ],
+          },
+        }),
+        toolPart("Edit", {
+          toolCallId: "edit-2",
+          state: "output-available",
+          input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+          output: {
+            old_content:
+              "const [infoOpen, setInfoOpen] = useState(true);\n\nreturn (\n  <div className=\"relative ...\">\n    <div className=\"info-bar\">\n      ...\n    </div>\n  </div>\n);\n",
+            content:
+              "const [infoOpen, setInfoOpen] = useState(true);\n\nreturn (\n  <div className=\"relative ...\">\n    {infoOpen && (\n      <div className=\"info-bar\">\n        ...\n        <button aria-label=\"Close\" onClick={() => setInfoOpen(false)}>x</button>\n      </div>\n    )}\n  </div>\n);\n",
+            structuredPatch: [
+              {
+                lines: [
+                  "+  {infoOpen && (",
+                  "+    <div className=\"info-bar\">",
+                  "+      ...",
+                  "+      <button aria-label=\"Close\" onClick={() => setInfoOpen(false)}>x</button>",
+                  "+    </div>",
+                  "+  )}",
+                ],
+              },
+            ],
+          },
+        }),
+      ],
+    },
+    {
+      id: "demo-assistant-3b",
+      role: "assistant",
+      parts: [
+        textPart("Tightening the banner spacing and aligning it with the rounded shell."),
+        toolPart("Edit", {
+          toolCallId: "edit-3",
+          state: "output-available",
+          input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+          output: {
+            old_content:
+              "<div className=\"info-bar\">\n  <span className=\"title\">Syncing workspace</span>\n  <span className=\"desc\">We will keep watching for changes.</span>\n  <button aria-label=\"Close\">x</button>\n</div>",
+            content:
+              "<div className=\"info-bar flex items-center gap-2 px-3 py-2 rounded-md\">\n  <span className=\"title text-xs font-medium\">Syncing workspace</span>\n  <span className=\"desc text-xs text-muted-foreground\">We will keep watching for changes.</span>\n  <button aria-label=\"Close\">x</button>\n</div>",
+            structuredPatch: [
+              {
+                lines: [
+                  "+<div className=\"info-bar flex items-center gap-2 px-3 py-2 rounded-md\">",
+                  "+  <span className=\"title text-xs font-medium\">Syncing workspace</span>",
+                  "+  <span className=\"desc text-xs text-muted-foreground\">We will keep watching for changes.</span>",
                 ],
               },
             ],
@@ -212,6 +262,59 @@ function buildConversation(): UIMessage[] {
           output: {
             content:
               '{\n  type: "example",\n  title: "Info bar",\n  previewId: "InputBar/info",\n  code: "<InputBar infoBar={{ title: \'Syncing workspace\', description: \'We will keep watching for changes.\', onClose: () => {} }} />",\n}\n',
+          },
+        }),
+        toolPart("Edit", {
+          toolCallId: "edit-4",
+          state: "output-available",
+          input: { file_path: "/app/components/component-example-preview.tsx" },
+          output: {
+            old_content:
+              "case \"InputBar/base\":\n  return <InputBar />;\n",
+            content:
+              "case \"InputBar/base\":\n  return <InputBar autoFocus />;\n\ncase \"InputBar/info\":\n  return (\n    <InputBar\n      autoFocus\n      infoBar={{\n        title: \"Syncing workspace\",\n        description: \"We will keep watching for changes.\",\n        onClose: () => {},\n      }}\n    />\n  );\n",
+            structuredPatch: [
+              {
+                lines: [
+                  "+case \"InputBar/info\":",
+                  "+  return (",
+                  "+    <InputBar",
+                  "+      autoFocus",
+                  "+      infoBar={{",
+                  "+        title: \"Syncing workspace\",",
+                  "+        description: \"We will keep watching for changes.\",",
+                  "+        onClose: () => {},",
+                  "+      }}",
+                  "+    />",
+                  "+  );",
+                ],
+              },
+            ],
+          },
+        }),
+        toolPart("Bash", {
+          toolCallId: "bash-docs-1",
+          state: "output-available",
+          input: { command: "pnpm lint" },
+          output: {
+            stdout: "Lint complete. 0 errors\n",
+            exitCode: 0,
+          },
+        }),
+      ],
+    },
+    {
+      id: "demo-assistant-4b",
+      role: "assistant",
+      parts: [
+        textPart("Quick check on the output diff before tests."),
+        toolPart("Bash", {
+          toolCallId: "bash-diff-1",
+          state: "output-available",
+          input: { command: "git diff --stat" },
+          output: {
+            stdout:
+              " lib/agent-ui/components/input-bar.tsx | 14 ++++++++++\n lib/agent-ui/data/component-docs.ts  |  6 +++++\n app/components/component-example-preview.tsx | 18 ++++++++++++++\n 3 files changed, 38 insertions(+)\n",
           },
         }),
       ],

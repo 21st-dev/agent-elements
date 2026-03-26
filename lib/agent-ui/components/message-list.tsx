@@ -616,22 +616,26 @@ export const MessageList = memo(function MessageList({
                     );
                   })()}
 
-                {turn.assistantMsgs.map((msg, i) => {
-                  const isLastMsg =
-                    isLastTurn && i === turn.assistantMsgs.length - 1;
-                  return (
-                      <AssistantParts
-                        key={msg.id}
-                        msg={msg}
-                        isLast={isLastMsg}
-                        isStreaming={isStreaming}
-                        config={config}
-                        toolSize={toolSize}
-                        ToolRendererComponent={CustomToolRenderer}
-                        toolRenderers={toolRenderers}
-                      />
-                    );
-                  })}
+                {turn.assistantMsgs.length > 0 && (
+                  <div className="flex flex-col gap-3">
+                    {turn.assistantMsgs.map((msg, i) => {
+                      const isLastMsg =
+                        isLastTurn && i === turn.assistantMsgs.length - 1;
+                      return (
+                        <AssistantParts
+                          key={msg.id}
+                          msg={msg}
+                          isLast={isLastMsg}
+                          isStreaming={isStreaming}
+                          config={config}
+                          toolSize={toolSize}
+                          ToolRendererComponent={CustomToolRenderer}
+                          toolRenderers={toolRenderers}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
 
                 {(() => {
                   if (!config.showCopyButton || isStreaming) return null;
