@@ -57,7 +57,7 @@ export function ToolRowBase({
     <div className="flex flex-col gap-0">
       <div
         className={cn(
-          "group flex items-center rounded-an-tool-border-radius w-fit select-none",
+          "group flex items-center rounded-an-tool-border-radius max-w-full select-none",
           s.container,
           canToggle ? "cursor-pointer" : "cursor-default",
         )}
@@ -85,7 +85,7 @@ export function ToolRowBase({
             )}
           </span>
           {detail && (
-            <span className="font-normal truncate min-w-0 text-an-foreground-muted/60">
+            <span className="font-normal truncate min-w-0 flex-1 text-an-foreground-muted/60">
               {detail}
             </span>
           )}
