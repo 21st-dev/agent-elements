@@ -63,6 +63,7 @@ interface MessageListProps {
   messages: UIMessage[];
   status: ChatStatus;
   className?: string;
+  showCopyToolbar?: boolean;
   slots?: {
     UserMessage?: React.ComponentType<{
       message: UIMessage;
@@ -164,6 +165,13 @@ function isV5ToolPart(part: unknown): part is ToolPartBase {
       partType.startsWith("tool-") &&
       partType !== "tool-invocation")
   );
+}
+
+function getTextFromParts(parts: unknown[], joiner: string): string {
+  return parts
+    .filter(isTextPart)
+    .map((part) => part.text)
+    .join(joiner);
 }
 
 function formatTimestamp(date: Date): string {
@@ -337,6 +345,7 @@ export const MessageList = memo(function MessageList({
   messages,
   status,
   className,
+  showCopyToolbar = true,
   slots,
   classNames,
   toolRenderers,
@@ -570,14 +579,11 @@ export const MessageList = memo(function MessageList({
               <div key={turnKey} className="relative">
                 {turn.userMsg &&
                   (() => {
-                    const text = (turn.userMsg!.parts ?? [])
-                      .filter(isTextPart)
-                      .map((p) => p.text)
-                      .join("");
-                    const hasImages = (turn.userMsg!.parts ?? []).some(
-                      isImagePart,
-                    );
-                    if (!text && !hasImages) return null;
+      const text = getTextFromParts(turn.userMsg!.parts ?? [], "");
+      const hasImages = (turn.userMsg!.parts ?? []).some(
+        isImagePart,
+      );
+      if (!text && !hasImages) return null;
                     const userCreatedAt = (
                       turn.userMsg as { createdAt?: Date | string }
                     )?.createdAt;
@@ -597,13 +603,13 @@ export const MessageList = memo(function MessageList({
                           message={turn.userMsg}
                           className={classNames?.userMessage}
                         />
-                        <MessageToolbar
-                          text={text}
-                          timestamp={userTimestamp}
-                          heightClass="h-[28px]"
-                          hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
-                          isVisible={userCopyVisible}
-                          alignClass="justify-end"
+                          <MessageToolbar
+                            text={showCopyToolbar ? text : ""}
+                            timestamp={userTimestamp}
+                            heightClass="h-[28px]"
+                            hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
+                            isVisible={userCopyVisible}
+                            alignClass="justify-end"
                           onCopied={() => markCopied(userCopyKey)}
                         />
                       </div>
@@ -614,20 +620,37 @@ export const MessageList = memo(function MessageList({
                   const isLastMsg =
                     isLastTurn && i === turn.assistantMsgs.length - 1;
                   return (
-                    <AssistantParts
-                      key={msg.id}
-                      msg={msg}
-                      isLast={isLastMsg}
-                      isStreaming={isStreaming}
-                      config={config}
-                      toolSize={toolSize}
-                      ToolRendererComponent={CustomToolRenderer}
-                      toolRenderers={toolRenderers}
-                      activeCopyId={activeCopyId}
-                      onCopy={markCopied}
+                      <AssistantParts
+                        key={msg.id}
+                        msg={msg}
+                        isLast={isLastMsg}
+                        isStreaming={isStreaming}
+                        config={config}
+                        toolSize={toolSize}
+                        ToolRendererComponent={CustomToolRenderer}
+                        toolRenderers={toolRenderers}
+                      />
+                    );
+                  })}
+
+                {(() => {
+                  if (!config.showCopyButton || isStreaming) return null;
+                  const assistantText = getTextFromParts(
+                    turn.assistantMsgs.flatMap((msg) => msg.parts ?? []),
+                    "\n\n",
+                  );
+                  if (!assistantText.trim()) return null;
+                  const toolbarText = showCopyToolbar ? assistantText : "";
+                  return (
+                    <MessageToolbar
+                      text={toolbarText}
+                      heightClass="h-[48px] flex items-start"
+                      hoverClass="opacity-100 pointer-events-auto"
+                      isVisible={true}
+                      alignClass="justify-start"
                     />
                   );
-                })}
+                })()}
 
                 {/* Planning label inside last turn so it appears right below user message */}
                 {isLastTurn && showPlanning && (
@@ -660,8 +683,6 @@ function AssistantParts({
   toolSize,
   ToolRendererComponent,
   toolRenderers,
-  activeCopyId,
-  onCopy,
 }: {
   msg: UIMessage;
   isLast: boolean;
@@ -670,8 +691,6 @@ function AssistantParts({
   toolSize: "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
-  activeCopyId: string | null;
-  onCopy: (id: string) => void;
 }) {
   const parts = useMemo(
     () => normalizeAssistantToolParts(msg.parts ?? []) as unknown[],
@@ -708,11 +727,6 @@ function AssistantParts({
 
     let actionIndex = 0;
     let i = 0;
-    const lastTextIndex = parts.reduce((last, part, index) => {
-      if (isTextPart(part) && part.text.trim()) return index;
-      return last;
-    }, -1);
-
     while (i < parts.length) {
       const part = parts[i]!;
 
@@ -724,15 +738,6 @@ function AssistantParts({
       if (isTextPart(part)) {
         const text = part.text;
         if (text) {
-          const isCurrentlyStreaming = isLast && isStreaming;
-          const shouldShowCopyButton =
-            config.showCopyButton &&
-            !isCurrentlyStreaming &&
-            text.trim() &&
-            i === lastTextIndex;
-          const showCopyAlways = isLast && !isCurrentlyStreaming;
-          const copyKey = `assistant-${msg.id}-${i}`;
-          const isCopyVisible = activeCopyId === copyKey;
           elems.push(
             <div
               key={`${msg.id}-text-${i}`}
@@ -742,26 +747,6 @@ function AssistantParts({
                 content={text}
                 className="leading-relaxed [&_p]:leading-relaxed"
               />
-              {shouldShowCopyButton &&
-                (showCopyAlways ? (
-                  <MessageToolbar
-                    text={text}
-                    heightClass="h-[48px] flex items-start"
-                    hoverClass="opacity-100 pointer-events-auto"
-                    isVisible={true}
-                    alignClass="justify-start"
-                    onCopied={() => onCopy(copyKey)}
-                  />
-                ) : (
-                  <MessageToolbar
-                    text={text}
-                    heightClass="h-[48px] flex items-start"
-                    hoverClass="group-hover/assistant-text:opacity-100 group-hover/assistant-text:pointer-events-auto"
-                    isVisible={isCopyVisible}
-                    alignClass="justify-start"
-                    onCopied={() => onCopy(copyKey)}
-                  />
-                ))}
             </div>,
           );
         }
@@ -923,13 +908,13 @@ function AssistantParts({
     toolSize,
     ToolRendererComponent,
     toolRenderers,
-    activeCopyId,
-    onCopy,
   ]);
 
   if (elements.length > 1) {
-    return <div className="flex flex-col gap-5">{elements}</div>;
+    return (
+      <div className="group/assistant-turn flex flex-col gap-3">{elements}</div>
+    );
   }
 
-  return <>{elements}</>;
+  return <div className="group/assistant-turn">{elements}</div>;
 }

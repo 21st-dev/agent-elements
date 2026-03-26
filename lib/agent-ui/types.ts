@@ -127,6 +127,9 @@ export interface AgentChatProps {
     isDragOver?: boolean;
   };
 
+  /** Show copy toolbar on assistant turns */
+  showCopyToolbar?: boolean;
+
   className?: string;
   style?: React.CSSProperties;
 }

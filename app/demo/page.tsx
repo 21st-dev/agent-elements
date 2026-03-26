@@ -63,34 +63,58 @@ function buildConversation(): UIMessage[] {
           "Got it. I will scan InputBar + docs to confirm structure, add a compact info banner that preserves the rounded frame, wire a close handler, update docs/examples, and run tests. I will also add a preview case so the banner state is visible in the component docs, plus a focused example that shows the outline token on the input field.",
         ),
         toolPart("Task", {
-          toolCallId: "task-setup",
+          toolCallId: "task-root",
           state: "output-available",
-          input: { description: "Inventory InputBar + docs" },
-          output: { totalDurationMs: 4200 },
+          input: {
+            description:
+              "Deep pass: map InputBar composition, update docs + previews, and validate with tests",
+          },
+          output: { totalDurationMs: 11850 },
         }),
         toolPart("Bash", {
-          toolCallId: "task-setup:1",
+          toolCallId: "task-root:1",
           state: "output-available",
-          input: { command: 'rg "InputBar" lib/agent-ui' },
-          output: { stdout: "lib/agent-ui/components/input-bar.tsx" },
+          input: { command: 'rg "InputBar" lib/agent-ui app' },
+          output: {
+            stdout:
+              "lib/agent-ui/components/input-bar.tsx\nlib/agent-ui/data/component-docs.ts\napp/components/component-example-preview.tsx\n",
+          },
         }),
         toolPart("Read", {
-          toolCallId: "task-setup:2",
+          toolCallId: "task-root:2",
           state: "output-available",
           input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
           output: { content: "..." },
         }),
         toolPart("Read", {
-          toolCallId: "task-setup:3",
+          toolCallId: "task-root:3",
           state: "output-available",
           input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
           output: { content: "..." },
         }),
-        toolPart("Task", {
-          toolCallId: "task-docs",
+        toolPart("Read", {
+          toolCallId: "task-root:4",
           state: "output-available",
-          input: { description: "Prepare docs + preview updates" },
-          output: { totalDurationMs: 3100 },
+          input: { file_path: "/app/components/component-example-preview.tsx" },
+          output: { content: "..." },
+        }),
+        toolPart("Bash", {
+          toolCallId: "scan-1",
+          state: "output-available",
+          input: { command: 'rg "InputBar" lib/agent-ui' },
+          output: { stdout: "lib/agent-ui/components/input-bar.tsx" },
+        }),
+        toolPart("Read", {
+          toolCallId: "scan-2",
+          state: "output-available",
+          input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+          output: { content: "..." },
+        }),
+        toolPart("Read", {
+          toolCallId: "scan-3",
+          state: "output-available",
+          input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
+          output: { content: "..." },
         }),
         toolPart("Read", {
           toolCallId: "task-docs:1",
@@ -103,41 +127,6 @@ function buildConversation(): UIMessage[] {
           state: "output-available",
           input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
           output: { content: "..." },
-        }),
-        toolPart("PlanWrite", {
-          toolCallId: "plan-1",
-          state: "output-available",
-          input: {
-            action: "create",
-            plan: {
-              id: "plan-info-bar",
-              title: "Add InputBar info banner",
-              summary:
-                "Introduce a compact info bar on InputBar and update docs + tests.",
-              status: "in_progress",
-              steps: [
-                {
-                  id: "s1",
-                  title: "Locate InputBar composition",
-                  status: "completed",
-                  estimatedComplexity: "low",
-                },
-                {
-                  id: "s2",
-                  title: "Add info bar UI + close action",
-                  status: "in_progress",
-                  estimatedComplexity: "medium",
-                },
-                {
-                  id: "s3",
-                  title: "Update docs + examples",
-                  status: "pending",
-                  estimatedComplexity: "low",
-                },
-              ],
-            },
-          },
-          output: { success: true },
         }),
       ],
     },
@@ -203,6 +192,15 @@ function buildConversation(): UIMessage[] {
       ],
     },
     {
+      id: "demo-user-2",
+      role: "user",
+      parts: [
+        textPart(
+          "Nice. Please include a docs example for the info bar state and keep the input outline visible in the preview.",
+        ),
+      ],
+    },
+    {
       id: "demo-assistant-4",
       role: "assistant",
       parts: [
@@ -217,6 +215,11 @@ function buildConversation(): UIMessage[] {
           },
         }),
       ],
+    },
+    {
+      id: "demo-user-3",
+      role: "user",
+      parts: [textPart("Run tests afterward and summarize the changes.")],
     },
     {
       id: "demo-assistant-5",
@@ -280,6 +283,7 @@ export default function DemoPage() {
                 onStop={() => {}}
                 colorMode="auto"
                 slots={{ InputBar: InputBarSlot }}
+                showCopyToolbar={false}
               />
             </div>
           </div>

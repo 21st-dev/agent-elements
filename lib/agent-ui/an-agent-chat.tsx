@@ -23,6 +23,7 @@ export function AgentChat({
   modelSelector,
   modeSelector,
   attachments,
+  showCopyToolbar,
   className,
 }: AgentChatProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -65,6 +66,7 @@ export function AgentChat({
         classNames={classNames}
         slots={slots}
         toolRenderers={toolRenderers}
+        showCopyToolbar={showCopyToolbar}
       />
 
       {error && (
