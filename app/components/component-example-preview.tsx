@@ -13,6 +13,9 @@ import {
   EditTool,
   WriteTool,
   SearchTool,
+  TodoTool,
+  PlanTool,
+  TaskTool,
 } from "@/lib/agent-ui";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
@@ -229,6 +232,45 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "SearchTool/alt") {
     return <SearchTool part={searchToolAltPart} showIcon />;
+  }
+  if (previewId === "TodoTool/new") {
+    return <TodoTool part={todoNewPart} />;
+  }
+  if (previewId === "TodoTool/single") {
+    return <TodoTool part={todoSinglePart} />;
+  }
+  if (previewId === "TodoTool/multiple") {
+    return <TodoTool part={todoMultiplePart} />;
+  }
+  if (previewId === "TodoTool/pending") {
+    return <TodoTool part={todoPendingPart} />;
+  }
+  if (previewId === "PlanTool/in-progress") {
+    return <PlanTool part={planInProgressPart} />;
+  }
+  if (previewId === "PlanTool/approval") {
+    return <PlanTool part={planApprovalPart} />;
+  }
+  if (previewId === "PlanTool/completed") {
+    return <PlanTool part={planCompletedPart} />;
+  }
+  if (previewId === "PlanTool/pending") {
+    return <PlanTool part={planPendingPart} chatStatus="streaming" />;
+  }
+  if (previewId === "TaskTool/completed") {
+    return <TaskTool part={taskCompletedPart} nestedTools={taskNestedTools} />;
+  }
+  if (previewId === "TaskTool/pending") {
+    return (
+      <TaskTool
+        part={taskPendingPart}
+        nestedTools={taskNestedTools}
+        chatStatus="streaming"
+      />
+    );
+  }
+  if (previewId === "TaskTool/interrupted") {
+    return <TaskTool part={taskInterruptedPart} chatStatus="ready" />;
   }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
@@ -525,6 +567,221 @@ const searchToolAltPart = {
   state: "output-available",
   input: { query: "quantum error correction" },
   output: searchResultsAlt,
+};
+
+const todoNewPart = {
+  type: "tool-TodoWrite",
+  toolCallId: "todo-1",
+  state: "output-available",
+  input: {
+    todos: [
+      { content: "Audit components", status: "completed" },
+      {
+        content: "Tighten spacing",
+        status: "in_progress",
+        activeForm: "Tightening spacing",
+      },
+      { content: "Ship updates", status: "pending" },
+    ],
+  },
+  output: { oldTodos: [] },
+};
+
+const todoSinglePart = {
+  type: "tool-TodoWrite",
+  toolCallId: "todo-2",
+  state: "output-available",
+  input: {
+    todos: [
+      { content: "Audit components", status: "completed" },
+      { content: "Tighten spacing", status: "completed" },
+      { content: "Ship updates", status: "pending" },
+    ],
+  },
+  output: {
+    oldTodos: [
+      { content: "Audit components", status: "completed" },
+      { content: "Tighten spacing", status: "in_progress" },
+      { content: "Ship updates", status: "pending" },
+    ],
+  },
+};
+
+const todoMultiplePart = {
+  type: "tool-TodoWrite",
+  toolCallId: "todo-3",
+  state: "output-available",
+  input: {
+    todos: [
+      { content: "Audit components", status: "completed" },
+      { content: "Tighten spacing", status: "completed" },
+      { content: "Ship updates", status: "in_progress" },
+    ],
+  },
+  output: {
+    oldTodos: [
+      { content: "Audit components", status: "completed" },
+      { content: "Tighten spacing", status: "pending" },
+      { content: "Ship updates", status: "pending" },
+    ],
+  },
+};
+
+const todoPendingPart = {
+  type: "tool-TodoWrite",
+  toolCallId: "todo-4",
+  state: "input-streaming",
+  input: {
+    todos: [{ content: "Ship updates", status: "in_progress" }],
+  },
+  output: {
+    oldTodos: [{ content: "Ship updates", status: "pending" }],
+  },
+};
+
+const planInProgressPart = {
+  type: "tool-PlanWrite",
+  toolCallId: "plan-1",
+  state: "output-available",
+  input: {
+    action: "create" as const,
+    plan: {
+      id: "plan-1",
+      title: "Refresh UI previews",
+      summary: "Surface core components and tool UIs with consistent spacing.",
+      status: "in_progress" as const,
+      steps: [
+        {
+          id: "step-1",
+          title: "Map components",
+          status: "completed" as const,
+          estimatedComplexity: "low" as const,
+        },
+        {
+          id: "step-2",
+          title: "Add tool tiles",
+          status: "in_progress" as const,
+          estimatedComplexity: "medium" as const,
+        },
+        {
+          id: "step-3",
+          title: "Tune layout",
+          status: "pending" as const,
+          estimatedComplexity: "low" as const,
+        },
+      ],
+    },
+  },
+};
+
+const planApprovalPart = {
+  type: "tool-PlanWrite",
+  toolCallId: "plan-2",
+  state: "output-available",
+  input: {
+    action: "create" as const,
+    plan: {
+      id: "plan-2",
+      title: "Ship settings refresh",
+      summary: "Confirm steps before rollout.",
+      status: "awaiting_approval" as const,
+      steps: [
+        {
+          id: "step-1",
+          title: "Audit settings",
+          status: "completed" as const,
+        },
+        { id: "step-2", title: "Define rollout", status: "pending" as const },
+      ],
+    },
+  },
+};
+
+const planCompletedPart = {
+  type: "tool-PlanWrite",
+  toolCallId: "plan-3",
+  state: "output-available",
+  input: {
+    action: "complete" as const,
+    plan: {
+      id: "plan-3",
+      title: "Finalize preview update",
+      summary: "All tasks completed and shipped.",
+      status: "completed" as const,
+      steps: [
+        {
+          id: "step-1",
+          title: "Refine docs",
+          status: "completed" as const,
+        },
+        {
+          id: "step-2",
+          title: "Ship changes",
+          status: "completed" as const,
+        },
+      ],
+    },
+  },
+};
+
+const planPendingPart = {
+  type: "tool-PlanWrite",
+  toolCallId: "plan-4",
+  state: "input-streaming",
+  input: {
+    action: "update" as const,
+    plan: {
+      id: "plan-4",
+      title: "Expand tool docs",
+      summary: "Updating plan with additional tool coverage.",
+      status: "in_progress" as const,
+      steps: [
+        {
+          id: "step-1",
+          title: "Add SearchTool docs",
+          status: "completed" as const,
+        },
+        {
+          id: "step-2",
+          title: "Add PlanTool docs",
+          status: "in_progress" as const,
+        },
+      ],
+    },
+  },
+};
+
+const taskNestedTools = [
+  { type: "tool-Bash", state: "output-available", input: { command: "pnpm lint" } },
+  { type: "tool-Grep", state: "output-available", input: { pattern: "InputBar" } },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+  },
+];
+
+const taskCompletedPart = {
+  type: "tool-Task",
+  toolCallId: "task-1",
+  state: "output-available",
+  input: { description: "Collect previews", subagent_type: "explore" },
+  output: { totalDurationMs: 6200 },
+};
+
+const taskPendingPart = {
+  type: "tool-Task",
+  toolCallId: "task-2",
+  state: "input-streaming",
+  input: { description: "Audit spacing", subagent_type: "explore" },
+  callProviderMetadata: { custom: { startedAt: Date.now() - 3200 } },
+};
+
+const taskInterruptedPart = {
+  type: "tool-Task",
+  toolCallId: "task-3",
+  state: "input-streaming",
+  input: { description: "Gather diffs", subagent_type: "explore" },
 };
 
 const thumbnailImages = [

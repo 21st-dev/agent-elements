@@ -878,9 +878,247 @@ export function Example() {
       },
     ],
   },
-  { name: "TodoTool" },
-  { name: "PlanTool" },
-  { name: "TaskTool" },
+  {
+    name: "TodoTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { TodoTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-TodoWrite\",\n" +
+          "  toolCallId: \"todo-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: {\n" +
+          "    todos: [\n" +
+          "      { content: \"Audit components\", status: \"completed\" },\n" +
+          "      { content: \"Tighten spacing\", status: \"in_progress\", activeForm: \"Tightening spacing\" },\n" +
+          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "  output: { oldTodos: [] },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <TodoTool part={part} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "TodoTool renders a diff-like list of task changes. Provide input.todos and (optionally) output.oldTodos to show what changed, plus a tool state for pending vs complete.",
+      },
+      {
+        type: "example",
+        title: "New list",
+        previewId: "TodoTool/new",
+        code:
+          "const newListPart = {\n" +
+          "  type: \"tool-TodoWrite\",\n" +
+          "  toolCallId: \"todo-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: {\n" +
+          "    todos: [\n" +
+          "      { content: \"Audit components\", status: \"completed\" },\n" +
+          "      { content: \"Tighten spacing\", status: \"in_progress\", activeForm: \"Tightening spacing\" },\n" +
+          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "  output: { oldTodos: [] },\n" +
+          "};\n\n" +
+          "<TodoTool part={newListPart} />",
+      },
+      {
+        type: "example",
+        title: "Single update",
+        previewId: "TodoTool/single",
+        code:
+          "const singleUpdatePart = {\n" +
+          "  type: \"tool-TodoWrite\",\n" +
+          "  toolCallId: \"todo-2\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: {\n" +
+          "    todos: [\n" +
+          "      { content: \"Audit components\", status: \"completed\" },\n" +
+          "      { content: \"Tighten spacing\", status: \"completed\" },\n" +
+          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "  output: {\n" +
+          "    oldTodos: [\n" +
+          "      { content: \"Audit components\", status: \"completed\" },\n" +
+          "      { content: \"Tighten spacing\", status: \"in_progress\" },\n" +
+          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<TodoTool part={singleUpdatePart} />",
+      },
+      {
+        type: "example",
+        title: "Multiple updates",
+        previewId: "TodoTool/multiple",
+        code:
+          "const multipleUpdatePart = {\n" +
+          "  type: \"tool-TodoWrite\",\n" +
+          "  toolCallId: \"todo-3\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: {\n" +
+          "    todos: [\n" +
+          "      { content: \"Audit components\", status: \"completed\" },\n" +
+          "      { content: \"Tighten spacing\", status: \"completed\" },\n" +
+          "      { content: \"Ship updates\", status: \"in_progress\" },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "  output: {\n" +
+          "    oldTodos: [\n" +
+          "      { content: \"Audit components\", status: \"completed\" },\n" +
+          "      { content: \"Tighten spacing\", status: \"pending\" },\n" +
+          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          "    ],\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<TodoTool part={multipleUpdatePart} />",
+      },
+      {
+        type: "example",
+        title: "Pending update",
+        previewId: "TodoTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-TodoWrite\",\n" +
+          "  toolCallId: \"todo-4\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { todos: [{ content: \"Ship updates\", status: \"in_progress\" }] },\n" +
+          "  output: { oldTodos: [{ content: \"Ship updates\", status: \"pending\" }] },\n" +
+          "};\n\n" +
+          "<TodoTool part={pendingPart} />",
+      },
+    ],
+  },
+  {
+    name: "PlanTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { PlanTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-PlanWrite\",\n" +
+          "  toolCallId: \"plan-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: {\n" +
+          "    action: \"create\",\n" +
+          "    plan: {\n" +
+          "      id: \"plan-1\",\n" +
+          "      title: \"Refresh UI previews\",\n" +
+          "      summary: \"Surface core components and tool UIs with consistent spacing.\",\n" +
+          "      status: \"in_progress\",\n" +
+          "      steps: [\n" +
+          "        { id: \"step-1\", title: \"Map components\", status: \"completed\", estimatedComplexity: \"low\" },\n" +
+          "        { id: \"step-2\", title: \"Add tool tiles\", status: \"in_progress\", estimatedComplexity: \"medium\" },\n" +
+          "        { id: \"step-3\", title: \"Tune layout\", status: \"pending\", estimatedComplexity: \"low\" },\n" +
+          "      ],\n" +
+          "    },\n" +
+          "  },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <PlanTool part={part} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "PlanTool renders multi-step plans with status, complexity, and related files. Provide input.plan with steps and status; the tool will show progress and state badges automatically.",
+      },
+      {
+        type: "example",
+        title: "In progress",
+        previewId: "PlanTool/in-progress",
+        code: "<PlanTool part={planInProgressPart} />",
+      },
+      {
+        type: "example",
+        title: "Awaiting approval",
+        previewId: "PlanTool/approval",
+        code: "<PlanTool part={planApprovalPart} />",
+      },
+      {
+        type: "example",
+        title: "Completed",
+        previewId: "PlanTool/completed",
+        code: "<PlanTool part={planCompletedPart} />",
+      },
+      {
+        type: "example",
+        title: "Pending update",
+        previewId: "PlanTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-PlanWrite\",\n" +
+          "  toolCallId: \"plan-4\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { action: \"update\", plan: { ... } },\n" +
+          "};\n\n" +
+          "<PlanTool part={pendingPart} chatStatus=\"streaming\" />",
+      },
+    ],
+  },
+  {
+    name: "TaskTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { TaskTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-Task\",\n" +
+          "  toolCallId: \"task-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { description: \"Collect previews\", subagent_type: \"explore\" },\n" +
+          "  output: { totalDurationMs: 6200 },\n" +
+          "};\n\n" +
+          "const nestedTools = [\n" +
+          "  { type: \"tool-Bash\", state: \"output-available\", input: { command: \"pnpm lint\" } },\n" +
+          "  { type: \"tool-Grep\", state: \"output-available\", input: { pattern: \"InputBar\" } },\n" +
+          "  { type: \"tool-Read\", state: \"output-available\", input: { file_path: \"/lib/agent-ui/components/input-bar.tsx\" } },\n" +
+          "];\n\n" +
+          "export function Example() {\n" +
+          "  return <TaskTool part={part} nestedTools={nestedTools} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "TaskTool summarizes subagent runs with optional nested tool calls. Provide a task part and nestedTools; it will auto-collapse when complete and show elapsed time while streaming.",
+      },
+      {
+        type: "example",
+        title: "Completed with tools",
+        previewId: "TaskTool/completed",
+        code: "<TaskTool part={taskCompletedPart} nestedTools={taskNestedTools} />",
+      },
+      {
+        type: "example",
+        title: "Pending with tools",
+        previewId: "TaskTool/pending",
+        code:
+          "<TaskTool part={taskPendingPart} nestedTools={taskNestedTools} chatStatus=\"streaming\" />",
+      },
+      {
+        type: "example",
+        title: "Interrupted",
+        previewId: "TaskTool/interrupted",
+        code:
+          "<TaskTool part={taskInterruptedPart} chatStatus=\"ready\" />",
+      },
+    ],
+  },
   { name: "McpTool" },
   { name: "ThinkingTool" },
   { name: "GenericTool" },

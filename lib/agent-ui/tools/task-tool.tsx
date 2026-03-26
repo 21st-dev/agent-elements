@@ -1,23 +1,11 @@
 import React, { memo, useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { IconChevronRight as ChevronRight } from "@tabler/icons-react";
 import { toolRegistry } from "./tool-registry";
 import { GenericTool } from "./generic-tool";
 import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus } from "../utils/format-tool";
 import { cn } from "../utils/cn";
-const DEFAULT_TASK_CONFIG = {
-  toolCallStyle: "compact" as const,
-};
-const TOOL_ROW_STYLES = {
-  compact: {
-    container: "gap-1.5",
-    text: "text-sm",
-    textColor: "text-muted-foreground",
-    shimmerClass: "inline-flex items-center text-sm leading-none h-4 m-0",
-    iconContainer: "w-3.5 h-3.5",
-    expandedPl: "pl-5",
-  },
-} as const;
 
 interface TaskToolProps {
   part: any;
@@ -26,7 +14,6 @@ interface TaskToolProps {
 }
 
 const MAX_VISIBLE_TOOLS = 5;
-const TOOL_HEIGHT_PX = 24;
 
 function formatElapsedTime(ms: number): string {
   if (ms < 1000) return "";
@@ -43,9 +30,11 @@ export const TaskTool = memo(function TaskTool({
   nestedTools = [],
   chatStatus,
 }: TaskToolProps) {
-  const config = DEFAULT_TASK_CONFIG;
   const toolSize = "compact" as const;
-  const s = TOOL_ROW_STYLES[toolSize];
+  const rowGap = "gap-1.5";
+  const rowText = "text-sm";
+  const rowTextColor = "text-muted-foreground";
+  const shimmerClass = "inline-flex items-center text-sm leading-none h-4 m-0";
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
   const [isExpanded, setIsExpanded] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -113,14 +102,14 @@ export const TaskTool = memo(function TaskTool({
       <div
         className={cn(
           "an-tool-task group flex items-center rounded-an-tool-border-radius w-fit select-none",
-          s.container,
+          rowGap,
         )}
       >
         <div
           className={cn(
             "flex items-center gap-1.5 min-w-0",
-            s.text,
-            s.textColor,
+            rowText,
+            rowTextColor,
           )}
         >
           <span className="font-medium whitespace-nowrap shrink-0">
@@ -137,7 +126,7 @@ export const TaskTool = memo(function TaskTool({
         onClick={hasNestedTools ? () => setIsExpanded(!isExpanded) : undefined}
         className={cn(
           "group flex max-w-full items-center rounded-an-tool-border-radius select-none",
-          s.container,
+          rowGap,
           hasNestedTools && "cursor-pointer",
         )}
       >
@@ -145,8 +134,8 @@ export const TaskTool = memo(function TaskTool({
           <div
             className={cn(
               "flex max-w-full items-center gap-1.5 min-w-0",
-              s.text,
-              s.textColor,
+              rowText,
+              rowTextColor,
             )}
           >
             {isPending ? (
@@ -154,7 +143,7 @@ export const TaskTool = memo(function TaskTool({
                 as="span"
                 duration={1.2}
                 className={cn(
-                  s.shimmerClass,
+                  shimmerClass,
                   "font-medium whitespace-nowrap shrink-0",
                 )}
               >
@@ -189,62 +178,70 @@ export const TaskTool = memo(function TaskTool({
         </div>
       </div>
 
-      {hasNestedTools && isExpanded && (
-        <div className="relative">
-          {isPending && nestedTools.length > MAX_VISIBLE_TOOLS && (
-            <div className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none bg-gradient-to-b from-an-background to-transparent" />
-          )}
-          <div
-            ref={scrollRef}
-            className={cn(
-              "space-y-0",
-              isPending &&
-                nestedTools.length > MAX_VISIBLE_TOOLS &&
-                "overflow-y-auto max-h-[120px]",
-            )}
+      <AnimatePresence>
+        {hasNestedTools && isExpanded && (
+          <motion.div
+            className="relative"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
           >
-            {nestedTools.map((nestedPart, idx) => {
-              const nestedMeta = toolRegistry[nestedPart.type];
-              if (!nestedMeta) {
-                return (
-                  <div
-                    key={idx}
-                    className={cn(
-                      "group flex items-center rounded-an-tool-border-radius w-fit select-none",
-                      s.container,
-                    )}
-                  >
+            {isPending && nestedTools.length > MAX_VISIBLE_TOOLS && (
+              <div className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none bg-linear-to-b from-an-background to-transparent" />
+            )}
+            <div
+              ref={scrollRef}
+              className={cn(
+                "space-y-0",
+                isPending &&
+                  nestedTools.length > MAX_VISIBLE_TOOLS &&
+                  "overflow-y-auto max-h-[120px]",
+              )}
+            >
+              {nestedTools.map((nestedPart, idx) => {
+                const nestedMeta = toolRegistry[nestedPart.type];
+                if (!nestedMeta) {
+                  return (
                     <div
+                      key={idx}
                       className={cn(
-                        "flex items-center gap-1.5 min-w-0",
-                        s.text,
-                        s.textColor,
+                        "group flex items-center rounded-an-tool-border-radius w-fit select-none",
+                        rowGap,
                       )}
                     >
-                      <span className="font-medium whitespace-nowrap shrink-0">
-                        {nestedPart.type?.replace("tool-", "")}
-                      </span>
+                      <div
+                        className={cn(
+                          "flex items-center gap-1.5 min-w-0",
+                          rowText,
+                          rowTextColor,
+                        )}
+                      >
+                        <span className="font-medium whitespace-nowrap shrink-0">
+                          {nestedPart.type?.replace("tool-", "")}
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  );
+                }
+                const { isPending: nestedIsPending, isError: nestedIsError } =
+                  getToolStatus(nestedPart, chatStatus);
+                return (
+                  <GenericTool
+                    key={idx}
+                    icon={nestedMeta.icon}
+                    title={nestedMeta.title(nestedPart)}
+                    subtitle={nestedMeta.subtitle?.(nestedPart)}
+                    isPending={nestedIsPending}
+                    isError={nestedIsError}
+                    size={toolSize}
+                  />
                 );
-              }
-              const { isPending: nestedIsPending, isError: nestedIsError } =
-                getToolStatus(nestedPart, chatStatus);
-              return (
-                <GenericTool
-                  key={idx}
-                  icon={nestedMeta.icon}
-                  title={nestedMeta.title(nestedPart)}
-                  subtitle={nestedMeta.subtitle?.(nestedPart)}
-                  isPending={nestedIsPending}
-                  isError={nestedIsError}
-                  size={toolSize}
-                />
-              );
-            })}
-          </div>
-        </div>
-      )}
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 });
