@@ -16,7 +16,11 @@ import {
   TodoTool,
   PlanTool,
   TaskTool,
+  McpTool,
+  ThinkingTool,
+  GenericTool,
 } from "@/lib/agent-ui";
+import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
 import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
@@ -271,6 +275,35 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "TaskTool/interrupted") {
     return <TaskTool part={taskInterruptedPart} chatStatus="ready" />;
+  }
+  if (previewId === "McpTool/complete") {
+    return <McpTool part={mcpCompletePart} mcpInfo={mcpInfo} />;
+  }
+  if (previewId === "McpTool/pending") {
+    return (
+      <McpTool part={mcpPendingPart} mcpInfo={mcpInfo} chatStatus="streaming" />
+    );
+  }
+  if (previewId === "McpTool/interrupted") {
+    return <McpTool part={mcpInterruptedPart} mcpInfo={mcpInfo} chatStatus="ready" />;
+  }
+  if (previewId === "ThinkingTool/collapsed") {
+    return <ThinkingTool part={thinkingCollapsedPart} variant="collapsed" />;
+  }
+  if (previewId === "ThinkingTool/streaming") {
+    return <ThinkingTool part={thinkingStreamingPart} variant="streaming" chatStatus="streaming" />;
+  }
+  if (previewId === "ThinkingTool/hidden") {
+    return <ThinkingTool part={thinkingCollapsedPart} variant="hidden" />;
+  }
+  if (previewId === "GenericTool/completed") {
+    return <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />;
+  }
+  if (previewId === "GenericTool/pending") {
+    return <GenericTool title="Fetching records" subtitle="db.orders" isPending={true} isError={false} />;
+  }
+  if (previewId === "GenericTool/error") {
+    return <GenericTool title="Write failed" subtitle="permissions" isPending={false} isError={true} />;
   }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
@@ -782,6 +815,61 @@ const taskInterruptedPart = {
   toolCallId: "task-3",
   state: "input-streaming",
   input: { description: "Gather diffs", subagent_type: "explore" },
+};
+
+const mcpInfo =
+  parseMcpToolType("tool-ListMcpResources") ??
+  ({
+    serverName: "mcp",
+    toolName: "list_resources",
+    displayName: "List Resources",
+    category: "list",
+  } as const);
+
+const mcpCompletePart = {
+  type: "tool-ListMcpResources",
+  toolCallId: "mcp-1",
+  state: "output-available",
+  input: { query: "resources" },
+  output: [
+    {
+      type: "text",
+      text: "[{\"id\":\"res_1\",\"name\":\"Billing\"},{\"id\":\"res_2\",\"name\":\"Support\"}]",
+    },
+  ],
+};
+
+const mcpPendingPart = {
+  type: "tool-ListMcpResources",
+  toolCallId: "mcp-2",
+  state: "input-streaming",
+  input: { query: "resources" },
+};
+
+const mcpInterruptedPart = {
+  type: "tool-ListMcpResources",
+  toolCallId: "mcp-3",
+  state: "input-streaming",
+  input: { query: "resources" },
+};
+
+const thinkingCollapsedPart = {
+  type: "tool-Thinking",
+  toolCallId: "think-1",
+  state: "output-available",
+  input: { thought: "Reviewing component coverage and preview density." },
+};
+
+const thinkingStreamingPart = {
+  type: "tool-Thinking",
+  toolCallId: "think-2",
+  state: "input-streaming",
+  input: {
+    thought:
+      "Drafting a response with tool coverage and previews.\n" +
+      "First outline the sections, then refine the examples and polish copy.\n" +
+      "Keep the final response concise and actionable.",
+  },
 };
 
 const thumbnailImages = [

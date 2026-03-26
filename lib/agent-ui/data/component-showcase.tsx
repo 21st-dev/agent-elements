@@ -263,14 +263,26 @@ const nestedTaskTools = [
   },
 ];
 
-const mcpInfo = parseMcpToolType("tool-ListMcpResources");
+const mcpInfo =
+  parseMcpToolType("tool-ListMcpResources") ??
+  ({
+    serverName: "mcp",
+    toolName: "list_resources",
+    displayName: "List Resources",
+    category: "list",
+  } as const);
 
 const mcpPart = {
   type: "tool-ListMcpResources",
   toolCallId: "mcp-1",
   state: "output-available",
   input: { query: "resources" },
-  output: [{ type: "text", text: "[]" }],
+  output: [
+    {
+      type: "text",
+      text: "[{\"id\":\"res_1\",\"name\":\"Billing\"},{\"id\":\"res_2\",\"name\":\"Support\"}]",
+    },
+  ],
 };
 
 const thinkingPart = {
@@ -367,9 +379,7 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "TodoTool", node: <TodoTool part={todoPart} /> },
   { name: "PlanTool", node: <PlanTool part={planPart} /> },
   { name: "TaskTool", node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} /> },
-  ...(mcpInfo
-    ? [{ name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> }]
-    : []),
+  { name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> },
   { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} variant="collapsed" /> },
   {
     name: "GenericTool",

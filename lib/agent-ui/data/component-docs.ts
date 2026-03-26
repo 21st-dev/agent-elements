@@ -1119,8 +1119,174 @@ export function Example() {
       },
     ],
   },
-  { name: "McpTool" },
-  { name: "ThinkingTool" },
-  { name: "GenericTool" },
+  {
+    name: "McpTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { McpTool } from \"@/lib/agent-ui\";\n" +
+          "import { parseMcpToolType } from \"@/lib/agent-ui/tools/tool-registry\";\n\n" +
+          "const mcpInfo = parseMcpToolType(\"tool-ListMcpResources\");\n" +
+          "const part = {\n" +
+          "  type: \"tool-ListMcpResources\",\n" +
+          "  toolCallId: \"mcp-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { query: \"resources\" },\n" +
+          "  output: [\n" +
+          "    { type: \"text\", text: \"[{\\\"id\\\":\\\"res_1\\\",\\\"name\\\":\\\"Billing\\\"},{\\\"id\\\":\\\"res_2\\\",\\\"name\\\":\\\"Support\\\"}]\" },\n" +
+          "  ],\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <McpTool part={part} mcpInfo={mcpInfo} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "McpTool renders MCP tool calls with expandable output. Provide part (tool call) and mcpInfo from parseMcpToolType so the tool name/labels render correctly.",
+      },
+      {
+        type: "example",
+        title: "Completed output",
+        previewId: "McpTool/complete",
+        code:
+          "<McpTool part={part} mcpInfo={mcpInfo} />",
+      },
+      {
+        type: "example",
+        title: "Pending",
+        previewId: "McpTool/pending",
+        code:
+          "const pendingPart = {\n" +
+          "  type: \"tool-ListMcpResources\",\n" +
+          "  toolCallId: \"mcp-2\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { query: \"resources\" },\n" +
+          "};\n\n" +
+          "<McpTool part={pendingPart} mcpInfo={mcpInfo} chatStatus=\"streaming\" />",
+      },
+      {
+        type: "example",
+        title: "Interrupted",
+        previewId: "McpTool/interrupted",
+        code:
+          "const interruptedPart = {\n" +
+          "  type: \"tool-ListMcpResources\",\n" +
+          "  toolCallId: \"mcp-3\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: { query: \"resources\" },\n" +
+          "};\n\n" +
+          "<McpTool part={interruptedPart} mcpInfo={mcpInfo} chatStatus=\"ready\" />",
+      },
+    ],
+  },
+  {
+    name: "ThinkingTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { ThinkingTool } from \"@/lib/agent-ui\";\n\n" +
+          "const part = {\n" +
+          "  type: \"tool-Thinking\",\n" +
+          "  toolCallId: \"think-1\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { thought: \"Reviewing component coverage and preview density.\" },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <ThinkingTool part={part} variant=\"collapsed\" />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "ThinkingTool renders assistant reasoning in collapsed or streaming form. Use variant=\"collapsed\" for expandable text, variant=\"streaming\" for live token output, or variant=\"hidden\" to suppress output.",
+      },
+      {
+        type: "example",
+        title: "Collapsed",
+        previewId: "ThinkingTool/collapsed",
+        code:
+          "<ThinkingTool part={part} variant=\"collapsed\" />",
+      },
+      {
+        type: "example",
+        title: "Streaming",
+        previewId: "ThinkingTool/streaming",
+        code:
+          "const streamingPart = {\n" +
+          "  type: \"tool-Thinking\",\n" +
+          "  toolCallId: \"think-2\",\n" +
+          "  state: \"input-streaming\",\n" +
+          "  input: {\n" +
+          "    thought: \"Drafting a response with tool coverage and previews.\n\" +\n" +
+          "      \"First outline the sections, then refine the examples and polish copy.\n\" +\n" +
+          "      \"Keep the final response concise and actionable.\",\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<ThinkingTool part={streamingPart} variant=\"streaming\" />",
+      },
+      {
+        type: "example",
+        title: "Hidden",
+        previewId: "ThinkingTool/hidden",
+        code:
+          "<ThinkingTool part={part} variant=\"hidden\" />",
+      },
+    ],
+  },
+  {
+    name: "GenericTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { GenericTool } from \"@/lib/agent-ui\";\n\n" +
+          "export function Example() {\n" +
+          "  return (\n" +
+          "    <GenericTool\n" +
+          "      title=\"Custom tool\"\n" +
+          "      subtitle=\"Preview\"\n" +
+          "      isPending={false}\n" +
+          "      isError={false}\n" +
+          "    />\n" +
+          "  );\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "GenericTool renders a simple tool row for custom tools or nested tool summaries. Provide title/subtitle and control state with isPending/isError.",
+      },
+      {
+        type: "example",
+        title: "Completed",
+        previewId: "GenericTool/completed",
+        code:
+          "<GenericTool title=\"Custom tool\" subtitle=\"Preview\" isPending={false} isError={false} />",
+      },
+      {
+        type: "example",
+        title: "Pending",
+        previewId: "GenericTool/pending",
+        code:
+          "<GenericTool title=\"Fetching records\" subtitle=\"db.orders\" isPending={true} isError={false} />",
+      },
+      {
+        type: "example",
+        title: "Error",
+        previewId: "GenericTool/error",
+        code:
+          "<GenericTool title=\"Write failed\" subtitle=\"permissions\" isPending={false} isError={true} />",
+      },
+    ],
+  },
   { name: "ApproveTool" },
 ];
