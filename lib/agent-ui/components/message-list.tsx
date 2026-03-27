@@ -292,6 +292,7 @@ function MessageToolbar({
   hoverClass,
   isVisible,
   alignClass,
+  reverseOrder = false,
   copied,
   onCopied,
 }: {
@@ -301,9 +302,16 @@ function MessageToolbar({
   hoverClass: string;
   isVisible: boolean;
   alignClass: string;
+  reverseOrder?: boolean;
   copied?: boolean;
   onCopied?: () => void;
 }) {
+  const content = (
+    <>
+      {text && <CopyButton text={text} onCopied={onCopied} />}
+      {timestamp && <span>{timestamp}</span>}
+    </>
+  );
   return (
     <div
       className={cn(
@@ -316,8 +324,7 @@ function MessageToolbar({
       onMouseDown={(event) => event.stopPropagation()}
       onPointerDown={(event) => event.stopPropagation()}
     >
-      {timestamp && <span>{timestamp}</span>}
-      {text && <CopyButton text={text} onCopied={onCopied} />}
+      {reverseOrder ? content : React.Children.toArray(content).reverse()}
     </div>
   );
 }
@@ -579,11 +586,14 @@ export const MessageList = memo(function MessageList({
               <div key={turnKey} className="relative">
                 {turn.userMsg &&
                   (() => {
-      const text = getTextFromParts(turn.userMsg!.parts ?? [], "");
-      const hasImages = (turn.userMsg!.parts ?? []).some(
-        isImagePart,
-      );
-      if (!text && !hasImages) return null;
+                    const text = getTextFromParts(
+                      turn.userMsg!.parts ?? [],
+                      "",
+                    );
+                    const hasImages = (turn.userMsg!.parts ?? []).some(
+                      isImagePart,
+                    );
+                    if (!text && !hasImages) return null;
                     const userCreatedAt = (
                       turn.userMsg as { createdAt?: Date | string }
                     )?.createdAt;
@@ -603,58 +613,66 @@ export const MessageList = memo(function MessageList({
                           message={turn.userMsg}
                           className={classNames?.userMessage}
                         />
-                          <MessageToolbar
-                            text={showCopyToolbar ? text : ""}
-                            timestamp={userTimestamp}
-                            heightClass="h-[28px]"
-                            hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
-                            isVisible={userCopyVisible}
-                            alignClass="justify-end"
+                        <MessageToolbar
+                          text={showCopyToolbar ? text : ""}
+                          timestamp={userTimestamp}
+                          heightClass="h-[28px]"
+                          hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
+                          isVisible={userCopyVisible}
+                          alignClass="justify-end"
                           onCopied={() => markCopied(userCopyKey)}
                         />
                       </div>
                     );
                   })()}
 
-                {turn.assistantMsgs.length > 0 && (
-                  <div className="flex flex-col gap-3">
-                    {turn.assistantMsgs.map((msg, i) => {
-                      const isLastMsg =
-                        isLastTurn && i === turn.assistantMsgs.length - 1;
-                      return (
-                        <AssistantParts
-                          key={msg.id}
-                          msg={msg}
-                          isLast={isLastMsg}
-                          isStreaming={isStreaming}
-                          config={config}
-                          toolSize={toolSize}
-                          ToolRendererComponent={CustomToolRenderer}
-                          toolRenderers={toolRenderers}
-                        />
-                      );
-                    })}
-                  </div>
-                )}
-
-                {(() => {
-                  if (!config.showCopyButton || isStreaming) return null;
-                  const assistantText = getTextFromParts(
-                    turn.assistantMsgs.flatMap((msg) => msg.parts ?? []),
-                    "\n\n",
-                  );
-                  if (!assistantText.trim()) return null;
+                {turn.assistantMsgs.length > 0 &&
+                  (() => {
+                    const assistantText = getTextFromParts(
+                      turn.assistantMsgs.flatMap((msg) => msg.parts ?? []),
+                      "\n\n",
+                    );
+                    const showToolbar =
+                      config.showCopyButton &&
+                      !isStreaming &&
+                      assistantText.trim();
+                    const copyKey = `assistant-${turnKey}-all`;
                   const toolbarText = showCopyToolbar ? assistantText : "";
-                  return (
-                    <MessageToolbar
-                      text={toolbarText}
-                      heightClass="h-[48px] flex items-start"
-                      hoverClass="opacity-100 pointer-events-auto"
-                      isVisible={true}
-                      alignClass="justify-start"
-                    />
-                  );
-                })()}
+
+                    return (
+                      <div className="group/assistant-turn">
+                        <div className="flex flex-col gap-3">
+                          {turn.assistantMsgs.map((msg, i) => {
+                            const isLastMsg =
+                              isLastTurn && i === turn.assistantMsgs.length - 1;
+                            return (
+                              <AssistantParts
+                                key={msg.id}
+                                msg={msg}
+                                isLast={isLastMsg}
+                                isStreaming={isStreaming}
+                                config={config}
+                                toolSize={toolSize}
+                                ToolRendererComponent={CustomToolRenderer}
+                                toolRenderers={toolRenderers}
+                              />
+                            );
+                          })}
+                        </div>
+                        {showToolbar ? (
+                        <MessageToolbar
+                          text={toolbarText}
+                          heightClass="h-[48px] flex items-start w-full"
+                          hoverClass="group-hover/assistant-turn:opacity-100 group-hover/assistant-turn:pointer-events-auto"
+                          isVisible={activeCopyId === copyKey}
+                            alignClass="justify-start"
+                            reverseOrder
+                            onCopied={() => markCopied(copyKey)}
+                          />
+                        ) : null}
+                      </div>
+                    );
+                  })()}
 
                 {/* Planning label inside last turn so it appears right below user message */}
                 {isLastTurn && showPlanning && (

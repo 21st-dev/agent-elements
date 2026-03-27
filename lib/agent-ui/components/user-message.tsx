@@ -1,6 +1,7 @@
 import { memo } from "react";
 import type { UIMessage } from "ai";
 import { cn } from "../utils/cn";
+import { FileChip } from "./input/file-chip";
 interface UserMessageProps {
   message: UIMessage;
   className?: string;
@@ -47,6 +48,30 @@ function getImageUrlFromPart(part: unknown): string | null {
   return null;
 }
 
+type FilePart = {
+  type: "file";
+  filename?: string;
+  name?: string;
+  fileName?: string;
+  size?: number;
+  mimeType?: string;
+  url?: string;
+};
+
+function getFileFromPart(part: unknown) {
+  if (!isRecord(part)) return null;
+  if (part.type !== "file") return null;
+  const filePart = part as FilePart;
+  const filename =
+    filePart.filename || filePart.name || filePart.fileName || "Attachment";
+  const isImage = filePart.mimeType?.startsWith("image/") ?? false;
+  if (isImage) return null;
+  return {
+    filename,
+    size: filePart.size,
+  };
+}
+
 export const UserMessage = memo(function UserMessage({
   message,
   className,
@@ -55,9 +80,12 @@ export const UserMessage = memo(function UserMessage({
   const text = textParts.map((p) => p.text).join("");
 
   const images: string[] = [];
+  const files: Array<{ filename: string; size?: number }> = [];
   for (const part of message.parts ?? []) {
     const imageUrl = getImageUrlFromPart(part);
     if (imageUrl) images.push(imageUrl);
+    const file = getFileFromPart(part);
+    if (file) files.push(file);
   }
   if (isRecord(message) && Array.isArray(message.experimental_attachments)) {
     for (const att of message.experimental_attachments as Array<{
@@ -70,7 +98,7 @@ export const UserMessage = memo(function UserMessage({
     }
   }
 
-  if (!text && images.length === 0) return null;
+  if (!text && images.length === 0 && files.length === 0) return null;
 
   return (
     <div
@@ -89,6 +117,18 @@ export const UserMessage = memo(function UserMessage({
             />
           </div>
         ))}
+      {files.length > 0 && (
+        <div className="flex flex-col items-end gap-2">
+          {files.map((file, i) => (
+            <FileChip
+              key={`${file.filename}-${i}`}
+              id={`${file.filename}-${i}`}
+              filename={file.filename}
+              size={file.size}
+            />
+          ))}
+        </div>
+      )}
       {text && (
         <div className="max-w-[calc(95%-40px)] ms-[70px]">
           <div className="px-3.5 py-1.5 text-sm transition-colors rounded-an-message bg-an-user-message-bg text-an-user-message-text">

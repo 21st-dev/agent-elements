@@ -11,6 +11,12 @@ type ToolPartBase = Extract<
 >;
 
 const textPart = (text: string): TextPart => ({ type: "text", text });
+const filePart = (filename: string, size?: number) =>
+  ({
+    type: "file",
+    filename,
+    size,
+  }) as unknown as UIMessage["parts"][number];
 
 function toolPart(
   toolName: string,
@@ -166,7 +172,9 @@ function buildConversation(): UIMessage[] {
       id: "demo-assistant-3",
       role: "assistant",
       parts: [
-        textPart("Adding the info banner to InputBar and wiring the close action."),
+        textPart(
+          "Adding the info banner to InputBar and wiring the close action.",
+        ),
         toolPart("Edit", {
           toolCallId: "edit-1",
           state: "output-available",
@@ -195,16 +203,16 @@ function buildConversation(): UIMessage[] {
           input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
           output: {
             old_content:
-              "const [infoOpen, setInfoOpen] = useState(true);\n\nreturn (\n  <div className=\"relative ...\">\n    <div className=\"info-bar\">\n      ...\n    </div>\n  </div>\n);\n",
+              'const [infoOpen, setInfoOpen] = useState(true);\n\nreturn (\n  <div className="relative ...">\n    <div className="info-bar">\n      ...\n    </div>\n  </div>\n);\n',
             content:
-              "const [infoOpen, setInfoOpen] = useState(true);\n\nreturn (\n  <div className=\"relative ...\">\n    {infoOpen && (\n      <div className=\"info-bar\">\n        ...\n        <button aria-label=\"Close\" onClick={() => setInfoOpen(false)}>x</button>\n      </div>\n    )}\n  </div>\n);\n",
+              'const [infoOpen, setInfoOpen] = useState(true);\n\nreturn (\n  <div className="relative ...">\n    {infoOpen && (\n      <div className="info-bar">\n        ...\n        <button aria-label="Close" onClick={() => setInfoOpen(false)}>x</button>\n      </div>\n    )}\n  </div>\n);\n',
             structuredPatch: [
               {
                 lines: [
                   "+  {infoOpen && (",
-                  "+    <div className=\"info-bar\">",
+                  '+    <div className="info-bar">',
                   "+      ...",
-                  "+      <button aria-label=\"Close\" onClick={() => setInfoOpen(false)}>x</button>",
+                  '+      <button aria-label="Close" onClick={() => setInfoOpen(false)}>x</button>',
                   "+    </div>",
                   "+  )}",
                 ],
@@ -218,22 +226,24 @@ function buildConversation(): UIMessage[] {
       id: "demo-assistant-3b",
       role: "assistant",
       parts: [
-        textPart("Tightening the banner spacing and aligning it with the rounded shell."),
+        textPart(
+          "Tightening the banner spacing and aligning it with the rounded shell.",
+        ),
         toolPart("Edit", {
           toolCallId: "edit-3",
           state: "output-available",
           input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
           output: {
             old_content:
-              "<div className=\"info-bar\">\n  <span className=\"title\">Syncing workspace</span>\n  <span className=\"desc\">We will keep watching for changes.</span>\n  <button aria-label=\"Close\">x</button>\n</div>",
+              '<div className="info-bar">\n  <span className="title">Syncing workspace</span>\n  <span className="desc">We will keep watching for changes.</span>\n  <button aria-label="Close">x</button>\n</div>',
             content:
-              "<div className=\"info-bar flex items-center gap-2 px-3 py-2 rounded-md\">\n  <span className=\"title text-xs font-medium\">Syncing workspace</span>\n  <span className=\"desc text-xs text-muted-foreground\">We will keep watching for changes.</span>\n  <button aria-label=\"Close\">x</button>\n</div>",
+              '<div className="info-bar flex items-center gap-2 px-3 py-2 rounded-md">\n  <span className="title text-xs font-medium">Syncing workspace</span>\n  <span className="desc text-xs text-muted-foreground">We will keep watching for changes.</span>\n  <button aria-label="Close">x</button>\n</div>',
             structuredPatch: [
               {
                 lines: [
-                  "+<div className=\"info-bar flex items-center gap-2 px-3 py-2 rounded-md\">",
-                  "+  <span className=\"title text-xs font-medium\">Syncing workspace</span>",
-                  "+  <span className=\"desc text-xs text-muted-foreground\">We will keep watching for changes.</span>",
+                  '+<div className="info-bar flex items-center gap-2 px-3 py-2 rounded-md">',
+                  '+  <span className="title text-xs font-medium">Syncing workspace</span>',
+                  '+  <span className="desc text-xs text-muted-foreground">We will keep watching for changes.</span>',
                 ],
               },
             ],
@@ -269,20 +279,19 @@ function buildConversation(): UIMessage[] {
           state: "output-available",
           input: { file_path: "/app/components/component-example-preview.tsx" },
           output: {
-            old_content:
-              "case \"InputBar/base\":\n  return <InputBar />;\n",
+            old_content: 'case "InputBar/base":\n  return <InputBar />;\n',
             content:
-              "case \"InputBar/base\":\n  return <InputBar autoFocus />;\n\ncase \"InputBar/info\":\n  return (\n    <InputBar\n      autoFocus\n      infoBar={{\n        title: \"Syncing workspace\",\n        description: \"We will keep watching for changes.\",\n        onClose: () => {},\n      }}\n    />\n  );\n",
+              'case "InputBar/base":\n  return <InputBar autoFocus />;\n\ncase "InputBar/info":\n  return (\n    <InputBar\n      autoFocus\n      infoBar={{\n        title: "Syncing workspace",\n        description: "We will keep watching for changes.",\n        onClose: () => {},\n      }}\n    />\n  );\n',
             structuredPatch: [
               {
                 lines: [
-                  "+case \"InputBar/info\":",
+                  '+case "InputBar/info":',
                   "+  return (",
                   "+    <InputBar",
                   "+      autoFocus",
                   "+      infoBar={{",
-                  "+        title: \"Syncing workspace\",",
-                  "+        description: \"We will keep watching for changes.\",",
+                  '+        title: "Syncing workspace",',
+                  '+        description: "We will keep watching for changes.",',
                   "+        onClose: () => {},",
                   "+      }}",
                   "+    />",
@@ -427,7 +436,9 @@ function buildCustomerSupportConversation(): UIMessage[] {
         toolPart("Bash", {
           toolCallId: "support-task-1:5",
           state: "output-available",
-          input: { command: "support-cli refunds:create A-10492 --amount 84.00" },
+          input: {
+            command: "support-cli refunds:create A-10492 --amount 84.00",
+          },
           output: {
             stdout: "Refund created: R-55912 (pending)\n",
             exitCode: 0,
@@ -455,7 +466,7 @@ function buildCustomerSupportConversation(): UIMessage[] {
           input: { file_path: "/support/logs/A-10492-resolution.json" },
           output: {
             content:
-              "{\n  \"ticketId\": \"A-10492\",\n  \"issue\": \"duplicate_charge\",\n  \"status\": \"refund_pending\",\n  \"refundId\": \"R-55912\",\n  \"amount\": 84.0,\n  \"currency\": \"USD\",\n  \"resolutionNote\": \"Duplicate charge confirmed and refund issued.\",\n  \"agent\": \"support-agent-01\",\n  \"resolvedAt\": \"2026-03-27T14:22:00Z\"\n}\n",
+              '{\n  "ticketId": "A-10492",\n  "issue": "duplicate_charge",\n  "status": "refund_pending",\n  "refundId": "R-55912",\n  "amount": 84.0,\n  "currency": "USD",\n  "resolutionNote": "Duplicate charge confirmed and refund issued.",\n  "agent": "support-agent-01",\n  "resolvedAt": "2026-03-27T14:22:00Z"\n}\n',
           },
         }),
       ],
@@ -472,11 +483,84 @@ function buildCustomerSupportConversation(): UIMessage[] {
   ];
 }
 
+function buildCustomerSupportWidgetConversation(): UIMessage[] {
+  const messages: Array<UIMessage & { createdAt?: string }> = [
+    {
+      id: "widget-user-1",
+      role: "user",
+      createdAt: "2026-03-27T15:08:00Z",
+      parts: [
+        textPart(
+          "Hi, my order says delivered but I never received it. Can you help?",
+        ),
+        filePart("delivery-details.pdf", 182000),
+      ],
+    },
+    {
+      id: "widget-assistant-1",
+      role: "assistant",
+      createdAt: "2026-03-27T15:08:18Z",
+      parts: [
+        textPart(
+          "I can help with that. Can you confirm the delivery address and a good phone number in case the carrier needs it?",
+        ),
+      ],
+    },
+    {
+      id: "widget-user-2",
+      role: "user",
+      createdAt: "2026-03-27T15:08:54Z",
+      parts: [textPart("Address is 88 Larch St, and my phone is 555-0142.")],
+    },
+    {
+      id: "widget-assistant-2",
+      role: "assistant",
+      createdAt: "2026-03-27T15:09:20Z",
+      parts: [
+        textPart(
+          "Thanks. I see the carrier marked it delivered yesterday at 4:40pm with no signature required. I can open a carrier investigation right now and, once that is filed, offer a replacement or refund.",
+        ),
+      ],
+    },
+    {
+      id: "widget-assistant-3",
+      role: "assistant",
+      createdAt: "2026-03-27T15:10:01Z",
+      parts: [
+        textPart(
+          "Would you prefer a replacement or a refund? If you want, I can also have the carrier re-check the drop-off location.",
+        ),
+      ],
+    },
+    {
+      id: "widget-user-3",
+      role: "user",
+      createdAt: "2026-03-27T15:10:30Z",
+      parts: [textPart("Replacement please, and yes check the drop-off.")],
+    },
+    {
+      id: "widget-assistant-4",
+      role: "assistant",
+      createdAt: "2026-03-27T15:11:02Z",
+      parts: [
+        textPart(
+          "Got it. I will start a carrier investigation and send a replacement today. I will follow up once I have the carrier confirmation.",
+        ),
+      ],
+    },
+  ];
+  return messages as UIMessage[];
+}
+
 export default function DemoPage() {
   const messages = useMemo(buildConversation, []);
   const supportMessages = useMemo(buildCustomerSupportConversation, []);
+  const widgetMessages = useMemo(buildCustomerSupportWidgetConversation, []);
   const InputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
     <InputBar {...props} autoFocus />
+  );
+  const WidgetInputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
+    <InputBar {...props} autoFocus onAttach={() => {}} />
   );
 
   return (
@@ -530,6 +614,28 @@ export default function DemoPage() {
                   colorMode="auto"
                   slots={{ InputBar: InputBarSlot }}
                   showCopyToolbar={true}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="space-y-2 pt-6">
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold text-an-foreground">
+                Customer support chat widget demo
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                A lightweight web chat experience handling a delivery issue.
+              </p>
+            </div>
+            <div className="an-root">
+              <div className="border border-border rounded-lg overflow-hidden bg-background h-[520px]">
+                <AnAgentChat
+                  messages={widgetMessages}
+                  onSend={() => {}}
+                  status="ready"
+                  onStop={() => {}}
+                  colorMode="auto"
+                  slots={{ InputBar: WidgetInputBarSlot }}
                 />
               </div>
             </div>
