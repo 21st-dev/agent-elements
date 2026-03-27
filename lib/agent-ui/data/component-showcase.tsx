@@ -22,6 +22,7 @@ import {
   ImageThumbInput,
   BashTool,
   EditTool,
+  ApproveTool,
   SearchTool,
   TodoTool,
   PlanTool,
@@ -89,10 +90,10 @@ const streamingMarkdownContent = [
   "",
   "## Example",
   "",
-  "Use \"StreamingMarkdown\" to render assistant text as it streams.",
+  'Use "StreamingMarkdown" to render assistant text as it streams.',
   "",
   "```ts",
-  "console.log(\"Hello from markdown\");",
+  'console.log("Hello from markdown");',
   "```",
 ].join("\n");
 
@@ -140,15 +141,11 @@ const editPart = {
   },
 };
 
-const writePart = {
-  type: "tool-Write",
-  toolCallId: "write-1",
-  state: "output-available",
-  input: {
-    file_path: "/app/demo.tsx",
-    content: "export const Demo = () => null",
-  },
-  output: { content: "export const Demo = () => null" },
+const approvePart = {
+  type: "tool-Approve",
+  toolCallId: "approve-1",
+  state: "input-available",
+  input: {},
 };
 
 const searchResultsDefault = {
@@ -279,7 +276,7 @@ const mcpPart = {
   output: [
     {
       type: "text",
-      text: "[{\"id\":\"res_1\",\"name\":\"Billing\"},{\"id\":\"res_2\",\"name\":\"Support\"}]",
+      text: '[{"id":"res_1","name":"Billing"},{"id":"res_2","name":"Support"}]',
     },
   ],
 };
@@ -303,7 +300,11 @@ export const COMPONENT_SHOWCASES: Array<{
     pad: "p-3",
     node: (
       <div className="h-full w-full flex flex-col">
-        <MessageList messages={sampleMessages} status={readyStatus} className="h-full" />
+        <MessageList
+          messages={sampleMessages}
+          status={readyStatus}
+          className="h-full"
+        />
       </div>
     ),
   },
@@ -328,25 +329,48 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "WindowChrome", node: <WindowChrome /> },
   { name: "DateDivider", node: <DateDivider /> },
   { name: "ImageThumb", node: <ImageThumb src={sampleImage} /> },
-  { name: "AttachmentButton", node: <AttachmentButton variant="paperclip" onClick={noop} /> },
+  {
+    name: "AttachmentButton",
+    node: <AttachmentButton variant="paperclip" onClick={noop} />,
+  },
   {
     name: "ModelPopover",
     node: (
-      <ModelPopover models={models} activeModelId="model-a" onModelChange={noop} />
+      <ModelPopover
+        models={models}
+        activeModelId="model-a"
+        onModelChange={noop}
+      />
     ),
   },
-  { name: "ModelBadge", node: <ModelBadge models={models} activeModelId="model-a" /> },
-  { name: "ModeSelector", node: <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} /> },
+  {
+    name: "ModelBadge",
+    node: <ModelBadge models={models} activeModelId="model-a" />,
+  },
+  {
+    name: "ModeSelector",
+    node: <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} />,
+  },
   {
     name: "InlineModeSelector",
     node: (
-      <InlineModeSelector previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }} />
+      <InlineModeSelector
+        previewConfig={{
+          availableModes: ["agent", "plan"],
+          defaultMode: "agent",
+        }}
+      />
     ),
   },
   {
     name: "SettingsPopover",
     node: (
-      <SettingsPopover previewConfig={{ availableModes: ["agent", "plan"], defaultMode: "agent" }} />
+      <SettingsPopover
+        previewConfig={{
+          availableModes: ["agent", "plan"],
+          defaultMode: "agent",
+        }}
+      />
     ),
   },
   { name: "SendButton", node: <SendButton isTyping isStreaming={false} /> },
@@ -361,8 +385,16 @@ export const COMPONENT_SHOWCASES: Array<{
       />
     ),
   },
-  { name: "FileChip", node: <FileChip id="file-2" filename="report.pdf" size={23000} /> },
-  { name: "ImageThumbInput", node: <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} /> },
+  {
+    name: "FileChip",
+    node: <FileChip id="file-2" filename="report.pdf" size={23000} />,
+  },
+  {
+    name: "ImageThumbInput",
+    node: (
+      <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} />
+    ),
+  },
   {
     name: "TextShimmer",
     node: (
@@ -373,16 +405,38 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   { name: "BashTool", node: <BashTool part={bashPart} /> },
   { name: "EditTool", node: <EditTool part={editPart} /> },
+  {
+    name: "ApproveTool",
+    node: (
+      <ApproveTool
+        part={approvePart}
+        title="Approve running a long test suite?"
+        detail="Runs unit, integration, and e2e tests"
+        command="pnpm test --filter ./apps/web -- --runInBand"
+        cwd="/project/sandbox/repo/apps/web"
+        approveLabel="Run"
+        rejectLabel="Skip"
+      />
+    ),
+  },
   { name: "SearchTool", node: <SearchTool part={searchPart} /> },
   { name: "TodoTool", node: <TodoTool part={todoPart} /> },
   { name: "PlanTool", node: <PlanTool part={planPart} /> },
-  { name: "TaskTool", node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} /> },
+  {
+    name: "TaskTool",
+    node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} />,
+  },
   { name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> },
   { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} /> },
   {
     name: "GenericTool",
     node: (
-      <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />
+      <GenericTool
+        title="Custom tool"
+        subtitle="Preview"
+        isPending={false}
+        isError={false}
+      />
     ),
   },
 ];

@@ -15,6 +15,7 @@ import {
   TodoTool,
   PlanTool,
   TaskTool,
+  ApproveTool,
   McpTool,
   ThinkingTool,
   GenericTool,
@@ -217,6 +218,19 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "SearchTool/alt") {
     return <SearchTool part={searchToolAltPart} />;
+  }
+  if (previewId === "ApproveTool/basic") {
+    return (
+      <ApproveTool
+        part={approveToolPart}
+        title="Approve running a long test suite?"
+        detail="Runs unit, integration, and e2e tests"
+        command="pnpm test --filter ./apps/web -- --runInBand"
+        cwd="/project/sandbox/repo/apps/web"
+        approveLabel="Run tests"
+        rejectLabel="Skip"
+      />
+    );
   }
   if (previewId === "TodoTool/new") {
     return <TodoTool part={todoNewPart} />;
@@ -492,6 +506,13 @@ const editToolMissingPathPart = {
   toolCallId: "edit-4",
   state: "output-available",
   input: { old_string: "foo", new_string: "bar" },
+};
+
+const approveToolPart = {
+  type: "tool-Approve",
+  toolCallId: "approve-1",
+  state: "input-available",
+  input: {},
 };
 
 

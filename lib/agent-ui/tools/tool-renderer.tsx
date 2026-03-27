@@ -55,7 +55,20 @@ export const ToolRenderer = memo(function ToolRenderer({
     case "tool-TodoWrite":
       return <TodoTool part={part} chatStatus={chatStatus} />;
     case "tool-Approve":
-      return <ApproveTool part={part} chatStatus={chatStatus} />;
+      return (
+        <ApproveTool
+          part={part}
+          chatStatus={chatStatus}
+          title={part.input?.title}
+          detail={part.input?.detail}
+          command={part.input?.command}
+          cwd={part.input?.cwd}
+          approveLabel={part.input?.approveLabel}
+          rejectLabel={part.input?.rejectLabel}
+          onApprove={part.input?.onApprove}
+          onReject={part.input?.onReject}
+        />
+      );
     case "tool-Task":
     case "tool-Agent":
       return (

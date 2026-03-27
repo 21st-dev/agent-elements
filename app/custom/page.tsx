@@ -368,6 +368,26 @@ function buildConversation(): UIMessage[] {
       createdAt: new Date(),
     } as UIMessage,
     {
+      id: "assistant-approve",
+      role: "assistant",
+      parts: [
+        textPart("Before running that, I need approval."),
+        toolInvocation(
+          "Approve",
+          {
+            title: "Approve running a long test suite?",
+            detail: "Runs unit, integration, and e2e tests",
+            command: "pnpm test --filter ./apps/web -- --runInBand",
+            cwd: "/project/sandbox/repo/apps/web",
+            approveLabel: "Run tests",
+            rejectLabel: "Skip",
+          },
+          "call",
+        ),
+      ],
+      createdAt: new Date(),
+    } as UIMessage,
+    {
       id: "assistant-run",
       role: "assistant",
       parts: [

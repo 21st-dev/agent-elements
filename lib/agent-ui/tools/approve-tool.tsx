@@ -1,59 +1,50 @@
-import React, { memo, useMemo, useState } from "react";
+import React, { memo, useState } from "react";
 import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 
 interface ApproveToolProps {
   part: any;
   chatStatus?: string;
+  title?: string;
+  detail?: string;
+  command?: string;
+  cwd?: string;
+  approveLabel?: string;
+  rejectLabel?: string;
+  onApprove?: () => void;
+  onReject?: () => void;
 }
 
 export const ApproveTool = memo(function ApproveTool({
   part,
   chatStatus,
+  title,
+  detail,
+  command,
+  cwd,
+  approveLabel,
+  rejectLabel,
+  onApprove,
+  onReject,
 }: ApproveToolProps) {
   const { isPending } = getToolStatus(part, chatStatus);
   const [decision, setDecision] = useState<"approved" | "rejected" | null>(
     null,
   );
 
-  const title = useMemo(() => {
-    return part.input?.title ?? "Run command?";
-  }, [part.input]);
-
-  const detail = useMemo(() => {
-    return part.input?.detail ?? "";
-  }, [part.input]);
-
-  const command = useMemo(() => {
-    return part.input?.command ?? "";
-  }, [part.input]);
-
-  const cwd = useMemo(() => {
-    return part.input?.cwd ?? "~/.../21st-sdk-react";
-  }, [part.input]);
-
-  const approveLabel = useMemo(() => {
-    return part.input?.approveLabel ?? "Run";
-  }, [part.input]);
-
-  const rejectLabel = useMemo(() => {
-    return part.input?.rejectLabel ?? "Reject";
-  }, [part.input]);
-
-  const approveText = decision === "approved" ? "Approved" : approveLabel;
-  const rejectText = decision === "rejected" ? "Rejected" : rejectLabel;
+  const approveText =
+    decision === "approved" ? "Approved" : (approveLabel ?? "");
+  const rejectText = decision === "rejected" ? "Rejected" : (rejectLabel ?? "");
 
   const handleApprove = () => {
     if (decision) return;
     setDecision("approved");
-    const onApprove = part.input?.onApprove;
     if (typeof onApprove === "function") onApprove();
   };
 
   const handleReject = () => {
     if (decision) return;
     setDecision("rejected");
-    const onReject = part.input?.onReject;
     if (typeof onReject === "function") onReject();
   };
 
@@ -88,13 +79,13 @@ export const ApproveTool = memo(function ApproveTool({
           <span className="text-foreground">{command}</span>
         </div>
       </div>
-      <div className="border-t border-border px-1.5 py-1.5">
-        <div className="flex items-center justify-end gap-2">
+      <div className="border-t border-border px-1.5 h-7 bg-background">
+        <div className="flex items-center justify-end gap-2 h-full">
           <button
             type="button"
             onClick={handleReject}
             disabled={Boolean(decision)}
-            className="text-xs px-2.5 py-1 rounded-sm border border-border text-muted-foreground disabled:opacity-60"
+            className="text-xs px-2.5 h-5 rounded-sm border border-border text-muted-foreground disabled:opacity-60"
           >
             {rejectText}
           </button>
@@ -102,7 +93,7 @@ export const ApproveTool = memo(function ApproveTool({
             type="button"
             onClick={handleApprove}
             disabled={Boolean(decision)}
-            className="text-xs px-2.5 py-1 rounded-sm bg-an-primary-color text-an-send-button-color disabled:opacity-60"
+            className="text-xs px-2.5 h-5 rounded-sm bg-an-primary-color text-an-send-button-color disabled:opacity-60"
           >
             {approveText}
           </button>

@@ -229,21 +229,21 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { StreamingMarkdown } from \"@/lib/agent-ui\";\n\n" +
+          'import { StreamingMarkdown } from "@/lib/agent-ui";\n\n' +
           "const content = [\n" +
-          "  \"# Release notes\",\n" +
-          "  \"\",\n" +
-          "  \"- Added streaming markdown\",\n" +
-          "  \"- Improved tool rendering\",\n" +
-          "  \"\",\n" +
-          "  \"## Example\",\n" +
-          "  \"\",\n" +
-          "  \"Use \\\"StreamingMarkdown\\\" to render assistant text as it streams.\",\n" +
-          "  \"\",\n" +
-          "  \"```ts\",\n" +
-          "  \"console.log(\\\"Hello from markdown\\\");\",\n" +
-          "  \"```\",\n" +
-          "].join(\\\"\\n\\\");\n\n" +
+          '  "# Release notes",\n' +
+          '  "",\n' +
+          '  "- Added streaming markdown",\n' +
+          '  "- Improved tool rendering",\n' +
+          '  "",\n' +
+          '  "## Example",\n' +
+          '  "",\n' +
+          '  "Use \\"StreamingMarkdown\\" to render assistant text as it streams.",\n' +
+          '  "",\n' +
+          '  "```ts",\n' +
+          '  "console.log(\\"Hello from markdown\\");",\n' +
+          '  "```",\n' +
+          '].join(\\"\\n\\");\n\n' +
           "export function Example() {\n" +
           "  return <StreamingMarkdown content={content} />;\n" +
           "}",
@@ -260,19 +260,19 @@ export function Example() {
         previewId: "StreamingMarkdown/release",
         code:
           "const content = [\n" +
-          "  \"# Release notes\",\n" +
-          "  \"\",\n" +
-          "  \"- Added streaming markdown\",\n" +
-          "  \"- Improved tool rendering\",\n" +
-          "  \"\",\n" +
-          "  \"## Example\",\n" +
-          "  \"\",\n" +
-          "  \"Use \\\"StreamingMarkdown\\\" to render assistant text as it streams.\",\n" +
-          "  \"\",\n" +
-          "  \"```ts\",\n" +
-          "  \"console.log(\\\"Hello from markdown\\\");\",\n" +
-          "  \"```\",\n" +
-          "].join(\\\"\\n\\\");\n\n" +
+          '  "# Release notes",\n' +
+          '  "",\n' +
+          '  "- Added streaming markdown",\n' +
+          '  "- Improved tool rendering",\n' +
+          '  "",\n' +
+          '  "## Example",\n' +
+          '  "",\n' +
+          '  "Use \\"StreamingMarkdown\\" to render assistant text as it streams.",\n' +
+          '  "",\n' +
+          '  "```ts",\n' +
+          '  "console.log(\\"Hello from markdown\\");",\n' +
+          '  "```",\n' +
+          '].join(\\"\\n\\");\n\n' +
           "<StreamingMarkdown content={content} />",
       },
       {
@@ -281,13 +281,13 @@ export function Example() {
         previewId: "StreamingMarkdown/table",
         code:
           "const content = [\n" +
-          "  \"| Tool | Status |\",\n" +
-          "  \"| --- | --- |\",\n" +
-          "  \"| Search | Ready |\",\n" +
-          "  \"| Bash | Ready |\",\n" +
-          "  \"\",\n" +
-          "  \"Visit [docs](https://example.com) for details.\",\n" +
-          "].join(\\\"\\n\\\");\n\n" +
+          '  "| Tool | Status |",\n' +
+          '  "| --- | --- |",\n' +
+          '  "| Search | Ready |",\n' +
+          '  "| Bash | Ready |",\n' +
+          '  "",\n' +
+          '  "Visit [docs](https://example.com) for details.",\n' +
+          '].join(\\"\\n\\");\n\n' +
           "<StreamingMarkdown content={content} />",
       },
       {
@@ -295,37 +295,37 @@ export function Example() {
         title: "Streaming update",
         previewId: "StreamingMarkdown/streaming",
         code:
-          "import { useEffect, useState } from \"react\";\n" +
+          'import { useEffect, useState } from "react";\n' +
           "\n" +
           "const fullContent = [\n" +
-          "  \"### Working plan\",\n" +
-          "  \"\",\n" +
-          "  \"- Parse input context\",\n" +
-          "  \"- Extract constraints\",\n" +
-          "  \"- Draft outline\",\n" +
-          "  \"\",\n" +
-          "  \"#### Draft\",\n" +
-          "  \"We will deliver a tight summary, then provide supporting details.\",\n" +
-          "  \"\",\n" +
-          "  \"```ts\",\n" +
-          "  \"const steps = [\\\"parse\\\", \\\"outline\\\", \\\"draft\\\"];\",\n" +
-          "  \"```\",\n" +
-          "  \"\",\n" +
-          "  \"| Step | Status |\",\n" +
-          "  \"| --- | --- |\",\n" +
-          "  \"| Parse | Done |\",\n" +
-          "  \"| Outline | Done |\",\n" +
-          "  \"| Draft | Running |\",\n" +
-          "  \"\",\n" +
-          "  \"Final answer coming next...\",\n" +
-          "].join(\\\"\\n\\\");\n" +
+          '  "### Working plan",\n' +
+          '  "",\n' +
+          '  "- Parse input context",\n' +
+          '  "- Extract constraints",\n' +
+          '  "- Draft outline",\n' +
+          '  "",\n' +
+          '  "#### Draft",\n' +
+          '  "We will deliver a tight summary, then provide supporting details.",\n' +
+          '  "",\n' +
+          '  "```ts",\n' +
+          '  "const steps = [\\"parse\\", \\"outline\\", \\"draft\\"];",\n' +
+          '  "```",\n' +
+          '  "",\n' +
+          '  "| Step | Status |",\n' +
+          '  "| --- | --- |",\n' +
+          '  "| Parse | Done |",\n' +
+          '  "| Outline | Done |",\n' +
+          '  "| Draft | Running |",\n' +
+          '  "",\n' +
+          '  "Final answer coming next...",\n' +
+          '].join(\\"\\n\\");\n' +
           "\n" +
           "export function Example() {\n" +
-          "  const [content, setContent] = useState(\\\"\\\");\n" +
+          '  const [content, setContent] = useState(\\"\\");\n' +
           "  const [isStreaming, setIsStreaming] = useState(false);\n" +
           "\n" +
           "  const runStream = () => {\n" +
-          "    setContent(\\\"\\\");\n" +
+          '    setContent(\\"\\");\n' +
           "    setIsStreaming(true);\n" +
           "    let i = 0;\n" +
           "    const tick = () => {\n" +
@@ -345,15 +345,15 @@ export function Example() {
           "  }, []);\n" +
           "\n" +
           "  return (\n" +
-          "    <div className=\\\"space-y-2\\\">\n" +
-          "      <div className=\\\"flex items-center justify-between\\\">\n" +
-          "        <div className=\\\"text-xs text-muted-foreground\\\">\n" +
-          "          {isStreaming ? \\\"Streaming...\\\" : \\\"Idle\\\"}\n" +
+          '    <div className=\\"space-y-2\\">\n' +
+          '      <div className=\\"flex items-center justify-between\\">\n' +
+          '        <div className=\\"text-xs text-muted-foreground\\">\n' +
+          '          {isStreaming ? \\"Streaming...\\" : \\"Idle\\"}\n' +
           "        </div>\n" +
           "        <button\n" +
-          "          type=\\\"button\\\"\n" +
+          '          type=\\"button\\"\n' +
           "          onClick={runStream}\n" +
-          "          className=\\\"text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors\\\"\n" +
+          '          className=\\"text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors\\"\n' +
           "        >\n" +
           "          Replay\n" +
           "        </button>\n" +
@@ -569,13 +569,13 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { BashTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { BashTool } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
-          "  type: \"tool-Bash\",\n" +
-          "  toolCallId: \"bash-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { command: \"ls -la\" },\n" +
-          "  output: { stdout: \"app\\nlib\\nREADME.md\" },\n" +
+          '  type: "tool-Bash",\n' +
+          '  toolCallId: "bash-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { command: "ls -la" },\n' +
+          '  output: { stdout: "app\\nlib\\nREADME.md" },\n' +
           "};\n\n" +
           "export function Example() {\n" +
           "  return <BashTool part={part} />;\n" +
@@ -599,10 +599,10 @@ export function Example() {
         previewId: "BashTool/pending",
         code:
           "const pendingPart = {\n" +
-          "  type: \"tool-Bash\",\n" +
-          "  toolCallId: \"bash-2\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { command: \"git status\" },\n" +
+          '  type: "tool-Bash",\n' +
+          '  toolCallId: "bash-2",\n' +
+          '  state: "input-streaming",\n' +
+          '  input: { command: "git status" },\n' +
           "};\n\n" +
           "<BashTool part={pendingPart} />",
       },
@@ -615,12 +615,12 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { EditTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { EditTool } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
-          "  type: \"tool-Edit\",\n" +
-          "  toolCallId: \"edit-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { file_path: \"/app/page.tsx\" },\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { file_path: "/app/page.tsx" },\n' +
           "  output: {\n" +
           "    old_content: \"export const metadata = { title: 'Old' };\\n\\nexport default function Page() {\\n  return <div>Old content</div>;\\n}\\n\",\n" +
           "    content: \"export const metadata = { title: 'Updated' };\\n\\nexport default function Page() {\\n  return (\\n    <div>\\n      <h1>Release notes</h1>\\n      <p>New layout applied.</p>\\n    </div>\\n  );\\n}\\n\",\n" +
@@ -648,10 +648,10 @@ export function Example() {
         previewId: "EditTool/collapsible",
         code:
           "const longPart = {\n" +
-          "  type: \"tool-Edit\",\n" +
-          "  toolCallId: \"edit-1b\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { file_path: \"/app/page.tsx\" },\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-1b",\n' +
+          '  state: "output-available",\n' +
+          '  input: { file_path: "/app/page.tsx" },\n' +
           "  output: {\n" +
           "    old_content: \"export const metadata = { title: 'Old' };\\n\\nexport default function Page() {\\n  return (\\n    <div>\\n      <h1>Dashboard</h1>\\n      <p>Old copy here.</p>\\n      <section>\\n        <h2>Highlights</h2>\\n        <ul>\\n          <li>Shipping ETA</li>\\n          <li>Billing status</li>\\n          <li>Support inbox</li>\\n        </ul>\\n      </section>\\n      <section>\\n        <h2>Activity</h2>\\n        <p>Recent items...</p>\\n      </section>\\n    </div>\\n  );\\n}\\n\",\n" +
           "    content: \"export const metadata = { title: 'Updated' };\\n\\nexport default function Page() {\\n  return (\\n    <div>\\n      <header>\\n        <h1>Release notes</h1>\\n        <p>New layout applied.</p>\\n      </header>\\n      <section>\\n        <h2>Highlights</h2>\\n        <ul>\\n          <li>Sync latency improvements</li>\\n          <li>Workspace search redesign</li>\\n          <li>Billing transparency</li>\\n        </ul>\\n      </section>\\n      <section>\\n        <h2>Activity</h2>\\n        <p>Recent items with timestamps...</p>\\n      </section>\\n      <section>\\n        <h2>More</h2>\\n        <p>Additional details and links.</p>\\n      </section>\\n    </div>\\n  );\\n}\\n\",\n" +
@@ -665,11 +665,11 @@ export function Example() {
         previewId: "EditTool/pending",
         code:
           "const pendingPart = {\n" +
-          "  type: \"tool-Edit\",\n" +
-          "  toolCallId: \"edit-2\",\n" +
-          "  state: \"input-streaming\",\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-2",\n' +
+          '  state: "input-streaming",\n' +
           "  input: {\n" +
-          "    file_path: \"/app/page.tsx\",\n" +
+          '    file_path: "/app/page.tsx",\n' +
           "    old_string: \"const title = 'Old';\\n\",\n" +
           "    new_string: \"const title = 'Updated';\\n\",\n" +
           "  },\n" +
@@ -682,10 +682,10 @@ export function Example() {
         previewId: "EditTool/patch",
         code:
           "const patchPart = {\n" +
-          "  type: \"tool-Edit\",\n" +
-          "  toolCallId: \"edit-3\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { file_path: \"/app/page.tsx\" },\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-3",\n' +
+          '  state: "output-available",\n' +
+          '  input: { file_path: "/app/page.tsx" },\n' +
           "  output: {\n" +
           "    structuredPatch: [\n" +
           "      {\n" +
@@ -705,11 +705,11 @@ export function Example() {
         previewId: "EditTool/write",
         code:
           "const writePart = {\n" +
-          "  type: \"tool-Write\",\n" +
-          "  toolCallId: \"write-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { file_path: \"/app/new.tsx\" },\n" +
-          "  output: { content: \"export const Demo = () => null\\n\" },\n" +
+          '  type: "tool-Write",\n' +
+          '  toolCallId: "write-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { file_path: "/app/new.tsx" },\n' +
+          '  output: { content: "export const Demo = () => null\\n" },\n' +
           "};\n\n" +
           "<EditTool part={writePart} />",
       },
@@ -719,10 +719,10 @@ export function Example() {
         previewId: "EditTool/missing-path",
         code:
           "const noPathPart = {\n" +
-          "  type: \"tool-Edit\",\n" +
-          "  toolCallId: \"edit-4\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { old_string: \"foo\", new_string: \"bar\" },\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-4",\n' +
+          '  state: "output-available",\n' +
+          '  input: { old_string: "foo", new_string: "bar" },\n' +
           "};\n\n" +
           "<EditTool part={noPathPart} />",
       },
@@ -735,22 +735,22 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { SearchTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { SearchTool } from "@/lib/agent-ui";\n\n' +
           "const mockResults = {\n" +
           "  results: [\n" +
-          "    { source: \"google\", title: \"United UA837 SFO→NRT · $1,105 economy\", date: \"google.com/flights\" },\n" +
-          "    { source: \"expedia\", title: \"SFO–Tokyo · 14 results from $1,089\", date: \"expedia.com\" },\n" +
+          '    { source: "google", title: "United UA837 SFO→NRT · $1,105 economy", date: "google.com/flights" },\n' +
+          '    { source: "expedia", title: "SFO–Tokyo · 14 results from $1,089", date: "expedia.com" },\n' +
           "  ],\n" +
           "  tabs: [\n" +
-          "    { source: \"google\", label: \"Google\", count: 5 },\n" +
-          "    { source: \"expedia\", label: \"Expedia\", count: 4 },\n" +
+          '    { source: "google", label: "Google", count: 5 },\n' +
+          '    { source: "expedia", label: "Expedia", count: 4 },\n' +
           "  ],\n" +
           "};\n\n" +
           "const part = {\n" +
-          "  type: \"tool-WebSearch\",\n" +
-          "  toolCallId: \"search-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { query: \"best flights to Tokyo\" },\n" +
+          '  type: "tool-WebSearch",\n' +
+          '  toolCallId: "search-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { query: "best flights to Tokyo" },\n' +
           "  output: mockResults,\n" +
           "};\n\n" +
           "export function Example() {\n" +
@@ -775,10 +775,10 @@ export function Example() {
         previewId: "SearchTool/pending",
         code:
           "const pendingPart = {\n" +
-          "  type: \"tool-WebSearch\",\n" +
-          "  toolCallId: \"search-2\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { query: \"redis sliding window rate limiting\" },\n" +
+          '  type: "tool-WebSearch",\n' +
+          '  toolCallId: "search-2",\n' +
+          '  state: "input-streaming",\n' +
+          '  input: { query: "redis sliding window rate limiting" },\n' +
           "};\n\n" +
           "<SearchTool part={pendingPart} />",
       },
@@ -789,19 +789,19 @@ export function Example() {
         code:
           "const altResults = {\n" +
           "  results: [\n" +
-          "    { source: \"arxiv\", title: \"Quantum error correction below threshold · Acharya 2024\", date: \"arxiv.org\" },\n" +
-          "    { source: \"scholar\", title: \"Utility of quantum computing · Kim et al · 567 cites\", date: \"scholar.google.com\" },\n" +
+          '    { source: "arxiv", title: "Quantum error correction below threshold · Acharya 2024", date: "arxiv.org" },\n' +
+          '    { source: "scholar", title: "Utility of quantum computing · Kim et al · 567 cites", date: "scholar.google.com" },\n' +
           "  ],\n" +
           "  tabs: [\n" +
-          "    { source: \"arxiv\", label: \"arXiv\", count: 3 },\n" +
-          "    { source: \"scholar\", label: \"Scholar\", count: 2 },\n" +
+          '    { source: "arxiv", label: "arXiv", count: 3 },\n' +
+          '    { source: "scholar", label: "Scholar", count: 2 },\n' +
           "  ],\n" +
           "};\n\n" +
           "const altPart = {\n" +
-          "  type: \"tool-WebSearch\",\n" +
-          "  toolCallId: \"search-3\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { query: \"quantum error correction\" },\n" +
+          '  type: "tool-WebSearch",\n' +
+          '  toolCallId: "search-3",\n' +
+          '  state: "output-available",\n' +
+          '  input: { query: "quantum error correction" },\n' +
           "  output: altResults,\n" +
           "};\n\n" +
           "<SearchTool part={altPart} />",
@@ -815,16 +815,16 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { TodoTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { TodoTool } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
-          "  type: \"tool-TodoWrite\",\n" +
-          "  toolCallId: \"todo-1\",\n" +
-          "  state: \"output-available\",\n" +
+          '  type: "tool-TodoWrite",\n' +
+          '  toolCallId: "todo-1",\n' +
+          '  state: "output-available",\n' +
           "  input: {\n" +
           "    todos: [\n" +
-          "      { content: \"Audit components\", status: \"completed\" },\n" +
-          "      { content: \"Tighten spacing\", status: \"in_progress\", activeForm: \"Tightening spacing\" },\n" +
-          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          '      { content: "Audit components", status: "completed" },\n' +
+          '      { content: "Tighten spacing", status: "in_progress", activeForm: "Tightening spacing" },\n' +
+          '      { content: "Ship updates", status: "pending" },\n' +
           "    ],\n" +
           "  },\n" +
           "  output: { oldTodos: [] },\n" +
@@ -845,14 +845,14 @@ export function Example() {
         previewId: "TodoTool/new",
         code:
           "const newListPart = {\n" +
-          "  type: \"tool-TodoWrite\",\n" +
-          "  toolCallId: \"todo-1\",\n" +
-          "  state: \"output-available\",\n" +
+          '  type: "tool-TodoWrite",\n' +
+          '  toolCallId: "todo-1",\n' +
+          '  state: "output-available",\n' +
           "  input: {\n" +
           "    todos: [\n" +
-          "      { content: \"Audit components\", status: \"completed\" },\n" +
-          "      { content: \"Tighten spacing\", status: \"in_progress\", activeForm: \"Tightening spacing\" },\n" +
-          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          '      { content: "Audit components", status: "completed" },\n' +
+          '      { content: "Tighten spacing", status: "in_progress", activeForm: "Tightening spacing" },\n' +
+          '      { content: "Ship updates", status: "pending" },\n' +
           "    ],\n" +
           "  },\n" +
           "  output: { oldTodos: [] },\n" +
@@ -865,21 +865,21 @@ export function Example() {
         previewId: "TodoTool/single",
         code:
           "const singleUpdatePart = {\n" +
-          "  type: \"tool-TodoWrite\",\n" +
-          "  toolCallId: \"todo-2\",\n" +
-          "  state: \"output-available\",\n" +
+          '  type: "tool-TodoWrite",\n' +
+          '  toolCallId: "todo-2",\n' +
+          '  state: "output-available",\n' +
           "  input: {\n" +
           "    todos: [\n" +
-          "      { content: \"Audit components\", status: \"completed\" },\n" +
-          "      { content: \"Tighten spacing\", status: \"completed\" },\n" +
-          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          '      { content: "Audit components", status: "completed" },\n' +
+          '      { content: "Tighten spacing", status: "completed" },\n' +
+          '      { content: "Ship updates", status: "pending" },\n' +
           "    ],\n" +
           "  },\n" +
           "  output: {\n" +
           "    oldTodos: [\n" +
-          "      { content: \"Audit components\", status: \"completed\" },\n" +
-          "      { content: \"Tighten spacing\", status: \"in_progress\" },\n" +
-          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          '      { content: "Audit components", status: "completed" },\n' +
+          '      { content: "Tighten spacing", status: "in_progress" },\n' +
+          '      { content: "Ship updates", status: "pending" },\n' +
           "    ],\n" +
           "  },\n" +
           "};\n\n" +
@@ -891,21 +891,21 @@ export function Example() {
         previewId: "TodoTool/multiple",
         code:
           "const multipleUpdatePart = {\n" +
-          "  type: \"tool-TodoWrite\",\n" +
-          "  toolCallId: \"todo-3\",\n" +
-          "  state: \"output-available\",\n" +
+          '  type: "tool-TodoWrite",\n' +
+          '  toolCallId: "todo-3",\n' +
+          '  state: "output-available",\n' +
           "  input: {\n" +
           "    todos: [\n" +
-          "      { content: \"Audit components\", status: \"completed\" },\n" +
-          "      { content: \"Tighten spacing\", status: \"completed\" },\n" +
-          "      { content: \"Ship updates\", status: \"in_progress\" },\n" +
+          '      { content: "Audit components", status: "completed" },\n' +
+          '      { content: "Tighten spacing", status: "completed" },\n' +
+          '      { content: "Ship updates", status: "in_progress" },\n' +
           "    ],\n" +
           "  },\n" +
           "  output: {\n" +
           "    oldTodos: [\n" +
-          "      { content: \"Audit components\", status: \"completed\" },\n" +
-          "      { content: \"Tighten spacing\", status: \"pending\" },\n" +
-          "      { content: \"Ship updates\", status: \"pending\" },\n" +
+          '      { content: "Audit components", status: "completed" },\n' +
+          '      { content: "Tighten spacing", status: "pending" },\n' +
+          '      { content: "Ship updates", status: "pending" },\n' +
           "    ],\n" +
           "  },\n" +
           "};\n\n" +
@@ -917,11 +917,11 @@ export function Example() {
         previewId: "TodoTool/pending",
         code:
           "const pendingPart = {\n" +
-          "  type: \"tool-TodoWrite\",\n" +
-          "  toolCallId: \"todo-4\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { todos: [{ content: \"Ship updates\", status: \"in_progress\" }] },\n" +
-          "  output: { oldTodos: [{ content: \"Ship updates\", status: \"pending\" }] },\n" +
+          '  type: "tool-TodoWrite",\n' +
+          '  toolCallId: "todo-4",\n' +
+          '  state: "input-streaming",\n' +
+          '  input: { todos: [{ content: "Ship updates", status: "in_progress" }] },\n' +
+          '  output: { oldTodos: [{ content: "Ship updates", status: "pending" }] },\n' +
           "};\n\n" +
           "<TodoTool part={pendingPart} />",
       },
@@ -934,22 +934,22 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { PlanTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { PlanTool } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
-          "  type: \"tool-PlanWrite\",\n" +
-          "  toolCallId: \"plan-1\",\n" +
-          "  state: \"output-available\",\n" +
+          '  type: "tool-PlanWrite",\n' +
+          '  toolCallId: "plan-1",\n' +
+          '  state: "output-available",\n' +
           "  input: {\n" +
-          "    action: \"create\",\n" +
+          '    action: "create",\n' +
           "    plan: {\n" +
-          "      id: \"plan-1\",\n" +
-          "      title: \"Refresh UI previews\",\n" +
-          "      summary: \"Surface core components and tool UIs with consistent spacing.\",\n" +
-          "      status: \"in_progress\",\n" +
+          '      id: "plan-1",\n' +
+          '      title: "Refresh UI previews",\n' +
+          '      summary: "Surface core components and tool UIs with consistent spacing.",\n' +
+          '      status: "in_progress",\n' +
           "      steps: [\n" +
-          "        { id: \"step-1\", title: \"Map components\", status: \"completed\", estimatedComplexity: \"low\" },\n" +
-          "        { id: \"step-2\", title: \"Add tool tiles\", status: \"in_progress\", estimatedComplexity: \"medium\" },\n" +
-          "        { id: \"step-3\", title: \"Tune layout\", status: \"pending\", estimatedComplexity: \"low\" },\n" +
+          '        { id: "step-1", title: "Map components", status: "completed", estimatedComplexity: "low" },\n' +
+          '        { id: "step-2", title: "Add tool tiles", status: "in_progress", estimatedComplexity: "medium" },\n' +
+          '        { id: "step-3", title: "Tune layout", status: "pending", estimatedComplexity: "low" },\n' +
           "      ],\n" +
           "    },\n" +
           "  },\n" +
@@ -988,12 +988,12 @@ export function Example() {
         previewId: "PlanTool/pending",
         code:
           "const pendingPart = {\n" +
-          "  type: \"tool-PlanWrite\",\n" +
-          "  toolCallId: \"plan-4\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { action: \"update\", plan: { ... } },\n" +
+          '  type: "tool-PlanWrite",\n' +
+          '  toolCallId: "plan-4",\n' +
+          '  state: "input-streaming",\n' +
+          '  input: { action: "update", plan: { ... } },\n' +
           "};\n\n" +
-          "<PlanTool part={pendingPart} chatStatus=\"streaming\" />",
+          '<PlanTool part={pendingPart} chatStatus="streaming" />',
       },
     ],
   },
@@ -1004,18 +1004,18 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { TaskTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { TaskTool } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
-          "  type: \"tool-Task\",\n" +
-          "  toolCallId: \"task-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { description: \"Collect previews\", subagent_type: \"explore\" },\n" +
+          '  type: "tool-Task",\n' +
+          '  toolCallId: "task-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { description: "Collect previews", subagent_type: "explore" },\n' +
           "  output: { totalDurationMs: 6200 },\n" +
           "};\n\n" +
           "const nestedTools = [\n" +
-          "  { type: \"tool-Bash\", state: \"output-available\", input: { command: \"pnpm lint\" } },\n" +
-          "  { type: \"tool-Grep\", state: \"output-available\", input: { pattern: \"InputBar\" } },\n" +
-          "  { type: \"tool-Read\", state: \"output-available\", input: { file_path: \"/lib/agent-ui/components/input-bar.tsx\" } },\n" +
+          '  { type: "tool-Bash", state: "output-available", input: { command: "pnpm lint" } },\n' +
+          '  { type: "tool-Grep", state: "output-available", input: { pattern: "InputBar" } },\n' +
+          '  { type: "tool-Read", state: "output-available", input: { file_path: "/lib/agent-ui/components/input-bar.tsx" } },\n' +
           "];\n\n" +
           "export function Example() {\n" +
           "  return <TaskTool part={part} nestedTools={nestedTools} />;\n" +
@@ -1037,15 +1037,13 @@ export function Example() {
         type: "example",
         title: "Pending with tools",
         previewId: "TaskTool/pending",
-        code:
-          "<TaskTool part={taskPendingPart} nestedTools={taskNestedTools} chatStatus=\"streaming\" />",
+        code: '<TaskTool part={taskPendingPart} nestedTools={taskNestedTools} chatStatus="streaming" />',
       },
       {
         type: "example",
         title: "Interrupted",
         previewId: "TaskTool/interrupted",
-        code:
-          "<TaskTool part={taskInterruptedPart} chatStatus=\"ready\" />",
+        code: '<TaskTool part={taskInterruptedPart} chatStatus="ready" />',
       },
     ],
   },
@@ -1056,16 +1054,16 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { McpTool } from \"@/lib/agent-ui\";\n" +
-          "import { parseMcpToolType } from \"@/lib/agent-ui/tools/tool-registry\";\n\n" +
-          "const mcpInfo = parseMcpToolType(\"tool-ListMcpResources\");\n" +
+          'import { McpTool } from "@/lib/agent-ui";\n' +
+          'import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";\n\n' +
+          'const mcpInfo = parseMcpToolType("tool-ListMcpResources");\n' +
           "const part = {\n" +
-          "  type: \"tool-ListMcpResources\",\n" +
-          "  toolCallId: \"mcp-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { query: \"resources\" },\n" +
+          '  type: "tool-ListMcpResources",\n' +
+          '  toolCallId: "mcp-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { query: "resources" },\n' +
           "  output: [\n" +
-          "    { type: \"text\", text: \"[{\\\"id\\\":\\\"res_1\\\",\\\"name\\\":\\\"Billing\\\"},{\\\"id\\\":\\\"res_2\\\",\\\"name\\\":\\\"Support\\\"}]\" },\n" +
+          '    { type: "text", text: "[{\\"id\\":\\"res_1\\",\\"name\\":\\"Billing\\"},{\\"id\\":\\"res_2\\",\\"name\\":\\"Support\\"}]" },\n' +
           "  ],\n" +
           "};\n\n" +
           "export function Example() {\n" +
@@ -1082,8 +1080,7 @@ export function Example() {
         type: "example",
         title: "Completed output",
         previewId: "McpTool/complete",
-        code:
-          "<McpTool part={part} mcpInfo={mcpInfo} />",
+        code: "<McpTool part={part} mcpInfo={mcpInfo} />",
       },
       {
         type: "example",
@@ -1091,12 +1088,12 @@ export function Example() {
         previewId: "McpTool/pending",
         code:
           "const pendingPart = {\n" +
-          "  type: \"tool-ListMcpResources\",\n" +
-          "  toolCallId: \"mcp-2\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { query: \"resources\" },\n" +
+          '  type: "tool-ListMcpResources",\n' +
+          '  toolCallId: "mcp-2",\n' +
+          '  state: "input-streaming",\n' +
+          '  input: { query: "resources" },\n' +
           "};\n\n" +
-          "<McpTool part={pendingPart} mcpInfo={mcpInfo} chatStatus=\"streaming\" />",
+          '<McpTool part={pendingPart} mcpInfo={mcpInfo} chatStatus="streaming" />',
       },
       {
         type: "example",
@@ -1104,12 +1101,12 @@ export function Example() {
         previewId: "McpTool/interrupted",
         code:
           "const interruptedPart = {\n" +
-          "  type: \"tool-ListMcpResources\",\n" +
-          "  toolCallId: \"mcp-3\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { query: \"resources\" },\n" +
+          '  type: "tool-ListMcpResources",\n' +
+          '  toolCallId: "mcp-3",\n' +
+          '  state: "input-streaming",\n' +
+          '  input: { query: "resources" },\n' +
           "};\n\n" +
-          "<McpTool part={interruptedPart} mcpInfo={mcpInfo} chatStatus=\"ready\" />",
+          '<McpTool part={interruptedPart} mcpInfo={mcpInfo} chatStatus="ready" />',
       },
     ],
   },
@@ -1120,12 +1117,12 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { ThinkingTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { ThinkingTool } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
-          "  type: \"tool-Thinking\",\n" +
-          "  toolCallId: \"think-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { thought: \"Reviewing component coverage and preview density.\" },\n" +
+          '  type: "tool-Thinking",\n' +
+          '  toolCallId: "think-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { thought: "Reviewing component coverage and preview density." },\n' +
           "};\n\n" +
           "export function Example() {\n" +
           "  return <ThinkingTool part={part} />;\n" +
@@ -1152,12 +1149,12 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { GenericTool } from \"@/lib/agent-ui\";\n\n" +
+          'import { GenericTool } from "@/lib/agent-ui";\n\n' +
           "export function Example() {\n" +
           "  return (\n" +
           "    <GenericTool\n" +
-          "      title=\"Custom tool\"\n" +
-          "      subtitle=\"Preview\"\n" +
+          '      title="Custom tool"\n' +
+          '      subtitle="Preview"\n' +
           "      isPending={false}\n" +
           "      isError={false}\n" +
           "    />\n" +
@@ -1174,24 +1171,62 @@ export function Example() {
         type: "example",
         title: "Completed",
         previewId: "GenericTool/completed",
-        code:
-          "<GenericTool title=\"Custom tool\" subtitle=\"Preview\" isPending={false} isError={false} />",
+        code: '<GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />',
       },
       {
         type: "example",
         title: "Pending",
         previewId: "GenericTool/pending",
-        code:
-          "<GenericTool title=\"Fetching records\" subtitle=\"db.orders\" isPending={true} isError={false} />",
+        code: '<GenericTool title="Fetching records" subtitle="db.orders" isPending={true} isError={false} />',
       },
       {
         type: "example",
         title: "Error",
         previewId: "GenericTool/error",
-        code:
-          "<GenericTool title=\"Write failed\" subtitle=\"permissions\" isPending={false} isError={true} />",
+        code: '<GenericTool title="Write failed" subtitle="permissions" isPending={false} isError={true} />',
       },
     ],
   },
-  { name: "ApproveTool" },
+  {
+    name: "ApproveTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          'import { ApproveTool } from "@/lib/agent-ui";\n\n' +
+          "const part = {\n" +
+          '  type: "tool-Approve",\n' +
+          '  toolCallId: "approve-1",\n' +
+          '  state: "input-available",\n' +
+          "  input: {},\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return (\n" +
+          "    <ApproveTool\n" +
+          "      part={part}\n" +
+          '      title="Run command?"\n' +
+          '      detail="pnpm test"\n' +
+          '      command="pnpm test"\n' +
+          '      cwd="/project/sandbox/repo"\n' +
+          '      approveLabel="Run"\n' +
+          '      rejectLabel="Cancel"\n' +
+          "    />\n" +
+          "  );\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "ApproveTool renders a confirmation prompt for sensitive actions. Provide the display text via props and handle approval with onApprove/onReject if needed.",
+      },
+      {
+        type: "example",
+        title: "Approval prompt",
+        previewId: "ApproveTool/basic",
+        code: '<ApproveTool part={part} title="Approve running a long test suite?" detail="Runs unit, integration, and e2e tests" command="pnpm test --filter ./apps/web -- --runInBand" cwd="/project/sandbox/repo/apps/web" approveLabel="Run" rejectLabel="Skip" />',
+      },
+    ],
+  },
 ];

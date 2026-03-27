@@ -19,6 +19,7 @@ const COMPONENT_ITEMS = [
   "TodoTool",
   "PlanTool",
   "TaskTool",
+  "ApproveTool",
   "McpTool",
   "ThinkingTool",
   "GenericTool",
