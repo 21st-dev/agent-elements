@@ -97,28 +97,6 @@ function isToolInvocationPart(part: unknown): part is ToolInvocationPart {
   return isRecord(part) && part.type === "tool-invocation";
 }
 
-function isImagePart(part: unknown): boolean {
-  if (!isRecord(part)) return false;
-  if (part.type === "data-image" || part.type === "image") return true;
-  if (part.type === "file") {
-    const mimeType = part.mimeType;
-    return typeof mimeType === "string" && mimeType.startsWith("image/");
-  }
-  return false;
-}
-
-function isSearchTool(toolName: string): boolean {
-  const lower = toolName.toLowerCase();
-  return (
-    lower === "websearch" ||
-    lower === "web_search" ||
-    lower === "grep" ||
-    lower === "glob" ||
-    lower === "webfetch" ||
-    lower === "web_fetch"
-  );
-}
-
 function isV5ToolPart(part: unknown): part is ToolPartBase {
   if (!isRecord(part)) return false;
   const partType = part.type;
@@ -304,7 +282,6 @@ export const MessageList = memo(function MessageList({
   }, []);
 
   const isStreaming = status === "streaming" || status === "submitted";
-  const toolSize = "compact" as const;
   const isSticky = false;
 
   const lastAssistantMsg = [...messages]
@@ -507,10 +484,8 @@ export const MessageList = memo(function MessageList({
                       turn.userMsg!.parts ?? [],
                       "",
                     );
-                    const hasImages = (turn.userMsg!.parts ?? []).some(
-                      isImagePart,
-                    );
-                    if (!text && !hasImages) return null;
+                    const hasParts = (turn.userMsg!.parts ?? []).length > 0;
+                    if (!text && !hasParts) return null;
                     const userCreatedAt = (
                       turn.userMsg as { createdAt?: Date | string }
                     )?.createdAt;
@@ -565,7 +540,6 @@ export const MessageList = memo(function MessageList({
                                 msg={msg}
                                 isLast={isLastMsg}
                                 isStreaming={isStreaming}
-                                toolSize={toolSize}
                                 ToolRendererComponent={CustomToolRenderer}
                                 toolRenderers={toolRenderers}
                               />
@@ -589,10 +563,6 @@ export const MessageList = memo(function MessageList({
                 {/* Planning label inside last turn so it appears right below user message */}
                 {isLastTurn && showPlanning && (
                   <ToolRowBase
-                    size={toolSize}
-                    icon={
-                      undefined
-                    }
                     shimmerLabel={planningLabel}
                     completeLabel="Done"
                     isAnimating={true}
@@ -611,14 +581,12 @@ function AssistantParts({
   msg,
   isLast,
   isStreaming,
-  toolSize,
   ToolRendererComponent,
   toolRenderers,
 }: {
   msg: UIMessage;
   isLast: boolean;
   isStreaming: boolean;
-  toolSize: "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
 }) {
@@ -763,7 +731,18 @@ function AssistantParts({
             const nextPart = parts[j];
             if (!isToolInvocationPart(nextPart)) break;
             const nextInv = nextPart.toolInvocation;
-            if (!nextInv || !isSearchTool(nextInv.toolName)) break;
+            if (!nextInv) break;
+            const nextTool = nextInv.toolName.toLowerCase();
+            if (
+              nextTool !== "websearch" &&
+              nextTool !== "web_search" &&
+              nextTool !== "grep" &&
+              nextTool !== "glob" &&
+              nextTool !== "webfetch" &&
+              nextTool !== "web_fetch"
+            ) {
+              break;
+            }
             const nextStep = mapToolInvocationToStep(
               nextInv.toolCallId || `${msg.id}-tool-${j}`,
               nextInv,
@@ -780,8 +759,6 @@ function AssistantParts({
               toolSteps={searchGroup}
               stepStates={searchStates}
               onStepComplete={noop}
-              showIcon={false}
-              size={toolSize}
             />,
           );
 
@@ -808,7 +785,6 @@ function AssistantParts({
     msg.id,
     isLast,
     isStreaming,
-    toolSize,
     ToolRendererComponent,
     toolRenderers,
   ]);

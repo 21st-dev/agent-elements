@@ -42,7 +42,6 @@ export { WriteTool } from "./tools/write-tool";
 export {
   SearchTool,
   SearchGroupRich,
-  SearchGroupMinimal,
 } from "./tools/search-tool";
 export { TodoTool } from "./tools/todo-tool";
 export { PlanTool } from "./tools/plan-tool";
@@ -54,7 +53,7 @@ export { GenericTool } from "./tools/generic-tool";
 export { ToolRowBase } from "./tools/tool-row-base";
 export { ToolTimer } from "./tools/tool-timer";
 export { ActionRow } from "./tools/action-row";
-export { routeToolCall, resolveToolSize } from "./tools/tool-router";
+export { routeToolCall } from "./tools/tool-router";
 
 // Hooks
 export { useToolComplete } from "./hooks/use-tool-complete";
@@ -108,7 +107,6 @@ export type {
   CustomToolRendererProps,
 } from "./types";
 export type { TimelineStep, StepState } from "./types/timeline";
-export type { ToolSize } from "./tools/tool-router";
 export type { SourceType } from "./icons/source-icons";
 export type {
   AttachedImage,

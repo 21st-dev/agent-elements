@@ -1,9 +1,7 @@
-import React, { memo, useState, useMemo } from "react";
+import React, { memo, useState } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
-type ToolSize = "compact";
 import type { SourceType } from "../icons/source-icons";
-import { IconSearch, IconFileText } from "@tabler/icons-react";
-import { SourceIcon } from "../icons/source-icons";
+import { IconFileText } from "@tabler/icons-react";
 type SearchResult = { source: SourceType; title: string; date: string };
 import { ToolTimer } from "./tool-timer";
 import { ToolRowBase } from "./tool-row-base";
@@ -17,16 +15,12 @@ export function SearchGroupRich({
   toolSteps,
   stepStates,
   onStepComplete,
-  showIcon,
-  size = "compact",
   results = [],
   sourceTabs = [],
 }: {
   toolSteps: Extract<TimelineStep, { type: "tool-call" }>[];
   stepStates: Record<string, StepState>;
   onStepComplete: (id: string) => void;
-  showIcon: boolean;
-  size?: ToolSize;
   results?: SearchResult[];
   sourceTabs?: { source: SourceType; label: string; count: number }[];
 }) {
@@ -38,12 +32,6 @@ export function SearchGroupRich({
     toolSteps.find((s) => s.searchQuery)?.searchQuery ?? "searching...";
 
   const totalResults = results.length;
-
-  const headerSources = useMemo(() => {
-    const unique = new Set<SourceType>();
-    for (const r of results) unique.add(r.source);
-    return Array.from(unique);
-  }, [results]);
 
   return (
     <>
@@ -57,7 +45,6 @@ export function SearchGroupRich({
       ))}
 
       <ToolRowBase
-        size={size}
         shimmerLabel="Searching..."
         completeLabel={`Found ${totalResults} results`}
         isAnimating={anyAnimating}
@@ -101,55 +88,14 @@ export function SearchGroupRich({
   );
 }
 
-export function SearchGroupMinimal({
-  toolSteps,
-  stepStates,
-  onStepComplete,
-  showIcon,
-  size = "compact",
-}: {
-  toolSteps: Extract<TimelineStep, { type: "tool-call" }>[];
-  stepStates: Record<string, StepState>;
-  onStepComplete: (id: string) => void;
-  showIcon: boolean;
-  size?: ToolSize;
-}) {
-  const anyAnimating = toolSteps.some((s) => stepStates[s.id] === "animating");
-  const allComplete = toolSteps.every((s) => stepStates[s.id] === "complete");
-
-  return (
-    <>
-      {toolSteps.map((s) => (
-        <ToolTimer
-          key={s.id}
-          step={s}
-          state={stepStates[s.id]!}
-          onComplete={() => onStepComplete(s.id)}
-        />
-      ))}
-      <ToolRowBase
-        size={size}
-        shimmerLabel="Search"
-        completeLabel="Search"
-        isAnimating={anyAnimating}
-        detail={allComplete ? "complete" : undefined}
-      />
-    </>
-  );
-}
-
 export const SearchTool = memo(function SearchTool({
   part,
   chatStatus,
-  variant = "rich-group",
-  showIcon = false,
   results,
   sourceTabs,
 }: {
   part: any;
   chatStatus?: string;
-  variant?: "rich-group" | "minimal";
-  showIcon?: boolean;
   results?: SearchResult[];
   sourceTabs?: { source: SourceType; label: string; count: number }[];
 }) {
@@ -174,22 +120,11 @@ export const SearchTool = memo(function SearchTool({
   const stepStates = { [step.id]: stepState };
   const noop = () => {};
 
-  if (variant === "minimal") {
-    return (
-      <SearchGroupMinimal
-        toolSteps={[step]}
-        stepStates={stepStates}
-        onStepComplete={noop}
-        showIcon={showIcon}
-      />
-    );
-  }
   return (
     <SearchGroupRich
       toolSteps={[step]}
       stepStates={stepStates}
       onStepComplete={noop}
-      showIcon={showIcon}
       results={results ?? part.output?.results ?? part.result?.results}
       sourceTabs={sourceTabs ?? part.output?.tabs ?? part.result?.tabs}
     />

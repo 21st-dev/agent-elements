@@ -1,5 +1,4 @@
 import type { TimelineStep, StepState } from "../types/timeline";
-export type ToolSize = "compact";
 import React from "react";
 import { ThinkingCollapsed } from "./thinking-tool";
 import { EditToolDiffCard } from "./edit-tool";
@@ -18,9 +17,6 @@ function routeToolCall(
   onComplete: () => void,
   actionIndex: number,
 ): React.ReactNode {
-  const showIcon = false;
-  const toolSize: ToolSize = "compact";
-
   // Thinking
   if (step.toolVariant === "thinking") {
     return React.createElement(ThinkingCollapsed, {
@@ -28,8 +24,6 @@ function routeToolCall(
       step,
       state,
       onComplete,
-      showIcon,
-      size: toolSize,
     });
   }
 
@@ -45,7 +39,6 @@ function routeToolCall(
       step,
       state,
       onComplete,
-      showIcon,
     });
   }
 
@@ -56,7 +49,6 @@ function routeToolCall(
       step,
       state,
       onComplete,
-      showIcon,
     });
   }
 
@@ -68,8 +60,6 @@ function routeToolCall(
       state,
       onComplete,
       index: actionIndex,
-      showIcon,
-      size: toolSize,
     });
   }
 
@@ -78,7 +68,5 @@ function routeToolCall(
     step,
     state,
     onComplete,
-    showIcon,
-    size: toolSize,
   });
 }

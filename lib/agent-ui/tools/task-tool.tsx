@@ -153,7 +153,6 @@ export const TaskTool = memo(function TaskTool({
                   subtitle={nestedMeta.subtitle?.(nestedPart)}
                   isPending={nestedIsPending}
                   isError={nestedIsError}
-                  size="compact"
                 />
               );
             })}

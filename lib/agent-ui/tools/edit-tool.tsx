@@ -2,10 +2,8 @@ import React, { memo } from "react";
 import { MultiFileDiff, type FileContents } from "@pierre/diffs/react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
-type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { FileExtIcon } from "../icons/file-ext-icon";
-import { ToolRowBase } from "./tool-row-base";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
@@ -15,14 +13,12 @@ export function EditToolDiffCard({
   step,
   state,
   onComplete,
-  showIcon,
   input,
   output,
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
-  showIcon: boolean;
   input?: Record<string, unknown>;
   output?: Record<string, unknown>;
 }) {
@@ -96,9 +92,7 @@ export function EditToolDiffCard({
     <div className="rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background overflow-hidden">
       <div className="flex items-center justify-between px-2.5 py-0 border-b border-an-tool-border-color h-7">
         <div className="flex items-center gap-1.5 min-w-0">
-          {showIcon && (
-            <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />
-          )}
+          <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />
           {isPending ? (
             <TextShimmer as="span" duration={1.2} className="text-xs">
               {isWrite ? "Creating" : "Editing"} {fileName}
@@ -147,48 +141,12 @@ export function EditToolDiffCard({
   );
 }
 
-export function EditToolMinimal({
-  step,
-  state,
-  onComplete,
-  showIcon,
-  size = "compact",
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-  showIcon: boolean;
-  size?: ToolSize;
-}) {
-  useToolComplete(state === "animating", step.duration, onComplete);
-  const fileName = step.filePath?.split("/").pop() ?? step.toolDetail;
-
-  return (
-    <ToolRowBase
-      size={size}
-      icon={
-        showIcon ? (
-          <FileExtIcon filename={fileName} className="w-full h-full shrink-0" />
-        ) : undefined
-      }
-      shimmerLabel={step.toolName}
-      completeLabel={step.toolName}
-      isAnimating={state === "animating"}
-      detail={fileName}
-    />
-  );
-}
-
 export const EditTool = memo(function EditTool({
   part,
   chatStatus,
-  variant = "diff-card",
-  showIcon = false,
 }: {
   part: any;
   chatStatus?: string;
-  variant?: "diff-card" | "minimal";
-  showIcon?: boolean;
 }) {
   const toolName = (part.type as string)?.replace("tool-", "") || "Edit";
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "edit", {
@@ -211,22 +169,11 @@ export const EditTool = memo(function EditTool({
   );
   const noop = () => {};
 
-  if (variant === "minimal") {
-    return (
-      <EditToolMinimal
-        step={step}
-        state={stepState}
-        onComplete={noop}
-        showIcon={showIcon}
-      />
-    );
-  }
   return (
     <EditToolDiffCard
       step={step}
       state={stepState}
       onComplete={noop}
-      showIcon={showIcon}
       input={part.input ?? part.args}
       output={part.output ?? part.result}
     />

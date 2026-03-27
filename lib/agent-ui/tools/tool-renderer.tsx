@@ -1,21 +1,6 @@
 import React, { memo } from "react";
 import { toolRegistry, parseMcpToolType } from "./tool-registry";
 import { getToolStatus } from "../utils/format-tool";
-type ToolRenderConfig = {
-  bashDisplay: "terminal-card" | "minimal" | "hidden";
-  codeActionDisplay: "diff-card" | "minimal" | "hidden";
-  searchDisplay: "rich-group" | "minimal" | "hidden";
-  thinkingDisplay: "collapsed" | "streaming" | "hidden";
-  showToolIcons: boolean;
-};
-
-const DEFAULT_TOOL_RENDER_CONFIG: ToolRenderConfig = {
-  bashDisplay: "terminal-card",
-  codeActionDisplay: "diff-card",
-  searchDisplay: "rich-group",
-  thinkingDisplay: "collapsed",
-  showToolIcons: false,
-};
 import { GenericTool } from "./generic-tool";
 import { BashTool } from "./bash-tool";
 import { EditTool } from "./edit-tool";
@@ -53,44 +38,18 @@ export const ToolRenderer = memo(function ToolRenderer({
   toolRenderers,
 }: ToolRendererProps) {
   const partType = part.type as string;
-  const config = DEFAULT_TOOL_RENDER_CONFIG;
-  const showIcon = config.showToolIcons;
 
   // Specialized tool components with variant dispatch
   switch (partType) {
     case "tool-Bash":
-      if (config.bashDisplay === "hidden") return null;
-      return (
-        <BashTool
-          part={part}
-          chatStatus={chatStatus}
-          variant={config.bashDisplay}
-          showIcon={showIcon}
-        />
-      );
+      return <BashTool part={part} chatStatus={chatStatus} />;
     case "tool-Edit":
     case "tool-Write":
-      if (config.codeActionDisplay === "hidden") return null;
-      return (
-        <EditTool
-          part={part}
-          chatStatus={chatStatus}
-          variant={config.codeActionDisplay}
-          showIcon={showIcon}
-        />
-      );
+      return <EditTool part={part} chatStatus={chatStatus} />;
     case "tool-WebSearch":
     case "tool-Grep":
     case "tool-Glob":
-      if (config.searchDisplay === "hidden") return null;
-      return (
-        <SearchTool
-          part={part}
-          chatStatus={chatStatus}
-          variant={config.searchDisplay === "minimal" ? "minimal" : "rich-group"}
-          showIcon={showIcon}
-        />
-      );
+      return <SearchTool part={part} chatStatus={chatStatus} />;
     case "tool-PlanWrite":
       return <PlanTool part={part} chatStatus={chatStatus} />;
     case "tool-TodoWrite":
@@ -107,15 +66,7 @@ export const ToolRenderer = memo(function ToolRenderer({
         />
       );
     case "tool-Thinking":
-      if (config.thinkingDisplay === "hidden") return null;
-      return (
-        <ThinkingTool
-          part={part}
-          chatStatus={chatStatus}
-          variant={config.thinkingDisplay}
-          showIcon={showIcon}
-        />
-      );
+      return <ThinkingTool part={part} chatStatus={chatStatus} />;
   }
 
   // MCP tools
@@ -150,7 +101,6 @@ export const ToolRenderer = memo(function ToolRenderer({
         tooltipContent={meta.tooltipContent?.(part)}
         isPending={isPending}
         isError={isError}
-        showIcon={showIcon}
       />
     );
   }
@@ -166,7 +116,6 @@ export const ToolRenderer = memo(function ToolRenderer({
       title={isPending ? `Running ${toolName}` : toolName}
       isPending={isPending}
       isError={isError}
-      showIcon={showIcon}
     />
   );
 });

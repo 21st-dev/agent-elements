@@ -1,7 +1,5 @@
 import type { TimelineStep, StepState } from "../types/timeline";
-type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
-import { IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
 
 const ACTION_LABELS = [
@@ -16,15 +14,11 @@ export function ActionRow({
   state,
   onComplete,
   index,
-  showIcon,
-  size = "compact",
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
   index: number;
-  showIcon: boolean;
-  size?: ToolSize;
 }) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isAnimating = state === "animating";
@@ -32,16 +26,6 @@ export function ActionRow({
 
   return (
     <ToolRowBase
-      size={size}
-      icon={
-        showIcon ? (
-          isAnimating ? (
-            <IconLoader2 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
-          ) : (
-            <IconCheck className="w-full h-full shrink-0 text-muted-foreground" />
-          )
-        ) : undefined
-      }
       shimmerLabel={label}
       completeLabel={step.toolName}
       isAnimating={isAnimating}

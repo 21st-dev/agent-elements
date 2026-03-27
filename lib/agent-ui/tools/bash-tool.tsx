@@ -1,10 +1,7 @@
 import React, { memo } from "react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
-type ToolSize = "compact";
 import { useToolComplete } from "../hooks/use-tool-complete";
-import { IconTerminal2 } from "@tabler/icons-react";
-import { ToolRowBase } from "./tool-row-base";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
@@ -23,12 +20,10 @@ export function BashToolTerminalCard({
   step,
   state,
   onComplete,
-  showIcon,
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
-  showIcon: boolean;
 }) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
@@ -39,9 +34,6 @@ export function BashToolTerminalCard({
     <div className="rounded-an-tool-border-radius border border-border bg-an-tool-background overflow-hidden">
       <div className="flex items-center justify-between pl-2.5 pr-2 h-7">
         <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
-          {showIcon && (
-            <IconTerminal2 className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
-          )}
           {isPending ? (
             <TextShimmer
               as="span"
@@ -90,47 +82,12 @@ export function BashToolTerminalCard({
   );
 }
 
-export function BashToolMinimal({
-  step,
-  state,
-  onComplete,
-  showIcon,
-  size = "compact",
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-  showIcon: boolean;
-  size?: ToolSize;
-}) {
-  useToolComplete(state === "animating", step.duration, onComplete);
-
-  return (
-    <ToolRowBase
-      size={size}
-      icon={
-        showIcon ? (
-          <IconTerminal2 className="w-full h-full shrink-0 text-muted-foreground" />
-        ) : undefined
-      }
-      shimmerLabel="Bash"
-      completeLabel="Bash"
-      isAnimating={state === "animating"}
-      detail={step.toolDetail}
-    />
-  );
-}
-
 export const BashTool = memo(function BashTool({
   part,
   chatStatus,
-  variant = "terminal-card",
-  showIcon = false,
 }: {
   part: any;
   chatStatus?: string;
-  variant?: "terminal-card" | "minimal";
-  showIcon?: boolean;
 }) {
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "bash", {
     toolName: "Bash",
@@ -152,22 +109,11 @@ export const BashTool = memo(function BashTool({
   );
   const noop = () => {};
 
-  if (variant === "minimal") {
-    return (
-      <BashToolMinimal
-        step={step}
-        state={stepState}
-        onComplete={noop}
-        showIcon={showIcon}
-      />
-    );
-  }
   return (
     <BashToolTerminalCard
       step={step}
       state={stepState}
       onComplete={noop}
-      showIcon={showIcon}
     />
   );
 });

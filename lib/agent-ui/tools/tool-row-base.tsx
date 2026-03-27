@@ -1,21 +1,11 @@
 import type { ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { TextShimmer } from "../components/text-shimmer";
-type ToolSize = "compact";
-const TOOL_ROW_STYLES = {
-  compact: {
-    container: "gap-1.5",
-    text: "text-sm",
-    textColor: "text-muted-foreground",
-    shimmerClass: "inline-flex items-center text-sm leading-none h-4 m-0",
-  },
-} as const;
 import { IconChevronRight } from "@tabler/icons-react";
 import { cn } from "../utils/cn";
 
 interface ToolRowBaseProps {
   icon?: ReactNode;
-  size?: ToolSize;
   shimmerLabel?: string;
   completeLabel: string;
   isAnimating: boolean;
@@ -30,7 +20,6 @@ interface ToolRowBaseProps {
 
 export function ToolRowBase({
   icon,
-  size = "compact",
   shimmerLabel,
   completeLabel,
   isAnimating,
@@ -42,7 +31,6 @@ export function ToolRowBase({
   showChevronOnHoverOnly = false,
   children,
 }: ToolRowBaseProps) {
-  const s = TOOL_ROW_STYLES[size];
   const isComplete = !isAnimating;
   const canToggle = expandable && (isComplete || expanded);
 
@@ -58,7 +46,7 @@ export function ToolRowBase({
       <div
         className={cn(
           "group flex items-center rounded-an-tool-border-radius max-w-full select-none",
-          s.container,
+          "gap-1.5",
           canToggle ? "cursor-pointer" : "cursor-default",
         )}
         onClick={canToggle ? onToggleExpand : undefined}
@@ -66,8 +54,8 @@ export function ToolRowBase({
         <div
           className={cn(
             "flex items-center gap-1.5 min-w-0",
-            s.text,
-            s.textColor,
+            "text-sm",
+            "text-muted-foreground",
           )}
         >
           {icon && (
@@ -77,7 +65,11 @@ export function ToolRowBase({
           )}
           <span className="font-[450] whitespace-nowrap shrink-0">
             {isAnimating && shimmerLabel ? (
-              <TextShimmer as="span" duration={1.2} className={s.shimmerClass}>
+              <TextShimmer
+                as="span"
+                duration={1.2}
+                className="inline-flex items-center text-sm leading-none h-4 m-0"
+              >
                 {shimmerLabel}
               </TextShimmer>
             ) : (

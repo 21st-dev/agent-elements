@@ -1,21 +1,8 @@
 import React, { memo, useState, useEffect, useRef } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
-type ToolSize = "compact";
-const TOOL_ROW_STYLES = {
-  compact: {
-    text: "text-sm",
-    textColor: "text-muted-foreground",
-  },
-} as const;
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { useStreamingText } from "../hooks/use-streaming-text";
-import { IconBulb } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
-const DEFAULT_THINKING_CONFIG = {
-  thinkingDisplay: "collapsed" as const,
-  showToolIcons: false,
-  toolCallStyle: "compact" as const,
-};
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
@@ -27,27 +14,16 @@ export function ThinkingCollapsed({
   step,
   state,
   onComplete,
-  showIcon,
-  size = "compact",
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
-  showIcon: boolean;
-  size?: ToolSize;
 }) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const [expanded, setExpanded] = useState(false);
-  const s = TOOL_ROW_STYLES[size];
 
   return (
     <ToolRowBase
-      size={size}
-      icon={
-        showIcon ? (
-          <IconBulb className="w-full h-full shrink-0 text-muted-foreground" />
-        ) : undefined
-      }
       shimmerLabel="Thinking..."
       completeLabel="Thought"
       isAnimating={state === "animating"}
@@ -56,7 +32,7 @@ export function ThinkingCollapsed({
       onToggleExpand={() => setExpanded((v) => !v)}
     >
       <div className="pt-1 pr-1 max-h-[175px] overflow-y-auto">
-        <p className={`${s.text} ${s.textColor}`}>{step.thoughtContent}</p>
+        <p className="text-sm text-muted-foreground">{step.thoughtContent}</p>
       </div>
     </ToolRowBase>
   );
@@ -66,14 +42,10 @@ export function ThinkingStreaming({
   step,
   state,
   onComplete,
-  showIcon,
-  size = "compact",
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
-  showIcon: boolean;
-  size?: ToolSize;
 }) {
   const isAnimating = state === "animating";
   const isComplete = state === "complete";
@@ -111,12 +83,6 @@ export function ThinkingStreaming({
 
   return (
     <ToolRowBase
-      size={size}
-      icon={
-        showIcon ? (
-          <IconBulb className="w-full h-full shrink-0 text-muted-foreground" />
-        ) : undefined
-      }
       shimmerLabel="Thinking"
       completeLabel="Thought"
       isAnimating={isAnimating}
@@ -172,27 +138,16 @@ export function ThinkingHidden({
 export const ThinkingTool = memo(function ThinkingTool({
   part,
   chatStatus,
-  variant = "collapsed",
-  showIcon = false,
   step: externalStep,
   state: externalState,
   onComplete: externalOnComplete,
-  size,
 }: {
   part?: any;
   chatStatus?: string;
-  variant?: "collapsed" | "streaming" | "hidden";
-  showIcon?: boolean;
   step?: Extract<TimelineStep, { type: "tool-call" }>;
   state?: StepState;
   onComplete?: () => void;
-  size?: ToolSize;
 }) {
-  const config = DEFAULT_THINKING_CONFIG;
-  const display = variant ?? config.thinkingDisplay;
-  const iconVisible = showIcon ?? config.showToolIcons;
-  const toolSize = "compact" as const;
-
   let step: Extract<TimelineStep, { type: "tool-call" }>;
   let stepState: StepState;
   let onComplete: () => void;
@@ -225,29 +180,11 @@ export const ThinkingTool = memo(function ThinkingTool({
     return null;
   }
 
-  if (display === "hidden") {
-    return (
-      <ThinkingHidden step={step} state={stepState} onComplete={onComplete} />
-    );
-  }
-  if (display === "streaming") {
-    return (
-      <ThinkingStreaming
-        step={step}
-        state={stepState}
-        onComplete={onComplete}
-        showIcon={iconVisible}
-        size={toolSize}
-      />
-    );
-  }
   return (
     <ThinkingCollapsed
       step={step}
       state={stepState}
       onComplete={onComplete}
-      showIcon={iconVisible}
-      size={toolSize}
     />
   );
 });
