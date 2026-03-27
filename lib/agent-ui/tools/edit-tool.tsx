@@ -3,6 +3,7 @@ import { MultiFileDiff, type FileContents } from "@pierre/diffs/react";
 import { TextShimmer } from "../components/text-shimmer";
 import type { TimelineStep, StepState } from "../types/timeline";
 import { useToolComplete } from "../hooks/use-tool-complete";
+import { IconChevronDown } from "@tabler/icons-react";
 import { FileExtIcon } from "../icons/file-ext-icon";
 import {
   mapToolInvocationToStep,
@@ -15,18 +16,21 @@ export function EditToolDiffCard({
   onComplete,
   input,
   output,
+  isCollapsible = false,
 }: {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
   input?: Record<string, unknown>;
   output?: Record<string, unknown>;
+  isCollapsible?: boolean;
 }) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
   const fileName = step.filePath?.split("/").pop() ?? step.toolDetail;
   const isWrite = step.toolName === "Write";
   const [themeType, setThemeType] = React.useState<"light" | "dark">("light");
+  const [isExpanded, setIsExpanded] = React.useState(!isCollapsible);
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
@@ -46,6 +50,10 @@ export function EditToolDiffCard({
       observer.disconnect();
     };
   }, []);
+
+  React.useEffect(() => {
+    setIsExpanded(!isCollapsible);
+  }, [isCollapsible]);
 
   const diffFiles = React.useMemo(() => {
     const fileLabel = fileName || "file";
@@ -124,17 +132,51 @@ export function EditToolDiffCard({
       </div>
       {diffFiles && (
         <div className="an-edit-diff text-[12px]">
-          <MultiFileDiff
-            oldFile={diffFiles.oldFile}
-            newFile={diffFiles.newFile}
-            className="an-edit-diff"
-            options={{
-              theme: { dark: "github-dark", light: "github-light" },
-              themeType,
-              diffStyle: "unified",
-              disableFileHeader: true,
-            }}
-          />
+          <div
+            className={isCollapsible ? "group/edit-diff relative" : "relative"}
+          >
+            <div
+              className={
+                isCollapsible && !isExpanded
+                  ? "max-h-[260px] overflow-hidden"
+                  : undefined
+              }
+            >
+              <MultiFileDiff
+                oldFile={diffFiles.oldFile}
+                newFile={diffFiles.newFile}
+                className="an-edit-diff"
+                options={{
+                  theme: { dark: "github-dark", light: "github-light" },
+                  themeType,
+                  diffStyle: "unified",
+                  disableFileHeader: true,
+                }}
+              />
+            </div>
+            {isCollapsible && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setIsExpanded((prev) => !prev)}
+                  aria-label={isExpanded ? "Hide" : "Show more"}
+                  className={
+                    "group absolute inset-x-0 bottom-0 h-16 flex items-end justify-center pb-2 text-muted-foreground " +
+                    (isExpanded
+                      ? "bg-transparent"
+                      : "bg-linear-to-b from-transparent to-background")
+                  }
+                >
+                  <IconChevronDown
+                    className={
+                      "w-4 h-4 transition-opacity duration-150 opacity-0 group-hover:opacity-100 " +
+                      (isExpanded ? "rotate-180" : "rotate-0")
+                    }
+                  />
+                </button>
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -143,8 +185,10 @@ export function EditToolDiffCard({
 
 export const EditTool = memo(function EditTool({
   part,
+  isCollapsible = false,
 }: {
   part: any;
+  isCollapsible?: boolean;
 }) {
   const toolName = (part.type as string)?.replace("tool-", "") || "Edit";
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "edit", {
@@ -174,6 +218,7 @@ export const EditTool = memo(function EditTool({
       onComplete={noop}
       input={part.input ?? part.args}
       output={part.output ?? part.result}
+      isCollapsible={isCollapsible}
     />
   );
 });

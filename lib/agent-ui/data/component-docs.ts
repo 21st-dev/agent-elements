@@ -644,6 +644,23 @@ export function Example() {
       },
       {
         type: "example",
+        title: "Collapsible diff",
+        previewId: "EditTool/collapsible",
+        code:
+          "const longPart = {\n" +
+          "  type: \"tool-Edit\",\n" +
+          "  toolCallId: \"edit-1b\",\n" +
+          "  state: \"output-available\",\n" +
+          "  input: { file_path: \"/app/page.tsx\" },\n" +
+          "  output: {\n" +
+          "    old_content: \"export const metadata = { title: 'Old' };\\n\\nexport default function Page() {\\n  return (\\n    <div>\\n      <h1>Dashboard</h1>\\n      <p>Old copy here.</p>\\n      <section>\\n        <h2>Highlights</h2>\\n        <ul>\\n          <li>Shipping ETA</li>\\n          <li>Billing status</li>\\n          <li>Support inbox</li>\\n        </ul>\\n      </section>\\n      <section>\\n        <h2>Activity</h2>\\n        <p>Recent items...</p>\\n      </section>\\n    </div>\\n  );\\n}\\n\",\n" +
+          "    content: \"export const metadata = { title: 'Updated' };\\n\\nexport default function Page() {\\n  return (\\n    <div>\\n      <header>\\n        <h1>Release notes</h1>\\n        <p>New layout applied.</p>\\n      </header>\\n      <section>\\n        <h2>Highlights</h2>\\n        <ul>\\n          <li>Sync latency improvements</li>\\n          <li>Workspace search redesign</li>\\n          <li>Billing transparency</li>\\n        </ul>\\n      </section>\\n      <section>\\n        <h2>Activity</h2>\\n        <p>Recent items with timestamps...</p>\\n      </section>\\n      <section>\\n        <h2>More</h2>\\n        <p>Additional details and links.</p>\\n      </section>\\n    </div>\\n  );\\n}\\n\",\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<EditTool part={longPart} isCollapsible />",
+      },
+      {
+        type: "example",
         title: "Pending edit",
         previewId: "EditTool/pending",
         code:
