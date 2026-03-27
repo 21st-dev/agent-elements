@@ -353,8 +353,128 @@ function buildConversation(): UIMessage[] {
   ];
 }
 
+function buildCustomerSupportConversation(): UIMessage[] {
+  return [
+    {
+      id: "support-user-1",
+      role: "user",
+      parts: [
+        textPart(
+          "Customer says they were charged twice for order #A-10492 and wants a refund. Please handle and reply.",
+        ),
+      ],
+    },
+    {
+      id: "support-assistant-1",
+      role: "assistant",
+      parts: [
+        textPart(
+          "I will review the ticket, verify the charges, check the refund policy, issue a refund if eligible, and draft the response.",
+        ),
+        toolPart("Task", {
+          toolCallId: "support-task-1",
+          state: "output-available",
+          input: {
+            description:
+              "Investigate duplicate charge, validate policy, issue refund, draft reply",
+          },
+          output: { totalDurationMs: 10450 },
+        }),
+        toolPart("Search", {
+          toolCallId: "support-task-1:1",
+          state: "output-available",
+          input: { query: "refund policy duplicate charge" },
+          output: {
+            results: [
+              {
+                title: "Billing and refunds policy",
+                url: "https://help.example.com/policies/refunds",
+                snippet:
+                  "Duplicate charges are refunded immediately once verified. Processing time 3-5 business days.",
+              },
+            ],
+          },
+        }),
+        toolPart("Read", {
+          toolCallId: "support-task-1:2",
+          state: "output-available",
+          input: { file_path: "/support/tickets/A-10492.json" },
+          output: { content: "..." },
+        }),
+        toolPart("Read", {
+          toolCallId: "support-task-1:3",
+          state: "output-available",
+          input: { file_path: "/support/orders/A-10492.json" },
+          output: { content: "..." },
+        }),
+      ],
+    },
+    {
+      id: "support-assistant-2",
+      role: "assistant",
+      parts: [
+        textPart("Confirming charge history and payment processor status."),
+        toolPart("Bash", {
+          toolCallId: "support-task-1:4",
+          state: "output-available",
+          input: { command: "support-cli payments:lookup A-10492" },
+          output: {
+            stdout:
+              "Charge 1: settled $84.00\nCharge 2: settled $84.00\nDuplicate detected: true\n",
+            exitCode: 0,
+          },
+        }),
+        toolPart("Bash", {
+          toolCallId: "support-task-1:5",
+          state: "output-available",
+          input: { command: "support-cli refunds:create A-10492 --amount 84.00" },
+          output: {
+            stdout: "Refund created: R-55912 (pending)\n",
+            exitCode: 0,
+          },
+        }),
+      ],
+    },
+    {
+      id: "support-assistant-3",
+      role: "assistant",
+      parts: [
+        textPart("Drafting the response and logging the resolution."),
+        toolPart("Write", {
+          toolCallId: "support-task-1:6",
+          state: "output-available",
+          input: { file_path: "/support/outgoing/A-10492-response.txt" },
+          output: {
+            content:
+              "Hi Jamie,\n\nThanks for flagging this. We verified a duplicate charge on order A-10492 and have issued a full refund for the extra $84.00. The refund is now pending and should post in 3-5 business days depending on your bank.\n\nIf you see any issues or need a receipt, reply here and I will help right away.\n\nBest,\nSupport Team\n",
+          },
+        }),
+        toolPart("Write", {
+          toolCallId: "support-task-1:7",
+          state: "output-available",
+          input: { file_path: "/support/logs/A-10492-resolution.json" },
+          output: {
+            content:
+              "{\n  \"ticketId\": \"A-10492\",\n  \"issue\": \"duplicate_charge\",\n  \"status\": \"refund_pending\",\n  \"refundId\": \"R-55912\",\n  \"amount\": 84.0,\n  \"currency\": \"USD\",\n  \"resolutionNote\": \"Duplicate charge confirmed and refund issued.\",\n  \"agent\": \"support-agent-01\",\n  \"resolvedAt\": \"2026-03-27T14:22:00Z\"\n}\n",
+          },
+        }),
+      ],
+    },
+    {
+      id: "support-assistant-4",
+      role: "assistant",
+      parts: [
+        textPart(
+          "All set. Duplicate charge confirmed, refund issued (R-55912), and the customer response is drafted with expected timing.",
+        ),
+      ],
+    },
+  ];
+}
+
 export default function DemoPage() {
   const messages = useMemo(buildConversation, []);
+  const supportMessages = useMemo(buildCustomerSupportConversation, []);
   const InputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
     <InputBar {...props} autoFocus />
   );
@@ -388,6 +508,30 @@ export default function DemoPage() {
                 slots={{ InputBar: InputBarSlot }}
                 showCopyToolbar={false}
               />
+            </div>
+          </div>
+          <div className="space-y-2 pt-6">
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold text-an-foreground">
+                Internal customer support demo
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                A support workflow that verifies billing, issues a refund, and
+                drafts the response.
+              </p>
+            </div>
+            <div className="an-root">
+              <div className="border border-border rounded-lg overflow-hidden bg-background h-[560px]">
+                <AnAgentChat
+                  messages={supportMessages}
+                  onSend={() => {}}
+                  status="ready"
+                  onStop={() => {}}
+                  colorMode="auto"
+                  slots={{ InputBar: InputBarSlot }}
+                  showCopyToolbar={true}
+                />
+              </div>
             </div>
           </div>
         </div>
