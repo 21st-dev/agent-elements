@@ -11,51 +11,19 @@ import React, {
 import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
 
-type MessageConfig = {
-  messageStyle: "bubble-right" | "full-width";
-  messageDensity: "relaxed" | "compact" | "dense";
-  thinkingDisplay: "collapsed" | "streaming" | "hidden";
-  codeActionDisplay: "diff-card" | "minimal" | "hidden";
-  bashDisplay: "terminal-card" | "minimal" | "hidden";
-  searchDisplay: "rich-group" | "minimal" | "hidden";
-  showToolIcons: boolean;
-  messageShadow: boolean;
-  stickyUserMessages: boolean;
-  showDateDivider: boolean;
-  toolCallStyle?: "compact";
-  textContrast: "normal" | "high";
-  showCopyButton: boolean;
-};
 
-const DEFAULT_MESSAGE_CONFIG: MessageConfig = {
-  messageStyle: "bubble-right",
-  messageDensity: "relaxed",
-  thinkingDisplay: "collapsed",
-  codeActionDisplay: "diff-card",
-  bashDisplay: "terminal-card",
-  searchDisplay: "rich-group",
-  showToolIcons: false,
-  messageShadow: false,
-  stickyUserMessages: false,
-  showDateDivider: false,
-  toolCallStyle: "compact",
-  textContrast: "normal",
-  showCopyButton: true,
-};
 import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
-import { DateDivider } from "../archive/date-divider";
 import type { CustomToolRendererProps } from "../types";
 import type { TimelineStep, StepState } from "../types/timeline";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
 } from "../utils/tool-adapters";
-import { resolveToolSize, routeToolCall } from "../tools/tool-router";
-import { SearchGroupRich, SearchGroupMinimal } from "../tools/search-tool";
-import { ToolTimer } from "../tools/tool-timer";
+import { routeToolCall } from "../tools/tool-router";
+import { SearchGroupRich } from "../tools/search-tool";
 import { ToolRowBase } from "../tools/tool-row-base";
-import { IconLoader2 } from "@tabler/icons-react";
+import { IconCopy, IconCheck } from "@tabler/icons-react";
 import { ToolRenderer as DefaultToolRenderer } from "../tools/tool-renderer";
 import { normalizeAssistantToolParts } from "../utils/tool-part-normalizer";
 
@@ -70,14 +38,9 @@ interface MessageListProps {
       className?: string;
     }>;
     ToolRenderer?: React.ComponentType<ToolRendererProps>;
-    MessageActions?: React.ComponentType<{
-      content: string;
-      className?: string;
-    }>;
   };
   classNames?: {
     userMessage?: string;
-    assistantMessage?: string;
   };
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
 }
@@ -235,51 +198,18 @@ function CopyButton({
       )}
     >
       <div className="relative w-3.5 h-3.5">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
+        <IconCopy
           className={cn(
             "absolute inset-0 w-3.5 h-3.5 text-an-foreground-muted transition-[opacity,transform] duration-150 ease-out",
             copied ? "opacity-0 scale-50" : "opacity-100 scale-100",
           )}
-        >
-          <g transform="scale(1.15) translate(-1.8, -1.8)">
-            <path
-              d="M15 9V5.25C15 4.00736 13.9926 3 12.75 3H5.25C4.00736 3 3 4.00736 3 5.25V12.75C3 13.9926 4.00736 15 5.25 15H9"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M18.75 9H11.25C10.0074 9 9 10.0074 9 11.25V18.75C9 19.9926 10.0074 21 11.25 21H18.75C19.9926 21 21 19.9926 21 18.75V11.25C21 10.0074 19.9926 9 18.75 9Z"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
-        </svg>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
+        />
+        <IconCheck
           className={cn(
             "absolute inset-0 w-3.5 h-3.5 text-an-foreground-muted transition-[opacity,transform] duration-150 ease-out",
             copied ? "opacity-100 scale-100" : "opacity-0 scale-50",
           )}
-        >
-          <path
-            d="M5 12.75L10 19L19 5"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       </div>
     </button>
   );
@@ -292,8 +222,6 @@ function MessageToolbar({
   hoverClass,
   isVisible,
   alignClass,
-  reverseOrder = false,
-  copied,
   onCopied,
 }: {
   text?: string;
@@ -302,16 +230,8 @@ function MessageToolbar({
   hoverClass: string;
   isVisible: boolean;
   alignClass: string;
-  reverseOrder?: boolean;
-  copied?: boolean;
   onCopied?: () => void;
 }) {
-  const content = (
-    <>
-      {text && <CopyButton text={text} onCopied={onCopied} />}
-      {timestamp && <span>{timestamp}</span>}
-    </>
-  );
   return (
     <div
       className={cn(
@@ -324,7 +244,8 @@ function MessageToolbar({
       onMouseDown={(event) => event.stopPropagation()}
       onPointerDown={(event) => event.stopPropagation()}
     >
-      {reverseOrder ? content : React.Children.toArray(content).reverse()}
+      {timestamp && <span>{timestamp}</span>}
+      {text && <CopyButton text={text} onCopied={onCopied} />}
     </div>
   );
 }
@@ -367,7 +288,6 @@ export const MessageList = memo(function MessageList({
   const prevScrollTopRef = useRef(0);
   const [activeCopyId, setActiveCopyId] = useState<string | null>(null);
 
-  const config = DEFAULT_MESSAGE_CONFIG;
   const CustomUserMessage = slots?.UserMessage || UserMessage;
   const CustomToolRenderer = slots?.ToolRenderer || DefaultToolRenderer;
 
@@ -384,9 +304,8 @@ export const MessageList = memo(function MessageList({
   }, []);
 
   const isStreaming = status === "streaming" || status === "submitted";
-  const toolSize = resolveToolSize(config);
-  const isSticky =
-    config.stickyUserMessages && config.messageStyle === "full-width";
+  const toolSize = "compact" as const;
+  const isSticky = false;
 
   const lastAssistantMsg = [...messages]
     .reverse()
@@ -575,8 +494,6 @@ export const MessageList = memo(function MessageList({
       )}
     >
       <div ref={contentWrapperRef} className="mx-auto px-4 py-6 max-w-an">
-        {config.showDateDivider && messages.length > 0 && <DateDivider />}
-
         <div className="space-y-2">
           {turns.map((turn, turnIndex) => {
             const isLastTurn = turnIndex === turns.length - 1;
@@ -632,12 +549,9 @@ export const MessageList = memo(function MessageList({
                       turn.assistantMsgs.flatMap((msg) => msg.parts ?? []),
                       "\n\n",
                     );
-                    const showToolbar =
-                      config.showCopyButton &&
-                      !isStreaming &&
-                      assistantText.trim();
+                    const showToolbar = !isStreaming && assistantText.trim();
                     const copyKey = `assistant-${turnKey}-all`;
-                  const toolbarText = showCopyToolbar ? assistantText : "";
+                    const toolbarText = showCopyToolbar ? assistantText : "";
 
                     return (
                       <div className="group/assistant-turn">
@@ -651,7 +565,6 @@ export const MessageList = memo(function MessageList({
                                 msg={msg}
                                 isLast={isLastMsg}
                                 isStreaming={isStreaming}
-                                config={config}
                                 toolSize={toolSize}
                                 ToolRendererComponent={CustomToolRenderer}
                                 toolRenderers={toolRenderers}
@@ -660,13 +573,12 @@ export const MessageList = memo(function MessageList({
                           })}
                         </div>
                         {showToolbar ? (
-                        <MessageToolbar
-                          text={toolbarText}
-                          heightClass="h-[48px] flex items-start w-full"
-                          hoverClass="group-hover/assistant-turn:opacity-100 group-hover/assistant-turn:pointer-events-auto"
-                          isVisible={activeCopyId === copyKey}
+                          <MessageToolbar
+                            text={toolbarText}
+                            heightClass="h-[48px] flex items-start w-full"
+                            hoverClass="group-hover/assistant-turn:opacity-100 group-hover/assistant-turn:pointer-events-auto"
+                            isVisible={activeCopyId === copyKey}
                             alignClass="justify-start"
-                            reverseOrder
                             onCopied={() => markCopied(copyKey)}
                           />
                         ) : null}
@@ -679,9 +591,7 @@ export const MessageList = memo(function MessageList({
                   <ToolRowBase
                     size={toolSize}
                     icon={
-                      config.showToolIcons ? (
-                        <IconLoader2 className="w-full h-full shrink-0 animate-spin text-muted-foreground" />
-                      ) : undefined
+                      undefined
                     }
                     shimmerLabel={planningLabel}
                     completeLabel="Done"
@@ -701,7 +611,6 @@ function AssistantParts({
   msg,
   isLast,
   isStreaming,
-  config,
   toolSize,
   ToolRendererComponent,
   toolRenderers,
@@ -709,7 +618,6 @@ function AssistantParts({
   msg: UIMessage;
   isLast: boolean;
   isStreaming: boolean;
-  config: MessageConfig;
   toolSize: "compact";
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
@@ -845,19 +753,6 @@ function AssistantParts({
         const state = mapToolStateToStepState(inv.state);
 
         if (step.toolVariant === "search") {
-          if (config.searchDisplay === "hidden") {
-            elems.push(
-              <ToolTimer
-                key={step.id}
-                step={step}
-                state={state}
-                onComplete={noop}
-              />,
-            );
-            i++;
-            continue;
-          }
-
           const searchGroup: Extract<TimelineStep, { type: "tool-call" }>[] = [
             step,
           ];
@@ -879,29 +774,16 @@ function AssistantParts({
             j++;
           }
 
-          if (config.searchDisplay === "rich-group") {
-            elems.push(
-              <SearchGroupRich
-                key={`search-${msg.id}-${step.id}`}
-                toolSteps={searchGroup}
-                stepStates={searchStates}
-                onStepComplete={noop}
-                showIcon={config.showToolIcons}
-                size={toolSize}
-              />,
-            );
-          } else {
-            elems.push(
-              <SearchGroupMinimal
-                key={`search-${msg.id}-${step.id}`}
-                toolSteps={searchGroup}
-                stepStates={searchStates}
-                onStepComplete={noop}
-                showIcon={config.showToolIcons}
-                size={toolSize}
-              />,
-            );
-          }
+          elems.push(
+            <SearchGroupRich
+              key={`search-${msg.id}-${step.id}`}
+              toolSteps={searchGroup}
+              stepStates={searchStates}
+              onStepComplete={noop}
+              showIcon={false}
+              size={toolSize}
+            />,
+          );
 
           i = j;
           continue;
@@ -910,7 +792,7 @@ function AssistantParts({
         const currentActionIndex = actionIndex++;
         elems.push(
           <Fragment key={step.id}>
-            {routeToolCall(step, state, noop, config, currentActionIndex)}
+          {routeToolCall(step, state, noop, currentActionIndex)}
           </Fragment>,
         );
         i++;
@@ -926,7 +808,6 @@ function AssistantParts({
     msg.id,
     isLast,
     isStreaming,
-    config,
     toolSize,
     ToolRendererComponent,
     toolRenderers,
