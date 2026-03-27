@@ -22,7 +22,6 @@ import {
   ImageThumbInput,
   BashTool,
   EditTool,
-  WriteTool,
   SearchTool,
   TodoTool,
   PlanTool,
@@ -374,13 +373,12 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   { name: "BashTool", node: <BashTool part={bashPart} /> },
   { name: "EditTool", node: <EditTool part={editPart} /> },
-  { name: "WriteTool", node: <WriteTool part={writePart} /> },
   { name: "SearchTool", node: <SearchTool part={searchPart} /> },
   { name: "TodoTool", node: <TodoTool part={todoPart} /> },
   { name: "PlanTool", node: <PlanTool part={planPart} /> },
   { name: "TaskTool", node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} /> },
   { name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> },
-  { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} variant="collapsed" /> },
+  { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} /> },
   {
     name: "GenericTool",
     node: (

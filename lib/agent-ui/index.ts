@@ -38,7 +38,6 @@ export { TextShimmer } from "./components/text-shimmer";
 export { ToolRenderer } from "./tools/tool-renderer";
 export { BashTool } from "./tools/bash-tool";
 export { EditTool } from "./tools/edit-tool";
-export { WriteTool } from "./tools/write-tool";
 export {
   SearchTool,
   SearchGroupRich,

@@ -90,12 +90,10 @@ export function SearchGroupRich({
 
 export const SearchTool = memo(function SearchTool({
   part,
-  chatStatus,
   results,
   sourceTabs,
 }: {
   part: any;
-  chatStatus?: string;
   results?: SearchResult[];
   sourceTabs?: { source: SourceType; label: string; count: number }[];
 }) {

@@ -13,7 +13,6 @@ import {
   IconChecklist as ListTodo,
   IconLogout as LogOut,
 } from "@tabler/icons-react";
-import { IconSpinner } from "../icons";
 
 export type ToolVariant = "simple" | "collapsible";
 
@@ -21,7 +20,6 @@ export interface ToolMeta {
   icon: React.ComponentType<{ className?: string }>;
   title: (part: any) => string;
   subtitle?: (part: any) => string;
-  tooltipContent?: (part: any) => string;
   variant: ToolVariant;
 }
 
@@ -157,7 +155,6 @@ export const toolRegistry: Record<string, ToolMeta> = {
       if (!filePath) return "";
       return filePath.split("/").pop() || "";
     },
-    tooltipContent: (part) => getDisplayPath(part.input?.file_path || ""),
     variant: "simple",
   },
   "tool-Edit": {

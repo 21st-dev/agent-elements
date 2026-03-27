@@ -1,5 +1,4 @@
 import React, { memo, useState, useMemo } from "react";
-import { TextShimmer } from "../components/text-shimmer";
 import { Streamdown } from "streamdown";
 import { createCodePlugin } from "@streamdown/code";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
@@ -199,11 +198,6 @@ export const McpTool = memo(function McpTool({
 }: McpToolProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
-
-  const unwrappedOutput = useMemo(
-    () => unwrapMcpOutput(part.output),
-    [part.output],
-  );
 
   const title = useMemo(() => {
     if (part.state === "input-streaming")

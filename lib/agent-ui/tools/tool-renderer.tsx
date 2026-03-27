@@ -42,14 +42,14 @@ export const ToolRenderer = memo(function ToolRenderer({
   // Specialized tool components with variant dispatch
   switch (partType) {
     case "tool-Bash":
-      return <BashTool part={part} chatStatus={chatStatus} />;
+      return <BashTool part={part} />;
     case "tool-Edit":
     case "tool-Write":
-      return <EditTool part={part} chatStatus={chatStatus} />;
+      return <EditTool part={part} />;
     case "tool-WebSearch":
     case "tool-Grep":
     case "tool-Glob":
-      return <SearchTool part={part} chatStatus={chatStatus} />;
+      return <SearchTool part={part} />;
     case "tool-PlanWrite":
       return <PlanTool part={part} chatStatus={chatStatus} />;
     case "tool-TodoWrite":
@@ -66,7 +66,7 @@ export const ToolRenderer = memo(function ToolRenderer({
         />
       );
     case "tool-Thinking":
-      return <ThinkingTool part={part} chatStatus={chatStatus} />;
+      return <ThinkingTool part={part} />;
   }
 
   // MCP tools
@@ -95,10 +95,8 @@ export const ToolRenderer = memo(function ToolRenderer({
     const { isPending, isError } = getToolStatus(part, chatStatus);
     return (
       <GenericTool
-        icon={meta.icon}
         title={meta.title(part)}
         subtitle={meta.subtitle?.(part)}
-        tooltipContent={meta.tooltipContent?.(part)}
         isPending={isPending}
         isError={isError}
       />
@@ -110,9 +108,6 @@ export const ToolRenderer = memo(function ToolRenderer({
   const { isPending, isError } = getToolStatus(part, chatStatus);
   return (
     <GenericTool
-      icon={({ className }: { className?: string }) => (
-        <span className={className}>*</span>
-      )}
       title={isPending ? `Running ${toolName}` : toolName}
       isPending={isPending}
       isError={isError}

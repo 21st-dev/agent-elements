@@ -66,7 +66,7 @@ export const TaskTool = memo(function TaskTool({
     }
   }, [isPending, startedAt]);
 
-  const getSubtitle = () => {
+  const subtitle = (() => {
     if (isPending && hasNestedTools) {
       const lastTool = nestedTools[nestedTools.length - 1];
       const meta = lastTool ? toolRegistry[lastTool.type] : null;
@@ -83,9 +83,7 @@ export const TaskTool = memo(function TaskTool({
         : description;
     }
     return "";
-  };
-
-  const subtitle = getSubtitle();
+  })();
   const elapsedTimeDisplay = formatElapsedTime(
     !isPending && outputDuration ? outputDuration : elapsedMs,
   );

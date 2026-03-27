@@ -84,10 +84,8 @@ export function BashToolTerminalCard({
 
 export const BashTool = memo(function BashTool({
   part,
-  chatStatus,
 }: {
   part: any;
-  chatStatus?: string;
 }) {
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "bash", {
     toolName: "Bash",

@@ -11,7 +11,6 @@ import {
   TextShimmer,
   BashTool,
   EditTool,
-  WriteTool,
   SearchTool,
   TodoTool,
   PlanTool,
@@ -187,55 +186,34 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     );
   }
   if (previewId === "BashTool/terminal") {
-    return <BashTool part={bashToolPart} showIcon />;
-  }
-  if (previewId === "BashTool/minimal") {
-    return <BashTool part={bashToolPart} variant="minimal" showIcon />;
+    return <BashTool part={bashToolPart} />;
   }
   if (previewId === "BashTool/pending") {
-    return <BashTool part={bashToolPendingPart} showIcon />;
+    return <BashTool part={bashToolPendingPart} />;
   }
   if (previewId === "EditTool/diff") {
-    return <EditTool part={editToolPart} showIcon />;
-  }
-  if (previewId === "EditTool/minimal") {
-    return <EditTool part={editToolPart} variant="minimal" showIcon />;
+    return <EditTool part={editToolPart} />;
   }
   if (previewId === "EditTool/pending") {
-    return <EditTool part={editToolPendingPart} showIcon />;
+    return <EditTool part={editToolPendingPart} />;
   }
   if (previewId === "EditTool/patch") {
-    return <EditTool part={editToolPatchPart} showIcon />;
+    return <EditTool part={editToolPatchPart} />;
   }
   if (previewId === "EditTool/write") {
-    return <EditTool part={editToolWritePart} showIcon />;
+    return <EditTool part={editToolWritePart} />;
   }
   if (previewId === "EditTool/missing-path") {
-    return <EditTool part={editToolMissingPathPart} showIcon />;
-  }
-  if (previewId === "WriteTool/diff") {
-    return <WriteTool part={writeToolPart} showIcon />;
-  }
-  if (previewId === "WriteTool/minimal") {
-    return <WriteTool part={writeToolPart} variant="minimal" showIcon />;
-  }
-  if (previewId === "WriteTool/pending") {
-    return <WriteTool part={writeToolPendingPart} showIcon />;
-  }
-  if (previewId === "WriteTool/missing-path") {
-    return <WriteTool part={writeToolMissingPathPart} showIcon />;
+    return <EditTool part={editToolMissingPathPart} />;
   }
   if (previewId === "SearchTool/rich") {
-    return <SearchTool part={searchToolPart} showIcon />;
-  }
-  if (previewId === "SearchTool/minimal") {
-    return <SearchTool part={searchToolPart} variant="minimal" showIcon />;
+    return <SearchTool part={searchToolPart} />;
   }
   if (previewId === "SearchTool/pending") {
-    return <SearchTool part={searchToolPendingPart} showIcon />;
+    return <SearchTool part={searchToolPendingPart} />;
   }
   if (previewId === "SearchTool/alt") {
-    return <SearchTool part={searchToolAltPart} showIcon />;
+    return <SearchTool part={searchToolAltPart} />;
   }
   if (previewId === "TodoTool/new") {
     return <TodoTool part={todoNewPart} />;
@@ -288,13 +266,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     return <McpTool part={mcpInterruptedPart} mcpInfo={mcpInfo} chatStatus="ready" />;
   }
   if (previewId === "ThinkingTool/collapsed") {
-    return <ThinkingTool part={thinkingCollapsedPart} variant="collapsed" />;
-  }
-  if (previewId === "ThinkingTool/streaming") {
-    return <ThinkingTool part={thinkingStreamingPart} variant="streaming" chatStatus="streaming" />;
-  }
-  if (previewId === "ThinkingTool/hidden") {
-    return <ThinkingTool part={thinkingCollapsedPart} variant="hidden" />;
+    return <ThinkingTool part={thinkingCollapsedPart} />;
   }
   if (previewId === "GenericTool/completed") {
     return <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />;

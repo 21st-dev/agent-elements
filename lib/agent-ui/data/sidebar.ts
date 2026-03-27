@@ -15,7 +15,6 @@ const COMPONENT_ITEMS = [
   "TextShimmer",
   "BashTool",
   "EditTool",
-  "WriteTool",
   "SearchTool",
   "TodoTool",
   "PlanTool",

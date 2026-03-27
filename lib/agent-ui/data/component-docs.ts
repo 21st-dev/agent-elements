@@ -585,21 +585,13 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "BashTool renders a tool-call card for command execution. Provide a tool part with input.command and optional output.stdout, and choose the terminal-card or minimal variant.",
+          "BashTool renders a tool-call card for command execution. Provide a tool part with input.command and optional output.stdout.",
       },
       {
         type: "example",
         title: "Terminal card",
         previewId: "BashTool/terminal",
-        code:
-          "<BashTool part={part} variant=\"terminal-card\" showIcon />",
-      },
-      {
-        type: "example",
-        title: "Minimal row",
-        previewId: "BashTool/minimal",
-        code:
-          "<BashTool part={part} variant=\"minimal\" showIcon />",
+        code: "<BashTool part={part} />",
       },
       {
         type: "example",
@@ -612,7 +604,7 @@ export function Example() {
           "  state: \"input-streaming\",\n" +
           "  input: { command: \"git status\" },\n" +
           "};\n\n" +
-          "<BashTool part={pendingPart} showIcon />",
+          "<BashTool part={pendingPart} />",
       },
     ],
   },
@@ -648,15 +640,7 @@ export function Example() {
         type: "example",
         title: "Diff card",
         previewId: "EditTool/diff",
-        code:
-          "<EditTool part={part} variant=\"diff-card\" showIcon />",
-      },
-      {
-        type: "example",
-        title: "Minimal row",
-        previewId: "EditTool/minimal",
-        code:
-          "<EditTool part={part} variant=\"minimal\" showIcon />",
+        code: "<EditTool part={part} />",
       },
       {
         type: "example",
@@ -673,7 +657,7 @@ export function Example() {
           "    new_string: \"const title = 'Updated';\\n\",\n" +
           "  },\n" +
           "};\n\n" +
-          "<EditTool part={pendingPart} showIcon />",
+          "<EditTool part={pendingPart} />",
       },
       {
         type: "example",
@@ -696,7 +680,7 @@ export function Example() {
           "    ],\n" +
           "  },\n" +
           "};\n\n" +
-          "<EditTool part={patchPart} showIcon />",
+          "<EditTool part={patchPart} />",
       },
       {
         type: "example",
@@ -710,7 +694,7 @@ export function Example() {
           "  input: { file_path: \"/app/new.tsx\" },\n" +
           "  output: { content: \"export const Demo = () => null\\n\" },\n" +
           "};\n\n" +
-          "<EditTool part={writePart} showIcon />",
+          "<EditTool part={writePart} />",
       },
       {
         type: "example",
@@ -723,72 +707,7 @@ export function Example() {
           "  state: \"output-available\",\n" +
           "  input: { old_string: \"foo\", new_string: \"bar\" },\n" +
           "};\n\n" +
-          "<EditTool part={noPathPart} showIcon />",
-      },
-    ],
-  },
-  {
-    name: "WriteTool",
-    blocks: [
-      {
-        type: "code",
-        title: "Code",
-        content:
-          "import { WriteTool } from \"@/lib/agent-ui\";\n\n" +
-          "const part = {\n" +
-          "  type: \"tool-Write\",\n" +
-          "  toolCallId: \"write-1\",\n" +
-          "  state: \"output-available\",\n" +
-          "  input: { file_path: \"/app/new.tsx\" },\n" +
-          "  output: { content: \"export const Demo = () => null\\n\" },\n" +
-          "};\n\n" +
-          "export function Example() {\n" +
-          "  return <WriteTool part={part} />;\n" +
-          "}",
-      },
-      {
-        type: "usage",
-        title: "Usage",
-        content:
-          "WriteTool renders file creation diffs using the EditTool diff card. Provide input.file_path and output.content (or input.content) to render the added lines.",
-      },
-      {
-        type: "example",
-        title: "Write diff",
-        previewId: "WriteTool/diff",
-        code: "<WriteTool part={part} variant=\"diff-card\" showIcon />",
-      },
-      {
-        type: "example",
-        title: "Minimal row",
-        previewId: "WriteTool/minimal",
-        code: "<WriteTool part={part} variant=\"minimal\" showIcon />",
-      },
-      {
-        type: "example",
-        title: "Pending write",
-        previewId: "WriteTool/pending",
-        code:
-          "const pendingPart = {\n" +
-          "  type: \"tool-Write\",\n" +
-          "  toolCallId: \"write-2\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: { file_path: \"/app/new.tsx\", content: \"export const Demo = () => null\\n\" },\n" +
-          "};\n\n" +
-          "<WriteTool part={pendingPart} showIcon />",
-      },
-      {
-        type: "example",
-        title: "Missing file path",
-        previewId: "WriteTool/missing-path",
-        code:
-          "const noPathPart = {\n" +
-          "  type: \"tool-Write\",\n" +
-          "  toolCallId: \"write-3\",\n" +
-          "  state: \"output-available\",\n" +
-          "  output: { content: \"export const Demo = () => null\\n\" },\n" +
-          "};\n\n" +
-          "<WriteTool part={noPathPart} showIcon />",
+          "<EditTool part={noPathPart} />",
       },
     ],
   },
@@ -818,26 +737,20 @@ export function Example() {
           "  output: mockResults,\n" +
           "};\n\n" +
           "export function Example() {\n" +
-          "  return <SearchTool part={part} showIcon />;\n" +
+          "  return <SearchTool part={part} />;\n" +
           "}",
       },
       {
         type: "usage",
         title: "Usage",
         content:
-          "SearchTool renders grouped search results with a collapsible card. Provide a tool part with input.query/pattern and output.results plus output.tabs. Use variant=\"minimal\" for the compact timeline row.",
+          "SearchTool renders grouped search results with a collapsible card. Provide a tool part with input.query/pattern and output.results plus output.tabs.",
       },
       {
         type: "example",
         title: "Rich results",
         previewId: "SearchTool/rich",
-        code: "<SearchTool part={part} variant=\"rich-group\" showIcon />",
-      },
-      {
-        type: "example",
-        title: "Minimal row",
-        previewId: "SearchTool/minimal",
-        code: "<SearchTool part={part} variant=\"minimal\" showIcon />",
+        code: "<SearchTool part={part} />",
       },
       {
         type: "example",
@@ -850,7 +763,7 @@ export function Example() {
           "  state: \"input-streaming\",\n" +
           "  input: { query: \"redis sliding window rate limiting\" },\n" +
           "};\n\n" +
-          "<SearchTool part={pendingPart} showIcon />",
+          "<SearchTool part={pendingPart} />",
       },
       {
         type: "example",
@@ -874,7 +787,7 @@ export function Example() {
           "  input: { query: \"quantum error correction\" },\n" +
           "  output: altResults,\n" +
           "};\n\n" +
-          "<SearchTool part={altPart} showIcon />",
+          "<SearchTool part={altPart} />",
       },
     ],
   },
@@ -1198,45 +1111,20 @@ export function Example() {
           "  input: { thought: \"Reviewing component coverage and preview density.\" },\n" +
           "};\n\n" +
           "export function Example() {\n" +
-          "  return <ThinkingTool part={part} variant=\"collapsed\" />;\n" +
+          "  return <ThinkingTool part={part} />;\n" +
           "}",
       },
       {
         type: "usage",
         title: "Usage",
         content:
-          "ThinkingTool renders assistant reasoning in collapsed or streaming form. Use variant=\"collapsed\" for expandable text, variant=\"streaming\" for live token output, or variant=\"hidden\" to suppress output.",
+          "ThinkingTool renders assistant reasoning in a collapsed, expandable row.",
       },
       {
         type: "example",
         title: "Collapsed",
         previewId: "ThinkingTool/collapsed",
-        code:
-          "<ThinkingTool part={part} variant=\"collapsed\" />",
-      },
-      {
-        type: "example",
-        title: "Streaming",
-        previewId: "ThinkingTool/streaming",
-        code:
-          "const streamingPart = {\n" +
-          "  type: \"tool-Thinking\",\n" +
-          "  toolCallId: \"think-2\",\n" +
-          "  state: \"input-streaming\",\n" +
-          "  input: {\n" +
-          "    thought: \"Drafting a response with tool coverage and previews.\n\" +\n" +
-          "      \"First outline the sections, then refine the examples and polish copy.\n\" +\n" +
-          "      \"Keep the final response concise and actionable.\",\n" +
-          "  },\n" +
-          "};\n\n" +
-          "<ThinkingTool part={streamingPart} variant=\"streaming\" />",
-      },
-      {
-        type: "example",
-        title: "Hidden",
-        previewId: "ThinkingTool/hidden",
-        code:
-          "<ThinkingTool part={part} variant=\"hidden\" />",
+        code: "<ThinkingTool part={part} />",
       },
     ],
   },

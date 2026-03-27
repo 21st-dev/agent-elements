@@ -1,14 +1,11 @@
-import React, { memo, useState, useEffect, useRef } from "react";
+import React, { memo, useState } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
 import { useToolComplete } from "../hooks/use-tool-complete";
-import { useStreamingText } from "../hooks/use-streaming-text";
 import { ToolRowBase } from "./tool-row-base";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
 } from "../utils/tool-adapters";
-
-const THINKING_PREVIEW_LENGTH = 60;
 
 export function ThinkingCollapsed({
   step,
@@ -38,112 +35,13 @@ export function ThinkingCollapsed({
   );
 }
 
-export function ThinkingStreaming({
-  step,
-  state,
-  onComplete,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-}) {
-  const isAnimating = state === "animating";
-  const isComplete = state === "complete";
-  const [isExpanded, setIsExpanded] = useState(isAnimating);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const wasAnimatingRef = useRef(isAnimating);
-
-  useEffect(() => {
-    if (!wasAnimatingRef.current && isAnimating) setIsExpanded(true);
-    if (wasAnimatingRef.current && !isAnimating) setIsExpanded(false);
-    wasAnimatingRef.current = isAnimating;
-  }, [isAnimating]);
-
-  const thinkingText = step.thoughtContent || "";
-  const previewText = thinkingText
-    .slice(0, THINKING_PREVIEW_LENGTH)
-    .replace(/\n/g, " ");
-
-  const { tokens, visibleCount } = useStreamingText(thinkingText, {
-    delayBefore: 150,
-    wordInterval: 40,
-    autoStart: isAnimating,
-    onComplete: isAnimating ? onComplete : undefined,
-  });
-
-  const [isOverflowing, setIsOverflowing] = useState(false);
-
-  useEffect(() => {
-    if (isAnimating && isExpanded && scrollRef.current) {
-      const el = scrollRef.current;
-      setIsOverflowing(el.scrollHeight > el.clientHeight);
-      el.scrollTop = el.scrollHeight;
-    }
-  }, [visibleCount, isAnimating, isExpanded]);
-
-  return (
-    <ToolRowBase
-      shimmerLabel="Thinking"
-      completeLabel="Thought"
-      isAnimating={isAnimating}
-      detail={!isExpanded && previewText ? previewText : undefined}
-      expandable={true}
-      expanded={isExpanded}
-      onToggleExpand={() => setIsExpanded(!isExpanded)}
-      showChevronOnHoverOnly={true}
-    >
-      {thinkingText && (
-        <div className="relative mt-1">
-          <div
-            className={`absolute inset-x-0 top-0 h-8 bg-linear-to-b from-background to-transparent z-10 pointer-events-none transition-opacity duration-200 ${isAnimating && isOverflowing ? "opacity-100" : "opacity-0"}`}
-          />
-          <div
-            ref={scrollRef}
-            className={
-              isAnimating ? "overflow-y-auto scrollbar-hide max-h-36" : ""
-            }
-          >
-            <p className="text-sm text-foreground/35 my-px leading-normal py-[3px]">
-              {isComplete
-                ? thinkingText
-                : tokens.slice(0, visibleCount).map((token, i) => (
-                    <span
-                      key={i}
-                      className="transition-opacity duration-200 opacity-100"
-                    >
-                      {token}
-                    </span>
-                  ))}
-            </p>
-          </div>
-        </div>
-      )}
-    </ToolRowBase>
-  );
-}
-
-export function ThinkingHidden({
-  step,
-  state,
-  onComplete,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-}) {
-  useToolComplete(state === "animating", step.duration, onComplete);
-  return null;
-}
-
 export const ThinkingTool = memo(function ThinkingTool({
   part,
-  chatStatus,
   step: externalStep,
   state: externalState,
   onComplete: externalOnComplete,
 }: {
   part?: any;
-  chatStatus?: string;
   step?: Extract<TimelineStep, { type: "tool-call" }>;
   state?: StepState;
   onComplete?: () => void;

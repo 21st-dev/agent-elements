@@ -143,10 +143,8 @@ export function EditToolDiffCard({
 
 export const EditTool = memo(function EditTool({
   part,
-  chatStatus,
 }: {
   part: any;
-  chatStatus?: string;
 }) {
   const toolName = (part.type as string)?.replace("tool-", "") || "Edit";
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "edit", {

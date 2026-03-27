@@ -11,7 +11,6 @@ import React, {
 import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
 
-
 import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
 import type { CustomToolRendererProps } from "../types";

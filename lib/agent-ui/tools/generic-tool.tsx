@@ -29,14 +29,12 @@ export const GenericTool = memo(function GenericTool({
   icon,
   title,
   subtitle,
-  tooltipContent,
   isPending,
   isError,
 }: {
   icon?: React.ComponentType<{ className?: string }>;
   title: string;
   subtitle?: string;
-  tooltipContent?: string;
   isPending: boolean;
   isError: boolean;
 }) {
