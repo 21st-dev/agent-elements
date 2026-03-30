@@ -4,6 +4,7 @@ export type SidebarSection = {
 };
 
 const COMPONENT_ITEMS = [
+  "Base UI",
   "MessageList",
   "InputBar",
   "UserMessage",

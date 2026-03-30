@@ -1,42 +1,180 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  IconChevronDown,
+  IconChevronRight,
+  IconMoonStars,
+} from "@tabler/icons-react";
 import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
+import { cn } from "@/lib/agent-ui/utils/cn";
 
-export function Sidebar() {
-  const pathname = usePathname();
+type NavItemProps = {
+  href: string;
+  label: string;
+  isActive: boolean;
+};
+
+type SidebarProps = {
+  isCollapsed: boolean;
+  onToggle: () => void;
+};
+
+function NavItem({ href, label, isActive }: NavItemProps) {
   return (
-    <aside className="w-60 shrink-0 border-r border-border bg-background/95">
-      <div className="sticky top-0 h-screen overflow-y-auto px-4 py-6">
-        <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Agent UI
-        </div>
-        <nav className="mt-4 space-y-6">
-          {SIDEBAR_SECTIONS.map((section) => (
-            <div key={section.title} className="space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                {section.title}
-              </div>
-              <div className="space-y-1">
-                {section.items.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`block text-sm px-2 py-1 -mx-2 rounded-md transition-colors ${
-                      pathname === item.href
-                        ? "bg-muted text-foreground"
-                        : "text-foreground/80 hover:text-foreground"
-                    }`}
+    <Link
+      href={href}
+      className={`flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm transition-colors ${
+        isActive
+          ? "bg-foreground/5 text-foreground"
+          : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+      }`}
+    >
+      <span className="flex-1 text-left">{label}</span>
+    </Link>
+  );
+}
+
+export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
+  const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
+  const sidebarWidth = 288;
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [showTopMask, setShowTopMask] = useState(false);
+  const [showBottomMask, setShowBottomMask] = useState(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const updateMasks = () => {
+      const { scrollTop, scrollHeight, clientHeight } = el;
+      setShowTopMask(scrollTop > 2);
+      setShowBottomMask(scrollTop + clientHeight < scrollHeight - 2);
+    };
+    updateMasks();
+  }, [isCollapsed]);
+
+  return (
+    <motion.aside
+      className={cn(
+        "shrink-0 border-r border-border bg-background overflow-hidden",
+        isCollapsed && "border-transparent",
+      )}
+      animate={{ width: isCollapsed ? 0 : sidebarWidth }}
+      initial={{ width: sidebarWidth }}
+      transition={{ duration: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
+      aria-hidden={isCollapsed}
+    >
+      <AnimatePresence initial={false}>
+        {!isCollapsed && (
+          <motion.div
+            className="flex flex-col h-screen"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+          >
+            <div className="shrink-0 p-2">
+              <div className="flex items-center justify-between gap-2 px-1">
+                <div className="flex-1 min-w-0">
+                  <button
+                    type="button"
+                    className={cn(
+                      "group inline-flex items-center gap-2 min-w-0 max-w-full h-7 px-2 rounded-md text-sm font-medium text-foreground transition-colors hover:bg-foreground/10",
+                    )}
                   >
-                    {item.label}
-                  </Link>
-                ))}
+                    <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-foreground text-background text-[10px] font-semibold">
+                      21
+                    </span>
+                    <span className="truncate">21st</span>
+                    <IconChevronDown className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/10"
+                  aria-label="Close sidebar"
+                  onClick={onToggle}
+                >
+                  <IconChevronRight className="h-4 w-4" />
+                </button>
               </div>
             </div>
-          ))}
-        </nav>
-      </div>
-    </aside>
+
+            <div className="flex-1 min-h-0">
+              <div className="relative h-full">
+                <div
+                  ref={scrollRef}
+                  onScroll={() => {
+                    const el = scrollRef.current;
+                    if (!el) return;
+                    const { scrollTop, scrollHeight, clientHeight } = el;
+                    setShowTopMask(scrollTop > 2);
+                    setShowBottomMask(
+                      scrollTop + clientHeight < scrollHeight - 2,
+                    );
+                  }}
+                  className="h-full overflow-y-auto px-2 pb-4"
+                >
+                  <div className="pb-4">
+                    {SIDEBAR_SECTIONS.map((section) => (
+                      <div key={section.title} className="px-1 mt-6 first:mt-0">
+                        <div className="flex items-center h-4 mb-1 pl-2">
+                          <h3 className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">
+                            {section.title}
+                          </h3>
+                        </div>
+                        <div className="flex flex-col gap-0.5">
+                          {section.items.map((item) => (
+                            <NavItem
+                              key={item.href}
+                              href={item.href}
+                              label={item.label}
+                              isActive={pathname === item.href}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div
+                  className={cn(
+                    "pointer-events-none absolute top-0 left-0 right-0 h-8 bg-linear-to-b from-background via-background/60 to-transparent transition-opacity",
+                    showTopMask ? "opacity-100" : "opacity-0",
+                  )}
+                />
+                <div
+                  className={cn(
+                    "pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-linear-to-t from-background via-background/60 to-transparent transition-opacity",
+                    showBottomMask ? "opacity-100" : "opacity-0",
+                  )}
+                />
+              </div>
+            </div>
+
+            <div className="shrink-0 px-3 pb-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  aria-label="Toggle theme"
+                  onClick={() =>
+                    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+                  }
+                >
+                  <IconMoonStars className="h-4 w-4" />
+                </button>
+                <div className="text-xs text-muted-foreground">Theme</div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.aside>
   );
 }

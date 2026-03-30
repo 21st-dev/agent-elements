@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnAgentChat } from "@/lib/agent-ui";
 import { createAgentChat } from "@21st-sdk/nextjs";
 import { useChat } from "@ai-sdk/react";
