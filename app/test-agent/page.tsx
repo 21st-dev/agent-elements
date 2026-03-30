@@ -24,13 +24,25 @@ export default function TestAgentPage() {
   useEffect(() => {
     let active = true;
 
+    const readErrorMessage = async (res: Response) => {
+      try {
+        const data = (await res.json()) as { error?: string };
+        return data?.error ?? "";
+      } catch {
+        return "";
+      }
+    };
+
     async function init() {
       try {
         const sandboxRes = await fetch("/api/agent/sandbox", {
           method: "POST",
         });
         if (!sandboxRes.ok) {
-          throw new Error(`Sandbox error: ${sandboxRes.status}`);
+          const detail = await readErrorMessage(sandboxRes);
+          throw new Error(
+            `Sandbox error: ${sandboxRes.status}${detail ? ` • ${detail}` : ""}`,
+          );
         }
         const sandboxData = await sandboxRes.json();
         if (!active) return;
@@ -41,7 +53,10 @@ export default function TestAgentPage() {
           `/api/agent/threads?sandboxId=${nextSandboxId}`,
         );
         if (!threadsRes.ok) {
-          throw new Error(`Threads error: ${threadsRes.status}`);
+          const detail = await readErrorMessage(threadsRes);
+          throw new Error(
+            `Threads error: ${threadsRes.status}${detail ? ` • ${detail}` : ""}`,
+          );
         }
         const threads = (await threadsRes.json()) as Array<{ id: string }>;
         if (!active) return;
@@ -56,7 +71,10 @@ export default function TestAgentPage() {
           body: JSON.stringify({ sandboxId: nextSandboxId, name: "Thread 1" }),
         });
         if (!createRes.ok) {
-          throw new Error(`Thread create error: ${createRes.status}`);
+          const detail = await readErrorMessage(createRes);
+          throw new Error(
+            `Thread create error: ${createRes.status}${detail ? ` • ${detail}` : ""}`,
+          );
         }
         const created = (await createRes.json()) as { id: string };
         if (!active) return;
@@ -81,9 +99,7 @@ export default function TestAgentPage() {
         <p className="text-sm text-muted-foreground">
           Live agent run for `my-agent`.
         </p>
-        {initError && (
-          <p className="text-sm text-red-500">{initError}</p>
-        )}
+        {initError && <p className="text-sm text-red-500">{initError}</p>}
         {chatError && (
           <p className="text-sm text-red-500">{chatError.message}</p>
         )}
@@ -101,28 +117,8 @@ export default function TestAgentPage() {
   );
 }
 
-function TestAgentChat({
-  chat,
-}: {
-  chat: ReturnType<typeof createAgentChat>;
-}) {
+function TestAgentChat({ chat }: { chat: ReturnType<typeof createAgentChat> }) {
   const { messages, status, sendMessage, stop, error } = useChat({ chat });
-  const normalizedMessages = useMemo(
-    () =>
-      messages.map((msg) => {
-        const hasParts = Array.isArray((msg as { parts?: unknown }).parts);
-        if (hasParts) return msg;
-        const content =
-          (msg as { content?: string }).content ??
-          (msg as { text?: string }).text;
-        if (!content) return msg;
-        return {
-          ...msg,
-          parts: [{ type: "text", text: content }],
-        } as typeof msg;
-      }),
-    [messages],
-  );
 
   const handleSend = async (message: { role: "user"; content: string }) => {
     await sendMessage({ text: message.content });
@@ -131,12 +127,12 @@ function TestAgentChat({
   return (
     <div className="h-full flex flex-col">
       <div className="px-4 py-2 text-xs text-muted-foreground border-b border-border">
-        Status: {status} • Messages: {normalizedMessages.length}
+        Status: {status} • Messages: {messages.length}
         {error ? ` • Error: ${error.message}` : ""}
       </div>
       <div className="flex-1 min-h-0">
         <AnAgentChat
-          messages={normalizedMessages}
+          messages={messages}
           status={status}
           onSend={handleSend}
           onStop={stop}

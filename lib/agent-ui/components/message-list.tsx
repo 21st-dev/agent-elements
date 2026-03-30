@@ -6,7 +6,6 @@ import React, {
   useCallback,
   useState,
   useMemo,
-  Fragment,
 } from "react";
 import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
@@ -15,13 +14,6 @@ import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
 import { ErrorMessage } from "./error-message";
 import type { CustomToolRendererProps } from "../types";
-import type { TimelineStep, StepState } from "../types/timeline";
-import {
-  mapToolInvocationToStep,
-  mapToolStateToStepState,
-} from "../utils/tool-adapters";
-import { routeToolCall } from "../tools/tool-router";
-import { SearchGroupRich } from "../tools/search-tool";
 import { ToolRowBase } from "../tools/tool-row-base";
 import { IconCopy, IconCheck } from "@tabler/icons-react";
 import { ToolRenderer as DefaultToolRenderer } from "../tools/tool-renderer";
@@ -47,25 +39,17 @@ interface MessageListProps {
 
 const SCROLL_THRESHOLD = 80;
 const SCROLL_DURATION = 300;
-const noop = () => {};
-
+const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+});
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-type ToolInvocationState = "partial-call" | "call" | "result";
-
-type ToolInvocation = {
-  toolCallId?: string;
-  toolName: string;
-  state: ToolInvocationState;
-  args?: Record<string, unknown>;
-  result?: unknown;
-};
-
-type ToolInvocationPart = {
-  type: "tool-invocation";
-  toolInvocation?: ToolInvocation;
-};
 
 type ToolPartBase = {
   type: string;
@@ -83,6 +67,35 @@ type ToolRendererProps = {
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
 };
 
+function normalizeMessages(messages: UIMessage[]): UIMessage[] {
+  let changed = false;
+  const normalized = messages.map((message) => {
+    if (Array.isArray(message.parts) && message.parts.length > 0)
+      return message;
+    const raw = message as { content?: string; text?: string };
+    const content = raw.content ?? raw.text;
+    if (typeof content !== "string" || !content) return message;
+    changed = true;
+    return {
+      ...message,
+      parts: [{ type: "text", text: content }],
+    } as UIMessage;
+  });
+  return changed ? normalized : messages;
+}
+
+function getLastAssistantHasContent(messages: UIMessage[]) {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const msg = messages[i];
+    if (msg?.role !== "assistant") continue;
+    return (msg.parts ?? []).some((part) => {
+      if (isTextPart(part)) return part.text.trim().length > 0;
+      return isV5ToolPart(part);
+    });
+  }
+  return false;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -93,17 +106,11 @@ function isTextPart(part: unknown): part is { type: "text"; text: string } {
   );
 }
 
-function isToolInvocationPart(part: unknown): part is ToolInvocationPart {
-  return isRecord(part) && part.type === "tool-invocation";
-}
-
 function isErrorPart(
   part: unknown,
 ): part is { type: "error"; title?: string; message: string } {
   return (
-    isRecord(part) &&
-    part.type === "error" &&
-    typeof part.message === "string"
+    isRecord(part) && part.type === "error" && typeof part.message === "string"
   );
 }
 
@@ -112,9 +119,7 @@ function isV5ToolPart(part: unknown): part is ToolPartBase {
   const partType = part.type;
   return (
     partType === "dynamic-tool" ||
-    (typeof partType === "string" &&
-      partType.startsWith("tool-") &&
-      partType !== "tool-invocation")
+    (typeof partType === "string" && partType.startsWith("tool-"))
   );
 }
 
@@ -132,16 +137,9 @@ function formatTimestamp(date: Date): string {
     date.getMonth() === now.getMonth() &&
     date.getDate() === now.getDate();
   if (isSameDay) {
-    return date.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    });
+    return timeFormatter.format(date);
   }
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
+  return dateFormatter.format(date);
 }
 
 function CopyButton({
@@ -151,9 +149,9 @@ function CopyButton({
   text: string;
   onCopied?: () => void;
 }) {
-  const [hovered, setHovered] = useState(false);
   const [copied, setCopied] = useState(false);
   const copiedTimerRef = useRef<number | null>(null);
+
   const handleCopy = () => {
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -174,16 +172,10 @@ function CopyButton({
       onPointerDown={(event) => {
         event.stopPropagation();
       }}
-      onPointerUp={() => {}}
-      onPointerLeave={() => {}}
       onMouseDown={(event) => event.stopPropagation()}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className={cn(
         "size-6 flex items-center justify-center rounded-md active:scale-[0.97] transition-[background-color,opacity,transform] duration-150 ease-out",
-        hovered
-          ? "opacity-100 bg-an-foreground/10"
-          : "opacity-50 bg-transparent",
+        "opacity-50 bg-transparent hover:opacity-100 hover:bg-an-foreground/10",
       )}
     >
       <div className="relative w-3.5 h-3.5">
@@ -293,21 +285,6 @@ export const MessageList = memo(function MessageList({
   }, []);
 
   const isStreaming = status === "streaming" || status === "submitted";
-  const isSticky = false;
-
-  const lastAssistantMsg = [...messages]
-    .reverse()
-    .find((m) => m.role === "assistant");
-  const lastAssistantHasContent =
-    lastAssistantMsg &&
-    (lastAssistantMsg.parts ?? []).some((p) => {
-      if (isTextPart(p)) return p.text.trim().length > 0;
-      if (isToolInvocationPart(p)) return true;
-      return isV5ToolPart(p);
-    });
-  const showPlanning = isStreaming && !lastAssistantHasContent;
-
-  const planningLabel = "Working...";
 
   // ── Container height tracking (ResizeObserver → CSS var) ──
   const containerRefCallback = useCallback((el: HTMLDivElement | null) => {
@@ -470,7 +447,19 @@ export const MessageList = memo(function MessageList({
     }
   }, [messages, status]);
 
-  const turns = useMemo(() => groupMessagesIntoTurns(messages), [messages]);
+  const normalizedMessages = useMemo(
+    () => normalizeMessages(messages),
+    [messages],
+  );
+  const showPlanning = useMemo(
+    () => isStreaming && !getLastAssistantHasContent(normalizedMessages),
+    [isStreaming, normalizedMessages],
+  );
+  const planningLabel = "Working...";
+  const turns = useMemo(
+    () => groupMessagesIntoTurns(normalizedMessages),
+    [normalizedMessages],
+  );
 
   return (
     <div
@@ -488,7 +477,7 @@ export const MessageList = memo(function MessageList({
             const turnKey = turn.userMsg?.id ?? `turn-${turnIndex}`;
 
             return (
-              <div key={turnKey} className="relative">
+              <div key={turnKey} className="relative space-y-2">
                 {turn.userMsg &&
                   (() => {
                     const text = getTextFromParts(
@@ -506,12 +495,7 @@ export const MessageList = memo(function MessageList({
                       ? formatTimestamp(new Date(userCreatedAt))
                       : undefined;
                     return (
-                      <div
-                        className={cn(
-                          isSticky ? "sticky top-0 z-10 pb-3" : undefined,
-                          "group/user-message",
-                        )}
-                      >
+                      <div className="group/user-message">
                         <CustomUserMessage
                           message={turn.userMsg}
                           className={classNames?.userMessage}
@@ -535,7 +519,9 @@ export const MessageList = memo(function MessageList({
                       turn.assistantMsgs.flatMap((msg) => msg.parts ?? []),
                       "\n\n",
                     );
-                    const showToolbar = !isStreaming && assistantText.trim();
+                    const isTurnStreaming = isStreaming && isLastTurn;
+                    const showToolbar =
+                      Boolean(assistantText.trim()) && !isTurnStreaming;
                     const copyKey = `assistant-${turnKey}-all`;
                     const toolbarText = showCopyToolbar ? assistantText : "";
 
@@ -563,6 +549,15 @@ export const MessageList = memo(function MessageList({
                             heightClass="h-[48px] flex items-start w-full"
                             hoverClass="group-hover/assistant-turn:opacity-100 group-hover/assistant-turn:pointer-events-auto"
                             isVisible={activeCopyId === copyKey}
+                            alignClass="justify-start"
+                            onCopied={() => markCopied(copyKey)}
+                          />
+                        ) : activeCopyId === copyKey ? (
+                          <MessageToolbar
+                            text={toolbarText}
+                            heightClass="h-[48px] flex items-start w-full"
+                            hoverClass="group-hover/assistant-turn:opacity-100 group-hover/assistant-turn:pointer-events-auto"
+                            isVisible={true}
                             alignClass="justify-start"
                             onCopied={() => markCopied(copyKey)}
                           />
@@ -634,7 +629,6 @@ function AssistantParts({
       nestedToolIds.add(part.toolCallId);
     }
 
-    let actionIndex = 0;
     let i = 0;
     while (i < parts.length) {
       const part = parts[i]!;
@@ -697,103 +691,6 @@ function AssistantParts({
             chatStatus={chatStreamingStatus}
             toolRenderers={toolRenderers}
           />,
-        );
-        i++;
-        continue;
-      }
-
-      if (isToolInvocationPart(part)) {
-        const inv = part.toolInvocation;
-        if (!inv) {
-          i++;
-          continue;
-        }
-
-        if (inv.toolName === "PlanWrite" || inv.toolName === "TodoWrite") {
-          const chatStreamingStatus =
-            isLast && isStreaming ? "streaming" : undefined;
-          const v5State =
-            inv.state === "result"
-              ? "output-available"
-              : inv.state === "partial-call"
-                ? "input-streaming"
-                : "input-available";
-          const v5Part: ToolPartBase = {
-            type: `tool-${inv.toolName}`,
-            toolCallId: inv.toolCallId || `${msg.id}-tool-${i}`,
-            state: v5State,
-            input: inv.args ?? {},
-            output: inv.result,
-          };
-          elems.push(
-            <ToolRendererComponent
-              key={v5Part.toolCallId}
-              part={v5Part}
-              chatStatus={chatStreamingStatus}
-              toolRenderers={toolRenderers}
-            />,
-          );
-          i++;
-          continue;
-        }
-
-        const step = mapToolInvocationToStep(
-          inv.toolCallId || `${msg.id}-tool-${i}`,
-          inv,
-        );
-        const state = mapToolStateToStepState(inv.state);
-
-        if (step.toolVariant === "search") {
-          const searchGroup: Extract<TimelineStep, { type: "tool-call" }>[] = [
-            step,
-          ];
-          const searchStates: Record<string, StepState> = { [step.id]: state };
-
-          let j = i + 1;
-          while (j < parts.length) {
-            const nextPart = parts[j];
-            if (!isToolInvocationPart(nextPart)) break;
-            const nextInv = nextPart.toolInvocation;
-            if (!nextInv) break;
-            const nextTool = nextInv.toolName.toLowerCase();
-            if (
-              nextTool !== "websearch" &&
-              nextTool !== "web_search" &&
-              nextTool !== "grep" &&
-              nextTool !== "glob" &&
-              nextTool !== "webfetch" &&
-              nextTool !== "web_fetch"
-            ) {
-              break;
-            }
-            const nextStep = mapToolInvocationToStep(
-              nextInv.toolCallId || `${msg.id}-tool-${j}`,
-              nextInv,
-            );
-            const nextState = mapToolStateToStepState(nextInv.state);
-            searchGroup.push(nextStep);
-            searchStates[nextStep.id] = nextState;
-            j++;
-          }
-
-          elems.push(
-            <SearchGroupRich
-              key={`search-${msg.id}-${step.id}`}
-              toolSteps={searchGroup}
-              stepStates={searchStates}
-              onStepComplete={noop}
-            />,
-          );
-
-          i = j;
-          continue;
-        }
-
-        const currentActionIndex = actionIndex++;
-        elems.push(
-          <Fragment key={step.id}>
-          {routeToolCall(step, state, noop, currentActionIndex)}
-          </Fragment>,
         );
         i++;
         continue;
