@@ -30,8 +30,8 @@ function NavItem({ href, label, isActive }: NavItemProps) {
       href={href}
       className={`flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm transition-colors ${
         isActive
-          ? "bg-foreground/5 text-foreground"
-          : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+          ? "bg-black/5 text-doc-text dark:bg-white/10"
+          : "text-doc-text-muted hover:bg-black/5 hover:text-doc-text dark:hover:bg-white/10"
       }`}
     >
       <span className="flex-1 text-left">{label}</span>
@@ -61,7 +61,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
   return (
     <motion.aside
       className={cn(
-        "shrink-0 border-r border-border bg-background overflow-hidden",
+        "shrink-0 border-r overflow-hidden bg-doc-background text-doc-text border-doc-border",
         isCollapsed && "border-transparent",
       )}
       animate={{ width: isCollapsed ? 0 : sidebarWidth }}
@@ -84,19 +84,19 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
                   <button
                     type="button"
                     className={cn(
-                      "group inline-flex items-center gap-2 min-w-0 max-w-full h-7 px-2 rounded-md text-sm font-medium text-foreground transition-colors hover:bg-foreground/10",
+                      "group inline-flex items-center gap-2 min-w-0 max-w-full h-7 px-2 rounded-md text-sm font-medium transition-colors text-doc-text hover:bg-black/5 dark:hover:bg-white/10",
                     )}
                   >
-                    <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-foreground text-background text-[10px] font-semibold">
+                    <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-doc-text text-doc-background text-[10px] font-semibold">
                       21
                     </span>
                     <span className="truncate">21st</span>
-                    <IconChevronDown className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
+                    <IconChevronDown className="h-3 w-3 text-doc-text-muted opacity-0 group-hover:opacity-100" />
                   </button>
                 </div>
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/10"
+                  className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
                   aria-label="Close sidebar"
                   onClick={onToggle}
                 >
@@ -124,7 +124,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
                     {SIDEBAR_SECTIONS.map((section) => (
                       <div key={section.title} className="px-1 mt-6 first:mt-0">
                         <div className="flex items-center h-4 mb-1 pl-2">
-                          <h3 className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">
+                          <h3 className="text-[11px] font-semibold text-doc-text-muted uppercase tracking-wide">
                             {section.title}
                           </h3>
                         </div>
@@ -144,13 +144,13 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
                 </div>
                 <div
                   className={cn(
-                    "pointer-events-none absolute top-0 left-0 right-0 h-8 bg-linear-to-b from-background via-background/60 to-transparent transition-opacity",
+                    "pointer-events-none absolute top-0 left-0 right-0 h-8 bg-linear-to-b from-doc-background via-doc-background/60 to-transparent transition-opacity",
                     showTopMask ? "opacity-100" : "opacity-0",
                   )}
                 />
                 <div
                   className={cn(
-                    "pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-linear-to-t from-background via-background/60 to-transparent transition-opacity",
+                    "pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-linear-to-t from-doc-background via-doc-background/60 to-transparent transition-opacity",
                     showBottomMask ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -161,7 +161,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
                   aria-label="Toggle theme"
                   onClick={() =>
                     setTheme(resolvedTheme === "dark" ? "light" : "dark")
@@ -169,7 +169,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
                 >
                   <IconMoonStars className="h-4 w-4" />
                 </button>
-                <div className="text-xs text-muted-foreground">Theme</div>
+                <div className="text-xs text-doc-text-muted">Theme</div>
               </div>
             </div>
           </motion.div>

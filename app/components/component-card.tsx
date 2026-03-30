@@ -3,6 +3,16 @@ import { cn } from "@/lib/agent-ui/utils/cn";
 import { type CardAlign } from "@/lib/agent-ui/data/component-showcase";
 import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
 
+type ComponentCardProps = {
+  name: string;
+  align?: CardAlign;
+  pad?: string;
+  id?: string;
+  className?: string;
+  contentClassName?: string;
+  children: React.ReactNode;
+};
+
 export function ComponentCard({
   name,
   align = "center",
@@ -11,15 +21,7 @@ export function ComponentCard({
   className,
   contentClassName,
   children,
-}: {
-  name: string;
-  align?: CardAlign;
-  pad?: string;
-  id?: string;
-  className?: string;
-  contentClassName?: string;
-  children: React.ReactNode;
-}) {
+}: ComponentCardProps) {
   const alignClass =
     align === "stretch"
       ? ""

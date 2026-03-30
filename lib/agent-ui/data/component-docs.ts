@@ -50,24 +50,6 @@ export const buildComponentBlocks = (name: string): ComponentBlock[] => [
 
 export const COMPONENT_DOCS: ComponentDoc[] = [
   {
-    name: "Base UI",
-    blocks: [
-      {
-        type: "code",
-        title: "Reference",
-        content:
-          "Base UI docs live in shadcn/ui. Start from the Sidebar base component and adapt the layout to your product shell.\n\n" +
-          "https://ui.shadcn.com/docs/components/base/sidebar",
-      },
-      {
-        type: "usage",
-        title: "Usage",
-        content:
-          "Use the Base UI layout primitives to build the docs shell (sidebar, rail, and content). Keep the Agent UI pages inside the content area and reuse the data-driven navigation from SIDEBAR_SECTIONS for links.",
-      },
-    ],
-  },
-  {
     name: "MessageList",
     blocks: [
       {
@@ -248,12 +230,12 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          "import { ErrorMessage } from \"@/lib/agent-ui\";\n\n" +
+          'import { ErrorMessage } from "@/lib/agent-ui";\n\n' +
           "export function Example() {\n" +
           "  return (\n" +
           "    <ErrorMessage\n" +
-          "      title=\"Command failed\"\n" +
-          "      message=\"The sandbox exited with status 137 while running pnpm test.\"\n" +
+          '      title="Command failed"\n' +
+          '      message="The sandbox exited with status 137 while running pnpm test."\n' +
           "    />\n" +
           "  );\n" +
           "}",
@@ -268,8 +250,7 @@ export function Example() {
         type: "example",
         title: "Inline error",
         previewId: "ErrorMessage/basic",
-        code:
-          "<ErrorMessage title=\"Command failed\" message=\"The sandbox exited with status 137 while running pnpm test.\" />",
+        code: '<ErrorMessage title="Command failed" message="The sandbox exited with status 137 while running pnpm test." />',
       },
     ],
   },

@@ -294,6 +294,7 @@ export const COMPONENT_SHOWCASES: Array<{
   node: React.ReactNode;
   align?: CardAlign;
   pad?: string;
+  contentClassName?: string;
 }> = [
   {
     name: "MessageList",
@@ -413,8 +414,16 @@ export const COMPONENT_SHOWCASES: Array<{
       </TextShimmer>
     ),
   },
-  { name: "BashTool", node: <BashTool part={bashPart} /> },
-  { name: "EditTool", node: <EditTool part={editPart} /> },
+  {
+    name: "BashTool",
+    node: <BashTool part={bashPart} />,
+    contentClassName: "[&>div]:w-full",
+  },
+  {
+    name: "EditTool",
+    node: <EditTool part={editPart} />,
+    contentClassName: "[&>div]:w-full",
+  },
   {
     name: "ApproveTool",
     node: (
@@ -430,7 +439,10 @@ export const COMPONENT_SHOWCASES: Array<{
     ),
   },
   { name: "SearchTool", node: <SearchTool part={searchPart} /> },
-  { name: "TodoTool", node: <TodoTool part={todoPart} /> },
+  {
+    name: "TodoTool",
+    node: <TodoTool part={todoPart} />,
+  },
   { name: "PlanTool", node: <PlanTool part={planPart} /> },
   {
     name: "TaskTool",
