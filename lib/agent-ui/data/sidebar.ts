@@ -7,6 +7,7 @@ const COMPONENT_ITEMS = [
   "MessageList",
   "InputBar",
   "UserMessage",
+  "ErrorMessage",
   "StreamingMarkdown",
   "SendButton",
   "ContextItems",

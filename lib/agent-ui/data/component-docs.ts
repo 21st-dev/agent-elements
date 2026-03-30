@@ -223,6 +223,38 @@ export function Example() {
     ],
   },
   {
+    name: "ErrorMessage",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          "import { ErrorMessage } from \"@/lib/agent-ui\";\n\n" +
+          "export function Example() {\n" +
+          "  return (\n" +
+          "    <ErrorMessage\n" +
+          "      title=\"Command failed\"\n" +
+          "      message=\"The sandbox exited with status 137 while running pnpm test.\"\n" +
+          "    />\n" +
+          "  );\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "ErrorMessage renders a compact assistant-style error block. Use it to surface backend errors inline with the conversation.",
+      },
+      {
+        type: "example",
+        title: "Inline error",
+        previewId: "ErrorMessage/basic",
+        code:
+          "<ErrorMessage title=\"Command failed\" message=\"The sandbox exited with status 137 while running pnpm test.\" />",
+      },
+    ],
+  },
+  {
     name: "StreamingMarkdown",
     blocks: [
       {

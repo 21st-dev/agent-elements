@@ -19,6 +19,7 @@ import {
   McpTool,
   ThinkingTool,
   GenericTool,
+  ErrorMessage,
 } from "@/lib/agent-ui";
 import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";
 import type { UIMessage } from "ai";
@@ -218,6 +219,14 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "SearchTool/alt") {
     return <SearchTool part={searchToolAltPart} />;
+  }
+  if (previewId === "ErrorMessage/basic") {
+    return (
+      <ErrorMessage
+        title="Command failed"
+        message="The sandbox exited with status 137 while running pnpm test."
+      />
+    );
   }
   if (previewId === "ApproveTool/basic") {
     return (
@@ -507,6 +516,7 @@ const editToolMissingPathPart = {
   state: "output-available",
   input: { old_string: "foo", new_string: "bar" },
 };
+
 
 const approveToolPart = {
   type: "tool-Approve",

@@ -13,6 +13,7 @@ import { cn } from "../utils/cn";
 
 import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
+import { ErrorMessage } from "./error-message";
 import type { CustomToolRendererProps } from "../types";
 import type { TimelineStep, StepState } from "../types/timeline";
 import {
@@ -96,6 +97,16 @@ function isToolInvocationPart(part: unknown): part is ToolInvocationPart {
   return isRecord(part) && part.type === "tool-invocation";
 }
 
+function isErrorPart(
+  part: unknown,
+): part is { type: "error"; title?: string; message: string } {
+  return (
+    isRecord(part) &&
+    part.type === "error" &&
+    typeof part.message === "string"
+  );
+}
+
 function isV5ToolPart(part: unknown): part is ToolPartBase {
   if (!isRecord(part)) return false;
   const partType = part.type;
@@ -121,12 +132,13 @@ function formatTimestamp(date: Date): string {
     date.getMonth() === now.getMonth() &&
     date.getDate() === now.getDate();
   if (isSameDay) {
-    return date.toLocaleTimeString(undefined, {
+    return date.toLocaleTimeString("en-US", {
       hour: "numeric",
       minute: "2-digit",
+      hour12: true,
     });
   }
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
   });
@@ -647,6 +659,18 @@ function AssistantParts({
             </div>,
           );
         }
+        i++;
+        continue;
+      }
+
+      if (isErrorPart(part)) {
+        elems.push(
+          <ErrorMessage
+            key={`${msg.id}-error-${i}`}
+            title={part.title}
+            message={part.message}
+          />,
+        );
         i++;
         continue;
       }

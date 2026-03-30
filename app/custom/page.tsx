@@ -287,7 +287,7 @@ function buildConversation(): UIMessage[] {
         ),
       ],
       createdAt: new Date(),
-    } as UIMessage,
+    } as unknown as UIMessage,
     {
       id: "assistant-response",
       role: "assistant",
@@ -521,6 +521,19 @@ function buildConversation(): UIMessage[] {
       ],
       createdAt: new Date(),
     } as UIMessage,
+    {
+      id: "assistant-error",
+      role: "assistant",
+      parts: [
+        {
+          type: "error",
+          title: "Command failed",
+          message:
+            "The sandbox exited with status 137 while running pnpm test. Try again or reduce concurrency.",
+        },
+      ],
+      createdAt: new Date(),
+    } as unknown as UIMessage,
     {
       id: "user-tracking",
       role: "user",

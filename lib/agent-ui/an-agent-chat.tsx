@@ -61,19 +61,30 @@ export function AgentChat({
       {shouldShowChrome && <WindowChrome />}
 
       <MessageList
-        messages={messages}
+        messages={
+          error
+            ? [
+                ...messages,
+                {
+                  id: `error-${Date.now()}`,
+                  role: "assistant",
+                  parts: [
+                    {
+                      type: "error",
+                      title: "Request failed",
+                      message: error.message,
+                    },
+                  ],
+                } as unknown as typeof messages[number],
+              ]
+            : messages
+        }
         status={status}
         classNames={classNames}
         slots={slots}
         toolRenderers={toolRenderers}
         showCopyToolbar={showCopyToolbar}
       />
-
-      {error && (
-        <div className="an-error px-4 py-2 text-sm text-red-500">
-          {error.message}
-        </div>
-      )}
 
       <ResolvedInputBar
         onSend={onSend}

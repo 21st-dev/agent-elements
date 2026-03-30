@@ -11,6 +11,7 @@ export { applyTheme } from "./theme";
 export { MessageList } from "./components/message-list";
 export { InputBar } from "./components/input-bar";
 export { UserMessage } from "./components/user-message";
+export { ErrorMessage } from "./components/error-message";
 export { StreamingMarkdown } from "./components/streaming-markdown";
 export { MessageActions } from "./archive/message-actions";
 export { WindowChrome } from "./archive/window-chrome";

@@ -4,6 +4,7 @@ import {
   MessageList,
   InputBar,
   UserMessage,
+  ErrorMessage,
   StreamingMarkdown,
   MessageActions,
   WindowChrome,
@@ -318,6 +319,15 @@ export const COMPONENT_SHOWCASES: Array<{
     ),
   },
   { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
+  {
+    name: "ErrorMessage",
+    node: (
+      <ErrorMessage
+        title="Command failed"
+        message="The sandbox exited with status 137 while running pnpm test."
+      />
+    ),
+  },
   {
     name: "StreamingMarkdown",
     node: <StreamingMarkdown content={streamingMarkdownContent} />,
