@@ -48,6 +48,7 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
       { label: "Overview", href: "/" },
       { label: "Custom", href: "/custom" },
       { label: "Demo", href: "/demo" },
+      { label: "Test Agent", href: "/test-agent" },
       { label: "Try", href: "/try" },
     ],
   },
