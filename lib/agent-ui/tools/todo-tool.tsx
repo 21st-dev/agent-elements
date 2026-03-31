@@ -1,6 +1,6 @@
-import React, { memo, useMemo } from "react";
+import { memo, useMemo } from "react";
 import { IconCircle as Circle } from "@tabler/icons-react";
-import { IconSpinner, CheckIcon, IconArrowRight, IconDoubleChevronRight } from "../icons";
+import { CheckIcon, IconArrowRight, IconDoubleChevronRight } from "../icons";
 import { TextShimmer } from "../components/text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 import { cn } from "../utils/cn";
@@ -145,11 +145,7 @@ const TodoListItem = memo(function TodoListItem({
   isLast: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-start gap-2",
-      )}
-    >
+    <div className={cn("flex items-start gap-2")}>
       <div className="mt-[2px]">
         <TodoStatusIcon status={todo.status} isPending={isPending} />
       </div>

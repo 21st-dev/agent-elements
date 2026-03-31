@@ -1,9 +1,8 @@
-import React, { memo, useState, useMemo } from "react";
+import React, { memo, useMemo } from "react";
 import { Streamdown } from "streamdown";
 import { createCodePlugin } from "@streamdown/code";
 import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
 import type { McpToolInfo } from "./tool-registry";
-import { cn } from "../utils/cn";
 import { ToolRowBase } from "./tool-row-base";
 
 interface McpToolProps {
@@ -196,7 +195,6 @@ export const McpTool = memo(function McpTool({
   mcpInfo,
   chatStatus,
 }: McpToolProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
 
   const title = useMemo(() => {
@@ -244,29 +242,15 @@ export const McpTool = memo(function McpTool({
         detail={subtitle || undefined}
         trailingContent={undefined}
         expandable={hasExpandableContent}
-        expanded={isExpanded}
-        onToggleExpand={() => setIsExpanded((v) => !v)}
-      />
-      {codeBlock && (
-        <div
-          className={cn(
-            "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
-            isExpanded
-              ? "grid-rows-[1fr] opacity-100"
-              : "grid-rows-[0fr] opacity-0",
-          )}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <div
-              className={cn("an-markdown text-[12px]", isExpanded && "pt-2")}
-            >
-              <Streamdown plugins={{ code }} controls={{ code: false }}>
-                {codeBlock}
-              </Streamdown>
-            </div>
+      >
+        {codeBlock && (
+          <div className="an-markdown text-[12px]">
+            <Streamdown plugins={{ code }} controls={{ code: false }}>
+              {codeBlock}
+            </Streamdown>
           </div>
-        </div>
-      )}
+        )}
+      </ToolRowBase>
     </div>
   );
 }, areToolPropsEqual);

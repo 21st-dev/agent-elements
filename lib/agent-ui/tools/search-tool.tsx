@@ -1,58 +1,52 @@
-import React, { memo, useState } from "react";
+import { memo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
 import type { SourceType } from "../icons/source-icons";
 import { IconFileText } from "@tabler/icons-react";
-type SearchResult = { source: SourceType; title: string; date: string };
-import { ToolTimer } from "./tool-timer";
 import { ToolRowBase } from "./tool-row-base";
+import { useToolComplete } from "../hooks/use-tool-complete";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
 } from "../utils/tool-adapters";
 import { cn } from "../utils/cn";
 
+type SearchResult = { source: SourceType; title: string; date: string };
+
 export function SearchGroupRich({
   toolSteps,
   stepStates,
   onStepComplete,
   results = [],
-  sourceTabs = [],
 }: {
   toolSteps: Extract<TimelineStep, { type: "tool-call" }>[];
   stepStates: Record<string, StepState>;
   onStepComplete: (id: string) => void;
   results?: SearchResult[];
-  sourceTabs?: { source: SourceType; label: string; count: number }[];
 }) {
-  const [expanded, setExpanded] = useState(false);
   const anyAnimating = toolSteps.some((s) => stepStates[s.id] === "animating");
-  const allComplete = toolSteps.every((s) => stepStates[s.id] === "complete");
-
   const searchQuery =
     toolSteps.find((s) => s.searchQuery)?.searchQuery ?? "searching...";
-
   const totalResults = results.length;
+
+  function CompleteTracker({ step }: { step: Extract<TimelineStep, { type: "tool-call" }> }) {
+    useToolComplete(stepStates[step.id] === "animating", step.duration, () =>
+      onStepComplete(step.id),
+    );
+    return null;
+  }
 
   return (
     <>
-      {toolSteps.map((s) => (
-        <ToolTimer
-          key={s.id}
-          step={s}
-          state={stepStates[s.id]!}
-          onComplete={() => onStepComplete(s.id)}
-        />
+      {toolSteps.map((step) => (
+        <CompleteTracker key={step.id} step={step} />
       ))}
-
       <ToolRowBase
         shimmerLabel="Searching..."
         completeLabel={`Found ${totalResults} results`}
         isAnimating={anyAnimating}
         expandable={true}
-        expanded={expanded}
-        onToggleExpand={() => setExpanded((v) => !v)}
       >
-        <div className="mt-2 rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">
+        <div className="rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">
           <div className="flex items-center px-2.5 py-0 border-b border-an-tool-border-color h-7 text-xs gap-1">
             <span className="text-foreground font-medium">Searched for</span>{" "}
             <span className="text-muted-foreground truncate">
@@ -91,7 +85,6 @@ export function SearchGroupRich({
 export const SearchTool = memo(function SearchTool({
   part,
   results,
-  sourceTabs,
 }: {
   part: any;
   results?: SearchResult[];
@@ -124,7 +117,6 @@ export const SearchTool = memo(function SearchTool({
       stepStates={stepStates}
       onStepComplete={noop}
       results={results ?? part.output?.results ?? part.result?.results}
-      sourceTabs={sourceTabs ?? part.output?.tabs ?? part.result?.tabs}
     />
   );
 });

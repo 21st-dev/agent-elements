@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import { memo } from "react";
 import type { TimelineStep, StepState } from "../types/timeline";
 import { useToolComplete } from "../hooks/use-tool-complete";
 import { ToolRowBase } from "./tool-row-base";
@@ -17,7 +17,6 @@ export function ThinkingCollapsed({
   onComplete: () => void;
 }) {
   useToolComplete(state === "animating", step.duration, onComplete);
-  const [expanded, setExpanded] = useState(false);
 
   return (
     <ToolRowBase
@@ -25,10 +24,8 @@ export function ThinkingCollapsed({
       completeLabel="Thought"
       isAnimating={state === "animating"}
       expandable={!!step.thoughtContent}
-      expanded={expanded}
-      onToggleExpand={() => setExpanded((v) => !v)}
     >
-      <div className="pt-1 pr-1 max-h-[175px] overflow-y-auto">
+      <div className="max-h-[175px] overflow-y-auto">
         <p className="text-sm text-muted-foreground">{step.thoughtContent}</p>
       </div>
     </ToolRowBase>
@@ -79,10 +76,6 @@ export const ThinkingTool = memo(function ThinkingTool({
   }
 
   return (
-    <ThinkingCollapsed
-      step={step}
-      state={stepState}
-      onComplete={onComplete}
-    />
+    <ThinkingCollapsed step={step} state={stepState} onComplete={onComplete} />
   );
 });

@@ -30,7 +30,6 @@ export const GenericTool = memo(function GenericTool({
   title,
   subtitle,
   isPending,
-  isError,
 }: {
   icon?: React.ComponentType<{ className?: string }>;
   title: string;
@@ -42,7 +41,11 @@ export const GenericTool = memo(function GenericTool({
 
   return (
     <ToolRowBase
-      icon={Icon ? <Icon className="w-full h-full shrink-0 text-muted-foreground" /> : undefined}
+      icon={
+        Icon ? (
+          <Icon className="w-full h-full shrink-0 text-muted-foreground" />
+        ) : undefined
+      }
       shimmerLabel={title}
       completeLabel={title}
       isAnimating={isPending}

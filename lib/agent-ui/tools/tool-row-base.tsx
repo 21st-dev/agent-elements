@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { Collapsible } from "@base-ui/react/collapsible";
 import { TextShimmer } from "../components/text-shimmer";
 import { IconChevronRight } from "@tabler/icons-react";
 import { cn } from "../utils/cn";
@@ -14,7 +14,6 @@ interface ToolRowBaseProps {
   expandable?: boolean;
   expanded?: boolean;
   onToggleExpand?: () => void;
-  showChevronOnHoverOnly?: boolean;
   children?: ReactNode;
 }
 
@@ -26,91 +25,89 @@ export function ToolRowBase({
   detail,
   trailingContent,
   expandable = false,
-  expanded = false,
+  expanded,
   onToggleExpand,
-  showChevronOnHoverOnly = false,
   children,
 }: ToolRowBaseProps) {
   const isComplete = !isAnimating;
-  const canToggle = expandable && (isComplete || expanded);
+  const isExpanded = expanded ?? false;
+  const canToggle = expandable && (isComplete || isExpanded);
 
-  const expandMotionProps = {
-    initial: { opacity: 0, height: 0 },
-    animate: { opacity: 1, height: "auto" },
-    exit: { opacity: 0, height: 0 },
-    transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] as const },
-  };
-
-  return (
-    <div className="flex flex-col gap-0">
-      <div
-        className={cn(
-          "group flex items-center rounded-an-tool-border-radius max-w-full select-none",
-          "gap-1.5",
-          canToggle ? "cursor-pointer" : "cursor-default",
-        )}
-        onClick={canToggle ? onToggleExpand : undefined}
-      >
-        <div
-          className={cn(
-            "flex items-center gap-1.5 min-w-0",
-            "text-sm",
-            "text-muted-foreground",
-          )}
-        >
-          {icon && (
-            <span className="flex items-center justify-center size-3.5 shrink-0">
-              {icon}
-            </span>
-          )}
-          <span className="font-[450] whitespace-nowrap shrink-0">
-            {isAnimating && shimmerLabel ? (
-              <TextShimmer
-                as="span"
-                duration={1.2}
-                className="inline-flex items-center text-sm leading-none h-4 m-0"
-              >
-                {shimmerLabel}
-              </TextShimmer>
-            ) : (
-              completeLabel
-            )}
+  const row = (
+    <div
+      className={cn(
+        "flex items-center max-w-full select-none gap-1 rounded-an-tool-border-radius",
+        canToggle ? "cursor-pointer" : "cursor-default",
+      )}
+    >
+      <div className="flex items-center gap-1 min-w-0 text-sm text-muted-foreground">
+        {icon && (
+          <span className="flex items-center justify-center size-3 shrink-0">
+            {icon}
           </span>
-          {detail && (
-            <span className="font-normal truncate min-w-0 flex-1 text-an-foreground-muted/60">
-              {detail}
-            </span>
-          )}
-          {trailingContent}
-        </div>
-        {expandable && (isComplete || expanded) && (
-          <div
-            className={cn(
-              showChevronOnHoverOnly &&
-                !expanded &&
-                "opacity-0 group-hover:opacity-100 transition-opacity",
-            )}
-          >
-            <IconChevronRight
-              className={cn(
-                "shrink-0 text-muted-foreground transition-transform duration-150",
-                "size-3.5",
-                expanded ? "rotate-90" : "rotate-0",
-              )}
-            />
-          </div>
         )}
-      </div>
-
-      {expandable && (
-        <AnimatePresence>
-          {expanded && children && (
-            <motion.div {...expandMotionProps} className="overflow-hidden">
-              {children}
-            </motion.div>
+        <span className="font-[450] whitespace-nowrap shrink-0">
+          {isAnimating && shimmerLabel ? (
+            <TextShimmer
+              as="span"
+              duration={1.2}
+              className="inline-flex items-center leading-none h-4 m-0"
+            >
+              {shimmerLabel}
+            </TextShimmer>
+          ) : (
+            completeLabel
           )}
-        </AnimatePresence>
+        </span>
+        {detail && (
+          <span className="font-normal truncate min-w-0 flex-1 text-an-foreground-muted/60">
+            {detail}
+          </span>
+        )}
+        {trailingContent}
+      </div>
+      {expandable && (isComplete || isExpanded) && (
+        <div>
+          <IconChevronRight
+            className={cn(
+              "shrink-0 text-muted-foreground transition-transform duration-150 ease-out",
+              "size-3",
+              "rotate-0 group-data-panel-open:rotate-90",
+            )}
+          />
+        </div>
       )}
     </div>
+  );
+
+  if (!expandable) {
+    return <div className="flex flex-col gap-1">{row}</div>;
+  }
+
+  const rootProps =
+    expanded === undefined
+      ? { defaultOpen: false }
+      : { open: expanded, onOpenChange: onToggleExpand };
+
+  return (
+    <Collapsible.Root className="flex flex-col gap-2" {...rootProps}>
+      <Collapsible.Trigger
+        className="group flex"
+        disabled={!canToggle}
+        aria-disabled={!canToggle}
+      >
+        {row}
+      </Collapsible.Trigger>
+      <Collapsible.Panel
+        className={cn(
+          "overflow-hidden",
+          "h-[var(--collapsible-panel-height)] transition-all duration-150 ease-out",
+          "data-ending-style:h-0 data-starting-style:h-0",
+          "[&[hidden]:not([hidden='until-found'])]:hidden",
+        )}
+      >
+        {children}
+      </Collapsible.Panel>
+    </Collapsible.Root>
   );
 }

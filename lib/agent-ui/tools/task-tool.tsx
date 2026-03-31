@@ -1,4 +1,4 @@
-import React, { memo, useState, useEffect, useRef } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { toolRegistry } from "./tool-registry";
 import { GenericTool } from "./generic-tool";
 import { getToolStatus } from "../utils/format-tool";
@@ -29,9 +29,6 @@ export const TaskTool = memo(function TaskTool({
   chatStatus,
 }: TaskToolProps) {
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const wasStreamingRef = useRef(isPending);
   const description = part.input?.description || "";
   const [elapsedMs, setElapsedMs] = useState(0);
   const startedAt =
@@ -42,19 +39,6 @@ export const TaskTool = memo(function TaskTool({
     part.output?.totalDurationMs ||
     part.output?.duration ||
     part.output?.duration_ms;
-
-  useEffect(() => {
-    if (wasStreamingRef.current && !isPending) {
-      setIsExpanded(false);
-    }
-    wasStreamingRef.current = isPending;
-  }, [isPending]);
-
-  useEffect(() => {
-    if (isPending && isExpanded && scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [nestedTools.length, isPending, isExpanded]);
 
   useEffect(() => {
     if (isPending && startedAt) {
@@ -77,12 +61,8 @@ export const TaskTool = memo(function TaskTool({
       }
     }
 
-    if (description) {
-      return description.length > 60
-        ? description.slice(0, 57) + "..."
-        : description;
-    }
-    return "";
+    if (!description) return "";
+    return description.length > 60 ? `${description.slice(0, 57)}...` : description;
   })();
   const elapsedTimeDisplay = formatElapsedTime(
     !isPending && outputDuration ? outputDuration : elapsedMs,
@@ -102,11 +82,6 @@ export const TaskTool = memo(function TaskTool({
         isAnimating={isPending}
         detail={subtitle}
         expandable={hasNestedTools}
-        expanded={isExpanded}
-        onToggleExpand={
-          hasNestedTools ? () => setIsExpanded(!isExpanded) : undefined
-        }
-        showChevronOnHoverOnly
         trailingContent={
           elapsedTimeDisplay ? (
             <span className="font-normal tabular-nums shrink-0 text-an-foreground-muted/60">
@@ -120,9 +95,8 @@ export const TaskTool = memo(function TaskTool({
             <div className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none bg-linear-to-b from-an-background to-transparent" />
           )}
           <div
-            ref={scrollRef}
             className={cn(
-              nestedTools.length > 1 ? "space-y-3 pt-3" : "space-y-0",
+              nestedTools.length > 1 ? "space-y-2" : "space-y-0",
               isPending &&
                 nestedTools.length > MAX_VISIBLE_TOOLS &&
                 "overflow-y-auto max-h-[120px]",

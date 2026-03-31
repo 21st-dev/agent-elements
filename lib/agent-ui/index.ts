@@ -51,7 +51,6 @@ export { ThinkingTool } from "./tools/thinking-tool";
 export { ApproveTool } from "./tools/approve-tool";
 export { GenericTool } from "./tools/generic-tool";
 export { ToolRowBase } from "./tools/tool-row-base";
-export { ToolTimer } from "./tools/tool-timer";
 export { ActionRow } from "./tools/action-row";
 export { routeToolCall } from "./tools/tool-router";
 

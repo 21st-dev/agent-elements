@@ -335,7 +335,7 @@ export const COMPONENT_SHOWCASES: Array<{
     align: "stretch" as const,
     pad: "p-3",
     node: (
-      <div className="h-full w-full flex flex-col">
+      <div className="h-full w-full">
         <MessageList
           messages={sampleMessages}
           status={readyStatus}
