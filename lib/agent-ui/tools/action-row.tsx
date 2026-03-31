@@ -5,7 +5,7 @@ import { ToolRowBase } from "./tool-row-base";
 const ACTION_LABELS = [
   "Brewing...",
   "Crafting...",
-  "Working...",
+  "Processing...",
   "Preparing...",
 ];
 

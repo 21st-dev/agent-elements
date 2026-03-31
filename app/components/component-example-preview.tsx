@@ -26,6 +26,7 @@ import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
 import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
 import { MessageList } from "@/lib/agent-ui";
+import { SpiralLoader } from "@/app/components/spiral-loader";
 
 const noop = () => {};
 const sampleImage =
@@ -184,6 +185,15 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
         <TextShimmer as="span" duration={0.9} spread={60}>
           Rapid sync
         </TextShimmer>
+      </div>
+    );
+  }
+  if (previewId === "SpiralLoader/sizes") {
+    return (
+      <div className="flex items-center gap-4">
+        <SpiralLoader size={16} />
+        <SpiralLoader size={24} />
+        <SpiralLoader size={32} />
       </div>
     );
   }

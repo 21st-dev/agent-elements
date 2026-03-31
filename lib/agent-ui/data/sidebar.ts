@@ -14,6 +14,7 @@ const COMPONENT_ITEMS = [
   "FileChip",
   "ImageThumbInput",
   "TextShimmer",
+  "SpiralLoader",
   "BashTool",
   "EditTool",
   "SearchTool",

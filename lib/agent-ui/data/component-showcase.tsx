@@ -33,6 +33,7 @@ import {
   GenericTool,
 } from "@/lib/agent-ui";
 import { TextShimmer } from "@/lib/agent-ui/components/text-shimmer";
+import { SpiralLoader } from "@/app/components/spiral-loader";
 import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";
 
 export type CardAlign = "center" | "stretch" | "bottom";
@@ -412,6 +413,14 @@ export const COMPONENT_SHOWCASES: Array<{
       <TextShimmer as="span" duration={1.2} className="text-sm">
         Shimmering status
       </TextShimmer>
+    ),
+  },
+  {
+    name: "SpiralLoader",
+    node: (
+      <div className="flex items-center justify-center h-full">
+        <SpiralLoader size={32} />
+      </div>
     ),
   },
   {

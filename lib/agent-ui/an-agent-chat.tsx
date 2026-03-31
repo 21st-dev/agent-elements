@@ -7,6 +7,7 @@ import { WindowChrome } from "./archive/window-chrome";
 import { applyTheme } from "./theme";
 import { cn } from "./utils/cn";
 import type { AgentChatProps } from "./types";
+import { SpiralLoader } from "@/app/components/spiral-loader";
 
 export function AgentChat({
   messages,

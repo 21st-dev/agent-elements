@@ -595,6 +595,36 @@ export function Example() {
     ],
   },
   {
+    name: "SpiralLoader",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { SpiralLoader } from "@/app/components/spiral-loader";
+
+export function Example() {
+  return <SpiralLoader size={24} />;
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "SpiralLoader renders the Lottie spiral animation with alternating fast/slow phases. Use size to control the square canvas.",
+      },
+      {
+        type: "example",
+        title: "Sizes",
+        previewId: "SpiralLoader/sizes",
+        code: `<div className="flex items-center gap-4">
+  <SpiralLoader size={16} />
+  <SpiralLoader size={24} />
+  <SpiralLoader size={32} />
+</div>`,
+      },
+    ],
+  },
+  {
     name: "BashTool",
     blocks: [
       {

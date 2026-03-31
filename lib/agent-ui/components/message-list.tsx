@@ -18,6 +18,7 @@ import { ToolRowBase } from "../tools/tool-row-base";
 import { IconCopy, IconCheck } from "@tabler/icons-react";
 import { ToolRenderer as DefaultToolRenderer } from "../tools/tool-renderer";
 import { normalizeAssistantToolParts } from "../utils/tool-part-normalizer";
+import { SpiralLoader } from "@/app/components/spiral-loader";
 
 interface MessageListProps {
   messages: UIMessage[];
@@ -455,7 +456,7 @@ export const MessageList = memo(function MessageList({
     () => isStreaming && !getLastAssistantHasContent(normalizedMessages),
     [isStreaming, normalizedMessages],
   );
-  const planningLabel = "Working...";
+  const planningLabel = "Processing...";
   const turns = useMemo(
     () => groupMessagesIntoTurns(normalizedMessages),
     [normalizedMessages],
@@ -569,6 +570,7 @@ export const MessageList = memo(function MessageList({
                 {/* Planning label inside last turn so it appears right below user message */}
                 {isLastTurn && showPlanning && (
                   <ToolRowBase
+                    icon={<SpiralLoader size={12} />}
                     shimmerLabel={planningLabel}
                     completeLabel="Done"
                     isAnimating={true}
