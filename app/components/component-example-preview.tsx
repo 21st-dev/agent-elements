@@ -46,7 +46,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
         status="ready"
         onStop={noop}
         onAttach={noop}
-        attachedImages={[{ id: "img-3", filename: "input.png", url: sampleImage }]}
+        attachedImages={[
+          { id: "img-3", filename: "input.png", url: sampleImage },
+        ]}
         attachedFiles={[{ id: "file-3", filename: "spec.md", size: 3200 }]}
         onRemoveImage={noop}
         onRemoveFile={noop}
@@ -123,11 +125,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "ContextItems/chips") {
     return (
-      <ContextItems
-        images={chipImages}
-        files={chipFiles}
-        previewStyle="chip"
-      />
+      <ContextItems images={chipImages} files={chipFiles} previewStyle="chip" />
     );
   }
   if (previewId === "FileChip/basic") {
@@ -147,11 +145,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "ImageThumbInput/basic") {
     return (
       <div className="flex items-center gap-2">
-        <ImageThumbInput
-          id="img-1"
-          filename="logo.png"
-          url={sampleImage}
-        />
+        <ImageThumbInput id="img-1" filename="logo.png" url={sampleImage} />
         <ImageThumbInput
           id="img-2"
           filename="logo-broken.png"
@@ -299,19 +293,42 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     );
   }
   if (previewId === "McpTool/interrupted") {
-    return <McpTool part={mcpInterruptedPart} mcpInfo={mcpInfo} chatStatus="ready" />;
+    return (
+      <McpTool part={mcpInterruptedPart} mcpInfo={mcpInfo} chatStatus="ready" />
+    );
   }
   if (previewId === "ThinkingTool/collapsed") {
     return <ThinkingTool part={thinkingCollapsedPart} />;
   }
   if (previewId === "GenericTool/completed") {
-    return <GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />;
+    return (
+      <GenericTool
+        title="Custom tool"
+        subtitle="Preview"
+        isPending={false}
+        isError={false}
+      />
+    );
   }
   if (previewId === "GenericTool/pending") {
-    return <GenericTool title="Fetching records" subtitle="db.orders" isPending={true} isError={false} />;
+    return (
+      <GenericTool
+        title="Fetching records"
+        subtitle="db.orders"
+        isPending={true}
+        isError={false}
+      />
+    );
   }
   if (previewId === "GenericTool/error") {
-    return <GenericTool title="Write failed" subtitle="permissions" isPending={false} isError={true} />;
+    return (
+      <GenericTool
+        title="Write failed"
+        subtitle="permissions"
+        isPending={false}
+        isError={true}
+      />
+    );
   }
   if (previewId === "UserMessage/basic") {
     return <UserMessage message={userTextMessage} />;
@@ -329,8 +346,10 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
 
 function InputBarFocusPreview() {
   return (
-    <div style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties}>
-      <InputBar onSend={noop} status="ready" onStop={noop} autoFocus />
+    <div
+      style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties}
+    >
+      <InputBar onSend={noop} status="ready" onStop={noop} />
     </div>
   );
 }
@@ -428,10 +447,10 @@ const streamingReleaseContent = [
   "",
   "## Example",
   "",
-  "Use \"StreamingMarkdown\" to render assistant text as it streams.",
+  'Use "StreamingMarkdown" to render assistant text as it streams.',
   "",
   "```ts",
-  "console.log(\"Hello from markdown\");",
+  'console.log("Hello from markdown");',
   "```",
 ].join("\n");
 
@@ -527,14 +546,12 @@ const editToolMissingPathPart = {
   input: { old_string: "foo", new_string: "bar" },
 };
 
-
 const approveToolPart = {
   type: "tool-Approve",
   toolCallId: "approve-1",
   state: "input-available",
   input: {},
 };
-
 
 const searchResultsDefault = {
   results: [
@@ -790,8 +807,16 @@ const planPendingPart = {
 };
 
 const taskNestedTools = [
-  { type: "tool-Bash", state: "output-available", input: { command: "pnpm lint" } },
-  { type: "tool-Grep", state: "output-available", input: { pattern: "InputBar" } },
+  {
+    type: "tool-Bash",
+    state: "output-available",
+    input: { command: "pnpm lint" },
+  },
+  {
+    type: "tool-Grep",
+    state: "output-available",
+    input: { pattern: "InputBar" },
+  },
   {
     type: "tool-Read",
     state: "output-available",
@@ -839,7 +864,7 @@ const mcpCompletePart = {
   output: [
     {
       type: "text",
-      text: "[{\"id\":\"res_1\",\"name\":\"Billing\"},{\"id\":\"res_2\",\"name\":\"Support\"}]",
+      text: '[{"id":"res_1","name":"Billing"},{"id":"res_2","name":"Support"}]',
     },
   ],
 };
@@ -892,9 +917,7 @@ const thumbnailImages = [
   },
 ];
 
-const thumbnailFiles = [
-  { id: "file-1", filename: "notes.md", size: 2400 },
-];
+const thumbnailFiles = [{ id: "file-1", filename: "notes.md", size: 2400 }];
 
 const chipImages = [
   {
@@ -921,7 +944,7 @@ const streamingFullContent = [
   "We will deliver a tight summary, then provide supporting details.",
   "",
   "```ts",
-  "const steps = [\"parse\", \"outline\", \"draft\"];",
+  'const steps = ["parse", "outline", "draft"];',
   "```",
   "",
   "| Step | Status |",

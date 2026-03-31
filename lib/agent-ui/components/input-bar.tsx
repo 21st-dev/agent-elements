@@ -5,6 +5,7 @@ import type { ChatStatus } from "ai";
 import type { ModelOption } from "../types";
 import { cn } from "../utils/cn";
 import { CloseIcon } from "../icons/shared-icons";
+
 type InputConfig = {
   inputBarPlaceholder: string;
   attachmentButtonStyle: "plus-circle" | "paperclip" | "hidden";
@@ -28,6 +29,7 @@ const DEFAULT_INPUT_CONFIG: InputConfig = {
   sendButtonStyle: "circle-icon",
   stopButtonStyle: "circle-square",
 };
+
 import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "../archive/attachment-button";
 import { ModelPopover, ModelBadge } from "../archive/model-selector";
@@ -406,12 +408,12 @@ export const InputBar = memo(function InputBar({
                   }}
                   className="cursor-pointer"
                 >
-                <SendButton
-                  variant={config.sendButtonStyle}
-                  stopVariant={config.stopButtonStyle}
-                  isTyping={hasInput && !disabled}
-                  isStreaming={isStreaming}
-                />
+                  <SendButton
+                    variant={config.sendButtonStyle}
+                    stopVariant={config.stopButtonStyle}
+                    isTyping={hasInput && !disabled}
+                    isStreaming={isStreaming}
+                  />
                 </div>
               </div>
             </div>
