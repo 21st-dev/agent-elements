@@ -1,5 +1,5 @@
 import type { UIMessage, ChatStatus } from "ai";
-import React from "react";
+import React, { CSSProperties } from "react";
 import {
   MessageList,
   InputBar,
@@ -70,6 +70,16 @@ const sampleMessages: UIMessage[] = [
     role: "assistant",
     parts: [textPart("Added tool cards and layout tweaks.")],
   },
+  {
+    id: "msg-user-3",
+    role: "user",
+    parts: [textPart("Can you also include a mobile preview?")],
+  },
+  {
+    id: "msg-assistant-3",
+    role: "assistant",
+    parts: [textPart("Yes, the components are fully responsive!")],
+  },
 ];
 
 const models = [
@@ -85,18 +95,41 @@ const modes = [
 ];
 
 const streamingMarkdownContent = [
-  "# Release notes",
+  "# Release Notes",
   "",
-  "- Added streaming markdown",
-  "- Improved tool rendering",
+  "Welcome to the **Agent UI** showcase! Here's a breakdown of the latest features and improvements designed to enhance your development workflow.",
   "",
-  "## Example",
+  "## ✨ Key Highlights",
   "",
-  'Use "StreamingMarkdown" to render assistant text as it streams.',
+  "- **Streaming Markdown**: Real-time rendering of assistant responses.",
+  "- **Interactive Tool Cards**: Native UI for Bash, Search, and planning tools.",
+  "- **Responsive Layouts**: Optimized for both side-by-side and mobile views.",
   "",
-  "```ts",
-  'console.log("Hello from markdown");',
+  "## 📊 Component Status",
+  "",
+  "| Component | Status | Priority |",
+  "| :--- | :--- | :--- |",
+  "| MessageList | ✅ Ready | High |",
+  "| InputBar | 🧪 Beta | Medium |",
+  "| StreamingMarkdown | ✅ Ready | High |",
+  "",
+  "## 🛠️ Implementation Example",
+  "",
+  "Integrating the `StreamingMarkdown` component is straightforward:",
+  "",
+  "```tsx",
+  "import { StreamingMarkdown } from '@/lib/agent-ui';",
+  "",
+  "export function ChatMessage({ content }) {",
+  "  return <StreamingMarkdown content={content} />;",
+  "}",
   "```",
+  "",
+  "> [!TIP]",
+  "> Use the `className` prop to customize the typography and spacing of the rendered markdown.",
+  "",
+  "---",
+  "_Last updated: March 2026_",
 ].join("\n");
 
 const bashPart = {
@@ -313,10 +346,17 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "InputBar",
-    pad: "p-3",
     node: (
-      <div className="w-full">
-        <InputBar onSend={noop} status={readyStatus} onStop={noop} />
+      <div
+        className="w-full"
+        style={{ "--an-input-focus-outline": "#0ea5e9" } as CSSProperties}
+      >
+        <InputBar
+          onSend={noop}
+          status={readyStatus}
+          onStop={noop}
+          onAttach={noop}
+        />
       </div>
     ),
   },
@@ -417,11 +457,7 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "SpiralLoader",
-    node: (
-      <div className="flex items-center justify-center h-full">
-        <SpiralLoader size={32} />
-      </div>
-    ),
+    node: <SpiralLoader size={32} />,
   },
   {
     name: "BashTool",

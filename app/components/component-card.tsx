@@ -10,6 +10,7 @@ type ComponentCardProps = {
   id?: string;
   className?: string;
   contentClassName?: string;
+  square?: boolean;
   children: React.ReactNode;
 };
 
@@ -20,6 +21,7 @@ export function ComponentCard({
   id,
   className,
   contentClassName,
+  square = true,
   children,
 }: ComponentCardProps) {
   const alignClass =
@@ -33,7 +35,8 @@ export function ComponentCard({
     <div
       id={id ?? componentIdFromName(name)}
       className={cn(
-        "aspect-square overflow-hidden bg-background relative flex",
+        "overflow-hidden bg-background relative flex ring-1 ring-foreground/6 shadow-2xs",
+        square ? "aspect-square" : "h-full",
         className,
       )}
     >
