@@ -10,19 +10,21 @@ import {
 } from "../../utils/tool-adapters";
 import { cn } from "../../utils/cn";
 
-type SearchResult = { source: SourceType; title: string; date: string };
+export type SearchResult = { source: SourceType; title: string; date: string };
+
+export type SearchGroupRichProps = {
+  toolSteps: Extract<TimelineStep, { type: "tool-call" }>[];
+  stepStates: Record<string, StepState>;
+  onStepComplete: (id: string) => void;
+  results?: SearchResult[];
+};
 
 export function SearchGroupRich({
   toolSteps,
   stepStates,
   onStepComplete,
   results = [],
-}: {
-  toolSteps: Extract<TimelineStep, { type: "tool-call" }>[];
-  stepStates: Record<string, StepState>;
-  onStepComplete: (id: string) => void;
-  results?: SearchResult[];
-}) {
+}: SearchGroupRichProps) {
   const anyAnimating = toolSteps.some((s) => stepStates[s.id] === "animating");
   const searchQuery =
     toolSteps.find((s) => s.searchQuery)?.searchQuery ?? "searching...";
@@ -82,14 +84,16 @@ export function SearchGroupRich({
   );
 }
 
-export const SearchTool = memo(function SearchTool({
-  part,
-  results,
-}: {
+export type SearchToolProps = {
   part: any;
   results?: SearchResult[];
   sourceTabs?: { source: SourceType; label: string; count: number }[];
-}) {
+};
+
+export const SearchTool = memo(function SearchTool({
+  part,
+  results,
+}: SearchToolProps) {
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "search", {
     toolName: part.type?.replace("tool-", "") || "WebSearch",
     args: part.input ?? part.args ?? {},

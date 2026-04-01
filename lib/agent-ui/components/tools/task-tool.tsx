@@ -5,7 +5,7 @@ import { getToolStatus } from "../../utils/format-tool";
 import { cn } from "../../utils/cn";
 import { ToolRowBase } from "./tool-row-base";
 
-type TaskToolProps = {
+export type TaskToolProps = {
   part: any;
   nestedTools?: any[];
   chatStatus?: string;

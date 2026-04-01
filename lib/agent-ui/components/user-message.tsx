@@ -3,7 +3,7 @@ import type { UIMessage } from "ai";
 import { cn } from "../utils/cn";
 import { FileChip } from "./input/file-chip";
 
-type UserMessageProps = {
+export type UserMessageProps = {
   message: UIMessage;
   className?: string;
 };

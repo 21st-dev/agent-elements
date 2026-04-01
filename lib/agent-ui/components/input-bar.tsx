@@ -43,7 +43,7 @@ import { useInputTyping } from "./input/input-typing";
 
 export type { AttachedImage, AttachedFile };
 
-type InputBarProps = {
+export type InputBarProps = {
   onSend: (message: { role: "user"; content: string }) => void;
   status: ChatStatus;
   onStop: () => void;

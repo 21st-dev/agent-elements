@@ -9,17 +9,19 @@ const ACTION_LABELS = [
   "Preparing...",
 ];
 
+export type ActionRowProps = {
+  step: Extract<TimelineStep, { type: "tool-call" }>;
+  state: StepState;
+  onComplete: () => void;
+  index: number;
+};
+
 export function ActionRow({
   step,
   state,
   onComplete,
   index,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-  index: number;
-}) {
+}: ActionRowProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isAnimating = state === "animating";
   const label = ACTION_LABELS[index % ACTION_LABELS.length]!;

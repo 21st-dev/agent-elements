@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "../utils/cn";
 
-type TextShimmerProps = {
+export type TextShimmerProps = {
   children: React.ReactNode;
   as?: React.ElementType;
   className?: string;

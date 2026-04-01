@@ -7,7 +7,7 @@ import {
   IconPhoto as ImageIcon,
 } from "@tabler/icons-react";
 
-type FileChipProps = {
+export type FileChipProps = {
   id: string;
   filename: string;
   size?: number;

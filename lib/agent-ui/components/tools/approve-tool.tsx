@@ -2,7 +2,7 @@ import React, { memo, useState } from "react";
 import { TextShimmer } from "../text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
 
-type ApproveToolProps = {
+export type ApproveToolProps = {
   part: any;
   chatStatus?: string;
   title?: string;

@@ -5,7 +5,7 @@ import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
 import type { McpToolInfo } from "./tool-registry";
 import { ToolRowBase } from "./tool-row-base";
 
-type McpToolProps = {
+export type McpToolProps = {
   part: any;
   mcpInfo: McpToolInfo;
   chatStatus?: string;

@@ -3,15 +3,17 @@ import type { TimelineStep, StepState } from "../../types/timeline";
 import { useToolComplete } from "../../hooks/use-tool-complete";
 import { ToolRowBase } from "./tool-row-base";
 
+export type GenericToolRowProps = {
+  step: Extract<TimelineStep, { type: "tool-call" }>;
+  state: StepState;
+  onComplete: () => void;
+};
+
 export function GenericToolRow({
   step,
   state,
   onComplete,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-}) {
+}: GenericToolRowProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
 
@@ -25,18 +27,20 @@ export function GenericToolRow({
   );
 }
 
+export type GenericToolProps = {
+  icon?: React.ComponentType<{ className?: string }>;
+  title: string;
+  subtitle?: string;
+  isPending: boolean;
+  isError?: boolean;
+};
+
 export const GenericTool = memo(function GenericTool({
   icon,
   title,
   subtitle,
   isPending,
-}: {
-  icon?: React.ComponentType<{ className?: string }>;
-  title: string;
-  subtitle?: string;
-  isPending: boolean;
-  isError: boolean;
-}) {
+}: GenericToolProps) {
   const Icon = icon;
 
   return (

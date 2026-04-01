@@ -20,7 +20,7 @@ import { ToolRenderer as DefaultToolRenderer } from "./tools/tool-renderer";
 import { normalizeAssistantToolParts } from "../utils/tool-part-normalizer";
 import { SpiralLoader } from "@/app/components/spiral-loader";
 
-type MessageListProps = {
+export type MessageListProps = {
   messages: UIMessage[];
   status: ChatStatus;
   className?: string;

@@ -34,6 +34,17 @@ export { FileChip } from "./components/input/file-chip";
 export { ImageThumbInput } from "./components/input/image-thumb-input";
 export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
+export type { MessageListProps } from "./components/message-list";
+export type { InputBarProps } from "./components/input-bar";
+export type { UserMessageProps } from "./components/user-message";
+export type { ErrorMessageProps } from "./components/error-message";
+export type { StreamingMarkdownProps } from "./components/streaming-markdown";
+export type { MessageActionsProps } from "./archive/message-actions";
+export type { AttachmentButtonProps } from "./archive/attachment-button";
+export type { ContextItemsProps } from "./components/input/context-items";
+export type { FileChipProps } from "./components/input/file-chip";
+export type { ImageThumbInputProps } from "./components/input/image-thumb-input";
+export type { TextShimmerProps } from "./components/text-shimmer";
 
 // Tools
 export { ToolRenderer } from "./components/tools/tool-renderer";
@@ -53,6 +64,19 @@ export { GenericTool } from "./components/tools/generic-tool";
 export { ToolRowBase } from "./components/tools/tool-row-base";
 export { ActionRow } from "./components/tools/action-row";
 export { routeToolCall } from "./components/tools/tool-router";
+export type { ToolRendererProps } from "./components/tools/tool-renderer";
+export type { BashToolProps, BashToolTerminalCardProps } from "./components/tools/bash-tool";
+export type { EditToolProps, EditToolDiffCardProps } from "./components/tools/edit-tool";
+export type { SearchToolProps, SearchGroupRichProps, SearchResult } from "./components/tools/search-tool";
+export type { TodoToolProps, TodoItem, TodoChange, DetectedChanges } from "./components/tools/todo-tool";
+export type { PlanToolProps, Plan, PlanStep } from "./components/tools/plan-tool";
+export type { TaskToolProps } from "./components/tools/task-tool";
+export type { McpToolProps } from "./components/tools/mcp-tool";
+export type { ThinkingToolProps, ThinkingCollapsedProps } from "./components/tools/thinking-tool";
+export type { ApproveToolProps } from "./components/tools/approve-tool";
+export type { GenericToolProps, GenericToolRowProps } from "./components/tools/generic-tool";
+export type { ToolRowBaseProps } from "./components/tools/tool-row-base";
+export type { ActionRowProps } from "./components/tools/action-row";
 
 // Hooks
 export { useToolComplete } from "./hooks/use-tool-complete";

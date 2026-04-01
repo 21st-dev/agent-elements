@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { cn } from "../utils/cn";
 
-type ErrorMessageProps = {
+export type ErrorMessageProps = {
   title?: string;
   message: string;
   className?: string;

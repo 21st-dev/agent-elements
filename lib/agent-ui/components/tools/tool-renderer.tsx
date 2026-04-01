@@ -13,7 +13,7 @@ import { SearchTool } from "./search-tool";
 import { ApproveTool } from "./approve-tool";
 import type { CustomToolRendererProps } from "../../types";
 
-type ToolRendererProps = {
+export type ToolRendererProps = {
   part: any;
   nestedTools?: any[];
   chatStatus?: string;

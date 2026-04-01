@@ -10,6 +10,15 @@ import {
   mapToolStateToStepState,
 } from "../../utils/tool-adapters";
 
+export type EditToolDiffCardProps = {
+  step: Extract<TimelineStep, { type: "tool-call" }>;
+  state: StepState;
+  onComplete: () => void;
+  input?: Record<string, unknown>;
+  output?: Record<string, unknown>;
+  isCollapsible?: boolean;
+};
+
 export function EditToolDiffCard({
   step,
   state,
@@ -17,14 +26,7 @@ export function EditToolDiffCard({
   input,
   output,
   isCollapsible = false,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-  input?: Record<string, unknown>;
-  output?: Record<string, unknown>;
-  isCollapsible?: boolean;
-}) {
+}: EditToolDiffCardProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
   const fileName = step.filePath?.split("/").pop() ?? step.toolDetail;
@@ -183,13 +185,15 @@ export function EditToolDiffCard({
   );
 }
 
+export type EditToolProps = {
+  part: any;
+  isCollapsible?: boolean;
+};
+
 export const EditTool = memo(function EditTool({
   part,
   isCollapsible = false,
-}: {
-  part: any;
-  isCollapsible?: boolean;
-}) {
+}: EditToolProps) {
   const toolName = (part.type as string)?.replace("tool-", "") || "Edit";
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "edit", {
     toolName,

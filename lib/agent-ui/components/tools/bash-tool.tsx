@@ -16,15 +16,17 @@ function extractCommandSummary(cmd: string): string {
     .join(", ");
 }
 
+export type BashToolTerminalCardProps = {
+  step: Extract<TimelineStep, { type: "tool-call" }>;
+  state: StepState;
+  onComplete: () => void;
+};
+
 export function BashToolTerminalCard({
   step,
   state,
   onComplete,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-}) {
+}: BashToolTerminalCardProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
   const command = step.bashCommand ?? step.toolDetail;
@@ -82,11 +84,13 @@ export function BashToolTerminalCard({
   );
 }
 
+export type BashToolProps = {
+  part: any;
+};
+
 export const BashTool = memo(function BashTool({
   part,
-}: {
-  part: any;
-}) {
+}: BashToolProps) {
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "bash", {
     toolName: "Bash",
     args: part.input ?? part.args ?? {},

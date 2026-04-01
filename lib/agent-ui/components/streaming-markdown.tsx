@@ -6,7 +6,7 @@ function fixNumberedListBreaks(text: string): string {
   return text.replace(/^(\d+)\.\s*\n+\s*\n*/gm, "$1. ");
 }
 
-type StreamingMarkdownProps = {
+export type StreamingMarkdownProps = {
   content: string;
   className?: string;
   textContrast?: "normal" | "high";

@@ -4,7 +4,7 @@ import { TextShimmer } from "../text-shimmer";
 import { IconChevronRight } from "@tabler/icons-react";
 import { cn } from "../../utils/cn";
 
-type ToolRowBaseProps = {
+export type ToolRowBaseProps = {
   icon?: ReactNode;
   shimmerLabel?: string;
   completeLabel: string;

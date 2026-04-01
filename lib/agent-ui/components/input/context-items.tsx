@@ -14,7 +14,7 @@ export type AttachedFile = {
   size?: number;
 };
 
-type ContextItemsProps = {
+export type ContextItemsProps = {
   images: AttachedImage[];
   files: AttachedFile[];
   previewStyle: "thumbnail" | "chip" | "hidden";

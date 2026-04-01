@@ -7,7 +7,7 @@ import { IconSpinner, CheckIcon } from "../../icons";
 import { getToolStatus } from "../../utils/format-tool";
 import { cn } from "../../utils/cn";
 
-type PlanStep = {
+export type PlanStep = {
   id: string;
   title: string;
   description?: string;
@@ -16,7 +16,7 @@ type PlanStep = {
   status: "pending" | "in_progress" | "completed" | "skipped";
 };
 
-type Plan = {
+export type Plan = {
   id: string;
   title: string;
   summary?: string;
@@ -29,7 +29,7 @@ type Plan = {
     | "completed";
 };
 
-type PlanToolProps = {
+export type PlanToolProps = {
   part: {
     type: string;
     toolCallId: string;

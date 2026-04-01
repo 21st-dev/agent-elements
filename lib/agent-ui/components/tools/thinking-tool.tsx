@@ -7,15 +7,17 @@ import {
   mapToolStateToStepState,
 } from "../../utils/tool-adapters";
 
+export type ThinkingCollapsedProps = {
+  step: Extract<TimelineStep, { type: "tool-call" }>;
+  state: StepState;
+  onComplete: () => void;
+};
+
 export function ThinkingCollapsed({
   step,
   state,
   onComplete,
-}: {
-  step: Extract<TimelineStep, { type: "tool-call" }>;
-  state: StepState;
-  onComplete: () => void;
-}) {
+}: ThinkingCollapsedProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
 
   return (
@@ -32,17 +34,19 @@ export function ThinkingCollapsed({
   );
 }
 
+export type ThinkingToolProps = {
+  part?: any;
+  step?: Extract<TimelineStep, { type: "tool-call" }>;
+  state?: StepState;
+  onComplete?: () => void;
+};
+
 export const ThinkingTool = memo(function ThinkingTool({
   part,
   step: externalStep,
   state: externalState,
   onComplete: externalOnComplete,
-}: {
-  part?: any;
-  step?: Extract<TimelineStep, { type: "tool-call" }>;
-  state?: StepState;
-  onComplete?: () => void;
-}) {
+}: ThinkingToolProps) {
   let step: Extract<TimelineStep, { type: "tool-call" }>;
   let stepState: StepState;
   let onComplete: () => void;

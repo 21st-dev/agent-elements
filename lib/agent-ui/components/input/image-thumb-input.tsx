@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { IconX as X, IconPhotoOff as ImageOff } from "@tabler/icons-react";
 
-type ImageThumbInputProps = {
+export type ImageThumbInputProps = {
   id: string;
   filename: string;
   url: string;

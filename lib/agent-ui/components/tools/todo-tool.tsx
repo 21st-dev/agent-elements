@@ -11,12 +11,12 @@ export type TodoItem = {
   activeForm?: string;
 };
 
-type TodoToolProps = {
+export type TodoToolProps = {
   part: any;
   chatStatus?: string;
 };
 
-type TodoChange = {
+export type TodoChange = {
   todo: TodoItem;
   oldStatus?: TodoItem["status"];
   newStatus: TodoItem["status"];
@@ -25,7 +25,7 @@ type TodoChange = {
 
 type ChangeType = "creation" | "single" | "multiple";
 
-type DetectedChanges = {
+export type DetectedChanges = {
   type: ChangeType;
   items: TodoChange[];
 };
