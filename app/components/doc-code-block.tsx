@@ -35,14 +35,15 @@ export async function DocCodeBlock({
   return (
     <div
       className={cn(
+        "p-3",
         variant === "plain"
           ? "bg-transparent"
-          : "rounded-an-tool-border-radius border border-border bg-background overflow-hidden",
+          : "rounded-[8px] outline outline-foreground/8 shadow-2xs bg-background overflow-hidden",
         className,
       )}
     >
       <div
-        className="an-markdown text-[12px]"
+        className="an-markdown text-[13px]"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>
