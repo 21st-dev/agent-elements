@@ -1,14 +1,14 @@
 import { memo } from "react";
-import type { TimelineStep, StepState } from "../types/timeline";
-import type { SourceType } from "../icons/source-icons";
+import type { TimelineStep, StepState } from "../../types/timeline";
+import type { SourceType } from "../../icons/source-icons";
 import { IconFileText } from "@tabler/icons-react";
 import { ToolRowBase } from "./tool-row-base";
-import { useToolComplete } from "../hooks/use-tool-complete";
+import { useToolComplete } from "../../hooks/use-tool-complete";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
-} from "../utils/tool-adapters";
-import { cn } from "../utils/cn";
+} from "../../utils/tool-adapters";
+import { cn } from "../../utils/cn";
 
 type SearchResult = { source: SourceType; title: string; date: string };
 

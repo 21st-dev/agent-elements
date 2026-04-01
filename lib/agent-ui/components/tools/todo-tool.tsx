@@ -1,34 +1,34 @@
 import { memo, useMemo } from "react";
 import { IconCircle as Circle } from "@tabler/icons-react";
-import { CheckIcon, IconArrowRight, IconDoubleChevronRight } from "../icons";
-import { TextShimmer } from "../components/text-shimmer";
-import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
-import { cn } from "../utils/cn";
+import { CheckIcon, IconArrowRight, IconDoubleChevronRight } from "../../icons";
+import { TextShimmer } from "../text-shimmer";
+import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
+import { cn } from "../../utils/cn";
 
-export interface TodoItem {
+export type TodoItem = {
   content: string;
   status: "pending" | "in_progress" | "completed";
   activeForm?: string;
-}
+};
 
-interface TodoToolProps {
+type TodoToolProps = {
   part: any;
   chatStatus?: string;
-}
+};
 
-interface TodoChange {
+type TodoChange = {
   todo: TodoItem;
   oldStatus?: TodoItem["status"];
   newStatus: TodoItem["status"];
   index: number;
-}
+};
 
 type ChangeType = "creation" | "single" | "multiple";
 
-interface DetectedChanges {
+type DetectedChanges = {
   type: ChangeType;
   items: TodoChange[];
-}
+};
 
 function detectChanges(
   oldTodos: TodoItem[],

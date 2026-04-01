@@ -305,7 +305,7 @@ function buildConversation(): UIMessage[] {
           "Read",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/search-tool.tsx",
           },
           "result",
           { content: "..." },
@@ -329,7 +329,7 @@ function buildConversation(): UIMessage[] {
           "Edit",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/search-tool.tsx",
             old_string: "mock results",
             new_string: "props",
           },
@@ -487,7 +487,7 @@ function buildConversation(): UIMessage[] {
           "Edit",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/search-tool.tsx",
             old_string: "mockResults",
             new_string: "props",
           },
@@ -656,7 +656,7 @@ function buildConversation(): UIMessage[] {
               { source: "code", title: "lib/agent-ui/index.ts", date: "" },
               {
                 source: "code",
-                title: "lib/agent-ui/tools/index.ts",
+                title: "lib/agent-ui/components/tools/index.ts",
                 date: "",
               },
               {
@@ -681,12 +681,12 @@ function buildConversation(): UIMessage[] {
             results: [
               {
                 source: "code",
-                title: "lib/agent-ui/tools/search-tool.tsx",
+                title: "lib/agent-ui/components/tools/search-tool.tsx",
                 date: "definition",
               },
               {
                 source: "code",
-                title: "lib/agent-ui/tools/tool-renderer.tsx",
+                title: "lib/agent-ui/components/tools/tool-renderer.tsx",
                 date: "renderer",
               },
               {
@@ -1012,7 +1012,7 @@ function buildConversation(): UIMessage[] {
           "Read",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/search-tool.tsx",
           },
           "result",
           { content: "..." },
@@ -1021,7 +1021,7 @@ function buildConversation(): UIMessage[] {
           "Read",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/tool-renderer.tsx",
           },
           "result",
           { content: "..." },
@@ -1030,7 +1030,7 @@ function buildConversation(): UIMessage[] {
           "Edit",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/search-tool.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/search-tool.tsx",
             old_string: "if (!hasResults && !hasTabs)",
             new_string: "if (!hasResults && !hasTabs) return null",
           },
@@ -1059,7 +1059,7 @@ function buildConversation(): UIMessage[] {
         toolInvocation(
           "Edit",
           {
-            file_path: "/project/sandbox/repo/lib/agent-ui/tools/edit-tool.tsx",
+            file_path: "/project/sandbox/repo/lib/agent-ui/components/tools/edit-tool.tsx",
             old_string: "diffStyle",
             new_string: 'diffStyle: "unified"',
           },
@@ -1083,7 +1083,7 @@ function buildConversation(): UIMessage[] {
           "Edit",
           {
             file_path:
-              "/project/sandbox/repo/lib/agent-ui/tools/tool-renderer.tsx",
+              "/project/sandbox/repo/lib/agent-ui/components/tools/tool-renderer.tsx",
             old_string: "tool-WebSearch",
             new_string: "tool-Grep",
           },

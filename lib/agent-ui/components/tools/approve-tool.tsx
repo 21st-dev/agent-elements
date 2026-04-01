@@ -1,8 +1,8 @@
 import React, { memo, useState } from "react";
-import { TextShimmer } from "../components/text-shimmer";
-import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
+import { TextShimmer } from "../text-shimmer";
+import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
 
-interface ApproveToolProps {
+type ApproveToolProps = {
   part: any;
   chatStatus?: string;
   title?: string;
@@ -13,7 +13,7 @@ interface ApproveToolProps {
   rejectLabel?: string;
   onApprove?: () => void;
   onReject?: () => void;
-}
+};
 
 export const ApproveTool = memo(function ApproveTool({
   part,

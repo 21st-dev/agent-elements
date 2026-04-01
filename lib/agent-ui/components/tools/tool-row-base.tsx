@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Collapsible } from "@base-ui/react/collapsible";
-import { TextShimmer } from "../components/text-shimmer";
+import { TextShimmer } from "../text-shimmer";
 import { IconChevronRight } from "@tabler/icons-react";
-import { cn } from "../utils/cn";
+import { cn } from "../../utils/cn";
 
-interface ToolRowBaseProps {
+type ToolRowBaseProps = {
   icon?: ReactNode;
   shimmerLabel?: string;
   completeLabel: string;
@@ -15,7 +15,7 @@ interface ToolRowBaseProps {
   expanded?: boolean;
   onToggleExpand?: () => void;
   children?: ReactNode;
-}
+};
 
 export function ToolRowBase({
   icon,
@@ -40,7 +40,7 @@ export function ToolRowBase({
         canToggle ? "cursor-pointer" : "cursor-default",
       )}
     >
-      <div className="flex items-center gap-1 min-w-0 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 min-w-0 text-sm text-muted-foreground">
         {icon && (
           <span className="flex items-center justify-center size-3 shrink-0">
             {icon}

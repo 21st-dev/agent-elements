@@ -1,11 +1,11 @@
 import { memo } from "react";
-import type { TimelineStep, StepState } from "../types/timeline";
-import { useToolComplete } from "../hooks/use-tool-complete";
+import type { TimelineStep, StepState } from "../../types/timeline";
+import { useToolComplete } from "../../hooks/use-tool-complete";
 import { ToolRowBase } from "./tool-row-base";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
-} from "../utils/tool-adapters";
+} from "../../utils/tool-adapters";
 
 export function ThinkingCollapsed({
   step,

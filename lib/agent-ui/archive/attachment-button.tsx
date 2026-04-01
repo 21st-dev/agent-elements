@@ -1,10 +1,10 @@
 import React, { memo } from "react";
 import { PaperclipIcon } from "../icons/shared-icons";
 
-interface AttachmentButtonProps {
+type AttachmentButtonProps = {
   variant?: "plus-circle" | "paperclip" | "hidden";
   onClick?: () => void;
-}
+};
 
 export const AttachmentButton = memo(function AttachmentButton({
   variant,

@@ -1,11 +1,11 @@
 import React, { memo } from "react";
-import { TextShimmer } from "../components/text-shimmer";
-import type { TimelineStep, StepState } from "../types/timeline";
-import { useToolComplete } from "../hooks/use-tool-complete";
+import { TextShimmer } from "../text-shimmer";
+import type { TimelineStep, StepState } from "../../types/timeline";
+import { useToolComplete } from "../../hooks/use-tool-complete";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
-} from "../utils/tool-adapters";
+} from "../../utils/tool-adapters";
 
 function extractCommandSummary(cmd: string): string {
   return cmd

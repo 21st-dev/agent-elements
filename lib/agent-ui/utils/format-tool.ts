@@ -4,11 +4,11 @@
  * cache state externally and compare cached values.
  */
 
-interface CachedToolState {
+type CachedToolState = {
   state: string | undefined;
   inputJson: string;
   outputJson: string;
-}
+};
 
 const toolStateCache = new Map<string, CachedToolState>();
 

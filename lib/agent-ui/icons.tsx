@@ -1,8 +1,8 @@
 import React from "react";
 
-interface IconProps extends React.SVGProps<SVGSVGElement> {
+type IconProps = React.SVGProps<SVGSVGElement> & {
   className?: string;
-}
+};
 
 export function IconSpinner({ className, ...rest }: IconProps) {
   return (

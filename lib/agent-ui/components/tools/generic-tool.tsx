@@ -1,6 +1,6 @@
 import React, { memo } from "react";
-import type { TimelineStep, StepState } from "../types/timeline";
-import { useToolComplete } from "../hooks/use-tool-complete";
+import type { TimelineStep, StepState } from "../../types/timeline";
+import { useToolComplete } from "../../hooks/use-tool-complete";
 import { ToolRowBase } from "./tool-row-base";
 
 export function GenericToolRow({

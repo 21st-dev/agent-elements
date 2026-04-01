@@ -21,7 +21,7 @@ import {
   GenericTool,
   ErrorMessage,
 } from "@/lib/agent-ui";
-import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";
+import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
 import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";

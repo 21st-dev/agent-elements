@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { toolRegistry, parseMcpToolType } from "./tool-registry";
-import { getToolStatus } from "../utils/format-tool";
+import { getToolStatus } from "../../utils/format-tool";
 import { GenericTool } from "./generic-tool";
 import { BashTool } from "./bash-tool";
 import { EditTool } from "./edit-tool";
@@ -11,14 +11,14 @@ import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
 import { SearchTool } from "./search-tool";
 import { ApproveTool } from "./approve-tool";
-import type { CustomToolRendererProps } from "../types";
+import type { CustomToolRendererProps } from "../../types";
 
-interface ToolRendererProps {
+type ToolRendererProps = {
   part: any;
   nestedTools?: any[];
   chatStatus?: string;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
-}
+};
 
 function deriveToolStatus(
   part: any,

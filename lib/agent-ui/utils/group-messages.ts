@@ -1,9 +1,9 @@
 import type { UIMessage } from "ai";
 
-export interface MessageGroup {
+export type MessageGroup = {
   userMsg: UIMessage;
   assistantMsgs: UIMessage[];
-}
+};
 
 /** Group messages into conversation turns: [user, ...assistant] pairs */
 export function groupMessages(messages: UIMessage[]): MessageGroup[] {

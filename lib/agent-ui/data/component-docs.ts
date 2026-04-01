@@ -1117,7 +1117,7 @@ export function Example() {
         title: "Code",
         content:
           'import { McpTool } from "@/lib/agent-ui";\n' +
-          'import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";\n\n' +
+          'import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";\n\n' +
           'const mcpInfo = parseMcpToolType("tool-ListMcpResources");\n' +
           "const part = {\n" +
           '  type: "tool-ListMcpResources",\n' +

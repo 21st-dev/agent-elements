@@ -14,13 +14,13 @@ import { UserMessage } from "./user-message";
 import { StreamingMarkdown } from "./streaming-markdown";
 import { ErrorMessage } from "./error-message";
 import type { CustomToolRendererProps } from "../types";
-import { ToolRowBase } from "../tools/tool-row-base";
+import { ToolRowBase } from "./tools/tool-row-base";
 import { IconCopy, IconCheck } from "@tabler/icons-react";
-import { ToolRenderer as DefaultToolRenderer } from "../tools/tool-renderer";
+import { ToolRenderer as DefaultToolRenderer } from "./tools/tool-renderer";
 import { normalizeAssistantToolParts } from "../utils/tool-part-normalizer";
 import { SpiralLoader } from "@/app/components/spiral-loader";
 
-interface MessageListProps {
+type MessageListProps = {
   messages: UIMessage[];
   status: ChatStatus;
   className?: string;
@@ -36,7 +36,7 @@ interface MessageListProps {
     userMessage?: string;
   };
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
-}
+};
 
 const SCROLL_THRESHOLD = 80;
 const SCROLL_DURATION = 300;

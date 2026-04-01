@@ -1,15 +1,15 @@
 import React, { memo, useMemo } from "react";
 import { Streamdown } from "streamdown";
 import { createCodePlugin } from "@streamdown/code";
-import { getToolStatus, areToolPropsEqual } from "../utils/format-tool";
+import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
 import type { McpToolInfo } from "./tool-registry";
 import { ToolRowBase } from "./tool-row-base";
 
-interface McpToolProps {
+type McpToolProps = {
   part: any;
   mcpInfo: McpToolInfo;
   chatStatus?: string;
-}
+};
 
 const PRIORITY_ARGS = [
   "query",

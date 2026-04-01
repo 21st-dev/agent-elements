@@ -6,11 +6,11 @@ function fixNumberedListBreaks(text: string): string {
   return text.replace(/^(\d+)\.\s*\n+\s*\n*/gm, "$1. ");
 }
 
-interface StreamingMarkdownProps {
+type StreamingMarkdownProps = {
   content: string;
   className?: string;
   textContrast?: "normal" | "high";
-}
+};
 
 const code = createCodePlugin({
   themes: ["github-light", "github-dark"],
@@ -138,11 +138,7 @@ export function StreamingMarkdown({
         className,
       )}
     >
-      <Streamdown
-        components={components}
-        plugins={{ code }}
-        controls={{ code: false }}
-      >
+      <Streamdown components={components} plugins={{ code }} controls={{ code: false }}>
         {fixNumberedListBreaks(content)}
       </Streamdown>
     </div>

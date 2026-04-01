@@ -36,23 +36,23 @@ export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
 
 // Tools
-export { ToolRenderer } from "./tools/tool-renderer";
-export { BashTool } from "./tools/bash-tool";
-export { EditTool } from "./tools/edit-tool";
+export { ToolRenderer } from "./components/tools/tool-renderer";
+export { BashTool } from "./components/tools/bash-tool";
+export { EditTool } from "./components/tools/edit-tool";
 export {
   SearchTool,
   SearchGroupRich,
-} from "./tools/search-tool";
-export { TodoTool } from "./tools/todo-tool";
-export { PlanTool } from "./tools/plan-tool";
-export { TaskTool } from "./tools/task-tool";
-export { McpTool } from "./tools/mcp-tool";
-export { ThinkingTool } from "./tools/thinking-tool";
-export { ApproveTool } from "./tools/approve-tool";
-export { GenericTool } from "./tools/generic-tool";
-export { ToolRowBase } from "./tools/tool-row-base";
-export { ActionRow } from "./tools/action-row";
-export { routeToolCall } from "./tools/tool-router";
+} from "./components/tools/search-tool";
+export { TodoTool } from "./components/tools/todo-tool";
+export { PlanTool } from "./components/tools/plan-tool";
+export { TaskTool } from "./components/tools/task-tool";
+export { McpTool } from "./components/tools/mcp-tool";
+export { ThinkingTool } from "./components/tools/thinking-tool";
+export { ApproveTool } from "./components/tools/approve-tool";
+export { GenericTool } from "./components/tools/generic-tool";
+export { ToolRowBase } from "./components/tools/tool-row-base";
+export { ActionRow } from "./components/tools/action-row";
+export { routeToolCall } from "./components/tools/tool-router";
 
 // Hooks
 export { useToolComplete } from "./hooks/use-tool-complete";

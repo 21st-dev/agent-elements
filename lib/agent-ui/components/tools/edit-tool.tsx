@@ -1,14 +1,14 @@
 import React, { memo } from "react";
 import { MultiFileDiff, type FileContents } from "@pierre/diffs/react";
-import { TextShimmer } from "../components/text-shimmer";
-import type { TimelineStep, StepState } from "../types/timeline";
-import { useToolComplete } from "../hooks/use-tool-complete";
+import { TextShimmer } from "../text-shimmer";
+import type { TimelineStep, StepState } from "../../types/timeline";
+import { useToolComplete } from "../../hooks/use-tool-complete";
 import { IconChevronDown } from "@tabler/icons-react";
-import { FileExtIcon } from "../icons/file-ext-icon";
+import { FileExtIcon } from "../../icons/file-ext-icon";
 import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
-} from "../utils/tool-adapters";
+} from "../../utils/tool-adapters";
 
 export function EditToolDiffCard({
   step,

@@ -1,26 +1,26 @@
 import { ImageThumbInput } from "./image-thumb-input";
 import { FileChip } from "./file-chip";
 
-export interface AttachedImage {
+export type AttachedImage = {
   id: string;
   filename: string;
   url: string;
   size?: number;
-}
+};
 
-export interface AttachedFile {
+export type AttachedFile = {
   id: string;
   filename: string;
   size?: number;
-}
+};
 
-interface ContextItemsProps {
+type ContextItemsProps = {
   images: AttachedImage[];
   files: AttachedFile[];
   previewStyle: "thumbnail" | "chip" | "hidden";
   onRemoveImage?: (id: string) => void;
   onRemoveFile?: (id: string) => void;
-}
+};
 
 export function ContextItems({
   images,

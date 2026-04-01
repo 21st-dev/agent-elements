@@ -34,7 +34,7 @@ import {
 } from "@/lib/agent-ui";
 import { TextShimmer } from "@/lib/agent-ui/components/text-shimmer";
 import { SpiralLoader } from "@/app/components/spiral-loader";
-import { parseMcpToolType } from "@/lib/agent-ui/tools/tool-registry";
+import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
 
 export type CardAlign = "center" | "stretch" | "bottom";
 

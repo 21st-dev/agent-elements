@@ -1,14 +1,14 @@
 import React from "react";
 import { cn } from "../utils/cn";
 
-interface TextShimmerProps {
+type TextShimmerProps = {
   children: React.ReactNode;
   as?: React.ElementType;
   className?: string;
   duration?: number;
   spread?: number;
   delay?: number;
-}
+};
 
 function TextShimmerComponent({
   children,

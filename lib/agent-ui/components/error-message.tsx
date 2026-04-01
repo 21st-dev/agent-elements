@@ -1,11 +1,11 @@
 import { memo } from "react";
 import { cn } from "../utils/cn";
 
-interface ErrorMessageProps {
+type ErrorMessageProps = {
   title?: string;
   message: string;
   className?: string;
-}
+};
 
 export const ErrorMessage = memo(function ErrorMessage({
   title = "Something went wrong",

@@ -16,12 +16,12 @@ import {
 
 export type ToolVariant = "simple" | "collapsible";
 
-export interface ToolMeta {
+export type ToolMeta = {
   icon: React.ComponentType<{ className?: string }>;
   title: (part: any) => string;
   subtitle?: (part: any) => string;
   variant: ToolVariant;
-}
+};
 
 function getDisplayPath(filePath: string): string {
   if (!filePath) return "";
@@ -361,12 +361,12 @@ export const toolRegistry: Record<string, ToolMeta> = {
 // MCP tool parsing
 const MCP_TOOL_PREFIX = "tool-mcp__";
 
-export interface McpToolInfo {
+export type McpToolInfo = {
   serverName: string;
   toolName: string;
   displayName: string;
   category: string;
-}
+};
 
 const BUILTIN_MCP_TOOLS: Record<string, McpToolInfo> = {
   "tool-ListMcpResources": {

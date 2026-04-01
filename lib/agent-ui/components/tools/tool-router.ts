@@ -1,4 +1,4 @@
-import type { TimelineStep, StepState } from "../types/timeline";
+import type { TimelineStep, StepState } from "../../types/timeline";
 import React from "react";
 import { ThinkingCollapsed } from "./thinking-tool";
 import { EditToolDiffCard } from "./edit-tool";

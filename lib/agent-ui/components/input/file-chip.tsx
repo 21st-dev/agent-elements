@@ -7,14 +7,14 @@ import {
   IconPhoto as ImageIcon,
 } from "@tabler/icons-react";
 
-interface FileChipProps {
+type FileChipProps = {
   id: string;
   filename: string;
   size?: number;
   isImage?: boolean;
   url?: string;
   onRemove?: () => void;
-}
+};
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;

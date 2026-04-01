@@ -1,15 +1,15 @@
 import React, { memo, useEffect, useState } from "react";
 import { toolRegistry } from "./tool-registry";
 import { GenericTool } from "./generic-tool";
-import { getToolStatus } from "../utils/format-tool";
-import { cn } from "../utils/cn";
+import { getToolStatus } from "../../utils/format-tool";
+import { cn } from "../../utils/cn";
 import { ToolRowBase } from "./tool-row-base";
 
-interface TaskToolProps {
+type TaskToolProps = {
   part: any;
   nestedTools?: any[];
   chatStatus?: string;
-}
+};
 
 const MAX_VISIBLE_TOOLS = 5;
 

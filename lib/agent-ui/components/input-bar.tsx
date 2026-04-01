@@ -43,7 +43,7 @@ import { useInputTyping } from "./input/input-typing";
 
 export type { AttachedImage, AttachedFile };
 
-interface InputBarProps {
+type InputBarProps = {
   onSend: (message: { role: "user"; content: string }) => void;
   status: ChatStatus;
   onStop: () => void;
@@ -93,7 +93,7 @@ interface InputBarProps {
     description?: string;
     onClose?: () => void;
   };
-}
+};
 
 export const InputBar = memo(function InputBar({
   onSend,

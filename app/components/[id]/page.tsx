@@ -232,7 +232,7 @@ type ApiProp = {
 
 const SOURCE_DIRS = [
   "lib/agent-ui/components",
-  "lib/agent-ui/tools",
+  "lib/agent-ui/components/tools",
   "app/components",
 ];
 

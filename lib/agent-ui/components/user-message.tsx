@@ -2,10 +2,11 @@ import { memo } from "react";
 import type { UIMessage } from "ai";
 import { cn } from "../utils/cn";
 import { FileChip } from "./input/file-chip";
-interface UserMessageProps {
+
+type UserMessageProps = {
   message: UIMessage;
   className?: string;
-}
+};
 
 type MessagePart = UIMessage["parts"][number];
 

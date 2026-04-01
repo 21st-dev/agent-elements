@@ -3,20 +3,20 @@ import {
   IconPlayerSkipForward as SkipForward,
   IconFileCode as FileCode2,
 } from "@tabler/icons-react";
-import { IconSpinner, CheckIcon } from "../icons";
-import { getToolStatus } from "../utils/format-tool";
-import { cn } from "../utils/cn";
+import { IconSpinner, CheckIcon } from "../../icons";
+import { getToolStatus } from "../../utils/format-tool";
+import { cn } from "../../utils/cn";
 
-interface PlanStep {
+type PlanStep = {
   id: string;
   title: string;
   description?: string;
   files?: readonly string[] | string[];
   estimatedComplexity?: "low" | "medium" | "high";
   status: "pending" | "in_progress" | "completed" | "skipped";
-}
+};
 
-interface Plan {
+type Plan = {
   id: string;
   title: string;
   summary?: string;
@@ -27,9 +27,9 @@ interface Plan {
     | "approved"
     | "in_progress"
     | "completed";
-}
+};
 
-interface PlanToolProps {
+type PlanToolProps = {
   part: {
     type: string;
     toolCallId: string;
@@ -44,7 +44,7 @@ interface PlanToolProps {
     };
   };
   chatStatus?: string;
-}
+};
 
 const StepStatusIcon = ({
   status,
