@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -17,17 +17,21 @@ type NavItemProps = {
   href: string;
   label: string;
   isActive: boolean;
+  onNavigate?: () => void;
 };
 
 type SidebarProps = {
   isCollapsed: boolean;
   onToggle: () => void;
+  isMobileOpen: boolean;
+  onMobileOpenChange: (open: boolean) => void;
 };
 
-function NavItem({ href, label, isActive }: NavItemProps) {
+function NavItem({ href, label, isActive, onNavigate }: NavItemProps) {
   return (
     <Link
       href={href}
+      onClick={onNavigate}
       className={`flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm transition-colors ${
         isActive
           ? "bg-black/5 text-doc-text dark:bg-white/10"
@@ -39,7 +43,12 @@ function NavItem({ href, label, isActive }: NavItemProps) {
   );
 }
 
-export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
+export function Sidebar({
+  isCollapsed,
+  onToggle,
+  isMobileOpen,
+  onMobileOpenChange,
+}: SidebarProps) {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const sidebarWidth = 288;
@@ -48,6 +57,35 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
   const [showBottomMask, setShowBottomMask] = useState(false);
 
   useEffect(() => {
+    onMobileOpenChange(false);
+  }, [pathname]);
+
+  const renderSections = (onNavigate?: () => void) => (
+    <>
+      {SIDEBAR_SECTIONS.map((section) => (
+        <div key={section.title} className="px-1 mt-6 first:mt-0">
+          <div className="flex items-center h-4 mb-1 pl-2">
+            <h3 className="text-[11px] font-semibold text-doc-text-muted uppercase tracking-wide">
+              {section.title}
+            </h3>
+          </div>
+          <div className="flex flex-col gap-0.5">
+            {section.items.map((item) => (
+              <NavItem
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                isActive={pathname === item.href}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+
+  useLayoutEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     const updateMasks = () => {
@@ -59,9 +97,35 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
   }, [isCollapsed]);
 
   return (
-    <motion.aside
+    <>
+      <AnimatePresence initial={false}>
+        {isMobileOpen && (
+          <>
+            <motion.div
+              className="lg:hidden fixed inset-0 z-30 bg-black/10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => onMobileOpenChange(false)}
+            />
+            <motion.div
+              className="lg:hidden fixed top-14 left-2 right-2 z-40 rounded-[8px] border border-doc-border bg-doc-background shadow-sm"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.14 }}
+            >
+              <div className="max-h-[56vh] overflow-y-auto px-2 py-2">
+                {renderSections(() => onMobileOpenChange(false))}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      <motion.aside
       className={cn(
-        "shrink-0 border-r overflow-hidden bg-doc-background text-doc-text border-doc-border",
+        "hidden lg:block shrink-0 border-r overflow-hidden bg-doc-background text-doc-text border-doc-border",
         isCollapsed && "border-transparent",
       )}
       animate={{ width: isCollapsed ? 0 : sidebarWidth }}
@@ -80,20 +144,18 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
           >
             <div className="shrink-0 p-2">
               <div className="flex items-center justify-between gap-2 px-1">
-                <div className="flex-1 min-w-0">
-                  <button
-                    type="button"
-                    className={cn(
-                      "group inline-flex items-center gap-2 min-w-0 max-w-full h-7 px-2 rounded-md text-sm font-medium transition-colors text-doc-text hover:bg-black/5 dark:hover:bg-white/10",
-                    )}
-                  >
-                    <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-doc-text text-doc-background text-[10px] font-semibold">
-                      21
-                    </span>
-                    <span className="truncate">21st</span>
-                    <IconChevronDown className="h-3 w-3 text-doc-text-muted opacity-0 group-hover:opacity-100" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className={cn(
+                    "group inline-flex items-center gap-2 min-w-0 max-w-full h-7 px-2 rounded-md text-sm font-medium transition-colors text-doc-text hover:bg-black/5 dark:hover:bg-white/10",
+                  )}
+                >
+                  <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-doc-text text-doc-background text-[10px] font-semibold">
+                    21
+                  </span>
+                  <span className="truncate">21st</span>
+                  <IconChevronDown className="h-3 w-3 text-doc-text-muted opacity-0 group-hover:opacity-100" />
+                </button>
                 <button
                   type="button"
                   className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
@@ -120,27 +182,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
                   }}
                   className="h-full overflow-y-auto px-2 pb-4"
                 >
-                  <div className="pb-4">
-                    {SIDEBAR_SECTIONS.map((section) => (
-                      <div key={section.title} className="px-1 mt-6 first:mt-0">
-                        <div className="flex items-center h-4 mb-1 pl-2">
-                          <h3 className="text-[11px] font-semibold text-doc-text-muted uppercase tracking-wide">
-                            {section.title}
-                          </h3>
-                        </div>
-                        <div className="flex flex-col gap-0.5">
-                          {section.items.map((item) => (
-                            <NavItem
-                              key={item.href}
-                              href={item.href}
-                              label={item.label}
-                              isActive={pathname === item.href}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <div className="pb-4">{renderSections()}</div>
                 </div>
                 <div
                   className={cn(
@@ -175,6 +217,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.aside>
+      </motion.aside>
+    </>
   );
 }

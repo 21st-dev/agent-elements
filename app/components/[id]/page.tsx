@@ -79,8 +79,8 @@ export default async function ComponentPage({
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-12 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-y-10 gap-x-14">
-      <div className="flex flex-col gap-10 min-w-0">
+    <div className="mx-auto max-w-6xl px-0 sm:px-4 lg:px-8 py-8 sm:py-10 lg:py-12 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-y-8 xl:gap-y-10 gap-x-14">
+      <div className="order-2 xl:order-1 flex flex-col gap-10 min-w-0">
         <div id="overview" className="space-y-2 scroll-mt-8">
           <h1 className="text-2xl font-medium text-an-foreground">
             {component.name}
@@ -185,7 +185,7 @@ export default async function ComponentPage({
           </div>
         )}
       </div>
-      <aside className="hidden xl:block">
+      <aside className="hidden xl:block order-1 xl:order-2">
         <div className="sticky top-0 pt-4 space-y-3">
           <div className="text-sm font-medium text-muted-foreground">
             On this page
