@@ -54,6 +54,7 @@
 
   /* Documentation site */
   --doc-background: 0 0% 95.7%;
+  --doc-surface: 0 0% 100%;
   --doc-text: 240 10% 3.9%;
   --doc-text-muted: 0 0% 45.1%;
   --doc-border: 240 5.9% 90%;
@@ -95,6 +96,7 @@
 
   /* Documentation site */
   --doc-background: 0 0% 6.3%;
+  --doc-surface: 0 0% 4%;
   --doc-text: 240 4.8% 95.9%;
   --doc-text-muted: 0 0% 52.9%;
   --doc-border: 240 3.7% 15.9%;
@@ -126,10 +128,6 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
-  --color-doc-border: hsl(var(--doc-border));
-  --color-doc-text-muted: hsl(var(--doc-text-muted));
-  --color-doc-text: hsl(var(--doc-text));
-  --color-doc-background: hsl(var(--doc-background));
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -155,6 +153,13 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Documentation site */
+  --color-doc-border: hsl(var(--doc-border));
+  --color-doc-text-muted: hsl(var(--doc-text-muted));
+  --color-doc-text: hsl(var(--doc-text));
+  --color-doc-surface: hsl(var(--doc-surface));
+  --color-doc-background: hsl(var(--doc-background));
 }
 
 @layer base {

@@ -85,11 +85,9 @@ export default async function ComponentPage({
           <h1 className="text-2xl font-medium text-an-foreground">
             {component.name}
           </h1>
-          <p className="text-base text-muted-foreground">
-            {description}
-          </p>
+          <p className="text-base text-muted-foreground">{description}</p>
         </div>
-        <div className="rounded-[8px] bg-background outline outline-foreground/8 overflow-hidden w-full">
+        <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
           <div className="w-full min-h-[200px] flex items-center justify-center">
             <div
               className="mx-auto max-w-(--an-max-width,420px) w-full"
@@ -137,7 +135,7 @@ export default async function ComponentPage({
               <div
                 key={block.title}
                 id={`example-${componentIdFromName(block.title)}`}
-                className="rounded-an-tool-border-radius border border-border bg-background overflow-hidden"
+                className="rounded-[8px] border border-border bg-background overflow-hidden"
               >
                 <div className="px-3 py-2 text-base font-medium text-an-foreground border-b border-border">
                   {block.title}
@@ -145,13 +143,11 @@ export default async function ComponentPage({
                 <div className="p-4 bg-background">
                   <ComponentExamplePreview previewId={block.previewId} />
                 </div>
-                <div className="px-3 py-2">
-                  <DocCodeBlock
-                    code={block.code}
-                    language="tsx"
-                    variant="plain"
-                  />
-                </div>
+                <DocCodeBlock
+                  code={block.code}
+                  language="tsx"
+                  variant="plain"
+                />
               </div>
             ))}
           </div>
@@ -236,7 +232,8 @@ function getComponentDescription(
   const normalized = usageContent.replace(/\s+/g, " ").trim();
   if (!normalized) return `${componentName} component documentation.`;
 
-  const firstSentence = normalized.match(/^(.+?[.!?])(?:\s|$)/)?.[1] ?? normalized;
+  const firstSentence =
+    normalized.match(/^(.+?[.!?])(?:\s|$)/)?.[1] ?? normalized;
   return firstSentence.length > 140
     ? `${firstSentence.slice(0, 137).trim()}...`
     : firstSentence;

@@ -27,10 +27,16 @@ export async function DocCodeBlock({
 }) {
   const trimmed = code.trimEnd();
   const highlighter = await getHighlighter();
-  const html = highlighter.codeToHtml(trimmed || " ", {
+  const lightHtml = highlighter.codeToHtml(trimmed || " ", {
     lang: language,
     theme: "github-light",
   });
+  const darkHtml = highlighter
+    .codeToHtml(trimmed || " ", {
+    lang: language,
+    theme: "github-dark",
+  })
+    .replace(/background-color:[^;]+;?/g, "");
 
   return (
     <div
@@ -43,8 +49,12 @@ export async function DocCodeBlock({
       )}
     >
       <div
-        className="an-markdown text-[13px]"
-        dangerouslySetInnerHTML={{ __html: html }}
+        className="an-markdown text-[13px] dark:hidden"
+        dangerouslySetInnerHTML={{ __html: lightHtml }}
+      />
+      <div
+        className="an-markdown text-[13px] hidden dark:block"
+        dangerouslySetInnerHTML={{ __html: darkHtml }}
       />
     </div>
   );
