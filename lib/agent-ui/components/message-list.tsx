@@ -39,7 +39,6 @@ export type MessageListProps = {
 };
 
 const SCROLL_THRESHOLD = 80;
-const SCROLL_DURATION = 300;
 const timeFormatter = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
@@ -49,9 +48,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
 });
-const easeInOutCubic = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
 type ToolPartBase = {
   type: string;
   toolCallId?: string;
@@ -95,6 +91,14 @@ function getLastAssistantHasContent(messages: UIMessage[]) {
     });
   }
   return false;
+}
+
+function getLastUserMessageId(messages: UIMessage[]) {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const msg = messages[i];
+    if (msg?.role === "user") return msg.id;
+  }
+  return null;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -286,6 +290,10 @@ export const MessageList = memo(function MessageList({
   }, []);
 
   const isStreaming = status === "streaming" || status === "submitted";
+  const isStreamingRef = useRef(isStreaming);
+  useEffect(() => {
+    isStreamingRef.current = isStreaming;
+  }, [isStreaming]);
 
   // ── Container height tracking (ResizeObserver → CSS var) ──
   const containerRefCallback = useCallback((el: HTMLDivElement | null) => {
@@ -315,36 +323,21 @@ export const MessageList = memo(function MessageList({
     };
   }, []);
 
-  // ── Smooth scroll to bottom (300ms ease-in-out cubic) ──
-  const scrollToBottom = useCallback(() => {
+  const scrollToBottomInstant = useCallback(() => {
     const container = chatContainerRef.current;
     if (!container) return;
-
-    isAutoScrollingRef.current = true;
-    shouldAutoScrollRef.current = true;
-
-    const start = container.scrollTop;
-    const startTime = performance.now();
-
-    const animateScroll = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / SCROLL_DURATION, 1);
-      const easedProgress = easeInOutCubic(progress);
-
-      // Recalculate end on each frame (content may still be growing)
-      const end = container.scrollHeight - container.clientHeight;
-      container.scrollTop = start + (end - start) * easedProgress;
-
-      if (progress < 1) {
-        requestAnimationFrame(animateScroll);
-      } else {
-        container.scrollTop = container.scrollHeight;
-        isAutoScrollingRef.current = false;
-      }
-    };
-
-    requestAnimationFrame(animateScroll);
+    container.scrollTop = container.scrollHeight;
   }, []);
+
+  const scrollToBottomSettled = useCallback(() => {
+    scrollToBottomInstant();
+    requestAnimationFrame(() => {
+      scrollToBottomInstant();
+      requestAnimationFrame(() => {
+        scrollToBottomInstant();
+      });
+    });
+  }, [scrollToBottomInstant]);
 
   // ── isAtBottom check ──
   const isAtBottom = useCallback(() => {
@@ -396,16 +389,7 @@ export const MessageList = memo(function MessageList({
       if (newContentHeight === lastContentHeight) return;
       lastContentHeight = newContentHeight;
 
-      if (shouldAutoScrollRef.current) {
-        // Auto-scroll to bottom as content grows (immediate, not animated)
-        requestAnimationFrame(() => {
-          isAutoScrollingRef.current = true;
-          container.scrollTop = container.scrollHeight;
-          requestAnimationFrame(() => {
-            isAutoScrollingRef.current = false;
-          });
-        });
-      } else {
+      if (!shouldAutoScrollRef.current) {
         // User is scrolled up — maintain their relative position
         const newScrollHeight = container.scrollHeight;
         if (newScrollHeight !== prevScrollHeight && prevScrollHeight > 0) {
@@ -420,53 +404,57 @@ export const MessageList = memo(function MessageList({
     return () => resizeObserver.disconnect();
   }, []); // runs once on mount
 
-  // ── Smooth scroll on new messages (user sends a message) ──
-  const prevMessageCountRef = useRef(messages.length);
-  useEffect(() => {
-    if (
-      messages.length > prevMessageCountRef.current &&
-      shouldAutoScrollRef.current
-    ) {
-      scrollToBottom();
-    }
-    prevMessageCountRef.current = messages.length;
-  }, [messages.length, scrollToBottom]);
-
-  // ── Auto-scroll during streaming (immediate, not animated) ──
-  useEffect(() => {
-    if (shouldAutoScrollRef.current && status === "streaming") {
-      const container = chatContainerRef.current;
-      if (container) {
-        requestAnimationFrame(() => {
-          isAutoScrollingRef.current = true;
-          container.scrollTop = container.scrollHeight;
-          requestAnimationFrame(() => {
-            isAutoScrollingRef.current = false;
-          });
-        });
-      }
-    }
-  }, [messages, status]);
-
   const normalizedMessages = useMemo(
     () => normalizeMessages(messages),
     [messages],
   );
-  const showPlanning = useMemo(
-    () => isStreaming && !getLastAssistantHasContent(normalizedMessages),
-    [isStreaming, normalizedMessages],
+  const lastUserMessageId = useMemo(
+    () => getLastUserMessageId(normalizedMessages),
+    [normalizedMessages],
   );
+
+  // ── Smooth scroll on new messages (user sends a message) ──
+  const prevMessageCountRef = useRef(messages.length);
+  const lastUserMessageIdRef = useRef(lastUserMessageId);
+  const pendingPlanningScrollUserIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (lastUserMessageId && lastUserMessageId !== lastUserMessageIdRef.current) {
+      shouldAutoScrollRef.current = true;
+      pendingPlanningScrollUserIdRef.current = lastUserMessageId;
+      scrollToBottomSettled();
+      lastUserMessageIdRef.current = lastUserMessageId;
+      prevMessageCountRef.current = messages.length;
+      return;
+    }
+    prevMessageCountRef.current = messages.length;
+  }, [lastUserMessageId, messages.length, scrollToBottomSettled]);
   const planningLabel = "Processing...";
   const turns = useMemo(
     () => groupMessagesIntoTurns(normalizedMessages),
     [normalizedMessages],
   );
+  const showPlanning = useMemo(() => {
+    const lastMessage = normalizedMessages[normalizedMessages.length - 1];
+    if (!lastMessage) return false;
+    const lastTurn = turns[turns.length - 1];
+    const hasAssistant = Boolean(lastTurn && lastTurn.assistantMsgs.length > 0);
+    if (lastMessage.role === "user" && !hasAssistant) return true;
+    return isStreaming && !getLastAssistantHasContent(normalizedMessages);
+  }, [isStreaming, normalizedMessages, turns]);
   const showAssistantBreathingSpace = useMemo(() => {
+    if (showPlanning) return true;
     const lastMessage = normalizedMessages[normalizedMessages.length - 1];
     if (!lastMessage || lastMessage.role !== "assistant") return false;
     const lastTurn = turns[turns.length - 1];
     return Boolean(lastTurn && lastTurn.assistantMsgs.length > 0);
-  }, [normalizedMessages, turns]);
+  }, [showPlanning, normalizedMessages, turns]);
+
+  useEffect(() => {
+    if (!showPlanning || !lastUserMessageId) return;
+    if (pendingPlanningScrollUserIdRef.current !== lastUserMessageId) return;
+    scrollToBottomSettled();
+    pendingPlanningScrollUserIdRef.current = null;
+  }, [lastUserMessageId, showPlanning, scrollToBottomSettled]);
 
   return (
     <div

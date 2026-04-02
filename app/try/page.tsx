@@ -299,7 +299,7 @@ export default function TryPage() {
       {
         id: assistantId,
         role: "assistant",
-        parts: [toolInvocation("Thinking", { thought: "" }, "partial-call")],
+        parts: [],
         createdAt: new Date(),
       } as UIMessage,
     ]);
