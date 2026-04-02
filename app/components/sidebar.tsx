@@ -57,7 +57,7 @@ export function Sidebar({
 
   useEffect(() => {
     onMobileOpenChange(false);
-  }, [pathname]);
+  }, [pathname, onMobileOpenChange]);
 
   const renderSections = (onNavigate?: () => void) => {
     const homeSection = SIDEBAR_SECTIONS.find(

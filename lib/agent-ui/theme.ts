@@ -8,6 +8,18 @@ export function resolveColorMode(
   colorMode: "light" | "dark" | "auto",
 ): ResolvedColorMode {
   if (colorMode !== "auto") return colorMode;
+  if (typeof window === "undefined") return "light";
+
+  const root = window.document?.documentElement;
+  if (root) {
+    const dataTheme = root.getAttribute("data-theme");
+    if (dataTheme === "dark" || dataTheme === "light") {
+      return dataTheme;
+    }
+    if (root.classList.contains("dark")) return "dark";
+    if (root.classList.contains("light")) return "light";
+  }
+
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";

@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { MessageList } from "./components/message-list";
 import { InputBar } from "./components/input-bar";
 import { WindowChrome } from "./archive/window-chrome";
-import { applyTheme } from "./theme";
 import { cn } from "./utils/cn";
 import type { AgentChatProps } from "./types";
-import { SpiralLoader } from "@/app/components/spiral-loader";
+import { applyTheme } from "./theme";
 
 export function AgentChat({
   messages,
@@ -29,22 +28,10 @@ export function AgentChat({
 }: AgentChatProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!rootRef.current || !theme) return;
-
-    applyTheme(rootRef.current, theme, colorMode);
-
-    // Re-apply theme when system color scheme changes (for colorMode="auto")
-    if (colorMode === "auto") {
-      const mql = window.matchMedia("(prefers-color-scheme: dark)");
-      const onChange = () => {
-        if (rootRef.current) {
-          applyTheme(rootRef.current, theme, colorMode);
-        }
-      };
-      mql.addEventListener("change", onChange);
-      return () => mql.removeEventListener("change", onChange);
-    }
+  useLayoutEffect(() => {
+    const element = rootRef.current;
+    if (!element || !theme) return;
+    applyTheme(element, theme, colorMode);
   }, [theme, colorMode]);
 
   const ResolvedInputBar = slots?.InputBar ?? InputBar;
@@ -67,7 +54,7 @@ export function AgentChat({
             ? [
                 ...messages,
                 {
-                  id: `error-${Date.now()}`,
+                  id: "agent-chat-error",
                   role: "assistant",
                   parts: [
                     {
@@ -76,7 +63,7 @@ export function AgentChat({
                       message: error.message,
                     },
                   ],
-                } as unknown as typeof messages[number],
+                } as unknown as (typeof messages)[number],
               ]
             : messages
         }

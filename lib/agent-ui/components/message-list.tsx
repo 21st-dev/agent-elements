@@ -461,6 +461,12 @@ export const MessageList = memo(function MessageList({
     () => groupMessagesIntoTurns(normalizedMessages),
     [normalizedMessages],
   );
+  const showAssistantBreathingSpace = useMemo(() => {
+    const lastMessage = normalizedMessages[normalizedMessages.length - 1];
+    if (!lastMessage || lastMessage.role !== "assistant") return false;
+    const lastTurn = turns[turns.length - 1];
+    return Boolean(lastTurn && lastTurn.assistantMsgs.length > 0);
+  }, [normalizedMessages, turns]);
 
   return (
     <div
@@ -580,6 +586,12 @@ export const MessageList = memo(function MessageList({
             );
           })}
         </div>
+        {showAssistantBreathingSpace && (
+          <div
+            aria-hidden="true"
+            className="min-h-[max(140px,24vh)]"
+          />
+        )}
       </div>
     </div>
   );
