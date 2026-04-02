@@ -267,10 +267,7 @@ export const MessageList = memo(function MessageList({
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const contentWrapperRef = useRef<HTMLDivElement>(null);
   const chatContainerObserverRef = useRef<ResizeObserver | null>(null);
-
-  // Ref-based scroll state (no re-renders)
   const shouldAutoScrollRef = useRef(true);
-  const isAutoScrollingRef = useRef(false);
   const prevScrollTopRef = useRef(0);
   const [activeCopyId, setActiveCopyId] = useState<string | null>(null);
 
@@ -290,12 +287,7 @@ export const MessageList = memo(function MessageList({
   }, []);
 
   const isStreaming = status === "streaming" || status === "submitted";
-  const isStreamingRef = useRef(isStreaming);
-  useEffect(() => {
-    isStreamingRef.current = isStreaming;
-  }, [isStreaming]);
 
-  // ── Container height tracking (ResizeObserver → CSS var) ──
   const containerRefCallback = useCallback((el: HTMLDivElement | null) => {
     (
       chatContainerRef as React.MutableRefObject<HTMLDivElement | null>
@@ -330,16 +322,21 @@ export const MessageList = memo(function MessageList({
   }, []);
 
   const scrollToBottomSettled = useCallback(() => {
+    let rafOne = 0;
+    let rafTwo = 0;
     scrollToBottomInstant();
-    requestAnimationFrame(() => {
+    rafOne = requestAnimationFrame(() => {
       scrollToBottomInstant();
-      requestAnimationFrame(() => {
+      rafTwo = requestAnimationFrame(() => {
         scrollToBottomInstant();
       });
     });
+    return () => {
+      cancelAnimationFrame(rafOne);
+      cancelAnimationFrame(rafTwo);
+    };
   }, [scrollToBottomInstant]);
 
-  // ── isAtBottom check ──
   const isAtBottom = useCallback(() => {
     const container = chatContainerRef.current;
     if (!container) return true;
@@ -349,7 +346,6 @@ export const MessageList = memo(function MessageList({
     );
   }, []);
 
-  // ── Scroll direction detection (user scroll up → stop, down to bottom → resume) ──
   const handleScroll = useCallback(() => {
     const container = chatContainerRef.current;
     if (!container) return;
@@ -358,26 +354,18 @@ export const MessageList = memo(function MessageList({
     const prevScrollTop = prevScrollTopRef.current;
     prevScrollTopRef.current = currentScrollTop;
 
-    // User scrolls UP → disable auto-scroll (even during animation — user intent wins)
     if (currentScrollTop < prevScrollTop) {
       shouldAutoScrollRef.current = false;
       return;
     }
-
-    // Ignore scroll events caused by our own animation
-    if (isAutoScrollingRef.current) return;
-
-    // User scrolls DOWN and reaches bottom → re-enable auto-scroll
     shouldAutoScrollRef.current = isAtBottom();
   }, [isAtBottom]);
 
-  // ── Content ResizeObserver: auto-scroll as content grows during streaming ──
   useLayoutEffect(() => {
     const container = chatContainerRef.current;
     const contentWrapper = contentWrapperRef.current;
     if (!container || !contentWrapper) return;
 
-    // Initialize scroll at bottom
     container.scrollTop = container.scrollHeight;
     shouldAutoScrollRef.current = true;
 
@@ -390,7 +378,6 @@ export const MessageList = memo(function MessageList({
       lastContentHeight = newContentHeight;
 
       if (!shouldAutoScrollRef.current) {
-        // User is scrolled up — maintain their relative position
         const newScrollHeight = container.scrollHeight;
         if (newScrollHeight !== prevScrollHeight && prevScrollHeight > 0) {
           const delta = newScrollHeight - prevScrollHeight;
@@ -402,7 +389,7 @@ export const MessageList = memo(function MessageList({
 
     resizeObserver.observe(contentWrapper);
     return () => resizeObserver.disconnect();
-  }, []); // runs once on mount
+  }, []);
 
   const normalizedMessages = useMemo(
     () => normalizeMessages(messages),
@@ -413,21 +400,18 @@ export const MessageList = memo(function MessageList({
     [normalizedMessages],
   );
 
-  // ── Smooth scroll on new messages (user sends a message) ──
-  const prevMessageCountRef = useRef(messages.length);
   const lastUserMessageIdRef = useRef(lastUserMessageId);
   const pendingPlanningScrollUserIdRef = useRef<string | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (lastUserMessageId && lastUserMessageId !== lastUserMessageIdRef.current) {
       shouldAutoScrollRef.current = true;
       pendingPlanningScrollUserIdRef.current = lastUserMessageId;
-      scrollToBottomSettled();
+      const cancel = scrollToBottomSettled();
       lastUserMessageIdRef.current = lastUserMessageId;
-      prevMessageCountRef.current = messages.length;
-      return;
+      return cancel;
     }
-    prevMessageCountRef.current = messages.length;
-  }, [lastUserMessageId, messages.length, scrollToBottomSettled]);
+  }, [lastUserMessageId, scrollToBottomSettled]);
+
   const planningLabel = "Processing...";
   const turns = useMemo(
     () => groupMessagesIntoTurns(normalizedMessages),
@@ -449,11 +433,12 @@ export const MessageList = memo(function MessageList({
     return Boolean(lastTurn && lastTurn.assistantMsgs.length > 0);
   }, [showPlanning, normalizedMessages, turns]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!showPlanning || !lastUserMessageId) return;
     if (pendingPlanningScrollUserIdRef.current !== lastUserMessageId) return;
-    scrollToBottomSettled();
+    const cancel = scrollToBottomSettled();
     pendingPlanningScrollUserIdRef.current = null;
+    return cancel;
   }, [lastUserMessageId, showPlanning, scrollToBottomSettled]);
 
   return (
@@ -509,6 +494,7 @@ export const MessageList = memo(function MessageList({
                   })()}
 
                 {turn.assistantMsgs.length > 0 &&
+                  !(isLastTurn && showPlanning) &&
                   (() => {
                     const assistantText = getTextFromParts(
                       turn.assistantMsgs.flatMap((msg) => msg.parts ?? []),
@@ -561,7 +547,6 @@ export const MessageList = memo(function MessageList({
                     );
                   })()}
 
-                {/* Planning label inside last turn so it appears right below user message */}
                 {isLastTurn && showPlanning && (
                   <ToolRowBase
                     icon={<SpiralLoader size={12} />}
