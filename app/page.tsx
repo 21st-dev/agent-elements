@@ -66,7 +66,7 @@ export default function Home() {
         <div className="h-[400px]">
           <ComponentCard name="test" square={false} contentClassName="p-0">
             <div className="h-full overflow-y-auto">
-              {getNode("StreamingMarkdown")}
+            {getNode("Markdown")}
             </div>
           </ComponentCard>
         </div>
@@ -145,7 +145,7 @@ export default function Home() {
             square={false}
             contentClassName="w-full [&>div]:w-full p-4"
           >
-            {getNode("TaskTool")}
+            {getNode("ToolGroup")}
           </ComponentCard>
         </div>
       </div>{" "}

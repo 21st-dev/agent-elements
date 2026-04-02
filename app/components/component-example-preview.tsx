@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import {
   InputBar,
   UserMessage,
-  StreamingMarkdown,
+  Markdown,
   ContextItems,
   FileChip,
   ImageThumbInput,
@@ -14,7 +14,7 @@ import {
   SearchTool,
   TodoTool,
   PlanTool,
-  TaskTool,
+  ToolGroup,
   ApproveTool,
   McpTool,
   ThinkingTool,
@@ -105,14 +105,14 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       />
     );
   }
-  if (previewId === "StreamingMarkdown/release") {
-    return <StreamingMarkdown content={streamingReleaseContent} />;
+  if (previewId === "Markdown/release") {
+    return <Markdown content={streamingReleaseContent} />;
   }
-  if (previewId === "StreamingMarkdown/table") {
-    return <StreamingMarkdown content={streamingTableContent} />;
+  if (previewId === "Markdown/table") {
+    return <Markdown content={streamingTableContent} />;
   }
-  if (previewId === "StreamingMarkdown/streaming") {
-    return <StreamingMarkdownStreamingPreview />;
+  if (previewId === "Markdown/streaming") {
+    return <MarkdownStreamingPreview />;
   }
   if (previewId === "ContextItems/thumbnail") {
     return (
@@ -269,20 +269,20 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "PlanTool/pending") {
     return <PlanTool part={planPendingPart} chatStatus="streaming" />;
   }
-  if (previewId === "TaskTool/completed") {
-    return <TaskTool part={taskCompletedPart} nestedTools={taskNestedTools} />;
+  if (previewId === "ToolGroup/completed") {
+    return <ToolGroup part={taskCompletedPart} nestedTools={toolGroupNestedTools} />;
   }
-  if (previewId === "TaskTool/pending") {
+  if (previewId === "ToolGroup/pending") {
     return (
-      <TaskTool
+      <ToolGroup
         part={taskPendingPart}
-        nestedTools={taskNestedTools}
+        nestedTools={toolGroupNestedTools}
         chatStatus="streaming"
       />
     );
   }
-  if (previewId === "TaskTool/interrupted") {
-    return <TaskTool part={taskInterruptedPart} chatStatus="ready" />;
+  if (previewId === "ToolGroup/interrupted") {
+    return <ToolGroup part={taskInterruptedPart} chatStatus="ready" />;
   }
   if (previewId === "McpTool/complete") {
     return <McpTool part={mcpCompletePart} mcpInfo={mcpInfo} />;
@@ -354,7 +354,7 @@ function InputBarFocusPreview() {
   );
 }
 
-function StreamingMarkdownStreamingPreview() {
+function MarkdownStreamingPreview() {
   const [content, setContent] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
 
@@ -392,7 +392,7 @@ function StreamingMarkdownStreamingPreview() {
           Replay
         </button>
       </div>
-      <StreamingMarkdown content={content} />
+      <Markdown content={content} />
     </div>
   );
 }
@@ -447,7 +447,7 @@ const streamingReleaseContent = [
   "",
   "## Example",
   "",
-  'Use "StreamingMarkdown" to render assistant text as it streams.',
+  'Use "Markdown" to render assistant text as it streams.',
   "",
   "```ts",
   'console.log("Hello from markdown");',
@@ -806,7 +806,7 @@ const planPendingPart = {
   },
 };
 
-const taskNestedTools = [
+const toolGroupNestedTools = [
   {
     type: "tool-Bash",
     state: "output-available",

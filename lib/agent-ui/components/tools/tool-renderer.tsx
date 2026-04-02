@@ -6,7 +6,7 @@ import { BashTool } from "./bash-tool";
 import { EditTool } from "./edit-tool";
 import { TodoTool } from "./todo-tool";
 import { PlanTool } from "./plan-tool";
-import { TaskTool } from "./task-tool";
+import { ToolGroup } from "./tool-group";
 import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
 import { SearchTool } from "./search-tool";
@@ -72,7 +72,7 @@ export const ToolRenderer = memo(function ToolRenderer({
     case "tool-Task":
     case "tool-Agent":
       return (
-        <TaskTool
+        <ToolGroup
           part={part}
           nestedTools={nestedTools}
           chatStatus={chatStatus}

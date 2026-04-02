@@ -11,7 +11,7 @@ import type { UIMessage, ChatStatus } from "ai";
 import { cn } from "../utils/cn";
 
 import { UserMessage } from "./user-message";
-import { StreamingMarkdown } from "./streaming-markdown";
+import { Markdown } from "./markdown";
 import { ErrorMessage } from "./error-message";
 import type { CustomToolRendererProps } from "../types";
 import { ToolRowBase } from "./tools/tool-row-base";
@@ -648,7 +648,7 @@ function AssistantParts({
               key={`${msg.id}-text-${i}`}
               className="group/assistant-text text-an"
             >
-              <StreamingMarkdown
+              <Markdown
                 content={text}
                 className="leading-relaxed [&_p]:leading-relaxed"
               />

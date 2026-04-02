@@ -5,7 +5,7 @@ import { getToolStatus } from "../../utils/format-tool";
 import { cn } from "../../utils/cn";
 import { ToolRowBase } from "./tool-row-base";
 
-export type TaskToolProps = {
+export type ToolGroupProps = {
   part: any;
   nestedTools?: any[];
   chatStatus?: string;
@@ -23,11 +23,11 @@ function formatElapsedTime(ms: number): string {
   return `${minutes}m ${remainingSeconds}s`;
 }
 
-export const TaskTool = memo(function TaskTool({
+export const ToolGroup = memo(function ToolGroup({
   part,
   nestedTools = [],
   chatStatus,
-}: TaskToolProps) {
+}: ToolGroupProps) {
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
   const description = part.input?.description || "";
   const [elapsedMs, setElapsedMs] = useState(0);

@@ -5,7 +5,7 @@ import {
   InputBar,
   UserMessage,
   ErrorMessage,
-  StreamingMarkdown,
+  Markdown,
   MessageActions,
   WindowChrome,
   DateDivider,
@@ -27,7 +27,7 @@ import {
   SearchTool,
   TodoTool,
   PlanTool,
-  TaskTool,
+  ToolGroup,
   McpTool,
   ThinkingTool,
   GenericTool,
@@ -111,17 +111,17 @@ const streamingMarkdownContent = [
   "| :--- | :--- | :--- |",
   "| MessageList | ✅ Ready | High |",
   "| InputBar | 🧪 Beta | Medium |",
-  "| StreamingMarkdown | ✅ Ready | High |",
+  "| Markdown | ✅ Ready | High |",
   "",
   "## 🛠️ Implementation Example",
   "",
-  "Integrating the `StreamingMarkdown` component is straightforward:",
+  "Integrating the `Markdown` component is straightforward:",
   "",
   "```tsx",
-  "import { StreamingMarkdown } from '@/lib/agent-ui';",
+  "import { Markdown } from '@/lib/agent-ui';",
   "",
   "export function ChatMessage({ content }) {",
-  "  return <StreamingMarkdown content={content} />;",
+  "  return <Markdown content={content} />;",
   "}",
   "```",
   "",
@@ -276,7 +276,7 @@ const taskPart = {
   output: { totalDurationMs: 6200 },
 };
 
-const nestedTaskTools = [
+const nestedToolGroupTools = [
   {
     type: "tool-Bash",
     state: "output-available",
@@ -371,8 +371,8 @@ export const COMPONENT_SHOWCASES: Array<{
     ),
   },
   {
-    name: "StreamingMarkdown",
-    node: <StreamingMarkdown content={streamingMarkdownContent} />,
+    name: "Markdown",
+    node: <Markdown content={streamingMarkdownContent} />,
   },
   {
     name: "MessageActions",
@@ -490,8 +490,8 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   { name: "PlanTool", node: <PlanTool part={planPart} /> },
   {
-    name: "TaskTool",
-    node: <TaskTool part={taskPart} nestedTools={nestedTaskTools} />,
+    name: "ToolGroup",
+    node: <ToolGroup part={taskPart} nestedTools={nestedToolGroupTools} />,
   },
   { name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> },
   { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} /> },

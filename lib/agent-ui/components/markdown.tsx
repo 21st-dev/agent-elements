@@ -6,7 +6,7 @@ function fixNumberedListBreaks(text: string): string {
   return text.replace(/^(\d+)\.\s*\n+\s*\n*/gm, "$1. ");
 }
 
-export type StreamingMarkdownProps = {
+export type MarkdownProps = {
   content: string;
   className?: string;
   textContrast?: "normal" | "high";
@@ -16,10 +16,10 @@ const code = createCodePlugin({
   themes: ["github-light", "github-dark"],
 });
 
-export function StreamingMarkdown({
+export function Markdown({
   content,
   className,
-}: StreamingMarkdownProps) {
+}: MarkdownProps) {
   const components: Components = {
     h1: ({ children, ...props }) => (
       <h1 className="an-md-h1 text-base font-semibold mt-3 mb-1.5" {...props}>

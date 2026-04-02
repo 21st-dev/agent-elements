@@ -157,12 +157,6 @@ export function Example() {
       },
       {
         type: "example",
-        title: "Mode selector (inline)",
-        previewId: "InputBar/mode",
-        code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  modeSelector={{\n    modes,\n    activeMode,\n    onModeChange,\n  }}\n/>`,
-      },
-      {
-        type: "example",
         title: "Info bar",
         previewId: "InputBar/info",
         code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  infoBar={{\n    title: \"Syncing workspace\",\n    description: \"We will keep watching for changes.\",\n    onClose: () => {},\n  }}\n/>`,
@@ -255,13 +249,13 @@ export function Example() {
     ],
   },
   {
-    name: "StreamingMarkdown",
+    name: "Markdown",
     blocks: [
       {
         type: "code",
         title: "Code",
         content:
-          'import { StreamingMarkdown } from "@/lib/agent-ui";\n\n' +
+          'import { Markdown } from "@/lib/agent-ui";\n\n' +
           "const content = [\n" +
           '  "# Release notes",\n' +
           '  "",\n' +
@@ -270,26 +264,26 @@ export function Example() {
           '  "",\n' +
           '  "## Example",\n' +
           '  "",\n' +
-          '  "Use \\"StreamingMarkdown\\" to render assistant text as it streams.",\n' +
+          '  "Use \\"Markdown\\" to render assistant text as it streams.",\n' +
           '  "",\n' +
           '  "```ts",\n' +
           '  "console.log(\\"Hello from markdown\\");",\n' +
           '  "```",\n' +
           '].join(\\"\\n\\");\n\n' +
           "export function Example() {\n" +
-          "  return <StreamingMarkdown content={content} />;\n" +
+          "  return <Markdown content={content} />;\n" +
           "}",
       },
       {
         type: "usage",
         title: "Usage",
         content:
-          "StreamingMarkdown renders assistant text with markdown styling during streaming updates. It supports headings, lists, tables, blockquotes, and code fences (via the Streamdown code plugin), plus external links with proper target/rel handling.",
+          "Markdown renders assistant text with markdown styling during streaming updates. It supports headings, lists, tables, blockquotes, and code fences (via the Streamdown code plugin), plus external links with proper target/rel handling.",
       },
       {
         type: "example",
         title: "Release note snippet",
-        previewId: "StreamingMarkdown/release",
+        previewId: "Markdown/release",
         code:
           "const content = [\n" +
           '  "# Release notes",\n' +
@@ -299,18 +293,18 @@ export function Example() {
           '  "",\n' +
           '  "## Example",\n' +
           '  "",\n' +
-          '  "Use \\"StreamingMarkdown\\" to render assistant text as it streams.",\n' +
+          '  "Use \\"Markdown\\" to render assistant text as it streams.",\n' +
           '  "",\n' +
           '  "```ts",\n' +
           '  "console.log(\\"Hello from markdown\\");",\n' +
           '  "```",\n' +
           '].join(\\"\\n\\");\n\n' +
-          "<StreamingMarkdown content={content} />",
+          "<Markdown content={content} />",
       },
       {
         type: "example",
         title: "Tables + links",
-        previewId: "StreamingMarkdown/table",
+        previewId: "Markdown/table",
         code:
           "const content = [\n" +
           '  "| Tool | Status |",\n' +
@@ -320,12 +314,12 @@ export function Example() {
           '  "",\n' +
           '  "Visit [docs](https://example.com) for details.",\n' +
           '].join(\\"\\n\\");\n\n' +
-          "<StreamingMarkdown content={content} />",
+          "<Markdown content={content} />",
       },
       {
         type: "example",
         title: "Streaming update",
-        previewId: "StreamingMarkdown/streaming",
+        previewId: "Markdown/streaming",
         code:
           'import { useEffect, useState } from "react";\n' +
           "\n" +
@@ -390,7 +384,7 @@ export function Example() {
           "          Replay\n" +
           "        </button>\n" +
           "      </div>\n" +
-          "      <StreamingMarkdown content={content} />\n" +
+          "      <Markdown content={content} />\n" +
           "    </div>\n" +
           "  );\n" +
           "}",
@@ -1060,13 +1054,13 @@ export function Example() {
     ],
   },
   {
-    name: "TaskTool",
+    name: "ToolGroup",
     blocks: [
       {
         type: "code",
         title: "Code",
         content:
-          'import { TaskTool } from "@/lib/agent-ui";\n\n' +
+          'import { ToolGroup } from "@/lib/agent-ui";\n\n' +
           "const part = {\n" +
           '  type: "tool-Task",\n' +
           '  toolCallId: "task-1",\n' +
@@ -1080,32 +1074,32 @@ export function Example() {
           '  { type: "tool-Read", state: "output-available", input: { file_path: "/lib/agent-ui/components/input-bar.tsx" } },\n' +
           "];\n\n" +
           "export function Example() {\n" +
-          "  return <TaskTool part={part} nestedTools={nestedTools} />;\n" +
+          "  return <ToolGroup part={part} nestedTools={nestedTools} />;\n" +
           "}",
       },
       {
         type: "usage",
         title: "Usage",
         content:
-          "TaskTool summarizes subagent runs with optional nested tool calls. Provide a task part and nestedTools; it will auto-collapse when complete and show elapsed time while streaming.",
+          "ToolGroup summarizes subagent runs with optional nested tool calls. Provide a task part and nestedTools; it will auto-collapse when complete and show elapsed time while streaming.",
       },
       {
         type: "example",
         title: "Completed with tools",
-        previewId: "TaskTool/completed",
-        code: "<TaskTool part={taskCompletedPart} nestedTools={taskNestedTools} />",
+        previewId: "ToolGroup/completed",
+        code: "<ToolGroup part={taskCompletedPart} nestedTools={nestedToolGroupTools} />",
       },
       {
         type: "example",
         title: "Pending with tools",
-        previewId: "TaskTool/pending",
-        code: '<TaskTool part={taskPendingPart} nestedTools={taskNestedTools} chatStatus="streaming" />',
+        previewId: "ToolGroup/pending",
+        code: '<ToolGroup part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" />',
       },
       {
         type: "example",
         title: "Interrupted",
-        previewId: "TaskTool/interrupted",
-        code: '<TaskTool part={taskInterruptedPart} chatStatus="ready" />',
+        previewId: "ToolGroup/interrupted",
+        code: '<ToolGroup part={taskInterruptedPart} chatStatus="ready" />',
       },
     ],
   },

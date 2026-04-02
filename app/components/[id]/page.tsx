@@ -88,7 +88,7 @@ export default async function ComponentPage({
           <p className="text-base text-muted-foreground">{description}</p>
         </div>
         <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
-          <div className="w-full min-h-[200px] flex items-center justify-center">
+          <div className="w-full min-h-[200px] flex items-center justify-center p-6">
             <div
               className="mx-auto max-w-(--an-max-width,420px) w-full"
               style={{ "--an-max-width": "420px" } as React.CSSProperties}
@@ -137,10 +137,10 @@ export default async function ComponentPage({
                 id={`example-${componentIdFromName(block.title)}`}
                 className="rounded-[8px] border border-border bg-background overflow-hidden"
               >
-                <div className="px-3 py-2 text-base font-medium text-an-foreground border-b border-border">
+                <div className="px-3 py-2 text-base font-medium text-an-foreground border-b border-foreground/8">
                   {block.title}
                 </div>
-                <div className="p-4 bg-background">
+                <div className="p-4 bg-background border-b border-foreground/8">
                   <ComponentExamplePreview previewId={block.previewId} />
                 </div>
                 <DocCodeBlock
