@@ -475,7 +475,6 @@ export default function TryPage() {
                 onSend={handleSend}
                 status={status}
                 onStop={handleStop}
-                colorMode="auto"
               />
             </div>
           </div>

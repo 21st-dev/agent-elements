@@ -92,9 +92,6 @@ export type AgentChatProps = {
   onStop: () => void;
   error?: Error;
 
-  theme?: ChatTheme;
-  colorMode?: "light" | "dark" | "auto";
-
   classNames?: Partial<ChatClassNames>;
   slots?: Partial<ChatSlots>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;

@@ -137,7 +137,6 @@ function TestAgentChat({ chat }: { chat: ReturnType<typeof createAgentChat> }) {
           onSend={handleSend}
           onStop={stop}
           error={error}
-          colorMode="auto"
           showCopyToolbar
         />
       </div>

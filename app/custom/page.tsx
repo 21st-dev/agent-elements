@@ -1345,6 +1345,13 @@ export default function CustomPage() {
     );
   }, [config.cssVars]);
 
+  const previewStyle = useMemo(() => {
+    if (mounted && resolvedTheme === "dark") {
+      return baseVars;
+    }
+    return { ...baseVars, ...lightVars };
+  }, [baseVars, lightVars, mounted, resolvedTheme]);
+
   const isHexColor = (value: string) =>
     /^#(?:[0-9a-fA-F]{3,4}){1,2}$/.test(value);
   const isRgbColor = (value: string) => /^rgba?\(/.test(value.trim());
@@ -1360,23 +1367,19 @@ export default function CustomPage() {
         </div>
         <div className="space-y-2">
           {header}
-          <div className="an-root">
+          <div className="an-root" style={previewStyle as React.CSSProperties}>
             <div
               className="border border-neutral-200 rounded-lg overflow-hidden bg-white"
               style={{ height: "560px" }}
             >
-              <AnAgentChat
-                messages={messages}
-                onSend={handleSend}
-                status={status}
-                onStop={handleStop}
-                colorMode={
-                  mounted && resolvedTheme === "dark" ? "dark" : "light"
-                }
-                theme={{ theme: baseVars, light: lightVars, dark: {} }}
-                modelSelector={{
-                  models: [
-                    { id: "gpt-4o", name: "GPT-4o" },
+                <AnAgentChat
+                  messages={messages}
+                  onSend={handleSend}
+                  status={status}
+                  onStop={handleStop}
+                  modelSelector={{
+                    models: [
+                      { id: "gpt-4o", name: "GPT-4o" },
                     { id: "gpt-4.1", name: "GPT-4.1" },
                     { id: "claude-3.5", name: "Claude 3.5" },
                   ],

@@ -2,8 +2,7 @@
 
 /*
  * AN Agent Chat - CSS Custom Properties
- * These are the default values. Consumers override via <AnAgentChat theme={...} />
- * which calls applyTheme() to set these vars on the root element.
+ * These are the default values. Override by redefining these vars in your app CSS.
  */
 :root {
   /* Typography */
@@ -235,7 +234,6 @@
   padding-left: 0 !important;
 }
 
-
 /* Diff */
 .an-edit-diff,
 .an-edit-diff pre,
@@ -275,7 +273,6 @@
   font-size: 12px;
   background: transparent;
 }
-
 
 /* Scrollbar hide utility */
 .scrollbar-hide {

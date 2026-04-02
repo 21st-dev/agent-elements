@@ -1,12 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import { MessageList } from "./components/message-list";
 import { InputBar } from "./components/input-bar";
 import { WindowChrome } from "./archive/window-chrome";
 import { cn } from "./utils/cn";
 import type { AgentChatProps } from "./types";
-import { applyTheme } from "./theme";
 
 export function AgentChat({
   messages,
@@ -14,8 +13,6 @@ export function AgentChat({
   status,
   onStop,
   error,
-  theme,
-  colorMode = "auto",
   classNames,
   slots,
   toolRenderers,
@@ -27,12 +24,6 @@ export function AgentChat({
   className,
 }: AgentChatProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const element = rootRef.current;
-    if (!element || !theme) return;
-    applyTheme(element, theme, colorMode);
-  }, [theme, colorMode]);
 
   const ResolvedInputBar = slots?.InputBar ?? InputBar;
   const shouldShowChrome = showWindowChrome ?? false;

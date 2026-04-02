@@ -588,7 +588,6 @@ export default function DemoPage() {
                 onSend={() => {}}
                 status="ready"
                 onStop={() => {}}
-                colorMode="auto"
                 slots={{ InputBar: InputBarSlot }}
                 showCopyToolbar={false}
               />
@@ -611,7 +610,6 @@ export default function DemoPage() {
                   onSend={() => {}}
                   status="ready"
                   onStop={() => {}}
-                  colorMode="auto"
                   slots={{ InputBar: InputBarSlot }}
                   showCopyToolbar={true}
                 />
@@ -634,7 +632,6 @@ export default function DemoPage() {
                   onSend={() => {}}
                   status="ready"
                   onStop={() => {}}
-                  colorMode="auto"
                   slots={{ InputBar: WidgetInputBarSlot }}
                 />
               </div>
