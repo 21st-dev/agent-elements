@@ -5,13 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  IconChevronDown,
-  IconChevronRight,
-  IconMoonStars,
-} from "@tabler/icons-react";
+import { IconChevronRight, IconMoonStars } from "@tabler/icons-react";
 import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
-import { cn } from "@/lib/agent-ui/utils/cn";
+import { cn } from "@/lib/utils";
+import { AppLogo } from "@/components/app-logo";
 
 type NavItemProps = {
   href: string;
@@ -32,11 +29,13 @@ function NavItem({ href, label, isActive, onNavigate }: NavItemProps) {
     <Link
       href={href}
       onClick={onNavigate}
-      className={`flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm transition-colors ${
+      className={cn(
+        "flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm ",
+        "transition-colors duration-50 ease-out hover:duration-0 hover:bg-black/5 hover:text-doc-text dark:hover:bg-white/10",
         isActive
           ? "bg-black/5 text-doc-text dark:bg-white/10"
-          : "text-doc-text-muted hover:bg-black/5 hover:text-doc-text dark:hover:bg-white/10"
-      }`}
+          : "text-doc-text-muted",
+      )}
     >
       <span className="flex-1 text-left">{label}</span>
     </Link>
@@ -89,7 +88,7 @@ export function Sidebar({
 
     return (
       <>
-        <div className="px-1 border-t border-doc-border">
+        <div className="px-3">
           <div className="flex flex-col gap-0.5 pt-3">
             {topLinks.map((item) => (
               <NavItem
@@ -103,10 +102,10 @@ export function Sidebar({
           </div>
         </div>
 
-        <div className="my-3 border-t border-doc-border" />
+        <hr className="my-3 border-t border-doc-border" />
 
         {componentsSection && (
-          <div className="px-1">
+          <div className="px-3">
             <div className="flex flex-col gap-0.5">
               {componentsSection.items.map((item) => (
                 <NavItem
@@ -124,7 +123,7 @@ export function Sidebar({
         {archiveSection && (
           <>
             <div className="my-3 border-t border-doc-border" />
-            <div className="px-1">
+            <div className="px-3">
               <div className="flex items-center h-4 mb-1 pl-2">
                 <h3 className="text-[11px] font-semibold text-doc-text-muted uppercase tracking-wide">
                   {archiveSection.title}
@@ -172,7 +171,7 @@ export function Sidebar({
               onClick={() => onMobileOpenChange(false)}
             />
             <motion.div
-              className="lg:hidden fixed top-14 left-2 right-2 z-40 rounded-[8px] border border-doc-border bg-doc-background shadow-sm"
+              className="lg:hidden fixed top-14 left-2 right-2 z-40 rounded-[20px] outline outline-foreground/8 bg-doc-background shadow-sm"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -205,20 +204,11 @@ export function Sidebar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
             >
-              <div className="shrink-0 h-12 flex items-center px-1">
+              <div className="shrink-0 h-12 flex items-center pl-5 border-b border-doc-border pr-3">
                 <div className="flex items-center justify-between gap-2 w-full">
-                  <button
-                    type="button"
-                    className={cn(
-                      "group inline-flex items-center gap-2 min-w-0 max-w-full h-7 px-2 rounded-md text-sm font-medium transition-colors text-doc-text hover:bg-black/5 dark:hover:bg-white/10",
-                    )}
-                  >
-                    <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-doc-text text-doc-background text-[10px] font-semibold">
-                      21
-                    </span>
-                    <span className="truncate">21st</span>
-                    <IconChevronDown className="h-3 w-3 text-doc-text-muted opacity-0 group-hover:opacity-100" />
-                  </button>
+                  <Link href="/">
+                    <AppLogo className="size-5" />
+                  </Link>
                   <button
                     type="button"
                     className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
@@ -245,7 +235,7 @@ export function Sidebar({
                     }}
                     className="h-full overflow-y-auto pb-4"
                   >
-                    <div className="pb-4">{renderSections()}</div>
+                    {renderSections()}
                   </div>
                   <div
                     className={cn(
@@ -262,7 +252,9 @@ export function Sidebar({
                 </div>
               </div>
 
-              <div className="shrink-0 px-3 pb-3">
+              <hr className="border-t border-doc-border" />
+
+              <div className="shrink-0 px-3 h-12 flex items-center">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -274,7 +266,6 @@ export function Sidebar({
                   >
                     <IconMoonStars className="h-4 w-4" />
                   </button>
-                  <div className="text-xs text-doc-text-muted">Theme</div>
                 </div>
               </div>
             </motion.div>

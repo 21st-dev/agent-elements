@@ -7,6 +7,8 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { Sidebar } from "./sidebar";
+import { AppLogo } from "@/components/app-logo";
+import Link from "next/link";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -33,13 +35,10 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           onMobileOpenChange={setIsMobileSidebarOpen}
         />
         <div className="flex-1 min-w-0 flex flex-col h-full">
-          <div className="h-12 flex items-center px-6 sm:px-4 border-b border-border bg-doc-background">
-            <div className="items-center gap-2 text-sm font-medium text-doc-text flex lg:hidden">
-              <span className="grid place-content-center h-5 w-5 rounded-[6px] bg-doc-text text-doc-background text-[10px] font-semibold">
-                21
-              </span>
-              <span>21st</span>
-            </div>
+          <div className="h-12 flex items-center px-6 border-b border-border bg-doc-background">
+            <Link href="/" className="block lg:hidden">
+              <AppLogo className="size-5" />
+            </Link>
             <button
               type="button"
               aria-label="Toggle sidebar"
