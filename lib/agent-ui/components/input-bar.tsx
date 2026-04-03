@@ -30,6 +30,7 @@ const DEFAULT_INPUT_CONFIG: InputConfig = {
   stopButtonStyle: "circle-square",
 };
 
+import { IconChevronDown, IconChevronUp, IconMessageCircleQuestion } from "@tabler/icons-react";
 import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "../archive/attachment-button";
 import { ModelPopover, ModelBadge } from "../archive/model-selector";
@@ -40,6 +41,8 @@ import {
   type AttachedFile,
 } from "./input/context-items";
 import { useInputTyping } from "./input/input-typing";
+import { QuestionPrompt } from "./input/question-prompt";
+import type { QuestionAnswer, QuestionConfig } from "./input/question-prompt";
 
 export type { AttachedImage, AttachedFile };
 
@@ -92,6 +95,21 @@ export type InputBarProps = {
     title?: string;
     description?: string;
     onClose?: () => void;
+    position?: "top" | "bottom";
+  };
+
+  questionBar?: {
+    id: string;
+    question: QuestionConfig;
+    questionIndex?: number;
+    totalQuestions?: number;
+    onPreviousQuestion?: () => void;
+    onNextQuestion?: () => void;
+    submitLabel?: string;
+    skipLabel?: string;
+    allowSkip?: boolean;
+    onSubmit: (answer: QuestionAnswer) => void;
+    onSkip?: () => void;
   };
 };
 
@@ -116,9 +134,13 @@ export const InputBar = memo(function InputBar({
   modeSelector,
   typingAnimation,
   infoBar,
+  questionBar,
 }: InputBarProps) {
   const [internalInput, setInternalInput] = useState("");
   const [isInfoBarOpen, setIsInfoBarOpen] = useState(true);
+  const [dismissedQuestionId, setDismissedQuestionId] = useState<string | null>(
+    null,
+  );
   const isControlled = controlledValue !== undefined;
   const input = isControlled ? controlledValue : internalInput;
   const setInput = useCallback(
@@ -136,12 +158,6 @@ export const InputBar = memo(function InputBar({
     ...DEFAULT_INPUT_CONFIG,
     modeSelectorPosition: modeSelector ? "inline" : "hidden",
   };
-
-  useEffect(() => {
-    if (infoBar && (infoBar.title || infoBar.description)) {
-      setIsInfoBarOpen(true);
-    }
-  }, [infoBar?.title, infoBar?.description]);
 
   const isStreaming = status === "streaming" || status === "submitted";
   const isTyping = typingAnimation?.isActive ?? false;
@@ -200,6 +216,106 @@ export const InputBar = memo(function InputBar({
     infoBar?.onClose?.();
   }, [infoBar]);
 
+  const infoBarPosition = infoBar?.position ?? "top";
+  const shouldShowInfoBar = Boolean(infoBar && (infoBar.title || infoBar.description));
+  const infoBarData = infoBar ?? {};
+
+  const infoBarNode = shouldShowInfoBar ? (
+    <div
+      className={cn(
+        "flex items-center justify-between gap-3 px-3 h-[34px]",
+        "transition-all duration-150 ease-out overflow-hidden",
+        isInfoBarOpen ? "opacity-100 max-h-[34px]" : "opacity-0 max-h-0",
+        infoBarPosition === "top"
+          ? "rounded-t-an-input-border-radius"
+          : "rounded-b-an-input-border-radius",
+      )}
+    >
+      <div className="min-w-0 truncate text-xs text-an-foreground">
+        {infoBarData.title && (
+          <span className="font-medium">{infoBarData.title}</span>
+        )}
+        {infoBarData.description && (
+          <span className="text-an-foreground-muted/80">
+            {infoBarData.title
+              ? ` ${infoBarData.description}`
+              : infoBarData.description}
+          </span>
+        )}
+      </div>
+      {infoBarData.onClose && (
+        <button
+          type="button"
+          onClick={handleInfoBarClose}
+          className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-an-foreground-muted/70 hover:text-an-foreground hover:bg-an-background-secondary"
+          aria-label="Close"
+        >
+          <CloseIcon className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  ) : null;
+
+  const shouldShowQuestionBar = Boolean(
+    questionBar && questionBar.id !== dismissedQuestionId,
+  );
+  const questionBarData = questionBar;
+  const questionIndex = questionBarData?.questionIndex ?? 1;
+  const totalQuestions = questionBarData?.totalQuestions ?? 1;
+  const canGoPrev = Boolean(questionBarData?.onPreviousQuestion) && questionIndex > 1;
+  const canGoNext = Boolean(questionBarData?.onNextQuestion) && questionIndex < totalQuestions;
+
+  const questionBarNode = shouldShowQuestionBar ? (
+    <div className="border-b border-border">
+      <div className="h-7 border-b border-border px-3 flex items-center justify-between text-xs text-an-tool-color-muted">
+        <div className="inline-flex items-center gap-1.5">
+          <IconMessageCircleQuestion className="w-3.5 h-3.5" />
+          Question
+        </div>
+        <div className="inline-flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => questionBarData?.onPreviousQuestion?.()}
+            disabled={!canGoPrev}
+            className="size-5 inline-flex items-center justify-center rounded-[4px] hover:bg-an-background-secondary disabled:opacity-40"
+            aria-label="Previous question"
+          >
+            <IconChevronUp className="w-3.5 h-3.5" />
+          </button>
+          <span>
+            {questionIndex} of {totalQuestions}
+          </span>
+          <button
+            type="button"
+            onClick={() => questionBarData?.onNextQuestion?.()}
+            disabled={!canGoNext}
+            className="size-5 inline-flex items-center justify-center rounded-[4px] hover:bg-an-background-secondary disabled:opacity-40"
+            aria-label="Next question"
+          >
+            <IconChevronDown className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+      <QuestionPrompt
+        question={questionBarData!.question}
+        questionIndex={questionBarData!.questionIndex}
+        totalQuestions={questionBarData!.totalQuestions}
+        onPreviousQuestion={questionBarData!.onPreviousQuestion}
+        onNextQuestion={questionBarData!.onNextQuestion}
+        submitLabel={questionBarData!.submitLabel}
+        skipLabel={questionBarData!.skipLabel}
+        allowSkip={questionBarData!.allowSkip}
+        onSubmit={(answer) => {
+          questionBarData!.onSubmit(answer);
+          setDismissedQuestionId(questionBarData!.id);
+        }}
+        onSkip={() => {
+          questionBarData!.onSkip?.();
+        }}
+      />
+    </div>
+  ) : null;
+
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === "Enter" && !e.shiftKey) {
@@ -228,45 +344,13 @@ export const InputBar = memo(function InputBar({
         <div
           className={cn(
             "flex flex-col gap-0",
-            infoBar && (infoBar.title || infoBar.description)
+            shouldShowInfoBar || shouldShowQuestionBar
               ? "bg-an-background-tertiary rounded-an-input-border-radius"
               : null,
           )}
         >
-          {infoBar && (infoBar.title || infoBar.description) && (
-            <div
-              className={cn(
-                "flex items-center justify-between gap-3 px-3 h-[34px] rounded-t-an-input-border-radius",
-                "transition-all duration-150 ease-out overflow-hidden",
-                isInfoBarOpen
-                  ? "opacity-100 max-h-[34px]"
-                  : "opacity-0 max-h-0",
-              )}
-            >
-              <div className="min-w-0 truncate text-xs text-an-foreground">
-                {infoBar.title && (
-                  <span className="font-medium">{infoBar.title}</span>
-                )}
-                {infoBar.description && (
-                  <span className="text-an-foreground-muted/80">
-                    {infoBar.title
-                      ? ` ${infoBar.description}`
-                      : infoBar.description}
-                  </span>
-                )}
-              </div>
-              {infoBar.onClose && (
-                <button
-                  type="button"
-                  onClick={handleInfoBarClose}
-                  className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-an-foreground-muted/70 hover:text-an-foreground hover:bg-an-background-secondary"
-                  aria-label="Close"
-                >
-                  <CloseIcon className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-          )}
+          {infoBarPosition === "top" && infoBarNode}
+          {questionBarNode}
           <div
             className={cn(
               "relative cursor-text rounded-an-input-border-radius bg-an-input-background shadow-2xs ring-1 ring-foreground/10",
@@ -418,6 +502,7 @@ export const InputBar = memo(function InputBar({
               </div>
             </div>
           </div>
+          {infoBarPosition === "bottom" && infoBarNode}
         </div>
       </div>
     </div>

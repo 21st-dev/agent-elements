@@ -32,6 +32,7 @@ export { ToggleSwitch } from "./archive/toggle-switch";
 export { ContextItems } from "./components/input/context-items";
 export { FileChip } from "./components/input/file-chip";
 export { ImageThumbInput } from "./components/input/image-thumb-input";
+export { QuestionPrompt } from "./components/input/question-prompt";
 export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
 export type { MessageListProps } from "./components/message-list";
@@ -44,6 +45,12 @@ export type { AttachmentButtonProps } from "./archive/attachment-button";
 export type { ContextItemsProps } from "./components/input/context-items";
 export type { FileChipProps } from "./components/input/file-chip";
 export type { ImageThumbInputProps } from "./components/input/image-thumb-input";
+export type {
+  QuestionPromptProps,
+  QuestionConfig,
+  QuestionOption,
+  QuestionAnswer,
+} from "./components/input/question-prompt";
 export type { TextShimmerProps } from "./components/text-shimmer";
 
 // Tools
@@ -60,6 +67,7 @@ export { ToolGroup } from "./components/tools/tool-group";
 export { McpTool } from "./components/tools/mcp-tool";
 export { ThinkingTool } from "./components/tools/thinking-tool";
 export { ApproveTool } from "./components/tools/approve-tool";
+export { QuestionTool } from "./components/tools/question-tool";
 export { GenericTool } from "./components/tools/generic-tool";
 export { ToolRowBase } from "./components/tools/tool-row-base";
 export { ActionRow } from "./components/tools/action-row";
@@ -74,6 +82,7 @@ export type { ToolGroupProps } from "./components/tools/tool-group";
 export type { McpToolProps } from "./components/tools/mcp-tool";
 export type { ThinkingToolProps, ThinkingCollapsedProps } from "./components/tools/thinking-tool";
 export type { ApproveToolProps } from "./components/tools/approve-tool";
+export type { QuestionToolProps, QuestionToolPart } from "./components/tools/question-tool";
 export type { GenericToolProps, GenericToolRowProps } from "./components/tools/generic-tool";
 export type { ToolRowBaseProps } from "./components/tools/tool-row-base";
 export type { ActionRowProps } from "./components/tools/action-row";

@@ -11,6 +11,7 @@ import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
 import { SearchTool } from "./search-tool";
 import { ApproveTool } from "./approve-tool";
+import { QuestionTool } from "./question-tool";
 import type { CustomToolRendererProps } from "../../types";
 
 export type ToolRendererProps = {
@@ -60,7 +61,6 @@ export const ToolRenderer = memo(function ToolRenderer({
           part={part}
           chatStatus={chatStatus}
           title={part.input?.title}
-          detail={part.input?.detail}
           command={part.input?.command}
           cwd={part.input?.cwd}
           approveLabel={part.input?.approveLabel}
@@ -69,6 +69,8 @@ export const ToolRenderer = memo(function ToolRenderer({
           onReject={part.input?.onReject}
         />
       );
+    case "tool-Question":
+      return <QuestionTool part={part} chatStatus={chatStatus} />;
     case "tool-Task":
     case "tool-Agent":
       return (

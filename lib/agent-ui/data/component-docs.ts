@@ -135,7 +135,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Use InputBar to collect user prompts, attach files, and surface model/mode controls in the chat composer.",
+          "Use InputBar to collect user prompts, attach files, and surface model/mode controls in the chat composer. You can also show an info bar (top/bottom) and a sticky question prompt above the composer.",
       },
       {
         type: "example",
@@ -160,6 +160,18 @@ export function Example() {
         title: "Info bar",
         previewId: "InputBar/info",
         code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  infoBar={{\n    title: \"Syncing workspace\",\n    description: \"We will keep watching for changes.\",\n    onClose: () => {},\n  }}\n/>`,
+      },
+      {
+        type: "example",
+        title: "Info bar (bottom)",
+        previewId: "InputBar/info-bottom",
+        code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  infoBar={{\n    title: \"Syncing workspace\",\n    description: \"We will keep watching for changes.\",\n    onClose: () => {},\n    position: \"bottom\",\n  }}\n/>`,
+      },
+      {
+        type: "example",
+        title: "Question bar",
+        previewId: "InputBar/question",
+        code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  questionBar={{\n    id: \"question-1\",\n    question: {\n      kind: \"single\",\n      title: \"Which direction should I take?\",\n      options: [\n        { id: \"small\", label: \"Small patch\" },\n        { id: \"full\", label: \"Full refactor\" },\n      ],\n      allowCustom: true,\n    },\n    questionIndex: 1,\n    totalQuestions: 2,\n    onPreviousQuestion: () => {},\n    onNextQuestion: () => {},\n    submitLabel: \"Submit\",\n    skipLabel: \"Skip\",\n    onSubmit: (answer) => console.log(answer),\n  }}\n/>`,
       },
     ],
   },
@@ -1276,6 +1288,66 @@ export function Example() {
         title: "No header",
         previewId: "ApproveTool/no-header",
         code: '<ApproveTool part={part} command="pnpm lint" cwd="/project/sandbox/repo" approveLabel="Next" rejectLabel="Skip" />',
+      },
+    ],
+  },
+  {
+    name: "QuestionTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          'import { QuestionTool } from "@/lib/agent-ui";\n\n' +
+          "const part = {\n" +
+          '  type: "tool-Question",\n' +
+          '  toolCallId: "question-1",\n' +
+          '  state: "input-available",\n' +
+          "  input: {\n" +
+          "    question: {\n" +
+          '      kind: "single",\n' +
+          '      title: "Which direction should I take?",\n' +
+          "      options: [\n" +
+          '        { id: "small", label: "Small patch" },\n' +
+          '        { id: "full", label: "Full refactor" },\n' +
+          "      ],\n" +
+          '      allowCustom: true,\n' +
+          "    },\n" +
+          '    questionIndex: 1,\n' +
+          '    totalQuestions: 2,\n' +
+          '    onPreviousQuestion: () => {},\n' +
+          '    onNextQuestion: () => {},\n' +
+          '    submitLabel: "Submit",\n' +
+          '    skipLabel: "Skip",\n' +
+          "  },\n" +
+          "};\n\n" +
+          "export function Example() {\n" +
+          "  return <QuestionTool part={part} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "QuestionTool supports single, multi, and free-text questions. Use it in message history and pair it with InputBar.questionBar for sticky top-of-composer prompts.",
+      },
+      {
+        type: "example",
+        title: "Single choice",
+        previewId: "QuestionTool/single",
+        code: "<QuestionTool part={questionSinglePart} />",
+      },
+      {
+        type: "example",
+        title: "Multiple choice",
+        previewId: "QuestionTool/multi",
+        code: "<QuestionTool part={questionMultiPart} />",
+      },
+      {
+        type: "example",
+        title: "Text answer",
+        previewId: "QuestionTool/text",
+        code: "<QuestionTool part={questionTextPart} />",
       },
     ],
   },

@@ -27,6 +27,7 @@ import {
   SearchTool,
   TodoTool,
   PlanTool,
+  QuestionTool,
   ToolGroup,
   McpTool,
   ThinkingTool,
@@ -247,6 +248,30 @@ const planPart = {
   },
 };
 
+const questionPart = {
+  type: "tool-Question",
+  toolCallId: "question-1",
+  state: "input-available",
+  input: {
+    question: {
+      kind: "single" as const,
+      title: "How should we apply this change?",
+      options: [
+        { id: "small", label: "Small scoped patch" },
+        { id: "full", label: "Full refactor" },
+      ],
+      allowCustom: true,
+      customLabel: "Type your own answer",
+    },
+    questionIndex: 1,
+    totalQuestions: 2,
+    onPreviousQuestion: noop,
+    onNextQuestion: noop,
+    submitLabel: "Submit",
+    skipLabel: "Skip",
+  },
+};
+
 const taskPart = {
   type: "tool-Task",
   toolCallId: "task-1",
@@ -454,7 +479,6 @@ export const COMPONENT_SHOWCASES: Array<{
       <ApproveTool
         part={approvePart}
         title="Approve running a long test suite?"
-        detail="Runs unit, integration, and e2e tests"
         command="pnpm test --filter ./apps/web -- --runInBand"
         cwd="/project/sandbox/repo/apps/web"
         approveLabel="Run"
@@ -462,6 +486,7 @@ export const COMPONENT_SHOWCASES: Array<{
       />
     ),
   },
+  { name: "QuestionTool", node: <QuestionTool part={questionPart} /> },
   { name: "SearchTool", node: <SearchTool part={searchPart} /> },
   {
     name: "TodoTool",

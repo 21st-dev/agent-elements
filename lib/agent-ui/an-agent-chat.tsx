@@ -21,12 +21,15 @@ export function AgentChat({
   modeSelector,
   attachments,
   showCopyToolbar,
+  questionTool,
   className,
 }: AgentChatProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   const ResolvedInputBar = slots?.InputBar ?? InputBar;
   const shouldShowChrome = showWindowChrome ?? false;
+
+  const pendingQuestion = findPendingQuestion(messages, questionTool);
 
   return (
     <div
@@ -80,9 +83,77 @@ export function AgentChat({
         onRemoveFile={attachments?.onRemoveFile}
         onPaste={attachments?.onPaste}
         isDragOver={attachments?.isDragOver}
+        questionBar={
+          pendingQuestion
+              ? {
+                  id: pendingQuestion.id,
+                  question: pendingQuestion.question,
+                  questionIndex: pendingQuestion.questionIndex,
+                  totalQuestions: pendingQuestion.totalQuestions,
+                  onPreviousQuestion: pendingQuestion.onPreviousQuestion,
+                  onNextQuestion: pendingQuestion.onNextQuestion,
+                  submitLabel: pendingQuestion.submitLabel,
+                  skipLabel: pendingQuestion.skipLabel,
+                  allowSkip: pendingQuestion.allowSkip,
+                onSubmit: (answer) => {
+                  questionTool?.onAnswer?.({
+                    toolCallId: pendingQuestion.toolCallId,
+                    question: pendingQuestion.question,
+                    answer,
+                  });
+                },
+              }
+            : undefined
+        }
       />
     </div>
   );
+}
+
+function findPendingQuestion(
+  messages: AgentChatProps["messages"],
+  questionTool: AgentChatProps["questionTool"],
+) {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const message = messages[i];
+    if (message?.role !== "assistant") continue;
+    const parts = message.parts ?? [];
+    for (let p = parts.length - 1; p >= 0; p -= 1) {
+      const part = parts[p] as {
+        type?: string;
+        toolCallId?: string;
+        input?: {
+          question?: import("./components/input/question-prompt").QuestionConfig;
+          questionIndex?: number;
+          totalQuestions?: number;
+          onPreviousQuestion?: () => void;
+          onNextQuestion?: () => void;
+          submitLabel?: string;
+          skipLabel?: string;
+          allowSkip?: boolean;
+        };
+        output?: {
+          answer?: import("./components/input/question-prompt").QuestionAnswer;
+        };
+      };
+      if (part?.type !== "tool-Question") continue;
+      if (!part.input?.question) continue;
+      if (part.output?.answer) return null;
+      return {
+        id: part.toolCallId ?? `question-${i}-${p}`,
+        toolCallId: part.toolCallId,
+        question: part.input.question,
+        questionIndex: part.input.questionIndex,
+        totalQuestions: part.input.totalQuestions,
+        onPreviousQuestion: part.input.onPreviousQuestion,
+        onNextQuestion: part.input.onNextQuestion,
+        submitLabel: questionTool?.submitLabel ?? part.input.submitLabel,
+        skipLabel: questionTool?.skipLabel ?? part.input.skipLabel,
+        allowSkip: questionTool?.allowSkip ?? part.input.allowSkip,
+      };
+    }
+  }
+  return null;
 }
 
 // Legacy component alias kept for compatibility.

@@ -94,7 +94,8 @@ const DEFAULT_MARKDOWN_DEMO_TEXT = [
 
 const CONFIG = {
   headerTitle: "Mocked chat responses",
-  headerSubtitle: "Try: \"search auth\", \"edit jwt\", \"run tests\", \"markdown demo\"",
+  headerSubtitle:
+    "Try: \"search auth\", \"edit jwt\", \"run tests\", \"markdown demo\", \"question tool\"",
   introTitle: "Try Agent Chat",
   introSubtitle: "Interact with AnAgentChat using mocked tool responses.",
   initialAssistantText: "Hi! Try asking me to search, edit, or run a command.",

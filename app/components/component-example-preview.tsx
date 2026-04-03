@@ -14,6 +14,7 @@ import {
   SearchTool,
   TodoTool,
   PlanTool,
+  QuestionTool,
   ToolGroup,
   ApproveTool,
   McpTool,
@@ -83,6 +84,49 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
           title: "Syncing workspace",
           description: "We will keep watching for changes.",
           onClose: noop,
+        }}
+      />
+    );
+  }
+  if (previewId === "InputBar/info-bottom") {
+    return (
+      <InputBar
+        onSend={noop}
+        status="ready"
+        onStop={noop}
+        infoBar={{
+          title: "Syncing workspace",
+          description: "We will keep watching for changes.",
+          onClose: noop,
+          position: "bottom",
+        }}
+      />
+    );
+  }
+  if (previewId === "InputBar/question") {
+    return (
+      <InputBar
+        onSend={noop}
+        status="ready"
+        onStop={noop}
+        questionBar={{
+          id: "question-1",
+          question: {
+            kind: "single",
+            title: "Which direction should I take?",
+            options: [
+              { id: "small", label: "Small patch" },
+              { id: "full", label: "Full refactor" },
+            ],
+            allowCustom: true,
+          },
+          questionIndex: 1,
+          totalQuestions: 2,
+          onPreviousQuestion: noop,
+          onNextQuestion: noop,
+          submitLabel: "Submit",
+          skipLabel: "Skip",
+          onSubmit: noop,
         }}
       />
     );
@@ -292,6 +336,15 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "PlanTool/pending") {
     return <PlanTool part={planPendingPart} chatStatus="streaming" />;
   }
+  if (previewId === "QuestionTool/single") {
+    return <QuestionToolSinglePreview />;
+  }
+  if (previewId === "QuestionTool/multi") {
+    return <QuestionTool part={questionMultiPart} />;
+  }
+  if (previewId === "QuestionTool/text") {
+    return <QuestionTool part={questionTextPart} />;
+  }
   if (previewId === "ToolGroup/completed") {
     return (
       <ToolGroup part={taskCompletedPart} nestedTools={toolGroupNestedTools} />
@@ -367,6 +420,25 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   );
   if (!component) return null;
   return <>{component.node}</>;
+}
+
+function QuestionToolSinglePreview() {
+  const [index, setIndex] = useState(1);
+  const total = 2;
+  return (
+    <QuestionTool
+      part={{
+        ...questionSinglePart,
+        input: {
+          ...questionSinglePart.input,
+          questionIndex: index,
+          totalQuestions: total,
+          onPreviousQuestion: index > 1 ? () => setIndex(index - 1) : undefined,
+          onNextQuestion: index < total ? () => setIndex(index + 1) : undefined,
+        },
+      }}
+    />
+  );
 }
 
 function InputBarFocusPreview() {
@@ -779,6 +851,69 @@ const planPendingPart = {
       summary:
         "Drafting a fuller documentation plan with rationale, edge cases, and expected outcomes per section.\n\nThis update extends examples with realistic payloads, richer summaries, and clearer before/after intent so readers can copy patterns directly.",
     },
+  },
+};
+
+const questionSinglePart = {
+  type: "tool-Question",
+  toolCallId: "question-1",
+  state: "input-available",
+  input: {
+    question: {
+      kind: "single" as const,
+      title: "Which direction should I take?",
+      options: [
+        { id: "small", label: "Small patch" },
+        { id: "full", label: "Full refactor" },
+      ],
+      allowCustom: true,
+    },
+    questionIndex: 1,
+    totalQuestions: 2,
+    onPreviousQuestion: noop,
+    onNextQuestion: noop,
+    submitLabel: "Submit",
+    skipLabel: "Skip",
+  },
+};
+
+const questionMultiPart = {
+  type: "tool-Question",
+  toolCallId: "question-2",
+  state: "input-available",
+  input: {
+    question: {
+      kind: "multi" as const,
+      title: "What should I include?",
+      options: [
+        { id: "tests", label: "Tests" },
+        { id: "docs", label: "Docs" },
+        { id: "refactor", label: "Refactor" },
+      ],
+      allowCustom: true,
+      minSelections: 1,
+    },
+    questionIndex: 2,
+    totalQuestions: 2,
+    onPreviousQuestion: noop,
+    onNextQuestion: noop,
+    submitLabel: "Submit",
+    skipLabel: "Skip",
+  },
+};
+
+const questionTextPart = {
+  type: "tool-Question",
+  toolCallId: "question-3",
+  state: "input-available",
+  input: {
+    question: {
+      kind: "text" as const,
+      title: "What output format do you want?",
+      placeholder: "e.g. concise bullets with file paths",
+    },
+    submitLabel: "Submit",
+    skipLabel: "Skip",
   },
 };
 
