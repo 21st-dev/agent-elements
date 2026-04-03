@@ -270,7 +270,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     return <PlanTool part={planPendingPart} chatStatus="streaming" />;
   }
   if (previewId === "ToolGroup/completed") {
-    return <ToolGroup part={taskCompletedPart} nestedTools={toolGroupNestedTools} />;
+    return (
+      <ToolGroup part={taskCompletedPart} nestedTools={toolGroupNestedTools} />
+    );
   }
   if (previewId === "ToolGroup/pending") {
     return (
@@ -703,28 +705,10 @@ const planInProgressPart = {
     plan: {
       id: "plan-1",
       title: "Refresh UI previews",
-      summary: "Surface core components and tool UIs with consistent spacing.",
+      summary:
+        "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
       status: "in_progress" as const,
-      steps: [
-        {
-          id: "step-1",
-          title: "Map components",
-          status: "completed" as const,
-          estimatedComplexity: "low" as const,
-        },
-        {
-          id: "step-2",
-          title: "Add tool tiles",
-          status: "in_progress" as const,
-          estimatedComplexity: "medium" as const,
-        },
-        {
-          id: "step-3",
-          title: "Tune layout",
-          status: "pending" as const,
-          estimatedComplexity: "low" as const,
-        },
-      ],
+      steps: [],
     },
   },
 };
@@ -738,16 +722,10 @@ const planApprovalPart = {
     plan: {
       id: "plan-2",
       title: "Ship settings refresh",
-      summary: "Confirm steps before rollout.",
+      summary:
+        "Before rollout, validate settings states end to end:\n\n- Sidebar collapse/expand behavior on desktop and mobile overlay.\n- Theme toggle interactions and persisted theme state on reload.\n- Approval card behavior for pending, approved, and interrupted flows.\n- Empty states and overflow behavior when content exceeds viewport height.\n\nAfter this review, we can approve and ship the refresh safely.",
       status: "awaiting_approval" as const,
-      steps: [
-        {
-          id: "step-1",
-          title: "Audit settings",
-          status: "completed" as const,
-        },
-        { id: "step-2", title: "Define rollout", status: "pending" as const },
-      ],
+      steps: [],
     },
   },
 };
@@ -761,20 +739,10 @@ const planCompletedPart = {
     plan: {
       id: "plan-3",
       title: "Finalize preview update",
-      summary: "All tasks completed and shipped.",
+      summary:
+        "All preview cards now share one interaction model and spacing scale.\n\nCompleted:\n- Unified card framing and separators.\n- Harmonized label hierarchy and content rhythm.\n- Updated all examples to consistent action placement.\n- Verified responsive behavior and scroll interactions.\n\nFinal verification passed; changes are ready for release.",
       status: "completed" as const,
-      steps: [
-        {
-          id: "step-1",
-          title: "Refine docs",
-          status: "completed" as const,
-        },
-        {
-          id: "step-2",
-          title: "Ship changes",
-          status: "completed" as const,
-        },
-      ],
+      steps: [],
     },
   },
 };
@@ -788,20 +756,10 @@ const planPendingPart = {
     plan: {
       id: "plan-4",
       title: "Expand tool docs",
-      summary: "Updating plan with additional tool coverage.",
+      summary:
+        "Drafting a fuller documentation plan with rationale, edge cases, and expected outcomes per section.\n\nThis update extends examples with realistic payloads, richer summaries, and clearer before/after intent so readers can copy patterns directly.",
       status: "in_progress" as const,
-      steps: [
-        {
-          id: "step-1",
-          title: "Add SearchTool docs",
-          status: "completed" as const,
-        },
-        {
-          id: "step-2",
-          title: "Add PlanTool docs",
-          status: "in_progress" as const,
-        },
-      ],
+      steps: [],
     },
   },
 };

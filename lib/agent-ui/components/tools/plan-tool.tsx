@@ -1,10 +1,13 @@
-import React, { memo } from "react";
+import React, { memo, useState } from "react";
 import {
-  IconPlayerSkipForward as SkipForward,
-  IconFileCode as FileCode2,
+  IconChevronsDown,
+  IconChevronsUp,
+  IconFileDescription,
 } from "@tabler/icons-react";
-import { IconSpinner, CheckIcon } from "../../icons";
-import { getToolStatus } from "../../utils/format-tool";
+import { TextShimmer } from "../text-shimmer";
+import { Markdown } from "../markdown";
+import { IconSpinner } from "../../icons";
+import { areToolPropsEqual, getToolStatus } from "../../utils/format-tool";
 import { cn } from "../../utils/cn";
 
 export type PlanStep = {
@@ -37,6 +40,8 @@ export type PlanToolProps = {
     input?: {
       action?: "create" | "update" | "approve" | "complete";
       plan?: Plan;
+      onApprove?: () => void;
+      approveLabel?: string;
     };
     output?: {
       success?: boolean;
@@ -46,155 +51,142 @@ export type PlanToolProps = {
   chatStatus?: string;
 };
 
-const StepStatusIcon = ({
-  status,
-  isPending,
-}: {
-  status: PlanStep["status"];
-  isPending?: boolean;
-}) => {
-  if (isPending && status === "in_progress") {
-    return (
-      <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60">
-        <IconSpinner className="w-2.5 h-2.5 text-an-foreground-muted/70" />
-      </div>
-    );
-  }
-
-  switch (status) {
-    case "completed":
-      return (
-        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/40">
-          <CheckIcon className="w-2 h-2 text-an-foreground-muted/70" />
-        </div>
-      );
-    case "in_progress":
-      return (
-        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60">
-          <IconSpinner className="w-2.5 h-2.5 text-an-foreground-muted/70" />
-        </div>
-      );
-    case "skipped":
-      return (
-        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/40">
-          <SkipForward className="w-2 h-2 text-an-foreground-muted/70" />
-        </div>
-      );
-    default:
-      return (
-        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border border-an-foreground-muted/60" />
-      );
-  }
-};
-
-const ComplexityBadge = ({
-  complexity,
-}: {
-  complexity?: "low" | "medium" | "high";
-}) => {
-  if (!complexity) return null;
-  return (
-    <span className="text-sm text-an-foreground/60">({complexity})</span>
-  );
-};
+function getPlanFileName(plan: Plan) {
+  const rawId = plan.id?.trim();
+  if (!rawId) return "plan-working.md";
+  if (rawId.endsWith(".md")) return rawId;
+  return `plan-${rawId}.md`;
+}
 
 export const PlanTool = memo(function PlanTool({
   part,
   chatStatus,
 }: PlanToolProps) {
   const { isPending } = getToolStatus(part, chatStatus);
-
   const plan = part.input?.plan;
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isApproved, setIsApproved] = useState(false);
+
   if (!plan) return null;
 
-  const steps = plan.steps || [];
-  const completedCount = steps.filter((s) => s.status === "completed").length;
-  const inProgressCount = steps.filter(
-    (s) => s.status === "in_progress",
-  ).length;
-  const totalSteps = steps.length;
+  const fileName = getPlanFileName(plan);
+  const summary = plan.summary?.trim() ?? "";
+  const hasSummary = summary.length > 0;
 
-  const getProgressText = () => {
-    if (totalSteps === 0) return null;
-    if (completedCount === totalSteps)
-      return `${completedCount} of ${totalSteps} Completed`;
-    if (inProgressCount > 0)
-      return `${completedCount} of ${totalSteps} Completed, ${inProgressCount} in progress`;
-    return `${completedCount} of ${totalSteps} Completed`;
+  const approveLabel = part.input?.approveLabel ?? "Approve";
+  const isAlreadyApproved =
+    isApproved || plan.status === "approved" || plan.status === "completed";
+  const approveText = isAlreadyApproved ? "Approved" : approveLabel;
+
+  const handleApprove = () => {
+    if (isAlreadyApproved) return;
+    setIsApproved(true);
+    if (typeof part.input?.onApprove === "function") {
+      part.input.onApprove();
+    }
   };
 
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
-      {plan.summary && <div>{plan.summary}</div>}
-
-      {totalSteps > 0 && (
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-an-foreground/60">
-            {getProgressText()}
+    <div className="an-tool-plan rounded-an-tool-border-radius border border-border bg-an-tool-background overflow-hidden">
+      <div className="h-7 pl-3 pr-2.5 flex items-center justify-between">
+        <div className="min-w-0 flex items-center gap-1">
+          <IconFileDescription className="w-3.5 h-3.5 text-an-tool-color-muted shrink-0" />
+          <span className="text-xs text-an-tool-color-muted truncate">
+            {fileName}
           </span>
           {isPending && (
-            <IconSpinner className="w-3.5 h-3.5 text-an-foreground/60" />
+            <IconSpinner className="w-3.5 h-3.5 text-an-tool-color-muted" />
           )}
         </div>
-      )}
+        <button
+          type="button"
+          onClick={() => setIsExpanded((prev) => !prev)}
+          aria-label={isExpanded ? "Collapse plan" : "Expand plan"}
+          className="size-5 inline-flex items-center justify-center text-an-tool-color-muted"
+        >
+          {isExpanded ? (
+            <IconChevronsUp className="w-3.5 h-3.5" />
+          ) : (
+            <IconChevronsDown className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
 
-      <div className="space-y-2">
-        {steps.map((step) => (
-          <div key={step.id} className="flex items-start gap-2">
-            <div className="mt-[2px]">
-              <StepStatusIcon status={step.status} isPending={isPending} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <span
-                  className={cn(
-                    "text-sm",
-                    (step.status === "completed" ||
-                      step.status === "skipped") &&
-                      "line-through",
-                    step.status === "completed" || step.status === "skipped"
-                      ? "text-an-foreground/60"
-                      : "text-an-foreground/80",
-                  )}
-                >
-                  {step.title}
-                </span>
-                <ComplexityBadge complexity={step.estimatedComplexity} />
+      <div className="border-t border-border bg-background px-3 pt-2">
+        <div className="space-y-1.5">
+          {isPending ? (
+            <TextShimmer
+              as="span"
+              duration={1.2}
+              className="inline-flex text-sm"
+            >
+              {plan.title}
+            </TextShimmer>
+          ) : (
+            <div className="text-sm text-an-tool-color">{plan.title}</div>
+          )}
+
+          {hasSummary ? (
+            <div className="relative">
+              <div
+                className={cn(
+                  "text-sm text-an-tool-color-muted",
+                  !isExpanded && "max-h-[94px] overflow-hidden",
+                )}
+              >
+                <Markdown content={summary} className="text-sm" />
               </div>
-              {step.description && (
-                <p className="text-sm mt-0.5 leading-relaxed text-an-foreground/70">
-                  {step.description}
-                </p>
-              )}
-              {step.files && step.files.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-1.5 text-sm text-an-foreground/60">
-                  {step.files.map((file, fileIdx) => (
-                    <span
-                      key={fileIdx}
-                      className="inline-flex items-center gap-1"
+
+              {!isExpanded && (
+                <div className="absolute inset-x-0 bottom-0 h-16 pb-2 -mr-1">
+                  <div className="absolute inset-x-0 bottom-0 h-full w-full bg-linear-to-b from-transparent from-0% to-background to-50%" />
+                  <div className="h-full flex items-end justify-between relative">
+                    <button
+                      type="button"
+                      onClick={() => setIsExpanded(true)}
+                      className="-mx-2 h-5 px-1.5 rounded-[4px] text-xs text-muted-foreground hover:text-an-tool-color"
                     >
-                      <FileCode2 className="w-2.5 h-2.5" />
-                      {file.split("/").pop()}
-                    </span>
-                  ))}
+                      Read detailed plan
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleApprove}
+                      disabled={isAlreadyApproved}
+                      className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color disabled:opacity-60"
+                    >
+                      {approveText}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
+          ) : (
+            <div className="text-xs text-an-tool-color-muted">
+              No plan summary provided.
+            </div>
+          )}
+        </div>
+
+        {(isExpanded || !hasSummary) && (
+          <div className="mt-2 flex items-center justify-between pb-2.5">
+            <button
+              type="button"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              className="-mx-2 h-5 px-1.5 rounded-[4px] text-xs text-muted-foreground hover:text-an-tool-color"
+            >
+              {isExpanded ? "Hide detailed plan" : "Read detailed plan"}
+            </button>
+            <button
+              type="button"
+              onClick={handleApprove}
+              disabled={isAlreadyApproved}
+              className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color disabled:opacity-60"
+            >
+              {approveText}
+            </button>
           </div>
-        ))}
+        )}
       </div>
-
-      {plan.status === "awaiting_approval" && (
-        <div className="text-sm text-an-foreground/60">
-          Awaiting your approval to proceed
-        </div>
-      )}
-
-      {plan.status === "completed" && (
-        <div className="text-sm text-an-foreground/60">
-          Plan completed successfully
-        </div>
-      )}
     </div>
   );
-});
+}, areToolPropsEqual);

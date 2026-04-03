@@ -242,28 +242,10 @@ const planPart = {
     plan: {
       id: "plan-1",
       title: "Refresh UI previews",
-      summary: "Surface core components and tool UIs with consistent spacing.",
+      summary:
+        "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components. Also, we need to add a new tool to the agent that will allow the agent to create new tools. This tool will be called 'create-tool' and it will be used to create new tools. The tool will be used to create new tools.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
       status: "in_progress" as const,
-      steps: [
-        {
-          id: "step-1",
-          title: "Map components",
-          status: "completed" as const,
-          estimatedComplexity: "low" as const,
-        },
-        {
-          id: "step-2",
-          title: "Add tool tiles",
-          status: "in_progress" as const,
-          estimatedComplexity: "medium" as const,
-        },
-        {
-          id: "step-3",
-          title: "Tune layout",
-          status: "pending" as const,
-          estimatedComplexity: "low" as const,
-        },
-      ],
+      steps: [],
     },
   },
 };

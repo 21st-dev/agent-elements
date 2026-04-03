@@ -997,16 +997,14 @@ export function Example() {
           '  state: "output-available",\n' +
           "  input: {\n" +
           '    action: "create",\n' +
+          '    approveLabel: "Approve",\n' +
+          '    onApprove: () => console.log("Plan approved"),\n' +
           "    plan: {\n" +
           '      id: "plan-1",\n' +
           '      title: "Refresh UI previews",\n' +
-          '      summary: "Surface core components and tool UIs with consistent spacing.",\n' +
+          '      summary: "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\\n\\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\\n\\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",\n' +
           '      status: "in_progress",\n' +
-          "      steps: [\n" +
-          '        { id: "step-1", title: "Map components", status: "completed", estimatedComplexity: "low" },\n' +
-          '        { id: "step-2", title: "Add tool tiles", status: "in_progress", estimatedComplexity: "medium" },\n' +
-          '        { id: "step-3", title: "Tune layout", status: "pending", estimatedComplexity: "low" },\n' +
-          "      ],\n" +
+          "      steps: [],\n" +
           "    },\n" +
           "  },\n" +
           "};\n\n" +
@@ -1018,7 +1016,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "PlanTool renders multi-step plans with status, complexity, and related files. Provide input.plan with steps and status; the tool will show progress and state badges automatically.",
+          "PlanTool displays a plan title and markdown summary in an approval-style card with expand/collapse and inline approve action.",
       },
       {
         type: "example",
@@ -1047,7 +1045,7 @@ export function Example() {
           '  type: "tool-PlanWrite",\n' +
           '  toolCallId: "plan-4",\n' +
           '  state: "input-streaming",\n' +
-          '  input: { action: "update", plan: { ... } },\n' +
+          '  input: { action: "update", plan: { id: "plan-4", title: "Expand tool docs", summary: "Drafting an updated plan...", status: "in_progress", steps: [] } },\n' +
           "};\n\n" +
           '<PlanTool part={pendingPart} chatStatus="streaming" />',
       },
