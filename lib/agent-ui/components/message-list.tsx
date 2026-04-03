@@ -399,6 +399,13 @@ export const MessageList = memo(function MessageList({
     () => getLastUserMessageId(normalizedMessages),
     [normalizedMessages],
   );
+  const [initialLastUserMessageId] = useState<string | null>(
+    () => lastUserMessageId,
+  );
+  const hasNewUserMessageInSession = useMemo(() => {
+    if (!lastUserMessageId) return false;
+    return lastUserMessageId !== initialLastUserMessageId;
+  }, [initialLastUserMessageId, lastUserMessageId]);
 
   const lastUserMessageIdRef = useRef(lastUserMessageId);
   const pendingPlanningScrollUserIdRef = useRef<string | null>(null);
@@ -426,12 +433,13 @@ export const MessageList = memo(function MessageList({
     return isStreaming && !getLastAssistantHasContent(normalizedMessages);
   }, [isStreaming, normalizedMessages, turns]);
   const showAssistantBreathingSpace = useMemo(() => {
+    if (!hasNewUserMessageInSession) return false;
     if (showPlanning) return true;
     const lastMessage = normalizedMessages[normalizedMessages.length - 1];
     if (!lastMessage || lastMessage.role !== "assistant") return false;
     const lastTurn = turns[turns.length - 1];
     return Boolean(lastTurn && lastTurn.assistantMsgs.length > 0);
-  }, [showPlanning, normalizedMessages, turns]);
+  }, [hasNewUserMessageInSession, showPlanning, normalizedMessages, turns]);
 
   useLayoutEffect(() => {
     if (!showPlanning || !lastUserMessageId) return;
