@@ -701,14 +701,11 @@ const planInProgressPart = {
   toolCallId: "plan-1",
   state: "output-available",
   input: {
-    action: "create" as const,
     plan: {
       id: "plan-1",
       title: "Refresh UI previews",
       summary:
         "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
-      status: "in_progress" as const,
-      steps: [],
     },
   },
 };
@@ -718,14 +715,11 @@ const planApprovalPart = {
   toolCallId: "plan-2",
   state: "output-available",
   input: {
-    action: "create" as const,
     plan: {
       id: "plan-2",
       title: "Ship settings refresh",
       summary:
         "Before rollout, validate settings states end to end:\n\n- Sidebar collapse/expand behavior on desktop and mobile overlay.\n- Theme toggle interactions and persisted theme state on reload.\n- Approval card behavior for pending, approved, and interrupted flows.\n- Empty states and overflow behavior when content exceeds viewport height.\n\nAfter this review, we can approve and ship the refresh safely.",
-      status: "awaiting_approval" as const,
-      steps: [],
     },
   },
 };
@@ -735,14 +729,11 @@ const planCompletedPart = {
   toolCallId: "plan-3",
   state: "output-available",
   input: {
-    action: "complete" as const,
     plan: {
       id: "plan-3",
       title: "Finalize preview update",
       summary:
         "All preview cards now share one interaction model and spacing scale.\n\nCompleted:\n- Unified card framing and separators.\n- Harmonized label hierarchy and content rhythm.\n- Updated all examples to consistent action placement.\n- Verified responsive behavior and scroll interactions.\n\nFinal verification passed; changes are ready for release.",
-      status: "completed" as const,
-      steps: [],
     },
   },
 };
@@ -752,14 +743,11 @@ const planPendingPart = {
   toolCallId: "plan-4",
   state: "input-streaming",
   input: {
-    action: "update" as const,
     plan: {
       id: "plan-4",
       title: "Expand tool docs",
       summary:
         "Drafting a fuller documentation plan with rationale, edge cases, and expected outcomes per section.\n\nThis update extends examples with realistic payloads, richer summaries, and clearer before/after intent so readers can copy patterns directly.",
-      status: "in_progress" as const,
-      steps: [],
     },
   },
 };

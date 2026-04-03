@@ -10,42 +10,21 @@ import { IconSpinner } from "../../icons";
 import { areToolPropsEqual, getToolStatus } from "../../utils/format-tool";
 import { cn } from "../../utils/cn";
 
-export type PlanStep = {
-  id: string;
-  title: string;
-  description?: string;
-  files?: readonly string[] | string[];
-  estimatedComplexity?: "low" | "medium" | "high";
-  status: "pending" | "in_progress" | "completed" | "skipped";
-};
-
 export type Plan = {
-  id: string;
+  id?: string;
   title: string;
   summary?: string;
-  steps: readonly PlanStep[] | PlanStep[];
-  status:
-    | "draft"
-    | "awaiting_approval"
-    | "approved"
-    | "in_progress"
-    | "completed";
 };
 
 export type PlanToolProps = {
   part: {
     type: string;
-    toolCallId: string;
+    toolCallId?: string;
     state?: string;
     input?: {
-      action?: "create" | "update" | "approve" | "complete";
       plan?: Plan;
       onApprove?: () => void;
       approveLabel?: string;
-    };
-    output?: {
-      success?: boolean;
-      message?: string;
     };
   };
   chatStatus?: string;
@@ -74,8 +53,7 @@ export const PlanTool = memo(function PlanTool({
   const hasSummary = summary.length > 0;
 
   const approveLabel = part.input?.approveLabel ?? "Approve";
-  const isAlreadyApproved =
-    isApproved || plan.status === "approved" || plan.status === "completed";
+  const isAlreadyApproved = isApproved;
   const approveText = isAlreadyApproved ? "Approved" : approveLabel;
 
   const handleApprove = () => {
@@ -95,7 +73,7 @@ export const PlanTool = memo(function PlanTool({
             {fileName}
           </span>
           {isPending && (
-            <IconSpinner className="w-3.5 h-3.5 text-an-tool-color-muted" />
+            <IconSpinner className="w-3.5 h-3.5 text-an-tool-color-muted animate-spin" />
           )}
         </div>
         <button
@@ -112,24 +90,15 @@ export const PlanTool = memo(function PlanTool({
         </button>
       </div>
 
-      <div className="border-t border-border bg-background px-3 pt-2">
+      <div className="border-t border-border bg-background pt-2">
         <div className="space-y-1.5">
-          {isPending ? (
-            <TextShimmer
-              as="span"
-              duration={1.2}
-              className="inline-flex text-sm"
-            >
-              {plan.title}
-            </TextShimmer>
-          ) : (
-            <div className="text-sm text-an-tool-color">{plan.title}</div>
-          )}
+          <div className="text-sm text-an-tool-color px-3">{plan.title}</div>
 
           {hasSummary ? (
             <div className="relative">
               <div
                 className={cn(
+                  "px-3",
                   "text-sm text-an-tool-color-muted",
                   !isExpanded && "max-h-[94px] overflow-hidden",
                 )}
@@ -138,7 +107,7 @@ export const PlanTool = memo(function PlanTool({
               </div>
 
               {!isExpanded && (
-                <div className="absolute inset-x-0 bottom-0 h-16 pb-2 -mr-1">
+                <div className="absolute inset-x-0 bottom-0 h-16 pb-2 pl-3.5 pr-2">
                   <div className="absolute inset-x-0 bottom-0 h-full w-full bg-linear-to-b from-transparent from-0% to-background to-50%" />
                   <div className="h-full flex items-end justify-between relative">
                     <button
@@ -168,7 +137,7 @@ export const PlanTool = memo(function PlanTool({
         </div>
 
         {(isExpanded || !hasSummary) && (
-          <div className="mt-2 flex items-center justify-between pb-2.5">
+          <div className="mt-2 flex items-center justify-between pb-2 pl-3.5 pr-2">
             <button
               type="button"
               onClick={() => setIsExpanded((prev) => !prev)}

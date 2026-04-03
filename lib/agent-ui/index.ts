@@ -69,7 +69,7 @@ export type { BashToolProps, BashToolTerminalCardProps } from "./components/tool
 export type { EditToolProps, EditToolDiffCardProps } from "./components/tools/edit-tool";
 export type { SearchToolProps, SearchGroupRichProps, SearchResult } from "./components/tools/search-tool";
 export type { TodoToolProps, TodoItem, TodoChange, DetectedChanges } from "./components/tools/todo-tool";
-export type { PlanToolProps, Plan, PlanStep } from "./components/tools/plan-tool";
+export type { PlanToolProps, Plan } from "./components/tools/plan-tool";
 export type { ToolGroupProps } from "./components/tools/tool-group";
 export type { McpToolProps } from "./components/tools/mcp-tool";
 export type { ThinkingToolProps, ThinkingCollapsedProps } from "./components/tools/thinking-tool";
