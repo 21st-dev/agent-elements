@@ -1245,7 +1245,6 @@ export function Example() {
           "    <ApproveTool\n" +
           "      part={part}\n" +
           '      title="Run command?"\n' +
-          '      detail="pnpm test"\n' +
           '      command="pnpm test"\n' +
           '      cwd="/project/sandbox/repo"\n' +
           '      approveLabel="Run"\n' +
@@ -1258,13 +1257,25 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ApproveTool renders a confirmation prompt for sensitive actions. Provide the display text via props and handle approval with onApprove/onReject if needed.",
+          "ApproveTool renders a confirmation prompt for sensitive actions. Title is optional; when omitted, the header row is hidden. The body displays the command (cwd + command) and a footer status with Skip/Next actions.",
       },
       {
         type: "example",
         title: "Approval prompt",
         previewId: "ApproveTool/basic",
-        code: '<ApproveTool part={part} title="Approve running a long test suite?" detail="Runs unit, integration, and e2e tests" command="pnpm test --filter ./apps/web -- --runInBand" cwd="/project/sandbox/repo/apps/web" approveLabel="Run" rejectLabel="Skip" />',
+        code: '<ApproveTool part={part} title="Approve running a long test suite?" command="pnpm test --filter ./apps/web -- --runInBand" cwd="/project/sandbox/repo/apps/web" approveLabel="Run" rejectLabel="Skip" />',
+      },
+      {
+        type: "example",
+        title: "Pending",
+        previewId: "ApproveTool/pending",
+        code: '<ApproveTool part={part} chatStatus="streaming" title="Starting a terminal session" command="pnpm lint" cwd="/project/sandbox/repo" approveLabel="Next" rejectLabel="Skip" />',
+      },
+      {
+        type: "example",
+        title: "No header",
+        previewId: "ApproveTool/no-header",
+        code: '<ApproveTool part={part} command="pnpm lint" cwd="/project/sandbox/repo" approveLabel="Next" rejectLabel="Skip" />',
       },
     ],
   },

@@ -200,6 +200,31 @@
   }
 }
 
+@keyframes loading-dots {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes an-ellipsis {
+  0% {
+    width: 0;
+  }
+  33% {
+    width: 0.33em;
+  }
+  66% {
+    width: 0.66em;
+  }
+  100% {
+    width: 1em;
+  }
+}
+
 .an-text-shimmer {
   display: inline-block;
   background-size: 250% 100%;
@@ -219,6 +244,14 @@
 
 .an-text-shimmer--active {
   animation: an-shimmer var(--an-shimmer-duration, 2s) linear infinite;
+}
+
+.an-ellipsis {
+  display: inline-block;
+  overflow: hidden;
+  width: 0;
+  vertical-align: bottom;
+  animation: an-ellipsis 1.2s steps(1, end) infinite;
 }
 
 .an-markdown pre code {

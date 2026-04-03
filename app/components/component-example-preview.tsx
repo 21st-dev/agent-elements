@@ -237,10 +237,33 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       <ApproveTool
         part={approveToolPart}
         title="Approve running a long test suite?"
-        detail="Runs unit, integration, and e2e tests"
         command="pnpm test --filter ./apps/web -- --runInBand"
         cwd="/project/sandbox/repo/apps/web"
         approveLabel="Run tests"
+        rejectLabel="Skip"
+      />
+    );
+  }
+  if (previewId === "ApproveTool/pending") {
+    return (
+      <ApproveTool
+        part={approveToolPendingPart}
+        chatStatus="streaming"
+        title="Starting a terminal session"
+        command="pnpm lint"
+        cwd="/project/sandbox/repo"
+        approveLabel="Next"
+        rejectLabel="Skip"
+      />
+    );
+  }
+  if (previewId === "ApproveTool/no-header") {
+    return (
+      <ApproveTool
+        part={approveToolPart}
+        command="pnpm lint"
+        cwd="/project/sandbox/repo"
+        approveLabel="Next"
         rejectLabel="Skip"
       />
     );
@@ -551,6 +574,13 @@ const editToolMissingPathPart = {
 const approveToolPart = {
   type: "tool-Approve",
   toolCallId: "approve-1",
+  state: "input-available",
+  input: {},
+};
+
+const approveToolPendingPart = {
+  type: "tool-Approve",
+  toolCallId: "approve-2",
   state: "input-available",
   input: {},
 };
