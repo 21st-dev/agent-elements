@@ -666,7 +666,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "EditTool renders a unified diff for file edits. Provide a tool part with input.file_path plus either output.old_content + output.content, input.old_string + input.new_string, or output.structuredPatch for diffs.",
+          "EditTool renders a unified diff for file edits. Provide a tool part with input.file_path plus either output.old_content + output.content, input.old_string + input.new_string, or output.structuredPatch for diffs. If no diff is available yet, it shows a shimmer placeholder until content arrives.",
       },
       {
         type: "example",
@@ -707,6 +707,19 @@ export function Example() {
           "  },\n" +
           "};\n\n" +
           "<EditTool part={pendingPart} />",
+      },
+      {
+        type: "example",
+        title: "Waiting for diff",
+        previewId: "EditTool/placeholder",
+        code:
+          "const placeholderPart = {\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-2b",\n' +
+          '  state: "input-streaming",\n' +
+          "  input: {},\n" +
+          "};\n\n" +
+          "<EditTool part={placeholderPart} />",
       },
       {
         type: "example",

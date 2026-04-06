@@ -230,6 +230,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "EditTool/pending") {
     return <EditTool part={editToolPendingPart} />;
   }
+  if (previewId === "EditTool/placeholder") {
+    return <EditTool part={editToolPlaceholderPart} />;
+  }
   if (previewId === "EditTool/patch") {
     return <EditTool part={editToolPatchPart} />;
   }
@@ -607,6 +610,13 @@ const editToolPendingPart = {
     old_string: "const title = 'Old';\n",
     new_string: "const title = 'Updated';\n",
   },
+};
+
+const editToolPlaceholderPart = {
+  type: "tool-Edit",
+  toolCallId: "edit-2b",
+  state: "input-streaming",
+  input: {},
 };
 
 const editToolPatchPart = {

@@ -30,6 +30,7 @@ export function EditToolDiffCard({
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
   const fileName = step.filePath?.split("/").pop() ?? step.toolDetail;
+  const hasFileName = Boolean(fileName);
   const isWrite = step.toolName === "Write";
   const [themeType, setThemeType] = React.useState<"light" | "dark">("light");
   const [isExpanded, setIsExpanded] = React.useState(!isCollapsible);
@@ -100,10 +101,23 @@ export function EditToolDiffCard({
 
   return (
     <div className="rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background overflow-hidden">
-      <div className="flex items-center justify-between px-2.5 py-0 border-b border-an-tool-border-color h-7">
+      <div
+        className={
+          "flex items-center justify-between px-2.5 py-0 h-7 " +
+          (isPending && !diffFiles
+            ? ""
+            : "border-b border-an-tool-border-color")
+        }
+      >
         <div className="flex items-center gap-1.5 min-w-0">
-          <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />
-          {isPending ? (
+          {hasFileName && (
+            <FileExtIcon filename={fileName} className="w-3 h-3 shrink-0" />
+          )}
+          {isPending && !diffFiles ? (
+            <TextShimmer as="span" duration={1.2} className="text-xs">
+              Generating...
+            </TextShimmer>
+          ) : isPending ? (
             <TextShimmer as="span" duration={1.2} className="text-xs">
               {isWrite ? "Creating" : "Editing"} {fileName}
             </TextShimmer>
@@ -132,7 +146,7 @@ export function EditToolDiffCard({
           </span>
         )}
       </div>
-      {diffFiles && (
+      {diffFiles ? (
         <div className="an-edit-diff text-[12px]">
           <div
             className={isCollapsible ? "group/edit-diff relative" : "relative"}
@@ -180,7 +194,7 @@ export function EditToolDiffCard({
             )}
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
