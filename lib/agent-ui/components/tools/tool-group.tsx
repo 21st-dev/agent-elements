@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { toolRegistry } from "./tool-registry";
 import { GenericTool } from "./generic-tool";
 import { getToolStatus } from "../../utils/format-tool";
@@ -13,6 +13,7 @@ export type ToolGroupProps = {
   shimmerLabel?: string;
   interruptedLabel: string;
   maxVisibleTools?: number;
+  defaultOpen?: boolean;
 };
 
 function formatElapsedTime(ms: number): string {
@@ -33,6 +34,7 @@ export const ToolGroup = memo(function ToolGroup({
   shimmerLabel,
   interruptedLabel,
   maxVisibleTools = 5,
+  defaultOpen,
 }: ToolGroupProps) {
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
   const description = part.input?.description || "";
@@ -87,6 +89,7 @@ export const ToolGroup = memo(function ToolGroup({
       isAnimating={isPending}
       detail={subtitle}
       expandable={hasNestedTools}
+      defaultOpen={defaultOpen}
       trailingContent={
         elapsedTimeDisplay ? (
           <span className="font-normal tabular-nums shrink-0 text-an-foreground-muted/60">

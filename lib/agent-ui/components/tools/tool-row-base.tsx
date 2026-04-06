@@ -13,6 +13,7 @@ export type ToolRowBaseProps = {
   trailingContent?: ReactNode;
   expandable?: boolean;
   expanded?: boolean;
+  defaultOpen?: boolean;
   onToggleExpand?: () => void;
   children?: ReactNode;
 };
@@ -26,6 +27,7 @@ export function ToolRowBase({
   trailingContent,
   expandable = false,
   expanded,
+  defaultOpen = false,
   onToggleExpand,
   children,
 }: ToolRowBaseProps) {
@@ -86,7 +88,7 @@ export function ToolRowBase({
 
   const rootProps =
     expanded === undefined
-      ? { defaultOpen: false }
+      ? { defaultOpen }
       : { open: expanded, onOpenChange: onToggleExpand };
 
   return (

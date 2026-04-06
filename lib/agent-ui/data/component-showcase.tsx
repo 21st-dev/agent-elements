@@ -493,7 +493,10 @@ export const COMPONENT_SHOWCASES: Array<{
     ),
   },
   { name: "QuestionTool", node: <QuestionTool part={questionPart} /> },
-  { name: "SearchTool", node: <SearchTool part={searchPart} /> },
+  {
+    name: "SearchTool",
+    node: <SearchTool part={searchPart} defaultOpen />,
+  },
   {
     name: "TodoTool",
     node: <TodoTool part={todoPart} />,
@@ -508,11 +511,18 @@ export const COMPONENT_SHOWCASES: Array<{
         completeLabel="Task completed"
         shimmerLabel="Running task"
         interruptedLabel="Task interrupted"
+        defaultOpen
       />
     ),
   },
-  { name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> },
-  { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} /> },
+  {
+    name: "McpTool",
+    node: <McpTool part={mcpPart} mcpInfo={mcpInfo} defaultOpen />,
+  },
+  {
+    name: "ThinkingTool",
+    node: <ThinkingTool part={thinkingPart} defaultOpen />,
+  },
   {
     name: "GenericTool",
     node: (

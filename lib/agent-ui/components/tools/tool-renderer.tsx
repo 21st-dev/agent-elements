@@ -82,6 +82,7 @@ export const ToolRenderer = memo(function ToolRenderer({
           completeLabel={`${labelBase} completed`}
           shimmerLabel={`Running ${labelBase.toLowerCase()}`}
           interruptedLabel={`${labelBase} interrupted`}
+          defaultOpen={false}
         />
       );
     case "tool-Thinking":

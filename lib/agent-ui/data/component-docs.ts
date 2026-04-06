@@ -754,7 +754,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "SearchTool renders grouped search results with a collapsible card. Provide a tool part with input.query/pattern and output.results plus output.tabs.",
+          "SearchTool renders grouped search results with a collapsible card. Provide a tool part with input.query/pattern and output.results plus output.tabs. Use defaultOpen to keep results expanded.",
       },
       {
         type: "example",
@@ -1009,7 +1009,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ToolGroup summarizes task runs with optional nested tool calls. Provide a task part and nestedTools; it will show elapsed time while streaming. You can customize labels via completeLabel/shimmerLabel/interruptedLabel and control scrolling with maxVisibleTools.",
+          "ToolGroup summarizes task runs with optional nested tool calls. Provide a task part and nestedTools; it will show elapsed time while streaming. You can customize labels via completeLabel/shimmerLabel/interruptedLabel, control scrolling with maxVisibleTools, and default the panel open with defaultOpen.",
       },
       {
         type: "example",
@@ -1058,7 +1058,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "McpTool renders MCP tool calls with expandable output. Provide part (tool call) and mcpInfo from parseMcpToolType so the tool name/labels render correctly.",
+          "McpTool renders MCP tool calls with expandable output. Provide part (tool call) and mcpInfo from parseMcpToolType so the tool name/labels render correctly. Use defaultOpen to keep output expanded.",
       },
       {
         type: "example",
@@ -1116,7 +1116,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ThinkingTool renders assistant reasoning in a collapsed, expandable row.",
+          "ThinkingTool renders assistant reasoning in a collapsed, expandable row. Use defaultOpen to keep the thought expanded.",
       },
       {
         type: "example",

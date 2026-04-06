@@ -9,6 +9,7 @@ export type McpToolProps = {
   part: any;
   mcpInfo: McpToolInfo;
   chatStatus?: string;
+  defaultOpen?: boolean;
 };
 
 const PRIORITY_ARGS = [
@@ -194,6 +195,7 @@ export const McpTool = memo(function McpTool({
   part,
   mcpInfo,
   chatStatus,
+  defaultOpen,
 }: McpToolProps) {
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
 
@@ -242,6 +244,7 @@ export const McpTool = memo(function McpTool({
         detail={subtitle || undefined}
         trailingContent={undefined}
         expandable={hasExpandableContent}
+        defaultOpen={defaultOpen}
       >
         {codeBlock && (
           <div className="an-markdown text-[12px]">

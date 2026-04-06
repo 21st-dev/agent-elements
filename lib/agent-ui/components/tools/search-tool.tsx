@@ -17,6 +17,7 @@ export type SearchGroupRichProps = {
   stepStates: Record<string, StepState>;
   onStepComplete: (id: string) => void;
   results?: SearchResult[];
+  defaultOpen?: boolean;
 };
 
 export function SearchGroupRich({
@@ -24,13 +25,18 @@ export function SearchGroupRich({
   stepStates,
   onStepComplete,
   results = [],
+  defaultOpen,
 }: SearchGroupRichProps) {
   const anyAnimating = toolSteps.some((s) => stepStates[s.id] === "animating");
   const searchQuery =
     toolSteps.find((s) => s.searchQuery)?.searchQuery ?? "searching...";
   const totalResults = results.length;
 
-  function CompleteTracker({ step }: { step: Extract<TimelineStep, { type: "tool-call" }> }) {
+  function CompleteTracker({
+    step,
+  }: {
+    step: Extract<TimelineStep, { type: "tool-call" }>;
+  }) {
     useToolComplete(stepStates[step.id] === "animating", step.duration, () =>
       onStepComplete(step.id),
     );
@@ -47,6 +53,7 @@ export function SearchGroupRich({
         completeLabel={`Found ${totalResults} results`}
         isAnimating={anyAnimating}
         expandable={true}
+        defaultOpen={defaultOpen}
       >
         <div className="rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">
           <div className="flex items-center px-2.5 py-0 border-b border-an-tool-border-color h-7 text-xs gap-1">
@@ -88,11 +95,13 @@ export type SearchToolProps = {
   part: any;
   results?: SearchResult[];
   sourceTabs?: { source: SourceType; label: string; count: number }[];
+  defaultOpen?: boolean;
 };
 
 export const SearchTool = memo(function SearchTool({
   part,
   results,
+  defaultOpen,
 }: SearchToolProps) {
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "search", {
     toolName: part.type?.replace("tool-", "") || "WebSearch",
@@ -121,6 +130,7 @@ export const SearchTool = memo(function SearchTool({
       stepStates={stepStates}
       onStepComplete={noop}
       results={results ?? part.output?.results ?? part.result?.results}
+      defaultOpen={defaultOpen}
     />
   );
 });

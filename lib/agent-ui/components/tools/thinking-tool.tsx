@@ -11,12 +11,14 @@ export type ThinkingCollapsedProps = {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
+  defaultOpen?: boolean;
 };
 
 export function ThinkingCollapsed({
   step,
   state,
   onComplete,
+  defaultOpen,
 }: ThinkingCollapsedProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
 
@@ -26,6 +28,7 @@ export function ThinkingCollapsed({
       completeLabel="Thought"
       isAnimating={state === "animating"}
       expandable={!!step.thoughtContent}
+      defaultOpen={defaultOpen}
     >
       <div className="max-h-[175px] overflow-y-auto">
         <p className="text-sm text-muted-foreground">{step.thoughtContent}</p>
@@ -39,6 +42,7 @@ export type ThinkingToolProps = {
   step?: Extract<TimelineStep, { type: "tool-call" }>;
   state?: StepState;
   onComplete?: () => void;
+  defaultOpen?: boolean;
 };
 
 export const ThinkingTool = memo(function ThinkingTool({
@@ -46,6 +50,7 @@ export const ThinkingTool = memo(function ThinkingTool({
   step: externalStep,
   state: externalState,
   onComplete: externalOnComplete,
+  defaultOpen,
 }: ThinkingToolProps) {
   let step: Extract<TimelineStep, { type: "tool-call" }>;
   let stepState: StepState;
@@ -80,6 +85,11 @@ export const ThinkingTool = memo(function ThinkingTool({
   }
 
   return (
-    <ThinkingCollapsed step={step} state={stepState} onComplete={onComplete} />
+    <ThinkingCollapsed
+      step={step}
+      state={stepState}
+      onComplete={onComplete}
+      defaultOpen={defaultOpen}
+    />
   );
 });
