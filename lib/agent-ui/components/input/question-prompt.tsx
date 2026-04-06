@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "../../utils/cn";
 
 export type QuestionOption = {
@@ -27,11 +27,12 @@ export type QuestionAnswer = {
 };
 
 export type QuestionPromptProps = {
-  question: QuestionConfig;
+  questions: QuestionConfig[];
   questionIndex?: number;
   totalQuestions?: number;
   onPreviousQuestion?: () => void;
   onNextQuestion?: () => void;
+  initialAnswer?: QuestionAnswer;
   submitLabel?: string;
   skipLabel?: string;
   allowSkip?: boolean;
@@ -43,12 +44,15 @@ export type QuestionPromptProps = {
 const CUSTOM_ID = "__custom__";
 
 export function QuestionPrompt({
-  question,
+  questions,
   questionIndex = 1,
-  totalQuestions = 1,
+  totalQuestions,
+  onPreviousQuestion,
+  onNextQuestion,
   submitLabel = "Send",
   skipLabel = "Skip",
   allowSkip = true,
+  initialAnswer,
   onSubmit,
   onSkip,
   className,
@@ -56,14 +60,52 @@ export function QuestionPrompt({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [customText, setCustomText] = useState("");
   const [textValue, setTextValue] = useState("");
+  const resolvedTotal = totalQuestions ?? questions.length;
+  const clampedIndex = Math.max(1, Math.min(questionIndex, resolvedTotal));
+  const activeQuestion = questions[clampedIndex - 1];
+  const options = activeQuestion?.options ?? [];
+  const customEnabled = activeQuestion?.allowCustom ?? false;
+  const showNav =
+    resolvedTotal > 1 && (!!onPreviousQuestion || !!onNextQuestion);
+  const canGoPrev = clampedIndex > 1;
+  const canGoNext = clampedIndex < resolvedTotal;
 
-  const options = question.options ?? [];
-  const customEnabled = question.allowCustom ?? false;
+  useEffect(() => {
+    if (!initialAnswer || initialAnswer.kind === "skip") {
+      setSelectedIds([]);
+      setCustomText("");
+      setTextValue("");
+      return;
+    }
+
+    if (activeQuestion?.kind === "text") {
+      setSelectedIds([]);
+      setCustomText("");
+      setTextValue(initialAnswer.text ?? "");
+      return;
+    }
+
+    const nextSelected = new Set(initialAnswer.selectedIds ?? []);
+    const nextCustomText = initialAnswer.text ?? "";
+    if (customEnabled && nextCustomText.trim().length > 0) {
+      nextSelected.add(CUSTOM_ID);
+    }
+    setSelectedIds(Array.from(nextSelected));
+    setCustomText(nextCustomText);
+    setTextValue("");
+  }, [
+    activeQuestion?.kind,
+    clampedIndex,
+    customEnabled,
+    initialAnswer?.kind,
+    initialAnswer?.text,
+    initialAnswer?.selectedIds?.join("|"),
+  ]);
 
   const optionBadge = (idx: number) => String.fromCharCode(65 + idx);
 
   const canSubmit = useMemo(() => {
-    if (question.kind === "text") return textValue.trim().length > 0;
+    if (activeQuestion?.kind === "text") return textValue.trim().length > 0;
 
     const selectedNonCustom = selectedIds.filter(
       (id) => id !== CUSTOM_ID,
@@ -72,19 +114,19 @@ export function QuestionPrompt({
     const hasCustomText = customText.trim().length > 0;
     const total = selectedNonCustom + (customSelected && hasCustomText ? 1 : 0);
 
-    if (question.kind === "single") {
+    if (activeQuestion?.kind === "single") {
       return total === 1;
     }
 
-    const min = question.minSelections ?? 1;
-    const max = question.maxSelections;
+    const min = activeQuestion?.minSelections ?? 1;
+    const max = activeQuestion?.maxSelections;
     if (total < min) return false;
     if (typeof max === "number" && total > max) return false;
     return total > 0;
   }, [
-    question.kind,
-    question.minSelections,
-    question.maxSelections,
+    activeQuestion?.kind,
+    activeQuestion?.minSelections,
+    activeQuestion?.maxSelections,
     selectedIds,
     customText,
     textValue,
@@ -97,8 +139,8 @@ export function QuestionPrompt({
   };
 
   const handleSubmit = () => {
-    if (!canSubmit) return;
-    if (question.kind === "text") {
+    if (!canSubmit || !activeQuestion) return;
+    if (activeQuestion.kind === "text") {
       onSubmit({ kind: "text", text: textValue.trim() });
       return;
     }
@@ -107,7 +149,7 @@ export function QuestionPrompt({
     const customSelected = selectedIds.includes(CUSTOM_ID);
     const answerText = customSelected ? customText.trim() : undefined;
     onSubmit({
-      kind: question.kind,
+      kind: activeQuestion.kind,
       selectedIds: selectedNonCustom,
       text: answerText || undefined,
     });
@@ -118,18 +160,23 @@ export function QuestionPrompt({
     onSubmit({ kind: "skip" });
   };
 
+  if (!activeQuestion) return null;
+
   return (
     <div className={cn("px-3 py-2 space-y-2 bg-background", className)}>
-      <div className="flex items-center justify-between gap-px">
+      <div
+        className="flex items-center justify-between gap-px"
+        data-total-questions={resolvedTotal}
+      >
         <div className="flex items-center gap-2 text-sm text-an-tool-color">
-          <span className="h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium bg-background">
-            {questionIndex}.
+          <span className="h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium text-an-tool-color-muted">
+            {clampedIndex}
           </span>
-          <span>{question.title}</span>
+          <span>{activeQuestion.title}</span>
         </div>
       </div>
 
-      {question.kind !== "text" && options.length > 0 && (
+      {activeQuestion.kind !== "text" && options.length > 0 && (
         <div className="space-y-px">
           {options.map((option, idx) => {
             const checked = selectedIds.includes(option.id);
@@ -138,7 +185,7 @@ export function QuestionPrompt({
                 key={option.id}
                 type="button"
                 onClick={() => {
-                  if (question.kind === "single") {
+                  if (activeQuestion.kind === "single") {
                     setSelectedIds([option.id]);
                   } else {
                     toggleMulti(option.id);
@@ -151,7 +198,7 @@ export function QuestionPrompt({
                     "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
                     checked
                       ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
-                      : "bg-background text-an-tool-color-muted border-border",
+                      : "bg-transparent text-an-tool-color-muted border-border",
                   )}
                 >
                   {optionBadge(idx)}
@@ -174,7 +221,7 @@ export function QuestionPrompt({
               <button
                 type="button"
                 onClick={() => {
-                  if (question.kind === "single") {
+                  if (activeQuestion.kind === "single") {
                     setSelectedIds([CUSTOM_ID]);
                   } else {
                     toggleMulti(CUSTOM_ID);
@@ -187,20 +234,22 @@ export function QuestionPrompt({
                     "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
                     selectedIds.includes(CUSTOM_ID)
                       ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
-                      : "bg-background text-an-tool-color-muted border-border",
+                      : "bg-transparent text-an-tool-color-muted border-border",
                   )}
                 >
                   {optionBadge(options.length)}
                 </span>
                 <span className="text-sm text-an-tool-color">
-                  {question.customLabel ?? "Other"}
+                  {activeQuestion.customLabel ?? "Other"}
                 </span>
               </button>
               {selectedIds.includes(CUSTOM_ID) && (
                 <input
                   value={customText}
                   onChange={(event) => setCustomText(event.target.value)}
-                  placeholder={question.customPlaceholder ?? "Type your answer"}
+                  placeholder={
+                    activeQuestion.customPlaceholder ?? "Type your answer"
+                  }
                   className="w-full h-7 rounded-md border border-border bg-background px-2 text-sm text-an-tool-color"
                 />
               )}
@@ -209,34 +258,65 @@ export function QuestionPrompt({
         </div>
       )}
 
-      {question.kind === "text" && (
+      {activeQuestion.kind === "text" && (
         <textarea
           value={textValue}
           onChange={(event) => setTextValue(event.target.value)}
-          placeholder={question.placeholder ?? "Type your answer"}
+          placeholder={activeQuestion.placeholder ?? "Type your answer"}
           rows={3}
           className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm text-an-tool-color resize-y"
         />
       )}
 
-      <div className="flex items-center justify-end gap-1.5">
-        {allowSkip && (
+      <div
+        className={cn(
+          "flex items-center gap-1.5",
+          showNav ? "justify-between" : "justify-end",
+        )}
+      >
+        {showNav && (
+          <div className="flex items-center gap-1.5">
+            {onPreviousQuestion && (
+              <button
+                type="button"
+                onClick={onPreviousQuestion}
+                disabled={!canGoPrev}
+                className="h-6 px-2 rounded-[4px] text-sm text-muted-foreground hover:text-an-tool-color disabled:opacity-60"
+              >
+                Previous
+              </button>
+            )}
+            {onNextQuestion && (
+              <button
+                type="button"
+                onClick={onNextQuestion}
+                disabled={!canGoNext}
+                className="h-6 px-2 rounded-[4px] text-sm text-muted-foreground hover:text-an-tool-color disabled:opacity-60"
+              >
+                Next
+              </button>
+            )}
+          </div>
+        )}
+        <div className="flex items-center justify-end gap-1.5">
+          {allowSkip && (
+            <button
+              type="button"
+              onClick={handleSkip}
+              className="h-6 px-2 rounded-[4px] text-sm text-muted-foreground hover:text-an-tool-color"
+            >
+              {skipLabel}
+            </button>
+          )}
           <button
             type="button"
-            onClick={handleSkip}
-            className="h-6 px-2 rounded-[4px] text-sm text-muted-foreground hover:text-an-tool-color"
+            onClick={handleSubmit}
+            disabled={!canSubmit}
+            className="h-6 px-2.5 rounded-[4px] text-sm bg-an-primary-color text-an-send-button-color disabled:opacity-60"
           >
-            {skipLabel}
+            {submitLabel}
           </button>
-        )}
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={!canSubmit}
-          className="h-6 px-2.5 rounded-[4px] text-sm bg-an-primary-color text-an-send-button-color disabled:opacity-60"
-        >
-          {submitLabel}
-        </button>
+        </div>
       </div>
     </div>
   );

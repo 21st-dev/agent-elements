@@ -253,20 +253,28 @@ const questionPart = {
   toolCallId: "question-1",
   state: "input-available",
   input: {
-    question: {
-      kind: "single" as const,
-      title: "How should we apply this change?",
-      options: [
-        { id: "small", label: "Small scoped patch" },
-        { id: "full", label: "Full refactor" },
-      ],
-      allowCustom: true,
-      customLabel: "Type your own answer",
-    },
-    questionIndex: 1,
-    totalQuestions: 2,
-    onPreviousQuestion: noop,
-    onNextQuestion: noop,
+    questions: [
+      {
+        kind: "single" as const,
+        title: "How should we apply this change?",
+        options: [
+          { id: "small", label: "Small scoped patch" },
+          { id: "full", label: "Full refactor" },
+        ],
+        allowCustom: true,
+        customLabel: "Type your own answer",
+      },
+      {
+        kind: "single" as const,
+        title: "How much QA should we run?",
+        options: [
+          { id: "fast", label: "Smoke tests only" },
+          { id: "full", label: "Full test suite" },
+        ],
+        allowCustom: true,
+        customLabel: "Type your own answer",
+      },
+    ],
     submitLabel: "Submit",
     skipLabel: "Skip",
   },

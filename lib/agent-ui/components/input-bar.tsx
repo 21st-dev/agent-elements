@@ -30,7 +30,11 @@ const DEFAULT_INPUT_CONFIG: InputConfig = {
   stopButtonStyle: "circle-square",
 };
 
-import { IconChevronDown, IconChevronUp, IconMessageCircleQuestion } from "@tabler/icons-react";
+import {
+  IconChevronDown,
+  IconChevronUp,
+  IconMessageCircleQuestion,
+} from "@tabler/icons-react";
 import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "../archive/attachment-button";
 import { ModelPopover, ModelBadge } from "../archive/model-selector";
@@ -100,7 +104,7 @@ export type InputBarProps = {
 
   questionBar?: {
     id: string;
-    question: QuestionConfig;
+    questions: QuestionConfig[];
     questionIndex?: number;
     totalQuestions?: number;
     onPreviousQuestion?: () => void;
@@ -141,6 +145,7 @@ export const InputBar = memo(function InputBar({
   const [dismissedQuestionId, setDismissedQuestionId] = useState<string | null>(
     null,
   );
+  const [questionBarIndex, setQuestionBarIndex] = useState(1);
   const isControlled = controlledValue !== undefined;
   const input = isControlled ? controlledValue : internalInput;
   const setInput = useCallback(
@@ -217,7 +222,9 @@ export const InputBar = memo(function InputBar({
   }, [infoBar]);
 
   const infoBarPosition = infoBar?.position ?? "top";
-  const shouldShowInfoBar = Boolean(infoBar && (infoBar.title || infoBar.description));
+  const shouldShowInfoBar = Boolean(
+    infoBar && (infoBar.title || infoBar.description),
+  );
   const infoBarData = infoBar ?? {};
 
   const infoBarNode = shouldShowInfoBar ? (
@@ -260,61 +267,104 @@ export const InputBar = memo(function InputBar({
     questionBar && questionBar.id !== dismissedQuestionId,
   );
   const questionBarData = questionBar;
-  const questionIndex = questionBarData?.questionIndex ?? 1;
-  const totalQuestions = questionBarData?.totalQuestions ?? 1;
-  const canGoPrev = Boolean(questionBarData?.onPreviousQuestion) && questionIndex > 1;
-  const canGoNext = Boolean(questionBarData?.onNextQuestion) && questionIndex < totalQuestions;
+  const questionSet = questionBarData?.questions ?? [];
+  const hasQuestions = questionSet.length > 0;
+  const derivedTotal = hasQuestions ? questionSet.length : 1;
+  const totalQuestions = questionBarData?.totalQuestions ?? derivedTotal;
+  const hasExternalQuestionNavigation = Boolean(
+    questionBarData?.onPreviousQuestion || questionBarData?.onNextQuestion,
+  );
+  const questionIndex = hasExternalQuestionNavigation
+    ? (questionBarData?.questionIndex ?? 1)
+    : questionBarIndex;
+  const clampedQuestionIndex = Math.max(
+    1,
+    Math.min(questionIndex, totalQuestions),
+  );
+  const activeQuestion = hasQuestions
+    ? questionSet[clampedQuestionIndex - 1]
+    : undefined;
+  const showQuestionNavigation = totalQuestions > 1;
+  const canGoPrev = clampedQuestionIndex > 1;
+  const canGoNext = clampedQuestionIndex < totalQuestions;
 
-  const questionBarNode = shouldShowQuestionBar ? (
-    <div className="border-b border-border">
-      <div className="h-7 border-b border-border px-3 flex items-center justify-between text-xs text-an-tool-color-muted">
-        <div className="inline-flex items-center gap-1.5">
-          <IconMessageCircleQuestion className="w-3.5 h-3.5" />
-          Question
+  const handleQuestionPrevious = useCallback(() => {
+    if (!canGoPrev) return;
+    if (questionBarData?.onPreviousQuestion) {
+      questionBarData.onPreviousQuestion();
+      return;
+    }
+    setQuestionBarIndex((prev) => Math.max(1, prev - 1));
+  }, [canGoPrev, questionBarData]);
+
+  const handleQuestionNext = useCallback(() => {
+    if (!canGoNext) return;
+    if (questionBarData?.onNextQuestion) {
+      questionBarData.onNextQuestion();
+      return;
+    }
+    setQuestionBarIndex((prev) => Math.min(totalQuestions, prev + 1));
+  }, [canGoNext, questionBarData, totalQuestions]);
+
+  const questionBarNode =
+    shouldShowQuestionBar && activeQuestion ? (
+      <div
+        className={cn(
+          "border-t border-x border-border max-w-[calc(100%-24px)] w-full mx-auto",
+          !shouldShowInfoBar || infoBarPosition === "bottom"
+            ? "rounded-t-an-input-border-radius"
+            : null,
+        )}
+      >
+        <div className="h-7 border-b border-border px-3 flex items-center justify-between text-xs text-an-tool-color-muted">
+          <div className="inline-flex items-center gap-1.5">
+            <IconMessageCircleQuestion className="w-3.5 h-3.5" />
+            Question
+          </div>
+          {showQuestionNavigation && (
+            <div className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={handleQuestionPrevious}
+                disabled={!canGoPrev}
+                className="size-5 inline-flex items-center justify-center rounded-[4px] hover:bg-an-background-secondary disabled:opacity-40"
+                aria-label="Previous question"
+              >
+                <IconChevronUp className="w-3.5 h-3.5" />
+              </button>
+              <span>
+                {clampedQuestionIndex} of {totalQuestions}
+              </span>
+              <button
+                type="button"
+                onClick={handleQuestionNext}
+                disabled={!canGoNext}
+                className="size-5 inline-flex items-center justify-center rounded-[4px] hover:bg-an-background-secondary disabled:opacity-40"
+                aria-label="Next question"
+              >
+                <IconChevronDown className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
         </div>
-        <div className="inline-flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => questionBarData?.onPreviousQuestion?.()}
-            disabled={!canGoPrev}
-            className="size-5 inline-flex items-center justify-center rounded-[4px] hover:bg-an-background-secondary disabled:opacity-40"
-            aria-label="Previous question"
-          >
-            <IconChevronUp className="w-3.5 h-3.5" />
-          </button>
-          <span>
-            {questionIndex} of {totalQuestions}
-          </span>
-          <button
-            type="button"
-            onClick={() => questionBarData?.onNextQuestion?.()}
-            disabled={!canGoNext}
-            className="size-5 inline-flex items-center justify-center rounded-[4px] hover:bg-an-background-secondary disabled:opacity-40"
-            aria-label="Next question"
-          >
-            <IconChevronDown className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <QuestionPrompt
+          key={`${clampedQuestionIndex}-${activeQuestion?.title ?? "question"}`}
+          questions={questionSet}
+          questionIndex={clampedQuestionIndex}
+          totalQuestions={totalQuestions}
+          submitLabel={questionBarData!.submitLabel}
+          skipLabel={questionBarData!.skipLabel}
+          allowSkip={questionBarData!.allowSkip}
+          onSubmit={(answer) => {
+            questionBarData!.onSubmit(answer);
+            setDismissedQuestionId(questionBarData!.id);
+          }}
+          onSkip={() => {
+            questionBarData!.onSkip?.();
+          }}
+        />
       </div>
-      <QuestionPrompt
-        question={questionBarData!.question}
-        questionIndex={questionBarData!.questionIndex}
-        totalQuestions={questionBarData!.totalQuestions}
-        onPreviousQuestion={questionBarData!.onPreviousQuestion}
-        onNextQuestion={questionBarData!.onNextQuestion}
-        submitLabel={questionBarData!.submitLabel}
-        skipLabel={questionBarData!.skipLabel}
-        allowSkip={questionBarData!.allowSkip}
-        onSubmit={(answer) => {
-          questionBarData!.onSubmit(answer);
-          setDismissedQuestionId(questionBarData!.id);
-        }}
-        onSkip={() => {
-          questionBarData!.onSkip?.();
-        }}
-      />
-    </div>
-  ) : null;
+    ) : null;
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -344,7 +394,7 @@ export const InputBar = memo(function InputBar({
         <div
           className={cn(
             "flex flex-col gap-0",
-            shouldShowInfoBar || shouldShowQuestionBar
+            shouldShowInfoBar
               ? "bg-an-background-tertiary rounded-an-input-border-radius"
               : null,
           )}

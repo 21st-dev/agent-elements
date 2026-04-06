@@ -85,16 +85,17 @@ export function AgentChat({
         isDragOver={attachments?.isDragOver}
         questionBar={
           pendingQuestion
-              ? {
-                  id: pendingQuestion.id,
-                  question: pendingQuestion.question,
-                  questionIndex: pendingQuestion.questionIndex,
-                  totalQuestions: pendingQuestion.totalQuestions,
-                  onPreviousQuestion: pendingQuestion.onPreviousQuestion,
-                  onNextQuestion: pendingQuestion.onNextQuestion,
-                  submitLabel: pendingQuestion.submitLabel,
-                  skipLabel: pendingQuestion.skipLabel,
-                  allowSkip: pendingQuestion.allowSkip,
+            ? {
+                id: pendingQuestion.id,
+                questions: pendingQuestion.questions,
+                question: pendingQuestion.question,
+                questionIndex: pendingQuestion.questionIndex,
+                totalQuestions: pendingQuestion.totalQuestions,
+                onPreviousQuestion: pendingQuestion.onPreviousQuestion,
+                onNextQuestion: pendingQuestion.onNextQuestion,
+                submitLabel: pendingQuestion.submitLabel,
+                skipLabel: pendingQuestion.skipLabel,
+                allowSkip: pendingQuestion.allowSkip,
                 onSubmit: (answer) => {
                   questionTool?.onAnswer?.({
                     toolCallId: pendingQuestion.toolCallId,
@@ -123,6 +124,7 @@ function findPendingQuestion(
         type?: string;
         toolCallId?: string;
         input?: {
+          questions?: import("./components/input/question-prompt").QuestionConfig[];
           question?: import("./components/input/question-prompt").QuestionConfig;
           questionIndex?: number;
           totalQuestions?: number;
@@ -137,19 +139,24 @@ function findPendingQuestion(
         };
       };
       if (part?.type !== "tool-Question") continue;
-      if (!part.input?.question) continue;
+      const input = part.input;
+      const questions = input?.questions ?? [];
+      const firstQuestion = questions[0] ?? input?.question;
+      if (!firstQuestion) continue;
       if (part.output?.answer) return null;
       return {
         id: part.toolCallId ?? `question-${i}-${p}`,
         toolCallId: part.toolCallId,
-        question: part.input.question,
-        questionIndex: part.input.questionIndex,
-        totalQuestions: part.input.totalQuestions,
-        onPreviousQuestion: part.input.onPreviousQuestion,
-        onNextQuestion: part.input.onNextQuestion,
-        submitLabel: questionTool?.submitLabel ?? part.input.submitLabel,
-        skipLabel: questionTool?.skipLabel ?? part.input.skipLabel,
-        allowSkip: questionTool?.allowSkip ?? part.input.allowSkip,
+        questions,
+        question: firstQuestion,
+        questionIndex: input?.questionIndex,
+        totalQuestions:
+          input?.totalQuestions ?? (questions.length > 0 ? questions.length : undefined),
+        onPreviousQuestion: input?.onPreviousQuestion,
+        onNextQuestion: input?.onNextQuestion,
+        submitLabel: questionTool?.submitLabel ?? input?.submitLabel,
+        skipLabel: questionTool?.skipLabel ?? input?.skipLabel,
+        allowSkip: questionTool?.allowSkip ?? input?.allowSkip,
       };
     }
   }

@@ -104,32 +104,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     );
   }
   if (previewId === "InputBar/question") {
-    return (
-      <InputBar
-        onSend={noop}
-        status="ready"
-        onStop={noop}
-        questionBar={{
-          id: "question-1",
-          question: {
-            kind: "single",
-            title: "Which direction should I take?",
-            options: [
-              { id: "small", label: "Small patch" },
-              { id: "full", label: "Full refactor" },
-            ],
-            allowCustom: true,
-          },
-          questionIndex: 1,
-          totalQuestions: 2,
-          onPreviousQuestion: noop,
-          onNextQuestion: noop,
-          submitLabel: "Submit",
-          skipLabel: "Skip",
-          onSubmit: noop,
-        }}
-      />
-    );
+    return <InputBarQuestionPreview />;
   }
   if (previewId === "MessageList/basic") {
     return (
@@ -337,7 +312,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     return <PlanTool part={planPendingPart} chatStatus="streaming" />;
   }
   if (previewId === "QuestionTool/single") {
-    return <QuestionToolSinglePreview />;
+    return <QuestionTool part={questionSinglePart} />;
   }
   if (previewId === "QuestionTool/multi") {
     return <QuestionTool part={questionMultiPart} />;
@@ -422,20 +397,18 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   return <>{component.node}</>;
 }
 
-function QuestionToolSinglePreview() {
-  const [index, setIndex] = useState(1);
-  const total = 2;
+function InputBarQuestionPreview() {
   return (
-    <QuestionTool
-      part={{
-        ...questionSinglePart,
-        input: {
-          ...questionSinglePart.input,
-          questionIndex: index,
-          totalQuestions: total,
-          onPreviousQuestion: index > 1 ? () => setIndex(index - 1) : undefined,
-          onNextQuestion: index < total ? () => setIndex(index + 1) : undefined,
-        },
+    <InputBar
+      onSend={noop}
+      status="ready"
+      onStop={noop}
+      questionBar={{
+        id: "question-1",
+        questions: questionSingleSet,
+        submitLabel: "Submit",
+        skipLabel: "Skip",
+        onSubmit: noop,
       }}
     />
   );
@@ -854,24 +827,71 @@ const planPendingPart = {
   },
 };
 
+const questionSingleSet = [
+  {
+    kind: "single" as const,
+    title: "Which direction should I take?",
+    options: [
+      { id: "small", label: "Small patch" },
+      { id: "full", label: "Full refactor" },
+    ],
+    allowCustom: true,
+  },
+  {
+    kind: "single" as const,
+    title: "How cautious should the rollout be?",
+    options: [
+      { id: "safe", label: "Safe and incremental" },
+      { id: "fast", label: "Fast rollout" },
+    ],
+    allowCustom: true,
+  },
+];
+
+const questionMultiSet = [
+  {
+    kind: "multi" as const,
+    title: "What should I include?",
+    options: [
+      { id: "tests", label: "Tests" },
+      { id: "docs", label: "Docs" },
+      { id: "refactor", label: "Refactor" },
+    ],
+    allowCustom: true,
+    minSelections: 1,
+  },
+  {
+    kind: "multi" as const,
+    title: "Which teams should review it?",
+    options: [
+      { id: "design", label: "Design" },
+      { id: "frontend", label: "Frontend" },
+      { id: "platform", label: "Platform" },
+    ],
+    allowCustom: true,
+    minSelections: 1,
+  },
+];
+
+const questionTextSet = [
+  {
+    kind: "text" as const,
+    title: "What output format do you want?",
+    placeholder: "e.g. concise bullets with file paths",
+  },
+  {
+    kind: "text" as const,
+    title: "Any constraints I should follow?",
+    placeholder: "e.g. keep API stable, avoid new deps",
+  },
+];
+
 const questionSinglePart = {
   type: "tool-Question",
   toolCallId: "question-1",
   state: "input-available",
   input: {
-    question: {
-      kind: "single" as const,
-      title: "Which direction should I take?",
-      options: [
-        { id: "small", label: "Small patch" },
-        { id: "full", label: "Full refactor" },
-      ],
-      allowCustom: true,
-    },
-    questionIndex: 1,
-    totalQuestions: 2,
-    onPreviousQuestion: noop,
-    onNextQuestion: noop,
+    questions: questionSingleSet,
     submitLabel: "Submit",
     skipLabel: "Skip",
   },
@@ -882,21 +902,7 @@ const questionMultiPart = {
   toolCallId: "question-2",
   state: "input-available",
   input: {
-    question: {
-      kind: "multi" as const,
-      title: "What should I include?",
-      options: [
-        { id: "tests", label: "Tests" },
-        { id: "docs", label: "Docs" },
-        { id: "refactor", label: "Refactor" },
-      ],
-      allowCustom: true,
-      minSelections: 1,
-    },
-    questionIndex: 2,
-    totalQuestions: 2,
-    onPreviousQuestion: noop,
-    onNextQuestion: noop,
+    questions: questionMultiSet,
     submitLabel: "Submit",
     skipLabel: "Skip",
   },
@@ -907,11 +913,7 @@ const questionTextPart = {
   toolCallId: "question-3",
   state: "input-available",
   input: {
-    question: {
-      kind: "text" as const,
-      title: "What output format do you want?",
-      placeholder: "e.g. concise bullets with file paths",
-    },
+    questions: questionTextSet,
     submitLabel: "Submit",
     skipLabel: "Skip",
   },

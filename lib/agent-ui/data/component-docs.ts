@@ -171,7 +171,7 @@ export function Example() {
         type: "example",
         title: "Question bar",
         previewId: "InputBar/question",
-        code: `<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  questionBar={{\n    id: \"question-1\",\n    question: {\n      kind: \"single\",\n      title: \"Which direction should I take?\",\n      options: [\n        { id: \"small\", label: \"Small patch\" },\n        { id: \"full\", label: \"Full refactor\" },\n      ],\n      allowCustom: true,\n    },\n    questionIndex: 1,\n    totalQuestions: 2,\n    onPreviousQuestion: () => {},\n    onNextQuestion: () => {},\n    submitLabel: \"Submit\",\n    skipLabel: \"Skip\",\n    onSubmit: (answer) => console.log(answer),\n  }}\n/>`,
+        code: `const questions = [\n  {\n    kind: "single",\n    title: "Which direction should I take?",\n    options: [\n      { id: "small", label: "Small patch" },\n      { id: "full", label: "Full refactor" },\n    ],\n    allowCustom: true,\n  },\n  {\n    kind: "single",\n    title: "How cautious should the rollout be?",\n    options: [\n      { id: "safe", label: "Safe and incremental" },\n      { id: "fast", label: "Fast rollout" },\n    ],\n    allowCustom: true,\n  },\n];\n\n<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  questionBar={{\n    id: \"question-1\",\n    questions,\n    submitLabel: \"Submit\",\n    skipLabel: \"Skip\",\n    onSubmit: (answer) => console.log(answer),\n  }}\n/>`,
       },
     ],
   },
@@ -1298,30 +1298,48 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
+          'import { useState } from "react";\n' +
           'import { QuestionTool } from "@/lib/agent-ui";\n\n' +
-          "const part = {\n" +
-          '  type: "tool-Question",\n' +
-          '  toolCallId: "question-1",\n' +
-          '  state: "input-available",\n' +
-          "  input: {\n" +
-          "    question: {\n" +
-          '      kind: "single",\n' +
-          '      title: "Which direction should I take?",\n' +
-          "      options: [\n" +
-          '        { id: "small", label: "Small patch" },\n' +
-          '        { id: "full", label: "Full refactor" },\n' +
-          "      ],\n" +
-          '      allowCustom: true,\n' +
-          "    },\n" +
-          '    questionIndex: 1,\n' +
-          '    totalQuestions: 2,\n' +
-          '    onPreviousQuestion: () => {},\n' +
-          '    onNextQuestion: () => {},\n' +
-          '    submitLabel: "Submit",\n' +
-          '    skipLabel: "Skip",\n' +
+          "const questions = [\n" +
+          "  {\n" +
+          '    kind: "single",\n' +
+          '    title: "Which direction should I take?",\n' +
+          "    options: [\n" +
+          '      { id: "small", label: "Small patch" },\n' +
+          '      { id: "full", label: "Full refactor" },\n' +
+          "    ],\n" +
+          "    allowCustom: true,\n" +
           "  },\n" +
-          "};\n\n" +
+          "  {\n" +
+          '    kind: "single",\n' +
+          '    title: "How cautious should the rollout be?",\n' +
+          "    options: [\n" +
+          '      { id: "safe", label: "Safe and incremental" },\n' +
+          '      { id: "fast", label: "Fast rollout" },\n' +
+          "    ],\n" +
+          "    allowCustom: true,\n" +
+          "  },\n" +
+          "];\n\n" +
           "export function Example() {\n" +
+          "  const [questionIndex, setQuestionIndex] = useState(1);\n" +
+          "  const totalQuestions = questions.length;\n\n" +
+          "  const part = {\n" +
+          '    type: "tool-Question",\n' +
+          '    toolCallId: "question-1",\n' +
+          '    state: "input-available",\n' +
+          "    input: {\n" +
+          "      questions,\n" +
+          "      questionIndex,\n" +
+          "      totalQuestions,\n" +
+          "      onPreviousQuestion: () =>\n" +
+          "        setQuestionIndex((prev) => Math.max(1, prev - 1)),\n" +
+          "      onNextQuestion: () =>\n" +
+          "        setQuestionIndex((prev) => Math.min(totalQuestions, prev + 1)),\n" +
+          '      submitLabel: "Submit",\n' +
+          '      skipLabel: "Skip",\n' +
+          "      onSubmitAnswer: (answer) => console.log(answer),\n" +
+          "    },\n" +
+          "  };\n\n" +
           "  return <QuestionTool part={part} />;\n" +
           "}",
       },
@@ -1329,7 +1347,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "QuestionTool supports single, multi, and free-text questions. Use it in message history and pair it with InputBar.questionBar for sticky top-of-composer prompts.",
+          "QuestionTool supports single, multi, and free-text questions. By default it advances through input.questions on submit and shows a summary once all questions are answered. For controlled navigation, pass questionIndex + totalQuestions and wire input.onPreviousQuestion/input.onNextQuestion to update the index.",
       },
       {
         type: "example",
