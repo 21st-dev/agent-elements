@@ -14,8 +14,6 @@ type InputConfig = {
   modelSelectorSide: "left" | "right";
   modeSelectorPosition: "inline" | "popover" | "hidden";
   attachmentPreviewStyle: "thumbnail" | "chip" | "hidden";
-  sendButtonStyle: "circle-icon" | "pill-text" | "minimal";
-  stopButtonStyle: "circle-square" | "pill-text";
 };
 
 const DEFAULT_INPUT_CONFIG: InputConfig = {
@@ -26,8 +24,6 @@ const DEFAULT_INPUT_CONFIG: InputConfig = {
   modelSelectorSide: "right",
   modeSelectorPosition: "hidden",
   attachmentPreviewStyle: "thumbnail",
-  sendButtonStyle: "circle-icon",
-  stopButtonStyle: "circle-square",
 };
 
 import {
@@ -576,10 +572,13 @@ export const InputBar = memo(function InputBar({
                   className="cursor-pointer"
                 >
                   <SendButton
-                    variant={config.sendButtonStyle}
-                    stopVariant={config.stopButtonStyle}
-                    isTyping={hasInput && !disabled}
-                    isStreaming={isStreaming}
+                    state={
+                      isStreaming
+                        ? "streaming"
+                        : hasInput && !disabled
+                          ? "typing"
+                          : "idle"
+                    }
                   />
                 </div>
               </div>

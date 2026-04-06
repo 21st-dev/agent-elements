@@ -40,6 +40,7 @@ export type { MarkdownProps } from "./components/markdown";
 export type { MessageActionsProps } from "./archive/message-actions";
 export type { AttachmentButtonProps } from "./archive/attachment-button";
 export type { FileAttachmentProps } from "./components/input/file-attachment";
+export type { SendButtonProps } from "./components/input/send-button";
 export type {
   QuestionPromptProps,
   QuestionConfig,

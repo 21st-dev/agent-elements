@@ -433,7 +433,7 @@ export const COMPONENT_SHOWCASES: Array<{
       />
     ),
   },
-  { name: "SendButton", node: <SendButton isTyping isStreaming={false} /> },
+  { name: "SendButton", node: <SendButton state="typing" /> },
   { name: "ToggleSwitch", node: <ToggleSwitch checked /> },
   {
     name: "FileAttachment",

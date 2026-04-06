@@ -6,6 +6,7 @@ import {
   UserMessage,
   Markdown,
   FileAttachment,
+  SendButton,
   TextShimmer,
   BashTool,
   EditTool,
@@ -20,6 +21,7 @@ import {
   GenericTool,
   ErrorMessage,
 } from "@/lib/agent-ui";
+import { IconSend, IconKeyboard, IconPlayerStop } from "@tabler/icons-react";
 import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
@@ -130,6 +132,15 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "Markdown/streaming") {
     return <MarkdownStreamingPreview />;
+  }
+  if (previewId === "SendButton/idle") {
+    return <SendButton state="idle" />;
+  }
+  if (previewId === "SendButton/typing") {
+    return <SendButton state="typing" />;
+  }
+  if (previewId === "SendButton/streaming") {
+    return <SendButton state="streaming" />;
   }
   if (previewId === "FileAttachment/basic") {
     return (

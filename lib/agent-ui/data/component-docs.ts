@@ -412,7 +412,46 @@ export function Example() {
   { name: "ModeSelector" },
   { name: "InlineModeSelector" },
   { name: "SettingsPopover" },
-  { name: "SendButton" },
+  {
+    name: "SendButton",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { SendButton } from "@/lib/agent-ui";
+
+export function Example() {
+  return (
+    <SendButton state="idle" />
+  );
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "SendButton renders the send/stop control. Use state=idle | typing | streaming.",
+      },
+      {
+        type: "example",
+        title: "Idle",
+        previewId: "SendButton/idle",
+        code: `<SendButton state="idle" />`,
+      },
+      {
+        type: "example",
+        title: "Typing",
+        previewId: "SendButton/typing",
+        code: `<SendButton state="typing" />`,
+      },
+      {
+        type: "example",
+        title: "Streaming",
+        previewId: "SendButton/streaming",
+        code: `<SendButton state="streaming" />`,
+      },
+    ],
+  },
   {
     name: "FileAttachment",
     blocks: [
