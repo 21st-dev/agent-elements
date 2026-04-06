@@ -167,11 +167,7 @@ export function Markdown({ content, className }: MarkdownProps) {
         className,
       )}
     >
-      <Streamdown
-        components={components}
-        plugins={{ code }}
-        controls={{ code: false }}
-      >
+      <Streamdown components={components} plugins={{ code }}>
         {safeContent}
       </Streamdown>
     </div>
