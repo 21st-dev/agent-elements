@@ -73,11 +73,15 @@ export const ToolRenderer = memo(function ToolRenderer({
       return <QuestionTool part={part} chatStatus={chatStatus} />;
     case "tool-Task":
     case "tool-Agent":
+      const labelBase = part.type === "tool-Agent" ? "Agent" : "Task";
       return (
         <ToolGroup
           part={part}
           nestedTools={nestedTools}
           chatStatus={chatStatus}
+          completeLabel={`${labelBase} completed`}
+          shimmerLabel={`Running ${labelBase.toLowerCase()}`}
+          interruptedLabel={`${labelBase} interrupted`}
         />
       );
     case "tool-Thinking":

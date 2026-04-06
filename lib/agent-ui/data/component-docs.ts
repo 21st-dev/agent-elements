@@ -994,32 +994,40 @@ export function Example() {
           '  { type: "tool-Read", state: "output-available", input: { file_path: "/lib/agent-ui/components/input-bar.tsx" } },\n' +
           "];\n\n" +
           "export function Example() {\n" +
-          "  return <ToolGroup part={part} nestedTools={nestedTools} />;\n" +
+          "  return (\n" +
+          "    <ToolGroup\n" +
+          "      part={part}\n" +
+          "      nestedTools={nestedTools}\n" +
+          '      completeLabel="Task completed"\n' +
+          '      shimmerLabel="Running task"\n' +
+          '      interruptedLabel="Task interrupted"\n' +
+          "    />\n" +
+          "  );\n" +
           "}",
       },
       {
         type: "usage",
         title: "Usage",
         content:
-          "ToolGroup summarizes subagent runs with optional nested tool calls. Provide a task part and nestedTools; it will auto-collapse when complete and show elapsed time while streaming.",
+          "ToolGroup summarizes task runs with optional nested tool calls. Provide a task part and nestedTools; it will show elapsed time while streaming. You can customize labels via completeLabel/shimmerLabel/interruptedLabel and control scrolling with maxVisibleTools.",
       },
       {
         type: "example",
         title: "Completed with tools",
         previewId: "ToolGroup/completed",
-        code: "<ToolGroup part={taskCompletedPart} nestedTools={nestedToolGroupTools} />",
+        code: '<ToolGroup part={taskCompletedPart} nestedTools={nestedToolGroupTools} completeLabel="Task completed" shimmerLabel="Running task" interruptedLabel="Task interrupted" />',
       },
       {
         type: "example",
         title: "Pending with tools",
         previewId: "ToolGroup/pending",
-        code: '<ToolGroup part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" />',
+        code: '<ToolGroup part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" completeLabel="Task completed" shimmerLabel="Running task" interruptedLabel="Task interrupted" />',
       },
       {
         type: "example",
         title: "Interrupted",
         previewId: "ToolGroup/interrupted",
-        code: '<ToolGroup part={taskInterruptedPart} chatStatus="ready" />',
+        code: '<ToolGroup part={taskInterruptedPart} chatStatus="ready" completeLabel="Task completed" shimmerLabel="Running task" interruptedLabel="Task interrupted" />',
       },
     ],
   },

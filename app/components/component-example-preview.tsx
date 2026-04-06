@@ -316,7 +316,13 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "ToolGroup/completed") {
     return (
-      <ToolGroup part={taskCompletedPart} nestedTools={toolGroupNestedTools} />
+      <ToolGroup
+        part={taskCompletedPart}
+        nestedTools={toolGroupNestedTools}
+        completeLabel="Task completed"
+        shimmerLabel="Running task"
+        interruptedLabel="Task interrupted"
+      />
     );
   }
   if (previewId === "ToolGroup/pending") {
@@ -325,11 +331,22 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
         part={taskPendingPart}
         nestedTools={toolGroupNestedTools}
         chatStatus="streaming"
+        completeLabel="Task completed"
+        shimmerLabel="Running task"
+        interruptedLabel="Task interrupted"
       />
     );
   }
   if (previewId === "ToolGroup/interrupted") {
-    return <ToolGroup part={taskInterruptedPart} chatStatus="ready" />;
+    return (
+      <ToolGroup
+        part={taskInterruptedPart}
+        chatStatus="ready"
+        completeLabel="Task completed"
+        shimmerLabel="Running task"
+        interruptedLabel="Task interrupted"
+      />
+    );
   }
   if (previewId === "McpTool/complete") {
     return <McpTool part={mcpCompletePart} mcpInfo={mcpInfo} />;

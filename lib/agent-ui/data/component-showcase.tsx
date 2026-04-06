@@ -501,7 +501,15 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "PlanTool", node: <PlanTool part={planPart} /> },
   {
     name: "ToolGroup",
-    node: <ToolGroup part={taskPart} nestedTools={nestedToolGroupTools} />,
+    node: (
+      <ToolGroup
+        part={taskPart}
+        nestedTools={nestedToolGroupTools}
+        completeLabel="Task completed"
+        shimmerLabel="Running task"
+        interruptedLabel="Task interrupted"
+      />
+    ),
   },
   { name: "McpTool", node: <McpTool part={mcpPart} mcpInfo={mcpInfo} /> },
   { name: "ThinkingTool", node: <ThinkingTool part={thinkingPart} /> },

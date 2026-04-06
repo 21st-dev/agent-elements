@@ -9,9 +9,11 @@ export type ToolGroupProps = {
   part: any;
   nestedTools?: any[];
   chatStatus?: string;
+  completeLabel: string;
+  shimmerLabel?: string;
+  interruptedLabel: string;
+  maxVisibleTools?: number;
 };
-
-const MAX_VISIBLE_TOOLS = 5;
 
 function formatElapsedTime(ms: number): string {
   if (ms < 1000) return "";
@@ -27,6 +29,10 @@ export const ToolGroup = memo(function ToolGroup({
   part,
   nestedTools = [],
   chatStatus,
+  completeLabel,
+  shimmerLabel,
+  interruptedLabel,
+  maxVisibleTools = 5,
 }: ToolGroupProps) {
   const { isPending, isInterrupted } = getToolStatus(part, chatStatus);
   const description = part.input?.description || "";
@@ -62,75 +68,63 @@ export const ToolGroup = memo(function ToolGroup({
     }
 
     if (!description) return "";
-    return description.length > 60 ? `${description.slice(0, 57)}...` : description;
+    return description.length > 60
+      ? `${description.slice(0, 57)}...`
+      : description;
   })();
   const elapsedTimeDisplay = formatElapsedTime(
     !isPending && outputDuration ? outputDuration : elapsedMs,
   );
 
   if (isInterrupted && !part.output) {
-    return (
-      <ToolRowBase completeLabel="Subagent interrupted" isAnimating={false} />
-    );
+    return <ToolRowBase completeLabel={interruptedLabel} isAnimating={false} />;
   }
 
   return (
-    <div className="an-tool-task">
-      <ToolRowBase
-        completeLabel="Completed Subagent"
-        shimmerLabel="Running Subagent"
-        isAnimating={isPending}
-        detail={subtitle}
-        expandable={hasNestedTools}
-        trailingContent={
-          elapsedTimeDisplay ? (
-            <span className="font-normal tabular-nums shrink-0 text-an-foreground-muted/60">
-              {elapsedTimeDisplay}
-            </span>
-          ) : undefined
-        }
-      >
-        <div className="relative">
-          {isPending && nestedTools.length > MAX_VISIBLE_TOOLS && (
-            <div className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none bg-linear-to-b from-an-background to-transparent" />
+    <ToolRowBase
+      completeLabel={completeLabel}
+      shimmerLabel={shimmerLabel}
+      isAnimating={isPending}
+      detail={subtitle}
+      expandable={hasNestedTools}
+      trailingContent={
+        elapsedTimeDisplay ? (
+          <span className="font-normal tabular-nums shrink-0 text-an-foreground-muted/60">
+            {elapsedTimeDisplay}
+          </span>
+        ) : undefined
+      }
+    >
+      <div className="relative">
+        {isPending && nestedTools.length > maxVisibleTools && (
+          <div className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none bg-linear-to-b from-an-background to-transparent" />
+        )}
+        <div
+          className={cn(
+            nestedTools.length > 1 ? "space-y-2" : "space-y-0",
+            isPending &&
+              nestedTools.length > maxVisibleTools &&
+              "overflow-y-auto max-h-[120px]",
           )}
-          <div
-            className={cn(
-              nestedTools.length > 1 ? "space-y-2" : "space-y-0",
-              isPending &&
-                nestedTools.length > MAX_VISIBLE_TOOLS &&
-                "overflow-y-auto max-h-[120px]",
-            )}
-          >
-            {nestedTools.map((nestedPart, idx) => {
-              const nestedMeta = toolRegistry[nestedPart.type];
-              if (!nestedMeta) {
-                return (
-                  <ToolRowBase
-                    key={idx}
-                    completeLabel={
-                      nestedPart.type?.replace("tool-", "") ?? "Tool"
-                    }
-                    isAnimating={false}
-                  />
-                );
-              }
-              const { isPending: nestedIsPending, isError: nestedIsError } =
-                getToolStatus(nestedPart, chatStatus);
-              return (
-                <GenericTool
-                  key={idx}
-                  icon={nestedMeta.icon}
-                  title={nestedMeta.title(nestedPart)}
-                  subtitle={nestedMeta.subtitle?.(nestedPart)}
-                  isPending={nestedIsPending}
-                  isError={nestedIsError}
-                />
-              );
-            })}
-          </div>
+        >
+          {nestedTools.map((nestedPart, idx) => {
+            const nestedMeta = toolRegistry[nestedPart.type];
+            if (!nestedMeta) return null;
+            const { isPending: nestedIsPending, isError: nestedIsError } =
+              getToolStatus(nestedPart, chatStatus);
+            return (
+              <GenericTool
+                key={idx}
+                icon={nestedMeta.icon}
+                title={nestedMeta.title(nestedPart)}
+                subtitle={nestedMeta.subtitle?.(nestedPart)}
+                isPending={nestedIsPending}
+                isError={nestedIsError}
+              />
+            );
+          })}
         </div>
-      </ToolRowBase>
-    </div>
+      </div>
+    </ToolRowBase>
   );
 });

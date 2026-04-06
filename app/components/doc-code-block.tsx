@@ -33,15 +33,15 @@ export async function DocCodeBlock({
   });
   const darkHtml = highlighter
     .codeToHtml(trimmed || " ", {
-    lang: language,
-    theme: "github-dark",
-  })
+      lang: language,
+      theme: "github-dark",
+    })
     .replace(/background-color:[^;]+;?/g, "");
 
   return (
     <div
       className={cn(
-        "p-3",
+        "p-3 overflow-auto",
         variant === "plain"
           ? "bg-transparent"
           : "rounded-[8px] outline outline-foreground/8 shadow-2xs bg-background overflow-hidden",
