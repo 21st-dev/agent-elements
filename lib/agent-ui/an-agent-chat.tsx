@@ -88,7 +88,6 @@ export function AgentChat({
             ? {
                 id: pendingQuestion.id,
                 questions: pendingQuestion.questions,
-                question: pendingQuestion.question,
                 questionIndex: pendingQuestion.questionIndex,
                 totalQuestions: pendingQuestion.totalQuestions,
                 onPreviousQuestion: pendingQuestion.onPreviousQuestion,
@@ -99,7 +98,12 @@ export function AgentChat({
                 onSubmit: (answer) => {
                   questionTool?.onAnswer?.({
                     toolCallId: pendingQuestion.toolCallId,
-                    question: pendingQuestion.question,
+                    question:
+                      pendingQuestion.questions[
+                        pendingQuestion.questionIndex
+                          ? pendingQuestion.questionIndex - 1
+                          : 0
+                      ],
                     answer,
                   });
                 },
@@ -151,7 +155,8 @@ function findPendingQuestion(
         question: firstQuestion,
         questionIndex: input?.questionIndex,
         totalQuestions:
-          input?.totalQuestions ?? (questions.length > 0 ? questions.length : undefined),
+          input?.totalQuestions ??
+          (questions.length > 0 ? questions.length : undefined),
         onPreviousQuestion: input?.onPreviousQuestion,
         onNextQuestion: input?.onNextQuestion,
         submitLabel: questionTool?.submitLabel ?? input?.submitLabel,

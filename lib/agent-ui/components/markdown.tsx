@@ -6,6 +6,35 @@ function fixNumberedListBreaks(text: string): string {
   return text.replace(/^(\d+)\.\s*\n+\s*\n*/gm, "$1. ");
 }
 
+const CODE_FENCE_LANGS = new Set([
+  "bash",
+  "diff",
+  "html",
+  "js",
+  "json",
+  "jsx",
+  "md",
+  "markdown",
+  "sh",
+  "shell",
+  "text",
+  "ts",
+  "tsx",
+  "yml",
+  "yaml",
+]);
+
+function normalizeCodeFenceLanguages(text: string): string {
+  return text.replace(/```([^\n]*)/g, (_match, langRaw) => {
+    const lang = String(langRaw || "")
+      .trim()
+      .toLowerCase();
+    if (!lang) return "```";
+    const normalized = lang.split(/\s+/)[0];
+    return CODE_FENCE_LANGS.has(normalized) ? `\`\`\`${normalized}` : "```text";
+  });
+}
+
 export type MarkdownProps = {
   content: string;
   className?: string;
@@ -16,10 +45,10 @@ const code = createCodePlugin({
   themes: ["github-light", "github-dark"],
 });
 
-export function Markdown({
-  content,
-  className,
-}: MarkdownProps) {
+export function Markdown({ content, className }: MarkdownProps) {
+  const safeContent = normalizeCodeFenceLanguages(
+    fixNumberedListBreaks(content),
+  );
   const components: Components = {
     h1: ({ children, ...props }) => (
       <h1 className="an-md-h1 text-base font-semibold mt-3 mb-1.5" {...props}>
@@ -138,8 +167,12 @@ export function Markdown({
         className,
       )}
     >
-      <Streamdown components={components} plugins={{ code }} controls={{ code: false }}>
-        {fixNumberedListBreaks(content)}
+      <Streamdown
+        components={components}
+        plugins={{ code }}
+        controls={{ code: false }}
+      >
+        {safeContent}
       </Streamdown>
     </div>
   );
