@@ -479,16 +479,16 @@ export function Example() {
     ],
   },
   {
-    name: "FileChip",
+    name: "FileAttachment",
     blocks: [
       {
         type: "code",
         title: "Code",
-        content: `import { FileChip } from "@/lib/agent-ui";
+        content: `import { FileAttachment } from "@/lib/agent-ui";
 
 export function Example() {
   return (
-    <FileChip
+    <FileAttachment
       id="file-1"
       filename="report.pdf"
       size={23000}
@@ -501,19 +501,43 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "FileChip renders a compact attachment pill with an icon, filename, and optional size. Use isImage + url to show a thumbnail, and provide onRemove to show the close control.",
+          'FileAttachment renders the unified attachment chip for files and images. Use isImage + url to show a thumbnail, display="image-only" for iconless previews, and provide onRemove to show the close control. FileChip and ImageThumbInput are thin wrappers around FileAttachment.',
       },
       {
         type: "example",
         title: "File + image",
-        previewId: "FileChip/basic",
-        code: `<FileChip id="file-1" filename="report.pdf" size={23000} />
-<FileChip
+        previewId: "FileAttachment/basic",
+        code: `<FileAttachment id="file-1" filename="report.pdf" size={23000} />
+<FileAttachment
   id="file-2"
   filename="design.png"
   size={120000}
   isImage
   url={imageUrl}
+/>`,
+      },
+      {
+        type: "example",
+        title: "Image only",
+        previewId: "FileAttachment/image",
+        code: `<FileAttachment
+  id="img-1"
+  filename="hero.png"
+  isImage
+  url={imageUrl}
+  display="image-only"
+  onRemove={() => {}}
+/>`,
+      },
+      {
+        type: "example",
+        title: "Removable file",
+        previewId: "FileAttachment/removable",
+        code: `<FileAttachment
+  id="file-3"
+  filename="notes.md"
+  size={4200}
+  onRemove={() => {}}
 />`,
       },
     ],
@@ -541,7 +565,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ImageThumbInput renders the square image thumbnail used in the InputBar attachment strip. Provide the image url and optional onRemove handler.",
+          "ImageThumbInput is a backwards-compatible wrapper around FileAttachment with image styling. Prefer FileAttachment for new usage.",
       },
       {
         type: "example",

@@ -30,6 +30,7 @@ export { SendButton } from "./components/input/send-button";
 export { PopoverShell } from "./components/input/popover-shell";
 export { ToggleSwitch } from "./archive/toggle-switch";
 export { ContextItems } from "./components/input/context-items";
+export { FileAttachment } from "./components/input/file-attachment";
 export { FileChip } from "./components/input/file-chip";
 export { ImageThumbInput } from "./components/input/image-thumb-input";
 export { QuestionPrompt } from "./components/input/question-prompt";
@@ -43,6 +44,7 @@ export type { MarkdownProps } from "./components/markdown";
 export type { MessageActionsProps } from "./archive/message-actions";
 export type { AttachmentButtonProps } from "./archive/attachment-button";
 export type { ContextItemsProps } from "./components/input/context-items";
+export type { FileAttachmentProps } from "./components/input/file-attachment";
 export type { FileChipProps } from "./components/input/file-chip";
 export type { ImageThumbInputProps } from "./components/input/image-thumb-input";
 export type {
@@ -57,10 +59,7 @@ export type { TextShimmerProps } from "./components/text-shimmer";
 export { ToolRenderer } from "./components/tools/tool-renderer";
 export { BashTool } from "./components/tools/bash-tool";
 export { EditTool } from "./components/tools/edit-tool";
-export {
-  SearchTool,
-  SearchGroupRich,
-} from "./components/tools/search-tool";
+export { SearchTool, SearchGroupRich } from "./components/tools/search-tool";
 export { TodoTool } from "./components/tools/todo-tool";
 export { PlanTool } from "./components/tools/plan-tool";
 export { ToolGroup } from "./components/tools/tool-group";
@@ -73,17 +72,41 @@ export { ToolRowBase } from "./components/tools/tool-row-base";
 export { ActionRow } from "./components/tools/action-row";
 export { routeToolCall } from "./components/tools/tool-router";
 export type { ToolRendererProps } from "./components/tools/tool-renderer";
-export type { BashToolProps, BashToolTerminalCardProps } from "./components/tools/bash-tool";
-export type { EditToolProps, EditToolDiffCardProps } from "./components/tools/edit-tool";
-export type { SearchToolProps, SearchGroupRichProps, SearchResult } from "./components/tools/search-tool";
-export type { TodoToolProps, TodoItem, TodoChange, DetectedChanges } from "./components/tools/todo-tool";
+export type {
+  BashToolProps,
+  BashToolTerminalCardProps,
+} from "./components/tools/bash-tool";
+export type {
+  EditToolProps,
+  EditToolDiffCardProps,
+} from "./components/tools/edit-tool";
+export type {
+  SearchToolProps,
+  SearchGroupRichProps,
+  SearchResult,
+} from "./components/tools/search-tool";
+export type {
+  TodoToolProps,
+  TodoItem,
+  TodoChange,
+  DetectedChanges,
+} from "./components/tools/todo-tool";
 export type { PlanToolProps, Plan } from "./components/tools/plan-tool";
 export type { ToolGroupProps } from "./components/tools/tool-group";
 export type { McpToolProps } from "./components/tools/mcp-tool";
-export type { ThinkingToolProps, ThinkingCollapsedProps } from "./components/tools/thinking-tool";
+export type {
+  ThinkingToolProps,
+  ThinkingCollapsedProps,
+} from "./components/tools/thinking-tool";
 export type { ApproveToolProps } from "./components/tools/approve-tool";
-export type { QuestionToolProps, QuestionToolPart } from "./components/tools/question-tool";
-export type { GenericToolProps, GenericToolRowProps } from "./components/tools/generic-tool";
+export type {
+  QuestionToolProps,
+  QuestionToolPart,
+} from "./components/tools/question-tool";
+export type {
+  GenericToolProps,
+  GenericToolRowProps,
+} from "./components/tools/generic-tool";
 export type { ToolRowBaseProps } from "./components/tools/tool-row-base";
 export type { ActionRowProps } from "./components/tools/action-row";
 

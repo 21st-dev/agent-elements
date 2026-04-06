@@ -11,7 +11,7 @@ const COMPONENT_ITEMS = [
   "Markdown",
   "SendButton",
   "ContextItems",
-  "FileChip",
+  "FileAttachment",
   "ImageThumbInput",
   "TextShimmer",
   "SpiralLoader",

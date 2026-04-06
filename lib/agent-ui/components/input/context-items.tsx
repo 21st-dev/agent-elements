@@ -1,5 +1,4 @@
-import { ImageThumbInput } from "./image-thumb-input";
-import { FileChip } from "./file-chip";
+import { FileAttachment } from "./file-attachment";
 
 export type AttachedImage = {
   id: string;
@@ -34,29 +33,19 @@ export function ContextItems({
 
   return (
     <div className="flex flex-wrap items-center gap-[6px] px-an-context-padding pt-an-context-padding pb-0.5">
-      {images.map((img) =>
-        previewStyle === "thumbnail" ? (
-          <ImageThumbInput
-            key={img.id}
-            id={img.id}
-            filename={img.filename}
-            url={img.url}
-            onRemove={onRemoveImage ? () => onRemoveImage(img.id) : undefined}
-          />
-        ) : (
-          <FileChip
-            key={img.id}
-            id={img.id}
-            filename={img.filename}
-            size={img.size}
-            isImage
-            url={img.url}
-            onRemove={onRemoveImage ? () => onRemoveImage(img.id) : undefined}
-          />
-        ),
-      )}
+      {images.map((img) => (
+        <FileAttachment
+          key={img.id}
+          id={img.id}
+          filename={img.filename}
+          size={img.size}
+          isImage
+          url={img.url}
+          onRemove={onRemoveImage ? () => onRemoveImage(img.id) : undefined}
+        />
+      ))}
       {files.map((file) => (
-        <FileChip
+        <FileAttachment
           key={file.id}
           id={file.id}
           filename={file.filename}

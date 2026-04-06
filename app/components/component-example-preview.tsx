@@ -6,7 +6,7 @@ import {
   UserMessage,
   Markdown,
   ContextItems,
-  FileChip,
+  FileAttachment,
   ImageThumbInput,
   TextShimmer,
   BashTool,
@@ -147,11 +147,11 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       <ContextItems images={chipImages} files={chipFiles} previewStyle="chip" />
     );
   }
-  if (previewId === "FileChip/basic") {
+  if (previewId === "FileAttachment/basic") {
     return (
       <div className="flex flex-col gap-2">
-        <FileChip id="file-1" filename="report.pdf" size={23000} />
-        <FileChip
+        <FileAttachment id="file-1" filename="report.pdf" size={23000} />
+        <FileAttachment
           id="file-2"
           filename="design.png"
           size={120000}
@@ -159,6 +159,28 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
           url={sampleImage}
         />
       </div>
+    );
+  }
+  if (previewId === "FileAttachment/image") {
+    return (
+      <FileAttachment
+        id="img-1"
+        filename="hero.png"
+        isImage
+        url={sampleImage}
+        display="image-only"
+        onRemove={noop}
+      />
+    );
+  }
+  if (previewId === "FileAttachment/removable") {
+    return (
+      <FileAttachment
+        id="file-3"
+        filename="notes.md"
+        size={4200}
+        onRemove={noop}
+      />
     );
   }
   if (previewId === "ImageThumbInput/basic") {

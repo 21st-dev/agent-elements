@@ -19,7 +19,7 @@ import {
   SendButton,
   ToggleSwitch,
   ContextItems,
-  FileChip,
+  FileAttachment,
   ImageThumbInput,
   BashTool,
   EditTool,
@@ -450,8 +450,8 @@ export const COMPONENT_SHOWCASES: Array<{
     ),
   },
   {
-    name: "FileChip",
-    node: <FileChip id="file-2" filename="report.pdf" size={23000} />,
+    name: "FileAttachment",
+    node: <FileAttachment id="file-2" filename="report.pdf" size={23000} />,
   },
   {
     name: "ImageThumbInput",

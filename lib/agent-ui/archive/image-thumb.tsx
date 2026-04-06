@@ -1,9 +1,13 @@
+import { FileAttachment } from "../components/input/file-attachment";
+
 export function ImageThumb({ src }: { src: string }) {
   return (
-    <img
-      src={src}
-      alt="attachment"
-      className="size-8 object-cover rounded-sm cursor-pointer"
+    <FileAttachment
+      id={src}
+      filename="image"
+      isImage
+      url={src}
+      display="image-only"
     />
   );
 }
