@@ -1,7 +1,7 @@
 import { memo } from "react";
 import type { UIMessage } from "ai";
 import { cn } from "../utils/cn";
-import { FileChip } from "./input/file-chip";
+import { FileAttachment } from "./input/file-attachment";
 
 export type UserMessageProps = {
   message: UIMessage;
@@ -121,7 +121,7 @@ export const UserMessage = memo(function UserMessage({
       {files.length > 0 && (
         <div className="flex flex-col items-end gap-2">
           {files.map((file, i) => (
-            <FileChip
+            <FileAttachment
               key={`${file.filename}-${i}`}
               id={`${file.filename}-${i}`}
               filename={file.filename}

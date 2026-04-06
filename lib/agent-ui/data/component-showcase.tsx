@@ -9,7 +9,6 @@ import {
   MessageActions,
   WindowChrome,
   DateDivider,
-  ImageThumb,
   AttachmentButton,
   ModelPopover,
   ModelBadge,
@@ -18,9 +17,7 @@ import {
   SettingsPopover,
   SendButton,
   ToggleSwitch,
-  ContextItems,
   FileAttachment,
-  ImageThumbInput,
   BashTool,
   EditTool,
   ApproveTool,
@@ -42,8 +39,6 @@ export type CardAlign = "center" | "stretch" | "bottom";
 export const componentIdFromName = (name: string) => name.toLowerCase();
 
 const noop = () => {};
-const sampleImage =
-  "https://bookface-images.s3.us-west-2.amazonaws.com/logos/be01a565268eca83f355d987df976e910f16117f.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAQC4NIECAHUL43LJA%2F20260325%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260325T085434Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN7%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCIH2JP9BXYK4FgJzD%2FjpNXrN%2BtfTDg%2B%2F%2FMUGQTvpxxJyeAiBHa4E3JK%2BFQYh1hm2PiX4iEnMM6UPwDFgjR2tODbp4tyruAwim%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDAwNjIwMTgxMTA3MiIM0D2mga0PlkqMDl%2BfKsIDa3HXlbOXJMD3tcNTFYgKLMMTqay00xADEJyvOBVRAzWWqSGfl2OYdLvyXoIUlh8%2BTui5GVNrV7MunX7eWmMgFHXZCUeT%2ByaqcX%2BX9Z85b1wEKbWOTcy1R9my0ck7iqHXSU6ULrjaSC5qa4%2Brmid5nrC3e8x9XZaB8OvtkkPlt8k%2Fws%2Bq%2FcOCXaHPZZqqdk%2FjDzAtxBv94fOZNGuVY7K%2FC1FFQTwaW%2B7VI3lPG9EcG94Atc3QcK1ZCnoFbeTavVijUgGxFP2gbw%2FTK2tLvRUH32%2BnDy46pZ2K%2Bnr0sQ72MRTMEeZpAv6kujp9li4htH88nFvNExQUu0912alF2RX9rupbOeXh%2B%2Fb5OzGR8p5XIcFU5xVTX2uEDdf8ue2Rh08mVHGWmniIdrlku%2Fb%2FUe9%2FHBIX49%2Bpktii%2F9v%2F%2FfnVtC%2BO%2BAUfc6U0Ki%2FxbnLW3l%2FOqCZW0rDkIsZanJTQGIqYvFRCFX%2Fr%2BKY8zqZavQzpv62X9AAHJ%2F%2Fyzpl4qemr0mYM%2BtRF3g45T1GjwQSAqWAStlAfzAxmo6m2ZlySYIA6bYiMOVDcGlzaRr5tdpoMh9pdfkPGf4LG4xklfMAmlx5Bh%2BumMJfgjc4GOqYBfZnxfqHi76ukZnQsEULdEg3mhw7Fd8F53HHZQnDMd%2Fx%2FII0o7b9V6XXzIfKVxKdcfbhCj6XrWczL%2Ft2z1LsCVL4b5PcFt7BWmNrUpyeZXVgIluvUvA3mdMMtCksejw%2F%2BolTYDXrqkvGVGixjGazjkpzwut4pVEUtXezsBgWXjtgec8CpM7BU6u2%2FJEe9TVcQbbCmNT9jbK4M97FoZEShhtuOljgNNw%3D%3D&X-Amz-SignedHeaders=host&X-Amz-Signature=2880e1a6162c1cc91ca527c49512526542bf084ca2257e12bd3505accd752ab4";
 
 const textPart = (text: string): UIMessage["parts"][number] => ({
   type: "text",
@@ -392,7 +387,6 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   { name: "WindowChrome", node: <WindowChrome /> },
   { name: "DateDivider", node: <DateDivider /> },
-  { name: "ImageThumb", node: <ImageThumb src={sampleImage} /> },
   {
     name: "AttachmentButton",
     node: <AttachmentButton variant="paperclip" onClick={noop} />,
@@ -440,24 +434,8 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "SendButton", node: <SendButton isTyping isStreaming={false} /> },
   { name: "ToggleSwitch", node: <ToggleSwitch checked /> },
   {
-    name: "ContextItems",
-    node: (
-      <ContextItems
-        images={[{ id: "img-1", filename: "image.png", url: sampleImage }]}
-        files={[{ id: "file-1", filename: "notes.txt", size: 1200 }]}
-        previewStyle="thumbnail"
-      />
-    ),
-  },
-  {
     name: "FileAttachment",
     node: <FileAttachment id="file-2" filename="report.pdf" size={23000} />,
-  },
-  {
-    name: "ImageThumbInput",
-    node: (
-      <ImageThumbInput id="img-2" filename="preview.png" url={sampleImage} />
-    ),
   },
   {
     name: "TextShimmer",

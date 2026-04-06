@@ -39,16 +39,23 @@ import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "../archive/attachment-button";
 import { ModelPopover, ModelBadge } from "../archive/model-selector";
 import { ModeSelector } from "../archive/mode-selector";
-import {
-  ContextItems,
-  type AttachedImage,
-  type AttachedFile,
-} from "./input/context-items";
+import { FileAttachment } from "./input/file-attachment";
 import { useInputTyping } from "./input/input-typing";
 import { QuestionPrompt } from "./input/question-prompt";
 import type { QuestionAnswer, QuestionConfig } from "./input/question-prompt";
 
-export type { AttachedImage, AttachedFile };
+export type AttachedImage = {
+  id: string;
+  filename: string;
+  url: string;
+  size?: number;
+};
+
+export type AttachedFile = {
+  id: string;
+  filename: string;
+  size?: number;
+};
 
 export type InputBarProps = {
   onSend: (message: { role: "user"; content: string }) => void;
@@ -378,6 +385,10 @@ export const InputBar = memo(function InputBar({
 
   const hasInput = input.trim().length > 0;
   const hasContextItems = attachedImages.length > 0 || attachedFiles.length > 0;
+  const showContextItems =
+    hasContextItems && config.attachmentPreviewStyle !== "hidden";
+  const imageDisplayMode =
+    config.attachmentPreviewStyle === "thumbnail" ? "image-only" : "chip";
 
   const handleContainerClick = useCallback((e: React.MouseEvent) => {
     if (
@@ -412,19 +423,41 @@ export const InputBar = memo(function InputBar({
             <div
               className={cn(
                 "grid transition-[grid-template-rows] duration-200 ease-out grid-rows-[0fr]",
-                hasContextItems &&
-                  config.attachmentPreviewStyle !== "hidden" &&
-                  "grid-rows-[1fr]",
+                showContextItems && "grid-rows-[1fr]",
               )}
             >
               <div className="overflow-hidden">
-                <ContextItems
-                  images={attachedImages}
-                  files={attachedFiles}
-                  previewStyle={config.attachmentPreviewStyle}
-                  onRemoveImage={onRemoveImage}
-                  onRemoveFile={onRemoveFile}
-                />
+                {showContextItems && (
+                  <div className="flex flex-wrap items-center gap-[6px] px-an-context-padding pt-an-context-padding pb-0.5">
+                    {attachedImages.map((img) => (
+                      <FileAttachment
+                        key={img.id}
+                        id={img.id}
+                        filename={img.filename}
+                        size={img.size}
+                        isImage
+                        url={img.url}
+                        display={imageDisplayMode}
+                        onRemove={
+                          onRemoveImage
+                            ? () => onRemoveImage(img.id)
+                            : undefined
+                        }
+                      />
+                    ))}
+                    {attachedFiles.map((file) => (
+                      <FileAttachment
+                        key={file.id}
+                        id={file.id}
+                        filename={file.filename}
+                        size={file.size}
+                        onRemove={
+                          onRemoveFile ? () => onRemoveFile(file.id) : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

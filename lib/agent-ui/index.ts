@@ -16,7 +16,6 @@ export { Markdown } from "./components/markdown";
 export { MessageActions } from "./archive/message-actions";
 export { WindowChrome } from "./archive/window-chrome";
 export { DateDivider } from "./archive/date-divider";
-export { ImageThumb } from "./archive/image-thumb";
 
 // Input components
 export { AttachmentButton } from "./archive/attachment-button";
@@ -29,10 +28,7 @@ export {
 export { SendButton } from "./components/input/send-button";
 export { PopoverShell } from "./components/input/popover-shell";
 export { ToggleSwitch } from "./archive/toggle-switch";
-export { ContextItems } from "./components/input/context-items";
 export { FileAttachment } from "./components/input/file-attachment";
-export { FileChip } from "./components/input/file-chip";
-export { ImageThumbInput } from "./components/input/image-thumb-input";
 export { QuestionPrompt } from "./components/input/question-prompt";
 export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
@@ -43,10 +39,7 @@ export type { ErrorMessageProps } from "./components/error-message";
 export type { MarkdownProps } from "./components/markdown";
 export type { MessageActionsProps } from "./archive/message-actions";
 export type { AttachmentButtonProps } from "./archive/attachment-button";
-export type { ContextItemsProps } from "./components/input/context-items";
 export type { FileAttachmentProps } from "./components/input/file-attachment";
-export type { FileChipProps } from "./components/input/file-chip";
-export type { ImageThumbInputProps } from "./components/input/image-thumb-input";
 export type {
   QuestionPromptProps,
   QuestionConfig,
@@ -163,7 +156,4 @@ export type {
 } from "./types";
 export type { TimelineStep, StepState } from "./types/timeline";
 export type { SourceType } from "./icons/source-icons";
-export type {
-  AttachedImage,
-  AttachedFile,
-} from "./components/input/context-items";
+export type { AttachedImage, AttachedFile } from "./components/input-bar";

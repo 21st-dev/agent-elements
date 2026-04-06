@@ -65,9 +65,7 @@ export default function Home() {
       <div className="grid grid-cols-2 gap-2 items-stretch">
         <div className="h-[400px]">
           <ComponentCard name="test" square={false} contentClassName="p-0">
-            <div className="h-full overflow-y-auto">
-            {getNode("Markdown")}
-            </div>
+            <div className="h-full overflow-y-auto">{getNode("Markdown")}</div>
           </ComponentCard>
         </div>
         <div className="flex flex-col gap-2 h-full">
@@ -172,7 +170,7 @@ export default function Home() {
             square={false}
             contentClassName="w-full [&>div]:w-full p-4"
           >
-            {getNode("ContextItems")}
+            {getNode("FileAttachment")}
           </ComponentCard>
           <ComponentCard
             name="test"
