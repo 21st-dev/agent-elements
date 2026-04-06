@@ -39,6 +39,8 @@ export type CardAlign = "center" | "stretch" | "bottom";
 export const componentIdFromName = (name: string) => name.toLowerCase();
 
 const noop = () => {};
+const sampleImage =
+  "https://images.unsplash.com/photo-1773829629580-5ec8cb1f814a?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
 
 const textPart = (text: string): UIMessage["parts"][number] => ({
   type: "text",
@@ -435,7 +437,25 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "ToggleSwitch", node: <ToggleSwitch checked /> },
   {
     name: "FileAttachment",
-    node: <FileAttachment id="file-2" filename="report.pdf" size={23000} />,
+    node: (
+      <div className="flex flex-row gap-2">
+        <FileAttachment id="file-2" filename="report.pdf" size={23000} />
+        <FileAttachment
+          id="file-3"
+          filename="preview.png"
+          size={120000}
+          isImage
+          url={sampleImage}
+        />
+        <FileAttachment
+          id="file-3"
+          filename="preview.png"
+          display="image-only"
+          isImage
+          url="https://images.unsplash.com/photo-1760605168719-2e13f24a0f68?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        />
+      </div>
+    ),
   },
   {
     name: "TextShimmer",

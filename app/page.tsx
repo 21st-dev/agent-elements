@@ -1,10 +1,8 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
 import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
 import { ComponentCard } from "@/app/components/component-card";
-import { AttachmentButton, InputBar } from "@/lib/agent-ui";
 
 export default function Home() {
   const archiveLabels = new Set(
@@ -21,8 +19,8 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-2 gap-2 items-stretch">
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
         <div className="h-[400px]">
           <ComponentCard
             name="test"
@@ -32,7 +30,7 @@ export default function Home() {
             {getNode("MessageList")}
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <div className="flex-1">
             <ComponentCard
               name="test"
@@ -62,13 +60,15 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
         <div className="h-[400px]">
           <ComponentCard name="test" square={false} contentClassName="p-0">
-            <div className="h-full overflow-y-auto">{getNode("Markdown")}</div>
+            <div className="h-full overflow-y-auto px-4 py-4">
+              {getNode("Markdown")}
+            </div>
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <ComponentCard
             name="test"
             square={false}
@@ -78,7 +78,7 @@ export default function Home() {
           </ComponentCard>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 items-stretch">
+      <div className="grid grid-cols-2 gap-3 items-stretch">
         <div className="h-[400px]">
           <ComponentCard
             name="test"
@@ -88,7 +88,7 @@ export default function Home() {
             {getNode("EditTool")}
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <ComponentCard
             name="test"
             square={false}
@@ -98,7 +98,7 @@ export default function Home() {
           </ComponentCard>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-2 items-stretch">
+      <div className="grid grid-cols-3 gap-3 items-stretch">
         <div className="h-[400px]">
           <ComponentCard
             name="test"
@@ -108,7 +108,7 @@ export default function Home() {
             {getNode("ApproveTool")}
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <ComponentCard
             name="test"
             square={false}
@@ -117,7 +117,7 @@ export default function Home() {
             {getNode("TodoTool")}
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <ComponentCard
             name="test"
             square={false}
@@ -127,7 +127,7 @@ export default function Home() {
           </ComponentCard>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 items-stretch">
+      <div className="grid grid-cols-2 gap-3 items-stretch">
         <div className="h-[400px]">
           <ComponentCard
             name="test"
@@ -137,7 +137,7 @@ export default function Home() {
             {getNode("SearchTool")}
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <ComponentCard
             name="test"
             square={false}
@@ -147,7 +147,7 @@ export default function Home() {
           </ComponentCard>
         </div>
       </div>{" "}
-      <div className="grid grid-cols-2 gap-2 items-stretch">
+      <div className="grid grid-cols-2 gap-3 items-stretch">
         <div className="h-[400px]">
           <ComponentCard
             name="test"
@@ -157,7 +157,7 @@ export default function Home() {
             {getNode("McpTool")}
           </ComponentCard>
         </div>
-        <div className="flex flex-col gap-2 h-full">
+        <div className="flex flex-col gap-3 h-full">
           <ComponentCard
             name="test"
             square={false}

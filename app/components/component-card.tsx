@@ -35,7 +35,7 @@ export function ComponentCard({
     <div
       id={id ?? componentIdFromName(name)}
       className={cn(
-        "overflow-hidden bg-background relative flex ring-1 ring-foreground/6 shadow-2xs",
+        "overflow-hidden bg-background relative flex border border-border",
         square ? "aspect-square" : "h-full",
         className,
       )}
