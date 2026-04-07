@@ -10,7 +10,6 @@ import { ToolGroup } from "./tool-group";
 import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
 import { SearchTool } from "./search-tool";
-import { ApproveTool } from "./approve-tool";
 import { QuestionTool } from "./question-tool";
 import type { CustomToolRendererProps } from "../../types";
 
@@ -55,20 +54,6 @@ export const ToolRenderer = memo(function ToolRenderer({
       return <PlanTool part={part} chatStatus={chatStatus} />;
     case "tool-TodoWrite":
       return <TodoTool part={part} chatStatus={chatStatus} />;
-    case "tool-Approve":
-      return (
-        <ApproveTool
-          part={part}
-          chatStatus={chatStatus}
-          title={part.input?.title}
-          command={part.input?.command}
-          cwd={part.input?.cwd}
-          approveLabel={part.input?.approveLabel}
-          rejectLabel={part.input?.rejectLabel}
-          onApprove={part.input?.onApprove}
-          onReject={part.input?.onReject}
-        />
-      );
     case "tool-Question":
       return <QuestionTool part={part} chatStatus={chatStatus} />;
     case "tool-Task":

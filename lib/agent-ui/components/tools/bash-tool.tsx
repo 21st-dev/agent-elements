@@ -6,6 +6,7 @@ import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
 } from "../../utils/tool-adapters";
+import { ToolApprovalFooter, type ToolApproval } from "./tool-approval-footer";
 
 function extractCommandSummary(cmd: string): string {
   return cmd
@@ -20,12 +21,14 @@ export type BashToolTerminalCardProps = {
   step: Extract<TimelineStep, { type: "tool-call" }>;
   state: StepState;
   onComplete: () => void;
+  approval?: ToolApproval;
 };
 
 export function BashToolTerminalCard({
   step,
   state,
   onComplete,
+  approval,
 }: BashToolTerminalCardProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
@@ -80,6 +83,7 @@ export function BashToolTerminalCard({
           </div>
         )}
       </div>
+      {approval && <ToolApprovalFooter isPending={isPending} {...approval} />}
     </div>
   );
 }
@@ -88,9 +92,10 @@ export type BashToolProps = {
   part: any;
 };
 
-export const BashTool = memo(function BashTool({
-  part,
-}: BashToolProps) {
+export const BashTool = memo(function BashTool({ part }: BashToolProps) {
+  const approval = (part.input?.approval ?? part.args?.approval) as
+    | ToolApproval
+    | undefined;
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "bash", {
     toolName: "Bash",
     args: part.input ?? part.args ?? {},
@@ -116,6 +121,7 @@ export const BashTool = memo(function BashTool({
       step={step}
       state={stepState}
       onComplete={noop}
+      approval={approval}
     />
   );
 });

@@ -60,7 +60,6 @@ export { ToolGroup } from "./components/tools/tool-group";
 export { SubagentTool } from "./components/tools/subagent-tool";
 export { McpTool } from "./components/tools/mcp-tool";
 export { ThinkingTool } from "./components/tools/thinking-tool";
-export { ApproveTool } from "./components/tools/approve-tool";
 export { QuestionTool } from "./components/tools/question-tool";
 export { GenericTool } from "./components/tools/generic-tool";
 export { ToolRowBase } from "./components/tools/tool-row-base";
@@ -94,7 +93,6 @@ export type {
   ThinkingToolProps,
   ThinkingCollapsedProps,
 } from "./components/tools/thinking-tool";
-export type { ApproveToolProps } from "./components/tools/approve-tool";
 export type {
   QuestionToolProps,
   QuestionToolPart,

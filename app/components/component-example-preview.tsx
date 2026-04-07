@@ -16,7 +16,6 @@ import {
   QuestionTool,
   ToolGroup,
   SubagentTool,
-  ApproveTool,
   McpTool,
   ThinkingTool,
   GenericTool,
@@ -222,6 +221,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "BashTool/pending") {
     return <BashTool part={bashToolPendingPart} />;
   }
+  if (previewId === "BashTool/approval") {
+    return <BashTool part={bashToolApprovalPart} />;
+  }
   if (previewId === "EditTool/diff") {
     return <EditTool part={editToolPart} />;
   }
@@ -230,6 +232,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "EditTool/pending") {
     return <EditTool part={editToolPendingPart} />;
+  }
+  if (previewId === "EditTool/approval") {
+    return <EditTool part={editToolApprovalPart} />;
   }
   if (previewId === "EditTool/placeholder") {
     return <EditTool part={editToolPlaceholderPart} />;
@@ -260,42 +265,6 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       />
     );
   }
-  if (previewId === "ApproveTool/basic") {
-    return (
-      <ApproveTool
-        part={approveToolPart}
-        title="Approve running a long test suite?"
-        command="pnpm test --filter ./apps/web -- --runInBand"
-        cwd="/project/sandbox/repo/apps/web"
-        approveLabel="Run tests"
-        rejectLabel="Skip"
-      />
-    );
-  }
-  if (previewId === "ApproveTool/pending") {
-    return (
-      <ApproveTool
-        part={approveToolPendingPart}
-        chatStatus="streaming"
-        title="Starting a terminal session"
-        command="pnpm lint"
-        cwd="/project/sandbox/repo"
-        approveLabel="Next"
-        rejectLabel="Skip"
-      />
-    );
-  }
-  if (previewId === "ApproveTool/no-header") {
-    return (
-      <ApproveTool
-        part={approveToolPart}
-        command="pnpm lint"
-        cwd="/project/sandbox/repo"
-        approveLabel="Next"
-        rejectLabel="Skip"
-      />
-    );
-  }
   if (previewId === "TodoTool/new") {
     return <TodoTool part={todoNewPart} />;
   }
@@ -310,9 +279,6 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "PlanTool/in-progress") {
     return <PlanTool part={planInProgressPart} />;
-  }
-  if (previewId === "PlanTool/approval") {
-    return <PlanTool part={planApprovalPart} />;
   }
   if (previewId === "PlanTool/completed") {
     return <PlanTool part={planCompletedPart} />;
@@ -596,6 +562,16 @@ const bashToolPendingPart = {
   input: { command: "git status" },
 };
 
+const bashToolApprovalPart = {
+  type: "tool-Bash",
+  toolCallId: "bash-3",
+  state: "input-available",
+  input: {
+    command: "pnpm test --filter ./apps/web -- --runInBand",
+    approval: { approveLabel: "Run", rejectLabel: "Skip" },
+  },
+};
+
 const editToolPart = {
   type: "tool-Edit",
   toolCallId: "edit-1",
@@ -633,6 +609,22 @@ const editToolPendingPart = {
   },
 };
 
+const editToolApprovalPart = {
+  type: "tool-Edit",
+  toolCallId: "edit-7",
+  state: "output-available",
+  input: {
+    file_path: "/app/page.tsx",
+    approval: { approveLabel: "Apply", rejectLabel: "Skip" },
+  },
+  output: {
+    old_content:
+      "export const metadata = { title: 'Old' };\n\nexport default function Page() {\n  return <div>Old content</div>;\n}\n",
+    content:
+      "export const metadata = { title: 'Updated' };\n\nexport default function Page() {\n  return <div>New content</div>;\n}\n",
+  },
+};
+
 const editToolPlaceholderPart = {
   type: "tool-Edit",
   toolCallId: "edit-2b",
@@ -667,20 +659,6 @@ const editToolMissingPathPart = {
   toolCallId: "edit-4",
   state: "output-available",
   input: { old_string: "foo", new_string: "bar" },
-};
-
-const approveToolPart = {
-  type: "tool-Approve",
-  toolCallId: "approve-1",
-  state: "input-available",
-  input: {},
-};
-
-const approveToolPendingPart = {
-  type: "tool-Approve",
-  toolCallId: "approve-2",
-  state: "input-available",
-  input: {},
 };
 
 const searchResultsDefault = {
@@ -833,21 +811,7 @@ const planInProgressPart = {
       id: "plan-1",
       title: "Refresh UI previews",
       summary:
-        "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
-    },
-  },
-};
-
-const planApprovalPart = {
-  type: "tool-PlanWrite",
-  toolCallId: "plan-2",
-  state: "output-available",
-  input: {
-    plan: {
-      id: "plan-2",
-      title: "Ship settings refresh",
-      summary:
-        "Before rollout, validate settings states end to end:\n\n- Sidebar collapse/expand behavior on desktop and mobile overlay.\n- Theme toggle interactions and persisted theme state on reload.\n- Approval card behavior for pending, approved, and interrupted flows.\n- Empty states and overflow behavior when content exceeds viewport height.\n\nAfter this review, we can approve and ship the refresh safely.",
+        "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approval, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
     },
   },
 };

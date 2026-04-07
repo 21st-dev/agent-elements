@@ -373,14 +373,13 @@ function buildConversation(): UIMessage[] {
       parts: [
         textPart("Before running that, I need approval."),
         toolInvocation(
-          "Approve",
+          "Bash",
           {
-            title: "Approve running a long test suite?",
-            detail: "Runs unit, integration, and e2e tests",
             command: "pnpm test --filter ./apps/web -- --runInBand",
-            cwd: "/project/sandbox/repo/apps/web",
-            approveLabel: "Run tests",
-            rejectLabel: "Skip",
+            approval: {
+              approveLabel: "Run tests",
+              rejectLabel: "Skip",
+            },
           },
           "call",
         ),
@@ -955,18 +954,16 @@ function buildConversation(): UIMessage[] {
       role: "assistant",
       parts: [
         toolInvocation(
-          "Approve",
+          "Bash",
           {
-            title: "Run command?",
-            detail: "command: echo",
             command:
-              "echo \"Hello Julien, this is what an approval card looks like!\"",
-            cwd: "~/.../21st-sdk-react",
-            rejectLabel: "Reject",
-            approveLabel: "Run",
+              'echo "Hello Julien, this is what an approval card looks like!"',
+            approval: {
+              rejectLabel: "Reject",
+              approveLabel: "Run",
+            },
           },
-          "result",
-          { success: true, status: "approved" },
+          "call",
         ),
       ],
       createdAt: new Date(),
@@ -1059,7 +1056,8 @@ function buildConversation(): UIMessage[] {
         toolInvocation(
           "Edit",
           {
-            file_path: "/project/sandbox/repo/lib/agent-ui/components/tools/edit-tool.tsx",
+            file_path:
+              "/project/sandbox/repo/lib/agent-ui/components/tools/edit-tool.tsx",
             old_string: "diffStyle",
             new_string: 'diffStyle: "unified"',
           },
@@ -1167,18 +1165,16 @@ function buildConversation(): UIMessage[] {
       role: "assistant",
       parts: [
         toolInvocation(
-          "Approve",
+          "Bash",
           {
-            title: "Run command?",
-            detail: "command: echo",
             command:
-              "echo \"Hello Julien, this is what an approval card looks like!\"",
-            cwd: "~/.../21st-sdk-react",
-            rejectLabel: "Reject",
-            approveLabel: "Run",
+              'echo "Hello Julien, this is what an approval card looks like!"',
+            approval: {
+              rejectLabel: "Reject",
+              approveLabel: "Run",
+            },
           },
-          "result",
-          { success: false, status: "rejected" },
+          "call",
         ),
       ],
       createdAt: new Date(),
@@ -1372,14 +1368,14 @@ export default function CustomPage() {
               className="border border-neutral-200 rounded-lg overflow-hidden bg-white"
               style={{ height: "560px" }}
             >
-                <AnAgentChat
-                  messages={messages}
-                  onSend={handleSend}
-                  status={status}
-                  onStop={handleStop}
-                  modelSelector={{
-                    models: [
-                      { id: "gpt-4o", name: "GPT-4o" },
+              <AnAgentChat
+                messages={messages}
+                onSend={handleSend}
+                status={status}
+                onStop={handleStop}
+                modelSelector={{
+                  models: [
+                    { id: "gpt-4o", name: "GPT-4o" },
                     { id: "gpt-4.1", name: "GPT-4.1" },
                     { id: "claude-3.5", name: "Claude 3.5" },
                   ],

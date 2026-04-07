@@ -9,6 +9,7 @@ import {
   mapToolInvocationToStep,
   mapToolStateToStepState,
 } from "../../utils/tool-adapters";
+import { ToolApprovalFooter, type ToolApproval } from "./tool-approval-footer";
 
 export type EditToolDiffCardProps = {
   step: Extract<TimelineStep, { type: "tool-call" }>;
@@ -17,6 +18,7 @@ export type EditToolDiffCardProps = {
   input?: Record<string, unknown>;
   output?: Record<string, unknown>;
   isCollapsible?: boolean;
+  approval?: ToolApproval;
 };
 
 export function EditToolDiffCard({
@@ -26,6 +28,7 @@ export function EditToolDiffCard({
   input,
   output,
   isCollapsible = false,
+  approval,
 }: EditToolDiffCardProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
   const isPending = state === "animating";
@@ -195,6 +198,7 @@ export function EditToolDiffCard({
           </div>
         </div>
       ) : null}
+      {approval && <ToolApprovalFooter isPending={isPending} {...approval} />}
     </div>
   );
 }
@@ -208,6 +212,9 @@ export const EditTool = memo(function EditTool({
   part,
   isCollapsible = false,
 }: EditToolProps) {
+  const approval = (part.input?.approval ?? part.args?.approval) as
+    | ToolApproval
+    | undefined;
   const toolName = (part.type as string)?.replace("tool-", "") || "Edit";
   const step = mapToolInvocationToStep(part.toolCallId ?? part.id ?? "edit", {
     toolName,
@@ -237,6 +244,7 @@ export const EditTool = memo(function EditTool({
       input={part.input ?? part.args}
       output={part.output ?? part.result}
       isCollapsible={isCollapsible}
+      approval={approval}
     />
   );
 });

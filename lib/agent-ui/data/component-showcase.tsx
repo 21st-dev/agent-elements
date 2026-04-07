@@ -20,7 +20,6 @@ import {
   FileAttachment,
   BashTool,
   EditTool,
-  ApproveTool,
   SearchTool,
   TodoTool,
   PlanTool,
@@ -175,13 +174,6 @@ const editPart = {
   },
 };
 
-const approvePart = {
-  type: "tool-Approve",
-  toolCallId: "approve-1",
-  state: "input-available",
-  input: {},
-};
-
 const searchResultsDefault = {
   results: [
     {
@@ -241,7 +233,7 @@ const planPart = {
       id: "plan-1",
       title: "Refresh UI previews",
       summary:
-        "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components. Also update the plan tool to support inline editing of the plan title and summary. Also update the plan tool to support inline editing of the plan title and summary. Also update the plan tool to support inline editing of the plan title and summary.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
+        "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components. Also update the plan tool to support inline editing of the plan title and summary. Also update the plan tool to support inline editing of the plan title and summary. Also update the plan tool to support inline editing of the plan title and summary.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approval, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
     },
   },
 };
@@ -479,19 +471,6 @@ export const COMPONENT_SHOWCASES: Array<{
     name: "EditTool",
     node: <EditTool part={editPart} />,
     contentClassName: "[&>div]:w-full",
-  },
-  {
-    name: "ApproveTool",
-    node: (
-      <ApproveTool
-        part={approvePart}
-        title="Approve running a long test suite?"
-        command="pnpm test --filter ./apps/web -- --runInBand"
-        cwd="/project/sandbox/repo/apps/web"
-        approveLabel="Run"
-        rejectLabel="Skip"
-      />
-    ),
   },
   { name: "QuestionTool", node: <QuestionTool part={questionPart} /> },
   {

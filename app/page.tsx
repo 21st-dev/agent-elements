@@ -105,7 +105,7 @@ export default function Home() {
             square={false}
             contentClassName="w-full [&>div]:w-full p-4"
           >
-            {getNode("ApproveTool")}
+            {getNode("ToolGroup")}
           </ComponentCard>
         </div>
         <div className="flex flex-col gap-3 h-full">

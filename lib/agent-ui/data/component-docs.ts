@@ -617,7 +617,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "BashTool renders a tool-call card for command execution. Provide a tool part with input.command and optional output.stdout.",
+          "BashTool renders a tool-call card for command execution. Provide a tool part with input.command and optional output.stdout. Use input.approval to show the approval footer.",
       },
       {
         type: "example",
@@ -637,6 +637,22 @@ export function Example() {
           '  input: { command: "git status" },\n' +
           "};\n\n" +
           "<BashTool part={pendingPart} />",
+      },
+      {
+        type: "example",
+        title: "Approval footer",
+        previewId: "BashTool/approval",
+        code:
+          "const approvalPart = {\n" +
+          '  type: "tool-Bash",\n' +
+          '  toolCallId: "bash-3",\n' +
+          '  state: "input-available",\n' +
+          "  input: {\n" +
+          '    command: "pnpm test --filter ./apps/web -- --runInBand",\n' +
+          '    approval: { approveLabel: "Run", rejectLabel: "Skip" },\n' +
+          "  },\n" +
+          "};\n\n" +
+          "<BashTool part={approvalPart} />",
       },
     ],
   },
@@ -666,13 +682,33 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "EditTool renders a unified diff for file edits. Provide a tool part with input.file_path plus either output.old_content + output.content, input.old_string + input.new_string, or output.structuredPatch for diffs. If no diff is available yet, it shows a shimmer placeholder until content arrives.",
+          "EditTool renders a unified diff for file edits. Provide a tool part with input.file_path plus either output.old_content + output.content, input.old_string + input.new_string, or output.structuredPatch for diffs. If no diff is available yet, it shows a shimmer placeholder until content arrives. Use input.approval to show the approval footer.",
       },
       {
         type: "example",
         title: "Diff card",
         previewId: "EditTool/diff",
         code: "<EditTool part={part} />",
+      },
+      {
+        type: "example",
+        title: "Approval footer",
+        previewId: "EditTool/approval",
+        code:
+          "const approvalPart = {\n" +
+          '  type: "tool-Edit",\n' +
+          '  toolCallId: "edit-7",\n' +
+          '  state: "output-available",\n' +
+          "  input: {\n" +
+          '    file_path: "/app/page.tsx",\n' +
+          '    approval: { approveLabel: "Apply", rejectLabel: "Skip" },\n' +
+          "  },\n" +
+          "  output: {\n" +
+          "    old_content: \"export const metadata = { title: 'Old' };\\n\\nexport default function Page() {\\n  return <div>Old content</div>;\\n}\\n\",\n" +
+          "    content: \"export const metadata = { title: 'Updated' };\\n\\nexport default function Page() {\\n  return <div>New content</div>;\\n}\\n\",\n" +
+          "  },\n" +
+          "};\n\n" +
+          "<EditTool part={approvalPart} />",
       },
       {
         type: "example",
@@ -985,12 +1021,10 @@ export function Example() {
           '  toolCallId: "plan-1",\n' +
           '  state: "output-available",\n' +
           "  input: {\n" +
-          '    approveLabel: "Approve",\n' +
-          '    onApprove: () => console.log("Plan approved"),\n' +
           "    plan: {\n" +
           '      id: "plan-1",\n' +
           '      title: "Refresh UI previews",\n' +
-          '      summary: "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\\n\\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approve, Edit, Search, and Todo previews.\\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\\n\\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",\n' +
+          '      summary: "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\\n\\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approval, Edit, Search, and Todo previews.\\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\\n\\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",\n' +
           "    },\n" +
           "  },\n" +
           "};\n\n" +
@@ -1002,7 +1036,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "PlanTool displays a plan title and markdown summary in an approval-style card with expand/collapse and inline approve action.",
+          "PlanTool displays a plan title and markdown summary with expand/collapse.",
       },
       {
         type: "example",
@@ -1270,59 +1304,6 @@ export function Example() {
         title: "Error",
         previewId: "GenericTool/error",
         code: '<GenericTool title="Write failed" subtitle="permissions" isPending={false} isError={true} />',
-      },
-    ],
-  },
-  {
-    name: "ApproveTool",
-    blocks: [
-      {
-        type: "code",
-        title: "Code",
-        content:
-          'import { ApproveTool } from "@/lib/agent-ui";\n\n' +
-          "const part = {\n" +
-          '  type: "tool-Approve",\n' +
-          '  toolCallId: "approve-1",\n' +
-          '  state: "input-available",\n' +
-          "  input: {},\n" +
-          "};\n\n" +
-          "export function Example() {\n" +
-          "  return (\n" +
-          "    <ApproveTool\n" +
-          "      part={part}\n" +
-          '      title="Run command?"\n' +
-          '      command="pnpm test"\n' +
-          '      cwd="/project/sandbox/repo"\n' +
-          '      approveLabel="Run"\n' +
-          '      rejectLabel="Cancel"\n' +
-          "    />\n" +
-          "  );\n" +
-          "}",
-      },
-      {
-        type: "usage",
-        title: "Usage",
-        content:
-          "ApproveTool renders a confirmation prompt for sensitive actions. Title is optional; when omitted, the header row is hidden. The body displays the command (cwd + command) and a footer status with Skip/Next actions.",
-      },
-      {
-        type: "example",
-        title: "Approval prompt",
-        previewId: "ApproveTool/basic",
-        code: '<ApproveTool part={part} title="Approve running a long test suite?" command="pnpm test --filter ./apps/web -- --runInBand" cwd="/project/sandbox/repo/apps/web" approveLabel="Run" rejectLabel="Skip" />',
-      },
-      {
-        type: "example",
-        title: "Pending",
-        previewId: "ApproveTool/pending",
-        code: '<ApproveTool part={part} chatStatus="streaming" title="Starting a terminal session" command="pnpm lint" cwd="/project/sandbox/repo" approveLabel="Next" rejectLabel="Skip" />',
-      },
-      {
-        type: "example",
-        title: "No header",
-        previewId: "ApproveTool/no-header",
-        code: '<ApproveTool part={part} command="pnpm lint" cwd="/project/sandbox/repo" approveLabel="Next" rejectLabel="Skip" />',
       },
     ],
   },
