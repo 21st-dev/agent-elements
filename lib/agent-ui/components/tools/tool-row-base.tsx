@@ -33,7 +33,7 @@ export function ToolRowBase({
 }: ToolRowBaseProps) {
   const isComplete = !isAnimating;
   const isExpanded = expanded ?? false;
-  const canToggle = expandable && (isComplete || isExpanded);
+  const canToggle = expandable && (isComplete || isExpanded || isAnimating);
 
   const row = (
     <div
@@ -68,7 +68,7 @@ export function ToolRowBase({
         )}
         {trailingContent}
       </div>
-      {expandable && (isComplete || isExpanded) && (
+      {expandable && (isComplete || isExpanded || isAnimating) && (
         <div>
           <IconChevronRight
             className={cn(

@@ -1095,7 +1095,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ToolGroup summarizes task runs with optional nested tool calls. Provide a task part and nestedTools; it will show elapsed time while streaming. You can customize labels via completeLabel/shimmerLabel/interruptedLabel, control scrolling with maxVisibleTools, and default the panel open with defaultOpen.",
+          "ToolGroup summarizes task runs with optional nested tool calls. Provide a task part and nestedTools; it will show elapsed time while streaming and auto-collapse when complete. You can customize labels via completeLabel/shimmerLabel/interruptedLabel, hide the timer with showElapsed, and default the panel open with defaultOpen.",
       },
       {
         type: "example",
@@ -1105,9 +1105,9 @@ export function Example() {
       },
       {
         type: "example",
-        title: "Pending with tools",
-        previewId: "ToolGroup/pending",
-        code: '<ToolGroup part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" completeLabel="Task completed" shimmerLabel="Running task" interruptedLabel="Task interrupted" />',
+        title: "Streaming demo",
+        previewId: "ToolGroup/streaming",
+        code: '<ToolGroup part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" completeLabel="Explored" shimmerLabel="Exploring" interruptedLabel="Exploration interrupted" />',
       },
       {
         type: "example",

@@ -307,16 +307,10 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     );
   }
   if (previewId === "ToolGroup/pending") {
-    return (
-      <ToolGroup
-        part={taskPendingPart}
-        nestedTools={toolGroupNestedTools}
-        chatStatus="streaming"
-        completeLabel="Task completed"
-        shimmerLabel="Running task"
-        interruptedLabel="Task interrupted"
-      />
-    );
+    return <ToolGroupStreamingPreview />;
+  }
+  if (previewId === "ToolGroup/streaming") {
+    return <ToolGroupStreamingPreview />;
   }
   if (previewId === "ToolGroup/interrupted") {
     return (
@@ -478,6 +472,61 @@ function MarkdownStreamingPreview() {
         </button>
       </div>
       <Markdown content={content} />
+    </div>
+  );
+}
+
+function ToolGroupStreamingPreview() {
+  const [isStreaming, setIsStreaming] = useState(false);
+  const [runId, setRunId] = useState(0);
+
+  const runStream = () => {
+    setRunId((prev) => prev + 1);
+    setIsStreaming(true);
+    window.setTimeout(
+      () => {
+        setIsStreaming(false);
+      },
+      toolGroupStreamingTools.length * 450 + 800,
+    );
+  };
+
+  useEffect(() => {
+    runStream();
+  }, []);
+
+  const part = isStreaming
+    ? {
+        ...taskPendingPart,
+        toolCallId: `task-stream-${runId}`,
+        state: "input-streaming",
+      }
+    : {
+        ...taskCompletedPart,
+        toolCallId: `task-stream-${runId}`,
+        state: "output-available",
+      };
+
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={runStream}
+          className="text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors"
+        >
+          Replay
+        </button>
+      </div>
+      <ToolGroup
+        part={part}
+        nestedTools={toolGroupStreamingTools}
+        chatStatus={isStreaming ? "streaming" : "ready"}
+        completeLabel="Explored"
+        shimmerLabel="Exploring"
+        interruptedLabel="Exploration interrupted"
+        showElapsed={false}
+      />
     </div>
   );
 }
@@ -1013,6 +1062,69 @@ const toolGroupNestedTools = [
     type: "tool-Read",
     state: "output-available",
     input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+  },
+];
+
+const toolGroupStreamingTools = [
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/index.ts" },
+  },
+  {
+    type: "tool-Grep",
+    state: "output-available",
+    input: { pattern: "ToolGroup" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
+  },
+  {
+    type: "tool-Grep",
+    state: "output-available",
+    input: { pattern: "QuestionPrompt" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/input/question-prompt.tsx" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/tools/tool-group.tsx" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/tools/tool-row-base.tsx" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/tools/tool-registry.ts" },
+  },
+  {
+    type: "tool-Glob",
+    state: "output-available",
+    input: { pattern: "**/*tool*.tsx" },
+  },
+  {
+    type: "tool-Read",
+    state: "output-available",
+    input: { file_path: "/lib/agent-ui/components/tools/search-tool.tsx" },
+  },
+  {
+    type: "tool-Grep",
+    state: "output-available",
+    input: { pattern: "ToolGroup/streaming" },
   },
 ];
 
