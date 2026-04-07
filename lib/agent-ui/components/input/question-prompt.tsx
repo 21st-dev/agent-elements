@@ -110,9 +110,8 @@ export function QuestionPrompt({
     const selectedNonCustom = selectedIds.filter(
       (id) => id !== CUSTOM_ID,
     ).length;
-    const customSelected = selectedIds.includes(CUSTOM_ID);
     const hasCustomText = customText.trim().length > 0;
-    const total = selectedNonCustom + (customSelected && hasCustomText ? 1 : 0);
+    const total = selectedNonCustom + (hasCustomText ? 1 : 0);
 
     if (activeQuestion?.kind === "single") {
       return total === 1;
@@ -146,8 +145,7 @@ export function QuestionPrompt({
     }
 
     const selectedNonCustom = selectedIds.filter((id) => id !== CUSTOM_ID);
-    const customSelected = selectedIds.includes(CUSTOM_ID);
-    const answerText = customSelected ? customText.trim() : undefined;
+    const answerText = customText.trim() || undefined;
     onSubmit({
       kind: activeQuestion.kind,
       selectedIds: selectedNonCustom,
@@ -187,6 +185,7 @@ export function QuestionPrompt({
                 onClick={() => {
                   if (activeQuestion.kind === "single") {
                     setSelectedIds([option.id]);
+                    if (customEnabled) setCustomText("");
                   } else {
                     toggleMulti(option.id);
                   }
@@ -217,42 +216,44 @@ export function QuestionPrompt({
           })}
 
           {customEnabled && (
-            <div className="space-y-1">
-              <button
-                type="button"
-                onClick={() => {
-                  if (activeQuestion.kind === "single") {
-                    setSelectedIds([CUSTOM_ID]);
-                  } else {
-                    toggleMulti(CUSTOM_ID);
-                  }
-                }}
-                className="w-full text-left rounded-md px-2 py-1.5 flex items-center gap-2 hover:bg-an-background-secondary -mx-2"
+            <div className="pt-1 flex items-center gap-2">
+              <span
+                className={cn(
+                  "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
+                  selectedIds.includes(CUSTOM_ID)
+                    ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
+                    : "bg-transparent text-an-tool-color-muted border-border",
+                )}
               >
-                <span
-                  className={cn(
-                    "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
-                    selectedIds.includes(CUSTOM_ID)
-                      ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
-                      : "bg-transparent text-an-tool-color-muted border-border",
-                  )}
-                >
-                  {optionBadge(options.length)}
-                </span>
-                <span className="text-sm text-an-tool-color">
-                  {activeQuestion.customLabel ?? "Other"}
-                </span>
-              </button>
-              {selectedIds.includes(CUSTOM_ID) && (
-                <input
-                  value={customText}
-                  onChange={(event) => setCustomText(event.target.value)}
-                  placeholder={
-                    activeQuestion.customPlaceholder ?? "Type your answer"
+                {optionBadge(options.length)}
+              </span>
+              <input
+                value={customText}
+                onChange={(event) => {
+                  const nextValue = event.target.value;
+                  setCustomText(nextValue);
+                  if (activeQuestion.kind === "single") {
+                    setSelectedIds(
+                      nextValue.trim().length > 0 ? [CUSTOM_ID] : [],
+                    );
+                    return;
                   }
-                  className="w-full h-7 rounded-md border border-border bg-background px-2 text-sm text-an-tool-color"
-                />
-              )}
+                  setSelectedIds((prev) => {
+                    const hasCustom = prev.includes(CUSTOM_ID);
+                    if (nextValue.trim().length > 0 && !hasCustom) {
+                      return [...prev, CUSTOM_ID];
+                    }
+                    if (nextValue.trim().length === 0 && hasCustom) {
+                      return prev.filter((id) => id !== CUSTOM_ID);
+                    }
+                    return prev;
+                  });
+                }}
+                placeholder={
+                  activeQuestion.customPlaceholder ?? "Type your answer"
+                }
+                className="w-full h-7 rounded-md border border-border bg-background px-2 text-sm text-an-tool-color"
+              />
             </div>
           )}
         </div>

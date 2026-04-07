@@ -365,6 +365,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "ThinkingTool/collapsed") {
     return <ThinkingTool part={thinkingCollapsedPart} />;
   }
+  if (previewId === "ThinkingTool/streaming") {
+    return <ThinkingStreamingPreview />;
+  }
   if (previewId === "GenericTool/completed") {
     return (
       <GenericTool
@@ -475,6 +478,65 @@ function MarkdownStreamingPreview() {
         </button>
       </div>
       <Markdown content={content} />
+    </div>
+  );
+}
+
+function ThinkingStreamingPreview() {
+  const [content, setContent] = useState("");
+  const [isStreaming, setIsStreaming] = useState(false);
+  const fullThought =
+    typeof thinkingStreamingPart.input?.thought === "string"
+      ? thinkingStreamingPart.input.thought
+      : "";
+
+  const runStream = () => {
+    setContent("");
+    setIsStreaming(true);
+    let i = 0;
+    const tick = () => {
+      i += 1;
+      setContent(fullThought.slice(0, i));
+      if (i >= fullThought.length) {
+        setIsStreaming(false);
+        return;
+      }
+      window.setTimeout(tick, 16);
+    };
+    window.setTimeout(tick, 120);
+  };
+
+  useEffect(() => {
+    runStream();
+  }, []);
+
+  const part = isStreaming
+    ? {
+        ...thinkingStreamingPart,
+        state: "input-streaming",
+        input: { thought: content },
+      }
+    : {
+        ...thinkingStreamingPart,
+        state: "output-available",
+        input: { thought: fullThought },
+      };
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <div className="text-xs text-muted-foreground">
+          {isStreaming ? "Thinking..." : "Thought"}
+        </div>
+        <button
+          type="button"
+          onClick={runStream}
+          className="text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors"
+        >
+          Replay
+        </button>
+      </div>
+      <ThinkingTool part={part} expanded={isStreaming} onToggleExpand={noop} />
     </div>
   );
 }

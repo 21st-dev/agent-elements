@@ -1260,6 +1260,23 @@ export function Example() {
         previewId: "ThinkingTool/collapsed",
         code: "<ThinkingTool part={part} />",
       },
+      {
+        type: "example",
+        title: "Streaming text",
+        previewId: "ThinkingTool/streaming",
+        code:
+          "const streamingPart = {\n" +
+          '  type: "tool-Thinking",\n' +
+          '  toolCallId: "think-2",\n' +
+          '  state: "input-streaming",\n' +
+          "  input: {\n" +
+          '    thought: "Drafting a response with tool coverage and previews.\\n" +\n' +
+          '      "First outline the sections, then refine the examples and polish copy.\\n" +\n' +
+          '      "Keep the final response concise and actionable.",\n' +
+          "  },\n" +
+          "};\n\n" +
+          "<ThinkingTool part={streamingPart} defaultOpen />",
+      },
     ],
   },
   {

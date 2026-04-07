@@ -12,6 +12,8 @@ export type ThinkingCollapsedProps = {
   state: StepState;
   onComplete: () => void;
   defaultOpen?: boolean;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
 };
 
 export function ThinkingCollapsed({
@@ -19,19 +21,25 @@ export function ThinkingCollapsed({
   state,
   onComplete,
   defaultOpen,
+  expanded,
+  onToggleExpand,
 }: ThinkingCollapsedProps) {
   useToolComplete(state === "animating", step.duration, onComplete);
 
   return (
     <ToolRowBase
-      shimmerLabel="Thinking..."
+      shimmerLabel="Thinking"
       completeLabel="Thought"
       isAnimating={state === "animating"}
       expandable={!!step.thoughtContent}
       defaultOpen={defaultOpen}
+      expanded={expanded}
+      onToggleExpand={onToggleExpand}
     >
       <div className="max-h-[175px] overflow-y-auto">
-        <p className="text-sm text-muted-foreground">{step.thoughtContent}</p>
+        <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+          {step.thoughtContent}
+        </p>
       </div>
     </ToolRowBase>
   );
@@ -43,6 +51,8 @@ export type ThinkingToolProps = {
   state?: StepState;
   onComplete?: () => void;
   defaultOpen?: boolean;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
 };
 
 export const ThinkingTool = memo(function ThinkingTool({
@@ -51,6 +61,8 @@ export const ThinkingTool = memo(function ThinkingTool({
   state: externalState,
   onComplete: externalOnComplete,
   defaultOpen,
+  expanded,
+  onToggleExpand,
 }: ThinkingToolProps) {
   let step: Extract<TimelineStep, { type: "tool-call" }>;
   let stepState: StepState;
@@ -90,6 +102,8 @@ export const ThinkingTool = memo(function ThinkingTool({
       state={stepState}
       onComplete={onComplete}
       defaultOpen={defaultOpen}
+      expanded={expanded}
+      onToggleExpand={onToggleExpand}
     />
   );
 });
