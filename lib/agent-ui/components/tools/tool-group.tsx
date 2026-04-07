@@ -26,6 +26,38 @@ function formatElapsedTime(ms: number): string {
   return `${minutes}m ${remainingSeconds}s`;
 }
 
+function formatCount(value: number, label: string): string {
+  return `${value} ${value === 1 ? label : `${label}s`}`;
+}
+
+function summarizeNestedTools(nestedTools: any[]): string {
+  if (nestedTools.length === 0) return "";
+  const fileTypes = new Set(["tool-Read", "tool-Edit", "tool-Write"]);
+  const searchTypes = new Set(["tool-Search", "tool-Grep", "tool-WebSearch"]);
+  const commandTypes = new Set(["tool-Bash"]);
+
+  let fileCount = 0;
+  let searchCount = 0;
+  let commandCount = 0;
+
+  for (const tool of nestedTools) {
+    if (fileTypes.has(tool.type)) fileCount += 1;
+    else if (searchTypes.has(tool.type)) searchCount += 1;
+    else if (commandTypes.has(tool.type)) commandCount += 1;
+  }
+
+  const parts: string[] = [];
+  if (fileCount > 0) parts.push(`explored ${formatCount(fileCount, "file")}`);
+  if (searchCount > 0) parts.push(`ran ${formatCount(searchCount, "search")}`);
+  if (commandCount > 0)
+    parts.push(`executed ${formatCount(commandCount, "command")}`);
+
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
+}
+
 export const ToolGroup = memo(function ToolGroup({
   part,
   nestedTools = [],
@@ -67,6 +99,11 @@ export const ToolGroup = memo(function ToolGroup({
         const subtitle = meta.subtitle?.(lastTool);
         return subtitle ? `${title} ${subtitle}` : title;
       }
+    }
+
+    if (!isPending && hasNestedTools) {
+      const summary = summarizeNestedTools(nestedTools);
+      if (summary) return summary;
     }
 
     if (!description) return "";

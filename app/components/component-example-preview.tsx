@@ -15,6 +15,7 @@ import {
   PlanTool,
   QuestionTool,
   ToolGroup,
+  SubagentTool,
   ApproveTool,
   McpTool,
   ThinkingTool,
@@ -361,6 +362,26 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
         interruptedLabel="Task interrupted"
       />
     );
+  }
+  if (previewId === "SubagentTool/completed") {
+    return (
+      <SubagentTool
+        part={taskCompletedPart}
+        nestedTools={toolGroupNestedTools}
+      />
+    );
+  }
+  if (previewId === "SubagentTool/pending") {
+    return (
+      <SubagentTool
+        part={taskPendingPart}
+        nestedTools={toolGroupNestedTools}
+        chatStatus="streaming"
+      />
+    );
+  }
+  if (previewId === "SubagentTool/interrupted") {
+    return <SubagentTool part={taskInterruptedPart} chatStatus="ready" />;
   }
   if (previewId === "McpTool/complete") {
     return <McpTool part={mcpCompletePart} mcpInfo={mcpInfo} />;

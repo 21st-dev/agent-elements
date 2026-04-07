@@ -57,6 +57,7 @@ export { SearchTool, SearchGroupRich } from "./components/tools/search-tool";
 export { TodoTool } from "./components/tools/todo-tool";
 export { PlanTool } from "./components/tools/plan-tool";
 export { ToolGroup } from "./components/tools/tool-group";
+export { SubagentTool } from "./components/tools/subagent-tool";
 export { McpTool } from "./components/tools/mcp-tool";
 export { ThinkingTool } from "./components/tools/thinking-tool";
 export { ApproveTool } from "./components/tools/approve-tool";
@@ -87,6 +88,7 @@ export type {
 } from "./components/tools/todo-tool";
 export type { PlanToolProps, Plan } from "./components/tools/plan-tool";
 export type { ToolGroupProps } from "./components/tools/tool-group";
+export type { SubagentToolProps } from "./components/tools/subagent-tool";
 export type { McpToolProps } from "./components/tools/mcp-tool";
 export type {
   ThinkingToolProps,

@@ -26,6 +26,7 @@ import {
   PlanTool,
   QuestionTool,
   ToolGroup,
+  SubagentTool,
   McpTool,
   ThinkingTool,
   GenericTool,
@@ -514,6 +515,10 @@ export const COMPONENT_SHOWCASES: Array<{
         defaultOpen
       />
     ),
+  },
+  {
+    name: "SubagentTool",
+    node: <SubagentTool part={taskPart} nestedTools={nestedToolGroupTools} />,
   },
   {
     name: "McpTool",

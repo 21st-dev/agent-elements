@@ -1084,6 +1084,56 @@ export function Example() {
     ],
   },
   {
+    name: "SubagentTool",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          'import { SubagentTool } from "@/lib/agent-ui";\n\n' +
+          "const part = {\n" +
+          '  type: "tool-Task",\n' +
+          '  toolCallId: "task-1",\n' +
+          '  state: "output-available",\n' +
+          '  input: { description: "Collect previews", subagent_type: "explore" },\n' +
+          "  output: { totalDurationMs: 6200 },\n" +
+          "};\n\n" +
+          "const nestedTools = [\n" +
+          '  { type: "tool-Bash", state: "output-available", input: { command: "pnpm lint" } },\n' +
+          '  { type: "tool-Grep", state: "output-available", input: { pattern: "InputBar" } },\n' +
+          '  { type: "tool-Read", state: "output-available", input: { file_path: "/lib/agent-ui/components/input-bar.tsx" } },\n' +
+          "];\n\n" +
+          "export function Example() {\n" +
+          "  return <SubagentTool part={part} nestedTools={nestedTools} />;\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "SubagentTool renders nested agent tools. Provide a task part and nestedTools; it shows elapsed time and the last nested tool while running.",
+      },
+      {
+        type: "example",
+        title: "Completed",
+        previewId: "SubagentTool/completed",
+        code: "<SubagentTool part={taskCompletedPart} nestedTools={nestedToolGroupTools} />",
+      },
+      {
+        type: "example",
+        title: "Pending",
+        previewId: "SubagentTool/pending",
+        code: '<SubagentTool part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" />',
+      },
+      {
+        type: "example",
+        title: "Interrupted",
+        previewId: "SubagentTool/interrupted",
+        code: '<SubagentTool part={taskInterruptedPart} chatStatus="ready" />',
+      },
+    ],
+  },
+  {
     name: "McpTool",
     blocks: [
       {
