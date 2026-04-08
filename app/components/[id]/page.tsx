@@ -9,6 +9,7 @@ import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
 import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
+import { CopyPageButton } from "@/app/components/copy-page-button";
 
 export default async function ComponentPage({
   params,
@@ -82,9 +83,23 @@ export default async function ComponentPage({
     <div className="mx-auto max-w-6xl px-0 sm:px-4 lg:px-8 py-8 sm:py-10 lg:py-12 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-y-8 xl:gap-y-10 gap-x-14">
       <div className="order-2 xl:order-1 flex flex-col gap-10 min-w-0">
         <div id="overview" className="space-y-2 scroll-mt-8">
-          <h1 className="text-2xl font-medium text-an-foreground">
-            {component.name}
-          </h1>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="text-2xl font-medium text-an-foreground">
+              {component.name}
+            </h1>
+            <CopyPageButton
+              title={component.name}
+              description={description}
+              code={codeBlock?.content}
+              usage={usageBlock?.content}
+              examples={exampleBlocks.map((block) => ({
+                title: block.title,
+                code: block.code,
+              }))}
+              apiProps={apiProps}
+              installCommand="npm install 21st-sdk-react"
+            />
+          </div>
           <p className="text-base text-muted-foreground">{description}</p>
         </div>
         <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
