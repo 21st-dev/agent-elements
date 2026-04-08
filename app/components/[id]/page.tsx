@@ -9,7 +9,7 @@ import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
 import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
-import { CopyPageButton } from "@/app/components/copy-page-button";
+import { DocNavButton } from "@/app/components/doc-nav-button";
 
 export default async function ComponentPage({
   params,
@@ -62,6 +62,15 @@ export default async function ComponentPage({
       (item) => item.label,
     ) ?? [],
   );
+  const docItems = SIDEBAR_SECTIONS.filter(
+    (section) => section.title === "Components" || section.title === "Archive",
+  ).flatMap((section) => section.items);
+  const currentHref = `/components/${componentIdFromName(component.name)}`;
+  const currentIndex = docItems.findIndex((item) => item.href === currentHref);
+  const previousHref =
+    currentIndex > 0 ? docItems[currentIndex - 1]?.href : undefined;
+  const nextHref =
+    currentIndex >= 0 ? docItems[currentIndex + 1]?.href : undefined;
   const description = getComponentDescription(
     component.name,
     usageBlock?.content,
@@ -87,7 +96,7 @@ export default async function ComponentPage({
             <h1 className="text-2xl font-medium text-an-foreground">
               {component.name}
             </h1>
-            <CopyPageButton
+            <DocNavButton
               title={component.name}
               description={description}
               code={codeBlock?.content}
@@ -98,6 +107,8 @@ export default async function ComponentPage({
               }))}
               apiProps={apiProps}
               installCommand="npm install 21st-sdk-react"
+              previousHref={previousHref}
+              nextHref={nextHref}
             />
           </div>
           <p className="text-base text-muted-foreground">{description}</p>
