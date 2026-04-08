@@ -162,6 +162,10 @@
   --color-doc-background: hsl(var(--doc-background));
 }
 
+.code-doc {
+  @apply font-mono text-sm bg-doc-surface text-doc-text border border-doc-border rounded-[4px] px-1 py-0.5;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

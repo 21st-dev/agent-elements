@@ -54,7 +54,7 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
   },
   {
     title: "Installation",
-    items: [{ label: "Install", href: "/installation" }],
+    items: [{ label: "Installation", href: "/installation" }],
   },
   {
     title: "Components",

@@ -8,7 +8,7 @@ async function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
       themes: ["github-light", "github-dark"],
-      langs: ["tsx", "ts", "js", "jsx", "json", "bash", "text"],
+      langs: ["tsx", "ts", "js", "jsx", "json", "bash", "css", "text"],
     });
   }
   return highlighterPromise;
