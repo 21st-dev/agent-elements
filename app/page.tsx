@@ -45,7 +45,7 @@ function ShowcaseCard({
     >
       <div
         className={cn(
-          "an-root w-full flex-1 min-h-0",
+          "w-full flex-1 min-h-0",
           pad ?? showcase.pad ?? "p-4",
           alignClassByType[align ?? showcase.align ?? "center"],
           cn(showcase.contentClassName, contentClassName),

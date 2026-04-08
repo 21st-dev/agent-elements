@@ -35,7 +35,7 @@ export function AgentChat({
     <div
       ref={rootRef}
       className={cn(
-        "an-root flex flex-col h-full min-h-0",
+        "flex flex-col h-full min-h-0",
         classNames?.root,
         className,
       )}

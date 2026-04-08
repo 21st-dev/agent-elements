@@ -473,7 +473,7 @@ export const InputBar = memo(function InputBar({
             {/* Text input or typing animation text */}
             <div className="pt-3 pb-0 pr-3 pl-3.5 min-h-[44px]">
               {isTyping ? (
-                <div className="w-full text-an-foreground-muted text-an leading-an">
+                <div className="w-full text-[14px] leading-[1.6] text-an-foreground-muted">
                   <span>{displayedText}</span>
                   <span className="inline-block w-[2px] h-[1em] ml-px align-text-bottom bg-an-foreground animate-an-blink" />
                 </div>
@@ -489,7 +489,7 @@ export const InputBar = memo(function InputBar({
                     disabled={disabled}
                     rows={1}
                     className={cn(
-                      "peer w-full resize-none bg-transparent border-0 outline-none text-an leading-an text-an-foreground placeholder:text-an-input-placeholder-color",
+                      "peer w-full resize-none bg-transparent border-0 outline-none text-[14px] leading-[1.6] text-an-foreground placeholder:text-an-input-placeholder-color",
                       "overflow-hidden",
                       disabled && "opacity-50 cursor-not-allowed",
                     )}

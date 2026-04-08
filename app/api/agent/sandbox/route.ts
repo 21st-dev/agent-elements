@@ -7,6 +7,33 @@ function getClient() {
   return new AgentClient({ apiKey });
 }
 
+function formatAgentError(error: unknown) {
+  if (!error || typeof error !== "object") {
+    return { message: "Unknown error" };
+  }
+
+  const err = error as {
+    message?: string;
+    code?: string;
+    status?: number;
+    response?: {
+      status?: number;
+      data?: { message?: string; error?: string; code?: string };
+    };
+  };
+
+  const status = err.response?.status ?? err.status;
+  const code = err.response?.data?.code ?? err.code;
+  const detail =
+    err.response?.data?.message ?? err.response?.data?.error ?? err.message;
+
+  return {
+    message: detail || "Unknown error",
+    status,
+    code,
+  };
+}
+
 let cachedSandboxId: string | null = null;
 
 export async function POST() {
@@ -26,9 +53,18 @@ export async function POST() {
     cachedSandboxId = sandbox.id;
     return NextResponse.json({ sandboxId: sandbox.id });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
+    const details = formatAgentError(error);
+    console.error("Failed to create sandbox", {
+      status: details.status,
+      code: details.code,
+      message: details.message,
+    });
     return NextResponse.json(
-      { error: `Failed to create sandbox: ${message}` },
+      {
+        error: `Failed to create sandbox: ${details.message}`,
+        status: details.status,
+        code: details.code,
+      },
       { status: 500 },
     );
   }

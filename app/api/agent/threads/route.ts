@@ -7,6 +7,33 @@ function getClient() {
   return new AgentClient({ apiKey });
 }
 
+function formatAgentError(error: unknown) {
+  if (!error || typeof error !== "object") {
+    return { message: "Unknown error" };
+  }
+
+  const err = error as {
+    message?: string;
+    code?: string;
+    status?: number;
+    response?: {
+      status?: number;
+      data?: { message?: string; error?: string; code?: string };
+    };
+  };
+
+  const status = err.response?.status ?? err.status;
+  const code = err.response?.data?.code ?? err.code;
+  const detail =
+    err.response?.data?.message ?? err.response?.data?.error ?? err.message;
+
+  return {
+    message: detail || "Unknown error",
+    status,
+    code,
+  };
+}
+
 export async function GET(req: NextRequest) {
   const sandboxId = req.nextUrl.searchParams.get("sandboxId");
   if (!sandboxId) {
@@ -24,9 +51,19 @@ export async function GET(req: NextRequest) {
     const threads = await client.threads.list({ sandboxId });
     return NextResponse.json(threads);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
+    const details = formatAgentError(error);
+    console.error("Failed to list threads", {
+      sandboxId,
+      status: details.status,
+      code: details.code,
+      message: details.message,
+    });
     return NextResponse.json(
-      { error: `Failed to list threads: ${message}` },
+      {
+        error: `Failed to list threads: ${details.message}`,
+        status: details.status,
+        code: details.code,
+      },
       { status: 500 },
     );
   }
@@ -49,9 +86,19 @@ export async function POST(req: NextRequest) {
     const thread = await client.threads.create({ sandboxId, name });
     return NextResponse.json(thread);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
+    const details = formatAgentError(error);
+    console.error("Failed to create thread", {
+      sandboxId,
+      status: details.status,
+      code: details.code,
+      message: details.message,
+    });
     return NextResponse.json(
-      { error: `Failed to create thread: ${message}` },
+      {
+        error: `Failed to create thread: ${details.message}`,
+        status: details.status,
+        code: details.code,
+      },
       { status: 500 },
     );
   }

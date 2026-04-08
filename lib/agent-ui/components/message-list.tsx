@@ -410,7 +410,10 @@ export const MessageList = memo(function MessageList({
   const lastUserMessageIdRef = useRef(lastUserMessageId);
   const pendingPlanningScrollUserIdRef = useRef<string | null>(null);
   useLayoutEffect(() => {
-    if (lastUserMessageId && lastUserMessageId !== lastUserMessageIdRef.current) {
+    if (
+      lastUserMessageId &&
+      lastUserMessageId !== lastUserMessageIdRef.current
+    ) {
       shouldAutoScrollRef.current = true;
       pendingPlanningScrollUserIdRef.current = lastUserMessageId;
       const cancel = scrollToBottomSettled();
@@ -568,10 +571,7 @@ export const MessageList = memo(function MessageList({
           })}
         </div>
         {showAssistantBreathingSpace && (
-          <div
-            aria-hidden="true"
-            className="min-h-[max(140px,24vh)]"
-          />
+          <div aria-hidden="true" className="min-h-[max(140px,24vh)]" />
         )}
       </div>
     </div>
@@ -639,7 +639,7 @@ function AssistantParts({
           elems.push(
             <div
               key={`${msg.id}-text-${i}`}
-              className="group/assistant-text text-an"
+              className="group/assistant-text text-[14px]"
             >
               <Markdown
                 content={text}

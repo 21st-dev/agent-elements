@@ -7,7 +7,10 @@ import { AnAgentChat } from "@/lib/agent-ui";
 type ToolInvocationState = "partial-call" | "call" | "result";
 
 type TextPart = { type: "text"; text: string };
-type ToolPartBase = Extract<UIMessage["parts"][number], { type: `tool-${string}` }>;
+type ToolPartBase = Extract<
+  UIMessage["parts"][number],
+  { type: `tool-${string}` }
+>;
 type AssistantPart = TextPart | ToolPartBase;
 type StreamStep =
   | { kind: "text"; chunks: string[] }
@@ -95,7 +98,7 @@ const DEFAULT_MARKDOWN_DEMO_TEXT = [
 const CONFIG = {
   headerTitle: "Mocked chat responses",
   headerSubtitle:
-    "Try: \"search auth\", \"edit jwt\", \"run tests\", \"markdown demo\", \"question tool\"",
+    'Try: "search auth", "edit jwt", "run tests", "markdown demo", "question tool"',
   introTitle: "Try Agent Chat",
   introSubtitle: "Interact with AnAgentChat using mocked tool responses.",
   initialAssistantText: "Hi! Try asking me to search, edit, or run a command.",
@@ -449,7 +452,9 @@ export default function TryPage() {
           <h1 className="text-lg font-semibold text-an-foreground">
             {CONFIG.introTitle}
           </h1>
-          <p className="text-sm text-muted-foreground">{CONFIG.introSubtitle}</p>
+          <p className="text-sm text-muted-foreground">
+            {CONFIG.introSubtitle}
+          </p>
         </div>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -469,8 +474,10 @@ export default function TryPage() {
               Reset
             </button>
           </div>
-          <div className="an-root">
-            <div className={`border border-border rounded-lg overflow-hidden bg-background ${CONFIG.chatHeightClass}`}>
+          <div>
+            <div
+              className={`border border-border rounded-lg overflow-hidden bg-background ${CONFIG.chatHeightClass}`}
+            >
               <AnAgentChat
                 messages={messages}
                 onSend={handleSend}

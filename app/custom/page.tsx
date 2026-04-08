@@ -177,23 +177,10 @@ const DEFAULT_MARKDOWN_DEMO_TEXT = [
 ].join("\n");
 
 const AGENT_UI_VARIABLES = [
-  { name: "--an-font-family", value: "system-ui, sans-serif" },
-  { name: "--an-text-size", value: "14px" },
-  { name: "--an-text-size-sm", value: "13px" },
-  { name: "--an-text-size-xs", value: "11px" },
-  { name: "--an-line-height", value: "1.6" },
-  { name: "--an-font-weight", value: "400" },
-  { name: "--an-font-weight-medium", value: "500" },
-  { name: "--an-font-weight-semibold", value: "600" },
   { name: "--an-border-radius", value: "16px" },
   { name: "--an-message-border-radius", value: "var(--an-border-radius)" },
   { name: "--an-input-border-radius", value: "var(--an-border-radius)" },
   { name: "--an-tool-border-radius", value: "10px" },
-  { name: "--an-user-message-padding", value: "10px 14px" },
-  { name: "--an-input-padding", value: "12px 16px" },
-  { name: "--an-send-button-size", value: "32px" },
-  { name: "--an-stop-button-size", value: "32px" },
-  { name: "--an-send-button-border-radius", value: "9999px" },
   { name: "--an-background", value: "#ffffff" },
   { name: "--an-background-secondary", value: "#f0f0f0" },
   { name: "--an-background-tertiary", value: "#f8f8f8" },
@@ -201,7 +188,6 @@ const AGENT_UI_VARIABLES = [
   { name: "--an-foreground-muted", value: "#737373" },
   { name: "--an-foreground-subtle", value: "#a3a3a3" },
   { name: "--an-border-color", value: "#e4e4e7" },
-  { name: "--an-border-color-light", value: "#ededf0" },
   { name: "--an-primary-color", value: "#3b82f6" },
   { name: "--an-user-message-bg", value: "#f5f5f5" },
   { name: "--an-user-message-text", value: "#1a1a1a" },
@@ -211,16 +197,12 @@ const AGENT_UI_VARIABLES = [
   { name: "--an-input-placeholder-color", value: "#a3a3a3" },
   { name: "--an-send-button-bg", value: "#3b82f6" },
   { name: "--an-send-button-color", value: "#ffffff" },
-  { name: "--an-stop-button-bg", value: "#1a1a1a" },
-  { name: "--an-stop-button-color", value: "#ffffff" },
   { name: "--an-tool-background", value: "#f7f7f8" },
   { name: "--an-tool-border-color", value: "#e4e4e7" },
   { name: "--an-tool-color", value: "#1a1a1a" },
   { name: "--an-tool-color-muted", value: "#737373" },
   { name: "--an-code-background", value: "#1e1e1e" },
   { name: "--an-code-color", value: "#d4d4d4" },
-  { name: "--an-code-font-family", value: "ui-monospace, monospace" },
-  { name: "--an-code-font-size", value: "13px" },
   { name: "--an-diff-added-bg", value: "rgba(34, 197, 94, 0.1)" },
   { name: "--an-diff-added-border", value: "rgba(34, 197, 94, 0.5)" },
   { name: "--an-diff-added-text", value: "#15803d" },
@@ -238,7 +220,6 @@ const COLOR_VAR_NAMES = new Set([
   "--an-foreground-muted",
   "--an-foreground-subtle",
   "--an-border-color",
-  "--an-border-color-light",
   "--an-primary-color",
   "--an-user-message-bg",
   "--an-user-message-text",
@@ -249,8 +230,6 @@ const COLOR_VAR_NAMES = new Set([
   "--an-input-focus-outline",
   "--an-send-button-bg",
   "--an-send-button-color",
-  "--an-stop-button-bg",
-  "--an-stop-button-color",
   "--an-tool-background",
   "--an-tool-border-color",
   "--an-tool-color",
@@ -1363,7 +1342,7 @@ export default function CustomPage() {
         </div>
         <div className="space-y-2">
           {header}
-          <div className="an-root" style={previewStyle as React.CSSProperties}>
+          <div style={previewStyle as React.CSSProperties}>
             <div
               className="border border-neutral-200 rounded-lg overflow-hidden bg-white"
               style={{ height: "560px" }}

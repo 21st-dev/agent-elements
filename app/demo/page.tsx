@@ -577,7 +577,6 @@ export default function DemoPage() {
         </div>
         <div className="space-y-3">
           <div
-            className="an-root"
             style={
               { "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties
             }
@@ -603,7 +602,7 @@ export default function DemoPage() {
                 drafts the response.
               </p>
             </div>
-            <div className="an-root">
+            <div>
               <div className="border border-border rounded-lg overflow-hidden bg-background h-[560px]">
                 <AnAgentChat
                   messages={supportMessages}
@@ -625,7 +624,7 @@ export default function DemoPage() {
                 A lightweight web chat experience handling a delivery issue.
               </p>
             </div>
-            <div className="an-root">
+            <div>
               <div className="border border-border rounded-lg overflow-hidden bg-background h-[520px]">
                 <AnAgentChat
                   messages={widgetMessages}
