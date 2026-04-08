@@ -116,7 +116,7 @@ export function FileAttachment({
               <img
                 src={url}
                 alt={filename}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover aspect-square"
               />
             </div>
           ) : (

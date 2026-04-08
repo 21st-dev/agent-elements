@@ -36,6 +36,14 @@ import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry"
 
 export type CardAlign = "center" | "stretch" | "bottom";
 
+export type ComponentShowcase = {
+  name: string;
+  node: React.ReactNode;
+  align?: CardAlign;
+  pad?: string;
+  contentClassName?: string;
+};
+
 export const componentIdFromName = (name: string) => name.toLowerCase();
 
 const noop = () => {};
@@ -325,17 +333,12 @@ const thinkingPart = {
   input: { thought: "Reviewing component coverage and preview density." },
 };
 
-export const COMPONENT_SHOWCASES: Array<{
-  name: string;
-  node: React.ReactNode;
-  align?: CardAlign;
-  pad?: string;
-  contentClassName?: string;
-}> = [
+export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
   {
     name: "MessageList",
     align: "stretch" as const,
-    pad: "p-3",
+    pad: "p-0",
+    contentClassName: "h-full",
     node: (
       <div className="h-full w-full">
         <MessageList
@@ -348,6 +351,9 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "InputBar",
+    align: "bottom",
+    pad: "py-4 px-1",
+    contentClassName: "h-full",
     node: (
       <div
         className="w-full"
@@ -358,6 +364,7 @@ export const COMPONENT_SHOWCASES: Array<{
           status={readyStatus}
           onStop={noop}
           onAttach={noop}
+          className="pb-0 sm:pb-3"
         />
       </div>
     ),
@@ -365,6 +372,9 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
   {
     name: "ErrorMessage",
+    align: "stretch",
+    pad: "px-4 py-6",
+    contentClassName: "w-full",
     node: (
       <ErrorMessage
         title="Command failed"
@@ -374,7 +384,14 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "Markdown",
-    node: <Markdown content={streamingMarkdownContent} />,
+    align: "stretch",
+    pad: "p-0",
+    contentClassName: "h-full",
+    node: (
+      <div className="h-full w-full overflow-y-auto px-4 py-4">
+        <Markdown content={streamingMarkdownContent} />
+      </div>
+    ),
   },
   {
     name: "MessageActions",
@@ -430,6 +447,8 @@ export const COMPONENT_SHOWCASES: Array<{
   { name: "ToggleSwitch", node: <ToggleSwitch checked /> },
   {
     name: "FileAttachment",
+    align: "stretch",
+    contentClassName: "w-full",
     node: (
       <div className="flex flex-row gap-2">
         <FileAttachment id="file-2" filename="report.pdf" size={23000} />
@@ -452,6 +471,8 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "TextShimmer",
+    align: "stretch",
+    contentClassName: "items-start",
     node: (
       <TextShimmer as="span" duration={1.2} className="text-sm">
         Shimmering status
@@ -464,26 +485,31 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "BashTool",
+    align: "stretch",
     node: <BashTool part={bashPart} />,
     contentClassName: "[&>div]:w-full",
   },
   {
     name: "EditTool",
+    align: "stretch",
     node: <EditTool part={editPart} />,
     contentClassName: "[&>div]:w-full",
   },
   { name: "QuestionTool", node: <QuestionTool part={questionPart} /> },
   {
     name: "SearchTool",
+    align: "stretch",
     node: <SearchTool part={searchPart} defaultOpen />,
   },
   {
     name: "TodoTool",
+    align: "stretch",
     node: <TodoTool part={todoPart} />,
   },
-  { name: "PlanTool", node: <PlanTool part={planPart} /> },
+  { name: "PlanTool", align: "stretch", node: <PlanTool part={planPart} /> },
   {
     name: "ToolGroup",
+    align: "stretch",
     node: (
       <ToolGroup
         part={taskPart}
@@ -497,18 +523,24 @@ export const COMPONENT_SHOWCASES: Array<{
   },
   {
     name: "SubagentTool",
+    align: "stretch",
     node: <SubagentTool part={taskPart} nestedTools={nestedToolGroupTools} />,
   },
   {
     name: "McpTool",
+    align: "stretch",
     node: <McpTool part={mcpPart} mcpInfo={mcpInfo} defaultOpen />,
   },
   {
     name: "ThinkingTool",
+    align: "stretch",
+    contentClassName: "items-start",
     node: <ThinkingTool part={thinkingPart} defaultOpen />,
   },
   {
     name: "GenericTool",
+    align: "stretch",
+    contentClassName: "items-start",
     node: (
       <GenericTool
         title="Custom tool"
