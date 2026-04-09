@@ -105,36 +105,6 @@ function buildConversation(): UIMessage[] {
           input: { file_path: "/app/components/component-example-preview.tsx" },
           output: { content: "..." },
         }),
-        toolPart("Bash", {
-          toolCallId: "scan-1",
-          state: "output-available",
-          input: { command: 'rg "InputBar" lib/agent-ui' },
-          output: { stdout: "lib/agent-ui/components/input-bar.tsx" },
-        }),
-        toolPart("Read", {
-          toolCallId: "scan-2",
-          state: "output-available",
-          input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
-          output: { content: "..." },
-        }),
-        toolPart("Read", {
-          toolCallId: "scan-3",
-          state: "output-available",
-          input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
-          output: { content: "..." },
-        }),
-        toolPart("Read", {
-          toolCallId: "task-docs:1",
-          state: "output-available",
-          input: { file_path: "/app/components/component-example-preview.tsx" },
-          output: { content: "..." },
-        }),
-        toolPart("Read", {
-          toolCallId: "task-docs:2",
-          state: "output-available",
-          input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
-          output: { content: "..." },
-        }),
       ],
     },
     {
@@ -176,8 +146,14 @@ function buildConversation(): UIMessage[] {
         textPart(
           "Adding the info banner to InputBar and wiring the close action.",
         ),
+        toolPart("Task", {
+          toolCallId: "inputbar-task",
+          state: "output-available",
+          input: { description: "Add info banner to InputBar" },
+          output: { totalDurationMs: 4320 },
+        }),
         toolPart("Edit", {
-          toolCallId: "edit-1",
+          toolCallId: "inputbar-task:1",
           state: "output-available",
           input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
           output: {
@@ -199,7 +175,7 @@ function buildConversation(): UIMessage[] {
           },
         }),
         toolPart("Edit", {
-          toolCallId: "edit-2",
+          toolCallId: "inputbar-task:2",
           state: "output-available",
           input: { file_path: "/lib/agent-ui/components/input-bar.tsx" },
           output: {
@@ -266,8 +242,14 @@ function buildConversation(): UIMessage[] {
       role: "assistant",
       parts: [
         textPart("Updating the InputBar docs and examples."),
+        toolPart("Task", {
+          toolCallId: "docs-task",
+          state: "output-available",
+          input: { description: "Update docs, previews, and run lint" },
+          output: { totalDurationMs: 8240 },
+        }),
         toolPart("Write", {
-          toolCallId: "write-1",
+          toolCallId: "docs-task:1",
           state: "output-available",
           input: { file_path: "/lib/agent-ui/data/component-docs.ts" },
           output: {
@@ -276,7 +258,7 @@ function buildConversation(): UIMessage[] {
           },
         }),
         toolPart("Edit", {
-          toolCallId: "edit-4",
+          toolCallId: "docs-task:2",
           state: "output-available",
           input: { file_path: "/app/components/component-example-preview.tsx" },
           output: {
@@ -303,7 +285,7 @@ function buildConversation(): UIMessage[] {
           },
         }),
         toolPart("Bash", {
-          toolCallId: "bash-docs-1",
+          toolCallId: "docs-task:3",
           state: "output-available",
           input: { command: "pnpm lint" },
           output: {
@@ -553,10 +535,96 @@ function buildCustomerSupportWidgetConversation(): UIMessage[] {
   return messages as UIMessage[];
 }
 
+function buildEngineeringPlanConversation(): UIMessage[] {
+  return [
+    {
+      id: "eng-user-1",
+      role: "user",
+      parts: [
+        textPart(
+          "We need to add rate limiting and request metrics to the API gateway. Can you plan the rollout and show what you would change?",
+        ),
+      ],
+    },
+    {
+      id: "eng-assistant-1",
+      role: "assistant",
+      parts: [
+        textPart("Drafting a rollout plan and scoping the changes."),
+        toolPart("PlanWrite", {
+          toolCallId: "plan-1",
+          state: "output-available",
+          input: {
+            plan: {
+              id: "plan-1",
+              title: "API gateway rate limiting + metrics rollout",
+              summary:
+                "1. Audit current gateway middleware to locate request lifecycle hooks and identify where to add limiter + metrics.\n2. Implement rate limiting with configurable burst/limit (per API key + IP fallback).\n3. Add request metrics (latency, status codes, rate-limit rejections) and export via existing metrics pipeline.\n4. Roll out behind a feature flag with staged enablement (internal -> 10% -> 50% -> 100%).\n5. Add dashboards + alerts for limiter hits and error budgets, then document the change.",
+            },
+            approved: true,
+          },
+          output: { ok: true },
+        }),
+        toolPart("Task", {
+          toolCallId: "eng-task",
+          state: "output-available",
+          input: {
+            description:
+              "Locate gateway hooks, add limiter + metrics, and prepare rollout notes",
+          },
+          output: { totalDurationMs: 9320 },
+        }),
+        toolPart("Grep", {
+          toolCallId: "eng-task:1",
+          state: "output-available",
+          input: { pattern: "gateway", path: "services" },
+          output: {
+            results: [
+              {
+                source: "repo",
+                title: "services/gateway/src/middleware/metrics.ts",
+                date: "repo",
+              },
+              {
+                source: "repo",
+                title: "services/gateway/src/middleware/rate-limit.ts",
+                date: "repo",
+              },
+            ],
+            tabs: [{ source: "repo", label: "Repo", count: 2 }],
+          },
+        }),
+        toolPart("Read", {
+          toolCallId: "eng-task:2",
+          state: "output-available",
+          input: { file_path: "/services/gateway/src/middleware/metrics.ts" },
+          output: { content: "..." },
+        }),
+        toolPart("Bash", {
+          toolCallId: "eng-task:3",
+          state: "output-available",
+          input: { command: "pnpm -C services/gateway test" },
+          output: { stdout: "PASS gateway-rate-limit.test.ts\n", exitCode: 0 },
+        }),
+      ],
+    },
+    {
+      id: "eng-assistant-2",
+      role: "assistant",
+      parts: [
+        textPart(
+          "## Rollout summary\n\n**What changes**\n- Add a token-bucket limiter (per API key, IP fallback).\n- Emit metrics: request latency, status code counts, and rate-limit rejects.\n- Gate via feature flag with staged rollout.\n\n**Config sketch**\n```ts\nexport const rateLimit = {\n  limit: 120,\n  windowSeconds: 60,\n  burst: 20,\n};\n```\n\n**Monitoring**\n| Metric | Purpose |\n| --- | --- |\n| gateway.rate_limit.rejected | Track blocks by key/IP |\n| gateway.request.duration_ms | Latency distribution |\n| gateway.status_codes | Error budget watch |\n\nIf you want, I can draft the dashboard panels next.",
+        ),
+      ],
+    },
+  ];
+}
+
 export default function UseCasesPage() {
   const messages = useMemo(buildConversation, []);
   const supportMessages = useMemo(buildCustomerSupportConversation, []);
   const widgetMessages = useMemo(buildCustomerSupportWidgetConversation, []);
+  const engineeringMessages = useMemo(buildEngineeringPlanConversation, []);
   const InputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
     <InputBar {...props} autoFocus />
   );
@@ -633,6 +701,25 @@ export default function UseCasesPage() {
             status="ready"
             onStop={() => {}}
             slots={{ InputBar: WidgetInputBarSlot }}
+          />
+        </div>
+      </section>
+
+      <section id="engineering-plan" className="space-y-3 scroll-mt-8">
+        <div className="text-base font-medium text-an-foreground">
+          Engineering plan
+        </div>
+        <p className="text-base text-muted-foreground">
+          Plan and roll out rate limiting plus request metrics on the API
+          gateway.
+        </p>
+        <div className="border border-border rounded-lg overflow-hidden bg-background h-[560px]">
+          <AnAgentChat
+            messages={engineeringMessages}
+            onSend={() => {}}
+            status="ready"
+            onStop={() => {}}
+            slots={{ InputBar: InputBarSlot }}
           />
         </div>
       </section>

@@ -280,6 +280,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "PlanTool/in-progress") {
     return <PlanTool part={planInProgressPart} />;
   }
+  if (previewId === "PlanTool/approved") {
+    return <PlanTool part={planApprovedPart} />;
+  }
   if (previewId === "PlanTool/completed") {
     return <PlanTool part={planCompletedPart} />;
   }
@@ -951,6 +954,21 @@ const planPendingPart = {
       title: "Expand tool docs",
       summary:
         "Drafting a fuller documentation plan with rationale, edge cases, and expected outcomes per section.\n\nThis update extends examples with realistic payloads, richer summaries, and clearer before/after intent so readers can copy patterns directly.",
+    },
+  },
+};
+
+const planApprovedPart = {
+  type: "tool-PlanWrite",
+  toolCallId: "plan-2",
+  state: "output-available",
+  input: {
+    approved: true,
+    plan: {
+      id: "plan-2",
+      title: "Gateway rollout",
+      summary:
+        "Plan approved and ready to execute.\n\n1. Enable rate limiting behind the feature flag for internal traffic.\n2. Validate metrics ingestion (latency, status codes, rejects).\n3. Ramp to 10%/50%/100% with monitoring.\n4. Confirm error budget impact and update docs.",
     },
   },
 };

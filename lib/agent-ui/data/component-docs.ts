@@ -1036,13 +1036,29 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "PlanTool displays a plan title and markdown summary with expand/collapse.",
+          "PlanTool displays a plan title and markdown summary with expand/collapse. Set input.approved to hide the approval controls once a plan is accepted.",
       },
       {
         type: "example",
         title: "In progress",
         previewId: "PlanTool/in-progress",
         code: "<PlanTool part={planInProgressPart} />",
+      },
+      {
+        type: "example",
+        title: "Approved",
+        previewId: "PlanTool/approved",
+        code:
+          "const approvedPart = {\n" +
+          '  type: "tool-PlanWrite",\n' +
+          '  toolCallId: "plan-2",\n' +
+          '  state: "output-available",\n' +
+          "  input: {\n" +
+          "    approved: true,\n" +
+          '    plan: { id: "plan-2", title: "Gateway rollout", summary: "Plan approved and ready to execute." },\n' +
+          "  },\n" +
+          "};\n\n" +
+          "<PlanTool part={approvedPart} />",
       },
       {
         type: "example",

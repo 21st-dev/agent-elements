@@ -25,6 +25,7 @@ export type PlanToolProps = {
       plan?: Plan;
       onApprove?: () => void;
       approveLabel?: string;
+      approved?: boolean;
     };
   };
   chatStatus?: string;
@@ -53,7 +54,7 @@ export const PlanTool = memo(function PlanTool({
   const hasSummary = summary.length > 0;
 
   const approveLabel = part.input?.approveLabel ?? "Approve";
-  const isAlreadyApproved = isApproved;
+  const isAlreadyApproved = part.input?.approved || isApproved;
   const approveText = isAlreadyApproved ? "Approved" : approveLabel;
 
   const handleApprove = () => {
@@ -117,14 +118,15 @@ export const PlanTool = memo(function PlanTool({
                     >
                       Read detailed plan
                     </button>
-                    <button
-                      type="button"
-                      onClick={handleApprove}
-                      disabled={isAlreadyApproved}
-                      className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color disabled:opacity-60"
-                    >
-                      {approveText}
-                    </button>
+                    {!isAlreadyApproved && (
+                      <button
+                        type="button"
+                        onClick={handleApprove}
+                        className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color"
+                      >
+                        {approveText}
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
@@ -145,14 +147,15 @@ export const PlanTool = memo(function PlanTool({
             >
               {isExpanded ? "Hide detailed plan" : "Read detailed plan"}
             </button>
-            <button
-              type="button"
-              onClick={handleApprove}
-              disabled={isAlreadyApproved}
-              className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color disabled:opacity-60"
-            >
-              {approveText}
-            </button>
+            {!isAlreadyApproved && (
+              <button
+                type="button"
+                onClick={handleApprove}
+                className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color"
+              >
+                {approveText}
+              </button>
+            )}
           </div>
         )}
       </div>
