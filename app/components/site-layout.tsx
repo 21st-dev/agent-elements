@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useTheme } from "next-themes";
 import {
+  IconBrandGithub,
   IconLayoutSidebarLeftCollapse,
   IconMenu2,
+  IconMoonStars,
   IconX,
 } from "@tabler/icons-react";
 import { Sidebar } from "./sidebar";
@@ -13,6 +16,7 @@ import Link from "next/link";
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
   const handleToggleSidebar = () => {
     if (
@@ -54,6 +58,26 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 <IconMenu2 className="lg:hidden h-4 w-4" />
               )}
             </button>
+            <div className="ml-auto flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                aria-label="Toggle theme"
+                onClick={() =>
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark")
+                }
+              >
+                <IconMoonStars className="h-4 w-4" />
+              </button>
+              <a
+                href="https://github.com/21st-dev/21st-sdk-react"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+              >
+                <IconBrandGithub className="h-4 w-4" />
+              </a>
+            </div>
           </div>
           <main className="flex-1 min-h-0 overflow-y-auto px-6 py-6 bg-doc-background">
             {children}

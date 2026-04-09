@@ -5,7 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import { IconChevronRight, IconMoonStars } from "@tabler/icons-react";
+import {
+  IconBrandGithub,
+  IconChevronRight,
+  IconMoonStars,
+} from "@tabler/icons-react";
 import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "@/components/app-logo";
@@ -255,7 +259,7 @@ export function Sidebar({
               <hr className="border-t border-doc-border" />
 
               <div className="shrink-0 px-3 h-12 flex items-center">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 justify-between w-full">
                   <button
                     type="button"
                     className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
@@ -266,6 +270,15 @@ export function Sidebar({
                   >
                     <IconMoonStars className="h-4 w-4" />
                   </button>
+                  <a
+                    href="https://github.com/21st-dev/21st-sdk-react"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
+                    aria-label="GitHub repository"
+                  >
+                    <IconBrandGithub className="h-4 w-4" />
+                  </a>
                 </div>
               </div>
             </motion.div>

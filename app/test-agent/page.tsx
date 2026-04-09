@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { DocPageShell } from "@/app/components/doc-page-shell";
 import { AnAgentChat } from "@/lib/agent-ui";
 import { createAgentChat } from "@21st-sdk/nextjs";
 import { useChat } from "@ai-sdk/react";
@@ -93,27 +94,29 @@ export default function TestAgentPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
-      <div className="space-y-2">
-        <h1 className="text-xl font-semibold">Test Agent</h1>
-        <p className="text-sm text-muted-foreground">
-          Live agent run for `my-agent`.
+    <DocPageShell>
+      <header className="space-y-2">
+        <h1 className="text-2xl font-medium text-an-foreground">Test agent</h1>
+        <p className="text-base text-muted-foreground">
+          Live agent run for <span className="font-mono">my-agent</span>.
         </p>
         {initError && <p className="text-sm text-red-500">{initError}</p>}
         {chatError && (
           <p className="text-sm text-red-500">{chatError.message}</p>
         )}
-      </div>
-      <div className="mt-4 border border-border rounded-lg overflow-hidden bg-background h-[720px]">
-        {chat ? (
-          <TestAgentChat chat={chat} />
-        ) : (
-          <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
-            Initializing agent...
-          </div>
-        )}
-      </div>
-    </div>
+      </header>
+      <section className="space-y-3">
+        <div className="border border-border rounded-lg overflow-hidden bg-background h-[720px]">
+          {chat ? (
+            <TestAgentChat chat={chat} />
+          ) : (
+            <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
+              Initializing agent...
+            </div>
+          )}
+        </div>
+      </section>
+    </DocPageShell>
   );
 }
 
