@@ -4,8 +4,8 @@ import {
   buildComponentBlocks,
   type ComponentTextBlock,
   componentIdFromName,
-} from "@/lib/agent-ui/data/component-docs";
-import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
+} from "@/app/data/component-docs";
+import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
@@ -150,7 +150,7 @@ export default async function ComponentPage({
             </div>
             <Markdown
               content={usageBlock.content}
-              className="text-base text-muted-foreground [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline"
+              className="text-base text-muted-foreground [&_.an-md-p]:text-base [&_.an-md-li]:text-base [&_.an-md-ul]:text-base [&_.an-md-ol]:text-base [&_.an-md-blockquote]:text-base [&_.an-md-table]:text-base [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline"
             />
           </div>
         )}

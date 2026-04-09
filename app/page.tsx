@@ -5,8 +5,8 @@ import {
   type CardAlign,
   COMPONENT_SHOWCASES,
   type ComponentShowcase,
-} from "@/lib/agent-ui/data/component-showcase";
-import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
+} from "@/app/data/component-showcase";
+import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { cn } from "@/lib/agent-ui/utils/cn";
 
 type ShowcaseCardProps = {

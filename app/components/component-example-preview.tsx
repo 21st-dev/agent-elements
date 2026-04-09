@@ -25,8 +25,8 @@ import {
 import { IconSend, IconKeyboard, IconPlayerStop } from "@tabler/icons-react";
 import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
 import type { UIMessage } from "ai";
-import { COMPONENT_SHOWCASES } from "@/lib/agent-ui/data/component-showcase";
-import { componentIdFromName } from "@/lib/agent-ui/data/component-docs";
+import { COMPONENT_SHOWCASES } from "@/app/data/component-showcase";
+import { componentIdFromName } from "@/app/data/component-docs";
 import { MessageList } from "@/lib/agent-ui";
 import { SpiralLoader } from "@/app/components/spiral-loader";
 

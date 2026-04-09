@@ -10,7 +10,7 @@ import {
   IconChevronRight,
   IconMoonStars,
 } from "@tabler/icons-react";
-import { SIDEBAR_SECTIONS } from "@/lib/agent-ui/data/sidebar";
+import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "@/components/app-logo";
 

@@ -81,7 +81,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         type: "usage",
         title: "Usage",
         content:
-          "AgentChat is the drop-in chat surface. Provide messages, status, and handlers for send/stop. You can customize slots, tool renderers, and UI chrome via props. Designed to work with 21st.dev/agents/docs.",
+          "AgentChat is the drop-in chat surface. Provide messages, status, and handlers for send/stop. You can customize slots, tool renderers, and UI chrome via props. Designed to work with [21st.dev/agents/docs](https://21st.dev/agents/docs).",
       },
       {
         type: "example",
