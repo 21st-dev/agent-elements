@@ -971,7 +971,7 @@ const planPendingPart = {
   },
 };
 
-const agentChatMessages = [
+const agentChatMessages: UIMessage[] = [
   {
     id: "agent-chat-1",
     role: "user",
