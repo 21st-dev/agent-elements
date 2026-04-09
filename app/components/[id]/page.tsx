@@ -72,6 +72,8 @@ export default async function ComponentPage({
     currentIndex > 0 ? docItems[currentIndex - 1]?.href : undefined;
   const nextHref =
     currentIndex >= 0 ? docItems[currentIndex + 1]?.href : undefined;
+  const resolvedPreviousHref =
+    component.name === "AgentChat" ? "/test-agent" : previousHref;
   const description = getComponentDescription(
     component.name,
     usageBlock?.content,
@@ -80,7 +82,6 @@ export default async function ComponentPage({
   const sections = [
     { id: "overview", label: component.name },
     { id: "installation", label: "Installation" },
-    ...(usageBlock ? [{ id: "usage", label: "Usage" }] : []),
     ...(exampleBlocks.length > 0
       ? [{ id: "examples", label: "Examples", children: exampleSections }]
       : []),
@@ -108,11 +109,14 @@ export default async function ComponentPage({
               }))}
               apiProps={apiProps}
               installCommand="npm install 21st-sdk-react"
-              previousHref={previousHref}
+              previousHref={resolvedPreviousHref}
               nextHref={nextHref}
             />
           </div>
-          <p className="text-base text-muted-foreground">{description}</p>
+          <Markdown
+            content={description}
+            className="text-base text-muted-foreground [&_.an-md-p]:text-base [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline text-pretty"
+          />
         </div>
         <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
           <div className="w-full min-h-[200px] flex items-center justify-center p-6">
@@ -143,17 +147,6 @@ export default async function ComponentPage({
             variant="default"
           />
         </div>
-        {usageBlock && (
-          <div id="usage" className="space-y-3 scroll-mt-8">
-            <div className="text-base font-medium text-an-foreground">
-              Usage
-            </div>
-            <Markdown
-              content={usageBlock.content}
-              className="text-base text-muted-foreground [&_.an-md-p]:text-base [&_.an-md-li]:text-base [&_.an-md-ul]:text-base [&_.an-md-ol]:text-base [&_.an-md-blockquote]:text-base [&_.an-md-table]:text-base [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline"
-            />
-          </div>
-        )}
         {exampleBlocks.length > 0 && (
           <div id="examples" className="space-y-4 scroll-mt-8">
             <div className="text-base font-medium text-an-foreground">
@@ -255,14 +248,11 @@ function getComponentDescription(
   isArchive = false,
 ): string {
   if (isArchive) return "Agent UI component preview.";
+  if (componentName === "AgentChat") {
+    return "Create a full chat surface with messages, status, and send/stop handlers. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).";
+  }
   if (!usageContent) return `${componentName} component documentation.`;
 
   const normalized = usageContent.replace(/\s+/g, " ").trim();
-  if (!normalized) return `${componentName} component documentation.`;
-
-  const firstSentence =
-    normalized.match(/^(.+?[.!?])(?:\s|$)/)?.[1] ?? normalized;
-  return firstSentence.length > 140
-    ? `${firstSentence.slice(0, 137).trim()}...`
-    : firstSentence;
+  return normalized || `${componentName} component documentation.`;
 }

@@ -1,5 +1,7 @@
 import { DocCodeBlock } from "@/app/components/doc-code-block";
+import { DocNavButton } from "@/app/components/doc-nav-button";
 import { DocPageShell } from "@/app/components/doc-page-shell";
+import { getDocNav } from "@/app/utils/doc-nav";
 
 const INSTALL_COMMAND = "npm install 21st-sdk-react";
 
@@ -49,23 +51,34 @@ export default function Composer() {
 }`;
 
 export default function InstallationPage() {
+  const { previousHref, nextHref } = getDocNav("/installation");
+
   return (
     <DocPageShell>
       <header className="space-y-2">
-        <h1 className="text-2xl font-medium text-an-foreground">
-          Installation
-        </h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="text-2xl font-medium text-an-foreground">
+            Installation
+          </h1>
+          <DocNavButton
+            title="Installation"
+            description="Install the package and import the styles."
+            installCommand={INSTALL_COMMAND}
+            previousHref={previousHref}
+            nextHref={nextHref}
+          />
+        </div>
         <p className="text-base text-muted-foreground">
           Install the package and import the styles.
         </p>
       </header>
 
-      <section id="install" className="space-y-3 scroll-mt-8">
+      <div id="install" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">Install</div>
         <DocCodeBlock code={INSTALL_COMMAND} language="bash" />
-      </section>
+      </div>
 
-      <section id="styles" className="space-y-3 scroll-mt-8">
+      <div id="styles" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Import styles
         </div>
@@ -81,9 +94,9 @@ export default function InstallationPage() {
             your CSS file. Adjust it if your styles live in a nested directory.
           </p>
         </div>
-      </section>
+      </div>
 
-      <section id="examples" className="space-y-4 scroll-mt-8">
+      <div id="examples" className="space-y-4 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Usage examples
         </div>
@@ -100,9 +113,9 @@ export default function InstallationPage() {
           </div>
           <DocCodeBlock code={INPUT_BAR_EXAMPLE} language="tsx" />
         </div>
-      </section>
+      </div>
 
-      <section id="recommended" className="space-y-2 scroll-mt-8">
+      <div id="recommended" className="space-y-2 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Recommended setup
         </div>
@@ -119,7 +132,7 @@ export default function InstallationPage() {
           </a>
           .
         </p>
-      </section>
+      </div>
     </DocPageShell>
   );
 }

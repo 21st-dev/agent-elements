@@ -3,7 +3,9 @@
 import React, { useMemo } from "react";
 import type { UIMessage } from "ai";
 import { AnAgentChat, InputBar } from "@/lib/agent-ui";
+import { DocNavButton } from "@/app/components/doc-nav-button";
 import { DocPageShell } from "@/app/components/doc-page-shell";
+import { getDocNav } from "@/app/utils/doc-nav";
 
 type TextPart = { type: "text"; text: string };
 type ToolPartBase = Extract<
@@ -625,6 +627,7 @@ export default function UseCasesPage() {
   const supportMessages = useMemo(buildCustomerSupportConversation, []);
   const widgetMessages = useMemo(buildCustomerSupportWidgetConversation, []);
   const engineeringMessages = useMemo(buildEngineeringPlanConversation, []);
+  const { previousHref, nextHref } = getDocNav("/use-cases");
   const InputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
     <InputBar {...props} autoFocus />
   );
@@ -635,13 +638,21 @@ export default function UseCasesPage() {
   return (
     <DocPageShell>
       <header className="space-y-2">
-        <h1 className="text-2xl font-medium text-an-foreground">Use cases</h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="text-2xl font-medium text-an-foreground">Use cases</h1>
+          <DocNavButton
+            title="Use cases"
+            description="Realistic scenarios built with Agent UI components."
+            previousHref={previousHref}
+            nextHref={nextHref}
+          />
+        </div>
         <p className="text-base text-muted-foreground">
           Realistic scenarios built with Agent UI components.
         </p>
       </header>
 
-      <section id="coding-agent" className="space-y-3 scroll-mt-8">
+      <div id="coding-agent" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Coding agent
         </div>
@@ -665,9 +676,9 @@ export default function UseCasesPage() {
             />
           </div>
         </div>
-      </section>
+      </div>
 
-      <section id="support-workflow" className="space-y-3 scroll-mt-8">
+      <div id="support-workflow" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Internal customer support
         </div>
@@ -685,9 +696,9 @@ export default function UseCasesPage() {
             showCopyToolbar={true}
           />
         </div>
-      </section>
+      </div>
 
-      <section id="support-widget" className="space-y-3 scroll-mt-8">
+      <div id="support-widget" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Support chat widget
         </div>
@@ -703,9 +714,9 @@ export default function UseCasesPage() {
             slots={{ InputBar: WidgetInputBarSlot }}
           />
         </div>
-      </section>
+      </div>
 
-      <section id="engineering-plan" className="space-y-3 scroll-mt-8">
+      <div id="engineering-plan" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
           Engineering plan
         </div>
@@ -722,7 +733,7 @@ export default function UseCasesPage() {
             slots={{ InputBar: InputBarSlot }}
           />
         </div>
-      </section>
+      </div>
     </DocPageShell>
   );
 }

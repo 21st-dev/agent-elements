@@ -26,8 +26,8 @@ export const componentIdFromName = (name: string) =>
 const defaultCodeSnippet = (name: string) =>
   `import { ${name} } from "@/lib/agent-ui";\n\nexport function Example() {\n  return (\n    <${name} />\n  );\n}`;
 
-const defaultUsageText = (name: string) =>
-  `Use ${name} to present the ${name} UI building block in your chat experience.`;
+const defaultUsageText = (_name: string) =>
+  "Use this building block to extend your chat UI.";
 
 export const buildComponentBlocks = (name: string): ComponentBlock[] => [
   {
@@ -81,7 +81,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         type: "usage",
         title: "Usage",
         content:
-          "AgentChat is the drop-in chat surface. Provide messages, status, and handlers for send/stop. You can customize slots, tool renderers, and UI chrome via props. Designed to work with [21st.dev/agents/docs](https://21st.dev/agents/docs).",
+          "Create a full chat surface with messages, status, and send/stop handlers. Customize slots, tool renderers, and chrome as needed. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).",
       },
       {
         type: "example",
@@ -122,7 +122,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "MessageList renders the full chat transcript. Pass UIMessage entries via messages and the current ChatStatus via status. Optional slots, classNames, and toolRenderers let you customize per-message rendering and tool UI.",
+          "Render the full transcript from UIMessage[]. Customize slots, classNames, and toolRenderers for per-message output.",
       },
       {
         type: "example",
@@ -177,7 +177,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Use InputBar to collect user prompts, attach files, and surface model/mode controls in the chat composer. You can also show an info bar (top/bottom) and a sticky question prompt above the composer.",
+          "Collect prompts, attachments, and model/mode controls in the composer. Optional info bar and question prompt keep context visible.",
       },
       {
         type: "example",
@@ -240,7 +240,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "UserMessage renders the user-side bubble for a single UIMessage. It reads text parts and image parts (image, data-image, or file with image/*) and ignores empty content.",
+          "Render a single user bubble. Supports text and image parts (image, data-image, or image/* file).",
       },
       {
         type: "example",
@@ -291,8 +291,7 @@ export function Example() {
       {
         type: "usage",
         title: "Usage",
-        content:
-          "ErrorMessage renders a compact assistant-style error block. Use it to surface backend errors inline with the conversation.",
+        content: "Show a compact assistant-style error in the thread.",
       },
       {
         type: "example",
@@ -332,7 +331,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Markdown renders assistant text with markdown styling during streaming updates. It supports headings, lists, tables, blockquotes, and code fences (via the Streamdown code plugin), plus external links with proper target/rel handling.",
+          "Render streaming markdown with headings, lists, tables, blockquotes, and code fences. External links get safe target/rel handling.",
       },
       {
         type: "example",
@@ -472,7 +471,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "SendButton renders the send/stop control. Use state=idle | typing | streaming.",
+          "Render the send/stop control. Use state=idle | typing | streaming.",
       },
       {
         type: "example",
@@ -517,7 +516,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          'FileAttachment renders the unified attachment chip for files and images. Use isImage + url to show a thumbnail, display="image-only" for iconless previews, and provide onRemove to show the close control.',
+          'Render a file/image chip. Use isImage + url for thumbnails, display="image-only" for previews, and onRemove to show the close control.',
       },
       {
         type: "example",
@@ -578,7 +577,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "TextShimmer renders animated shimmer text. Use duration, spread, and delay to tune the motion without JS timers.",
+          "Render shimmering status text. Tune duration, spread, and delay.",
       },
       {
         type: "example",
@@ -621,8 +620,7 @@ export function Example() {
       {
         type: "usage",
         title: "Usage",
-        content:
-          "SpiralLoader renders the Lottie spiral animation with alternating fast/slow phases. Use size to control the square canvas.",
+        content: "Render the spiral loader. size controls the square canvas.",
       },
       {
         type: "example",
@@ -659,7 +657,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "BashTool renders a tool-call card for command execution. Provide a tool part with input.command and optional output.stdout. Use input.approval to show the approval footer.",
+          "Render a command tool card. Provide input.command and optional output.stdout; use input.approval for the footer.",
       },
       {
         type: "example",
@@ -724,7 +722,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "EditTool renders a unified diff for file edits. Provide a tool part with input.file_path plus either output.old_content + output.content, input.old_string + input.new_string, or output.structuredPatch for diffs. If no diff is available yet, it shows a shimmer placeholder until content arrives. Use input.approval to show the approval footer.",
+          "Render a diff card for file edits. Supply input.file_path plus diff content (old/new or structuredPatch); use input.approval for the footer.",
       },
       {
         type: "example",
@@ -884,7 +882,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "SearchTool renders grouped search results with a collapsible card. Provide a tool part with input.query/pattern and output.results plus output.tabs. Use defaultOpen to keep results expanded.",
+          "Render grouped search results. Provide input.query/pattern plus output.results and output.tabs; defaultOpen keeps it expanded.",
       },
       {
         type: "example",
@@ -960,7 +958,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "TodoTool renders a diff-like list of task changes. Provide input.todos and (optionally) output.oldTodos to show what changed, plus a tool state for pending vs complete.",
+          "Render task list changes from input.todos, optionally diffed against output.oldTodos.",
       },
       {
         type: "example",
@@ -1078,7 +1076,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "PlanTool displays a plan title and markdown summary with expand/collapse. Set input.approved to hide the approval controls once a plan is accepted.",
+          "Display a plan title and summary with expand/collapse. Set input.approved to hide approval controls.",
       },
       {
         type: "example",
@@ -1153,7 +1151,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ToolGroup summarizes task runs with optional nested tool calls. Provide a task part and nestedTools; it will show elapsed time while streaming and auto-collapse when complete. You can customize labels via completeLabel/shimmerLabel/interruptedLabel, hide the timer with showElapsed, and default the panel open with defaultOpen.",
+          "Summarize task runs with optional nested tools. Shows elapsed time while streaming and auto-collapses when complete.",
       },
       {
         type: "example",
@@ -1203,7 +1201,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "SubagentTool renders nested agent tools. Provide a task part and nestedTools; it shows elapsed time and the last nested tool while running.",
+          "Render a task with nested tool calls. Shows elapsed time and the last nested tool while running.",
       },
       {
         type: "example",
@@ -1252,7 +1250,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "McpTool renders MCP tool calls with expandable output. Provide part (tool call) and mcpInfo from parseMcpToolType so the tool name/labels render correctly. Use defaultOpen to keep output expanded.",
+          "Render MCP tool calls with expandable output. Provide part and mcpInfo from parseMcpToolType; defaultOpen keeps output expanded.",
       },
       {
         type: "example",
@@ -1310,7 +1308,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "ThinkingTool renders assistant reasoning in a collapsed, expandable row. Use defaultOpen to keep the thought expanded.",
+          "Render assistant reasoning in a collapsible row. Use defaultOpen to expand.",
       },
       {
         type: "example",
@@ -1360,7 +1358,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "GenericTool renders a simple tool row for custom tools or nested tool summaries. Provide title/subtitle and control state with isPending/isError.",
+          "Render a simple tool row for custom tools. Control state with isPending/isError.",
       },
       {
         type: "example",
@@ -1438,7 +1436,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "QuestionTool supports single, multi, and free-text questions. By default it advances through input.questions on submit and shows a summary once all questions are answered. For controlled navigation, pass questionIndex + totalQuestions and wire input.onPreviousQuestion/input.onNextQuestion to update the index.",
+          "Support single, multi, and free-text questions. It auto-advances and summarizes by default; wire questionIndex + totalQuestions for controlled navigation.",
       },
       {
         type: "example",

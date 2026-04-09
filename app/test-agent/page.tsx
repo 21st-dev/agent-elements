@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { DocNavButton } from "@/app/components/doc-nav-button";
 import { DocPageShell } from "@/app/components/doc-page-shell";
+import { getDocNav } from "@/app/utils/doc-nav";
 import { AnAgentChat } from "@/lib/agent-ui";
 import { createAgentChat } from "@21st-sdk/nextjs";
 import { useChat } from "@ai-sdk/react";
@@ -11,6 +13,7 @@ export default function TestAgentPage() {
   const [threadId, setThreadId] = useState<string | null>(null);
   const [chatError, setChatError] = useState<Error | null>(null);
   const [initError, setInitError] = useState<string | null>(null);
+  const { previousHref, nextHref } = getDocNav("/test-agent");
   const chat = useMemo(() => {
     if (!sandboxId || !threadId) return null;
     return createAgentChat({
@@ -96,7 +99,17 @@ export default function TestAgentPage() {
   return (
     <DocPageShell>
       <header className="space-y-2">
-        <h1 className="text-2xl font-medium text-an-foreground">Test agent</h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="text-2xl font-medium text-an-foreground">
+            Test agent
+          </h1>
+          <DocNavButton
+            title="Test agent"
+            description="Live agent run for my-agent."
+            previousHref={previousHref}
+            nextHref={nextHref}
+          />
+        </div>
         <p className="text-base text-muted-foreground">
           Live agent run for <span className="font-mono">my-agent</span>.
         </p>
@@ -105,7 +118,7 @@ export default function TestAgentPage() {
           <p className="text-sm text-red-500">{chatError.message}</p>
         )}
       </header>
-      <section className="space-y-3">
+      <div className="space-y-3">
         <div className="border border-border rounded-lg overflow-hidden bg-background h-[720px]">
           {chat ? (
             <TestAgentChat chat={chat} />
@@ -115,7 +128,7 @@ export default function TestAgentPage() {
             </div>
           )}
         </div>
-      </section>
+      </div>
     </DocPageShell>
   );
 }
