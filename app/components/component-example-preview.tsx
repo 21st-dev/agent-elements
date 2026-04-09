@@ -12,6 +12,7 @@ import {
   EditTool,
   SearchTool,
   TodoTool,
+  AgentChat,
   PlanTool,
   QuestionTool,
   ToolGroup,
@@ -276,6 +277,18 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "TodoTool/pending") {
     return <TodoTool part={todoPendingPart} />;
+  }
+  if (previewId === "AgentChat/basic") {
+    return (
+      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+        <AgentChat
+          messages={agentChatMessages}
+          status="ready"
+          onSend={() => {}}
+          onStop={() => {}}
+        />
+      </div>
+    );
   }
   if (previewId === "PlanTool/in-progress") {
     return <PlanTool part={planInProgressPart} />;
@@ -957,6 +970,19 @@ const planPendingPart = {
     },
   },
 };
+
+const agentChatMessages = [
+  {
+    id: "agent-chat-1",
+    role: "user",
+    parts: [{ type: "text", text: "Show me the latest status." }],
+  },
+  {
+    id: "agent-chat-2",
+    role: "assistant",
+    parts: [{ type: "text", text: "All systems are green." }],
+  },
+];
 
 const planApprovedPart = {
   type: "tool-PlanWrite",

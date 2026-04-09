@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { MessageList } from "./components/message-list";
-import { InputBar } from "./components/input-bar";
-import { WindowChrome } from "./archive/window-chrome";
-import { cn } from "./utils/cn";
-import type { AgentChatProps } from "./types";
+import { MessageList } from "./message-list";
+import { InputBar } from "./input-bar";
+import { WindowChrome } from "../archive/window-chrome";
+import { cn } from "../utils/cn";
+import type { AgentChatProps } from "../types";
 
 export function AgentChat({
   messages,
@@ -128,8 +128,8 @@ function findPendingQuestion(
         type?: string;
         toolCallId?: string;
         input?: {
-          questions?: import("./components/input/question-prompt").QuestionConfig[];
-          question?: import("./components/input/question-prompt").QuestionConfig;
+          questions?: import("./input/question-prompt").QuestionConfig[];
+          question?: import("./input/question-prompt").QuestionConfig;
           questionIndex?: number;
           totalQuestions?: number;
           onPreviousQuestion?: () => void;
@@ -139,7 +139,7 @@ function findPendingQuestion(
           allowSkip?: boolean;
         };
         output?: {
-          answer?: import("./components/input/question-prompt").QuestionAnswer;
+          answer?: import("./input/question-prompt").QuestionAnswer;
         };
       };
       if (part?.type !== "tool-Question") continue;

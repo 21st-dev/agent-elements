@@ -1,6 +1,7 @@
 import type { UIMessage, ChatStatus } from "ai";
 import React, { CSSProperties } from "react";
 import {
+  AgentChat,
   MessageList,
   InputBar,
   UserMessage,
@@ -334,6 +335,23 @@ const thinkingPart = {
 };
 
 export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
+  {
+    name: "AgentChat",
+    align: "stretch" as const,
+    pad: "p-0",
+    contentClassName: "h-full",
+    node: (
+      <div className="h-[420px] w-full">
+        <AgentChat
+          messages={sampleMessages}
+          status={readyStatus}
+          onSend={noop}
+          onStop={noop}
+          className="h-full"
+        />
+      </div>
+    ),
+  },
   {
     name: "MessageList",
     align: "stretch" as const,

@@ -50,6 +50,48 @@ export const buildComponentBlocks = (name: string): ComponentBlock[] => [
 
 export const COMPONENT_DOCS: ComponentDoc[] = [
   {
+    name: "AgentChat",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content:
+          'import { AgentChat } from "@/lib/agent-ui";\n\n' +
+          "const messages = [\n" +
+          "  {\n" +
+          '    id: "msg-1",\n' +
+          '    role: "assistant",\n' +
+          '    parts: [{ type: "text", text: "Welcome to Agent UI." }],\n' +
+          "  },\n" +
+          "];\n\n" +
+          "export function Example() {\n" +
+          "  return (\n" +
+          '    <div className="h-[560px] border border-border rounded-lg overflow-hidden bg-background">\n' +
+          "      <AgentChat\n" +
+          "        messages={messages}\n" +
+          '        status="ready"\n' +
+          "        onSend={() => {}}\n" +
+          "        onStop={() => {}}\n" +
+          "      />\n" +
+          "    </div>\n" +
+          "  );\n" +
+          "}",
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "AgentChat is the drop-in chat surface. Provide messages, status, and handlers for send/stop. You can customize slots, tool renderers, and UI chrome via props. Designed to work with 21st.dev/agents/docs.",
+      },
+      {
+        type: "example",
+        title: "Basic",
+        previewId: "AgentChat/basic",
+        code: '<AgentChat messages={messages} status="ready" onSend={() => {}} onStop={() => {}} />',
+      },
+    ],
+  },
+  {
     name: "MessageList",
     blocks: [
       {

@@ -10,6 +10,7 @@ import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
 import { DocNavButton } from "@/app/components/doc-nav-button";
+import { Markdown } from "@/lib/agent-ui/components/markdown";
 
 export default async function ComponentPage({
   params,
@@ -147,9 +148,10 @@ export default async function ComponentPage({
             <div className="text-base font-medium text-an-foreground">
               Usage
             </div>
-            <div className="text-base text-muted-foreground whitespace-pre-wrap">
-              {usageBlock.content}
-            </div>
+            <Markdown
+              content={usageBlock.content}
+              className="text-base text-muted-foreground [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline"
+            />
           </div>
         )}
         {exampleBlocks.length > 0 && (

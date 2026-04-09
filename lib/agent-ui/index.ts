@@ -1,5 +1,5 @@
 // Main drop-in component
-export { AgentChat, AnAgentChat } from "./an-agent-chat";
+export { AgentChat, AnAgentChat } from "./components/agent-chat";
 
 // Chat factory
 export { createAgentChat, createAnChat } from "./create-an-chat";
