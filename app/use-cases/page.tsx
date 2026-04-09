@@ -638,7 +638,7 @@ export default function UseCasesPage() {
   return (
     <DocPageShell>
       <header className="space-y-2">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-start sm:justify-between">
           <h1 className="text-2xl font-medium text-an-foreground">Use cases</h1>
           <DocNavButton
             title="Use cases"
