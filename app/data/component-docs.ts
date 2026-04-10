@@ -139,6 +139,31 @@ export function Example() {
     role: "assistant",
     parts: [{ type: "text", text: "All systems are green." }],
   },
+  {
+    id: "msg-3",
+    role: "user",
+    parts: [{ type: "text", text: "Any regressions from last deploy?" }],
+  },
+  {
+    id: "msg-4",
+    role: "assistant",
+    parts: [{ type: "text", text: "No new errors in the last 24 hours." }],
+  },
+  {
+    id: "msg-5",
+    role: "user",
+    parts: [{ type: "text", text: "Summarize open tickets." }],
+  },
+  {
+    id: "msg-6",
+    role: "assistant",
+    parts: [
+      {
+        type: "text",
+        text: "3 open: billing follow-up, onboarding issue, and API timeout investigation.",
+      },
+    ],
+  },
 ];
 
 <MessageList messages={messages} status="ready" />`,

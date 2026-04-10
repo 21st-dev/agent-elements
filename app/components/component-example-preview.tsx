@@ -112,7 +112,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       <MessageList
         messages={basicMessages}
         status="ready"
-        className="h-[280px]"
+        className="h-[320px]"
       />
     );
   }
@@ -616,6 +616,31 @@ const basicMessages: UIMessage[] = [
     id: "msg-basic-2",
     role: "assistant",
     parts: [{ type: "text", text: "All systems are green." }],
+  },
+  {
+    id: "msg-basic-3",
+    role: "user",
+    parts: [{ type: "text", text: "Any regressions from last deploy?" }],
+  },
+  {
+    id: "msg-basic-4",
+    role: "assistant",
+    parts: [{ type: "text", text: "No new errors in the last 24 hours." }],
+  },
+  {
+    id: "msg-basic-5",
+    role: "user",
+    parts: [{ type: "text", text: "Summarize open tickets." }],
+  },
+  {
+    id: "msg-basic-6",
+    role: "assistant",
+    parts: [
+      {
+        type: "text",
+        text: "3 open: billing follow-up, onboarding issue, and API timeout investigation.",
+      },
+    ],
   },
 ];
 

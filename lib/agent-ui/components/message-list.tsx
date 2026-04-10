@@ -270,12 +270,17 @@ export const MessageList = memo(function MessageList({
   const shouldAutoScrollRef = useRef(true);
   const prevScrollTopRef = useRef(0);
   const [activeCopyId, setActiveCopyId] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
 
   const CustomUserMessage = slots?.UserMessage || UserMessage;
   const CustomToolRenderer = slots?.ToolRenderer || DefaultToolRenderer;
 
   const markCopied = useCallback((id: string) => {
     setActiveCopyId(id);
+  }, []);
+
+  useEffect(() => {
+    setIsMounted(true);
   }, []);
 
   useEffect(() => {
@@ -436,13 +441,8 @@ export const MessageList = memo(function MessageList({
     return isStreaming && !getLastAssistantHasContent(normalizedMessages);
   }, [isStreaming, normalizedMessages, turns]);
   const showAssistantBreathingSpace = useMemo(() => {
-    if (!hasNewUserMessageInSession) return false;
-    if (showPlanning) return true;
-    const lastMessage = normalizedMessages[normalizedMessages.length - 1];
-    if (!lastMessage || lastMessage.role !== "assistant") return false;
-    const lastTurn = turns[turns.length - 1];
-    return Boolean(lastTurn && lastTurn.assistantMsgs.length > 0);
-  }, [hasNewUserMessageInSession, showPlanning, normalizedMessages, turns]);
+    return showPlanning;
+  }, [showPlanning]);
 
   useLayoutEffect(() => {
     if (!showPlanning || !lastUserMessageId) return;
@@ -482,9 +482,10 @@ export const MessageList = memo(function MessageList({
                     )?.createdAt;
                     const userCopyKey = `user-${turn.userMsg.id}`;
                     const userCopyVisible = activeCopyId === userCopyKey;
-                    const userTimestamp = userCreatedAt
-                      ? formatTimestamp(new Date(userCreatedAt))
-                      : undefined;
+                    const userTimestamp =
+                      isMounted && userCreatedAt
+                        ? formatTimestamp(new Date(userCreatedAt))
+                        : undefined;
                     return (
                       <div className="group/user-message">
                         <CustomUserMessage
@@ -571,7 +572,10 @@ export const MessageList = memo(function MessageList({
           })}
         </div>
         {showAssistantBreathingSpace && (
-          <div aria-hidden="true" className="min-h-[max(140px,24vh)]" />
+          <div
+            aria-hidden="true"
+            className="min-h-[max(140px,24vh)] mx-auto max-w-(--an-max-width,420px) w-full"
+          />
         )}
       </div>
     </div>

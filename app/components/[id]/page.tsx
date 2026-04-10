@@ -10,6 +10,7 @@ import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
 import { DocNavButton } from "@/app/components/doc-nav-button";
+import { cn } from "@/lib/utils";
 import { Markdown } from "@/lib/agent-ui/components/markdown";
 
 export default async function ComponentPage({
@@ -119,7 +120,12 @@ export default async function ComponentPage({
           />
         </div>
         <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
-          <div className="w-full min-h-[200px] flex items-center justify-center p-6">
+          <div
+            className={cn(
+              "w-full min-h-[200px] flex items-center justify-center p-6",
+              component.name === "MessageList" && "py-0",
+            )}
+          >
             <div
               className="mx-auto max-w-(--an-max-width,420px) w-full"
               style={{ "--an-max-width": "420px" } as React.CSSProperties}

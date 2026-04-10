@@ -87,6 +87,30 @@ const sampleMessages: UIMessage[] = [
     role: "assistant",
     parts: [textPart("Yes, the components are fully responsive!")],
   },
+  {
+    id: "msg-user-4",
+    role: "user",
+    parts: [textPart("Show me the error handling states too.")],
+  },
+  {
+    id: "msg-assistant-4",
+    role: "assistant",
+    parts: [textPart("Included error cards and retry affordances.")],
+  },
+  {
+    id: "msg-user-5",
+    role: "user",
+    parts: [textPart("Any accessibility updates in this pass?")],
+  },
+  {
+    id: "msg-assistant-5",
+    role: "assistant",
+    parts: [
+      textPart(
+        "Improved focus states, increased contrast, and added clearer labels.",
+      ),
+    ],
+  },
 ];
 
 const models = [
@@ -358,7 +382,7 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
     pad: "p-0",
     contentClassName: "h-full",
     node: (
-      <div className="h-full w-full">
+      <div className="h-[320px] w-full">
         <MessageList
           messages={sampleMessages}
           status={readyStatus}
