@@ -269,6 +269,10 @@ export const MessageList = memo(function MessageList({
   const chatContainerObserverRef = useRef<ResizeObserver | null>(null);
   const shouldAutoScrollRef = useRef(true);
   const prevScrollTopRef = useRef(0);
+  const lastMessageIdRef = useRef<string | null>(
+    messages[messages.length - 1]?.id ?? null,
+  );
+  const assistantSpaceActiveRef = useRef(false);
   const [activeCopyId, setActiveCopyId] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -279,11 +283,11 @@ export const MessageList = memo(function MessageList({
     setActiveCopyId(id);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setIsMounted(true);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handlePointerDown = () => {
       setActiveCopyId(null);
     };
@@ -400,6 +404,9 @@ export const MessageList = memo(function MessageList({
     () => normalizeMessages(messages),
     [messages],
   );
+  const lastMessage = normalizedMessages[normalizedMessages.length - 1];
+  const lastMessageId = lastMessage?.id ?? null;
+  const lastMessageRole = lastMessage?.role ?? null;
   const lastUserMessageId = useMemo(
     () => getLastUserMessageId(normalizedMessages),
     [normalizedMessages],
@@ -440,9 +447,24 @@ export const MessageList = memo(function MessageList({
     if (lastMessage.role === "user" && !hasAssistant) return true;
     return isStreaming && !getLastAssistantHasContent(normalizedMessages);
   }, [isStreaming, normalizedMessages, turns]);
-  const showAssistantBreathingSpace = useMemo(() => {
-    return showPlanning;
-  }, [showPlanning]);
+  const isNewAssistantMessage =
+    lastMessageRole === "assistant" &&
+    Boolean(lastMessageId) &&
+    lastMessageId !== lastMessageIdRef.current;
+  const showAssistantBreathingSpace =
+    showPlanning || assistantSpaceActiveRef.current || isNewAssistantMessage;
+
+  useLayoutEffect(() => {
+    if (lastMessageRole === "assistant") {
+      if (lastMessageId && lastMessageId !== lastMessageIdRef.current) {
+        assistantSpaceActiveRef.current = true;
+      }
+    }
+    if (lastMessageRole === "user") {
+      assistantSpaceActiveRef.current = false;
+    }
+    lastMessageIdRef.current = lastMessageId;
+  }, [lastMessageId, lastMessageRole]);
 
   useLayoutEffect(() => {
     if (!showPlanning || !lastUserMessageId) return;
