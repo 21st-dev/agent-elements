@@ -397,7 +397,7 @@ export const InputBar = memo(function InputBar({
 
   return (
     <div className={cn("shrink-0 px-3 pb-3", className)}>
-      <div className="mx-auto max-w-(--an-max-width,420px)">
+      <div className="mx-auto max-w-an">
         <div
           className={cn(
             "flex flex-col gap-0",

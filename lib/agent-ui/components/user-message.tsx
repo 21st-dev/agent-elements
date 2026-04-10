@@ -102,9 +102,7 @@ export const UserMessage = memo(function UserMessage({
   if (!text && images.length === 0 && files.length === 0) return null;
 
   return (
-    <div
-      className={cn("an-user-message flex flex-col items-end gap-1", className)}
-    >
+    <div className={cn("flex flex-col items-end gap-1", className)}>
       {images.length > 0 &&
         images.map((url, i) => (
           <div

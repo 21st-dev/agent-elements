@@ -283,11 +283,11 @@ export const MessageList = memo(function MessageList({
     setActiveCopyId(id);
   }, []);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const handlePointerDown = () => {
       setActiveCopyId(null);
     };
@@ -454,7 +454,7 @@ export const MessageList = memo(function MessageList({
   const showAssistantBreathingSpace =
     showPlanning || assistantSpaceActiveRef.current || isNewAssistantMessage;
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (lastMessageRole === "assistant") {
       if (lastMessageId && lastMessageId !== lastMessageIdRef.current) {
         assistantSpaceActiveRef.current = true;
@@ -596,7 +596,7 @@ export const MessageList = memo(function MessageList({
         {showAssistantBreathingSpace && (
           <div
             aria-hidden="true"
-            className="min-h-[max(140px,24vh)] mx-auto max-w-(--an-max-width,420px) w-full"
+            className="min-h-[max(140px,24vh)] mx-auto max-w-an w-full"
           />
         )}
       </div>

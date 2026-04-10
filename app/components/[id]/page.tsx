@@ -123,13 +123,11 @@ export default async function ComponentPage({
           <div
             className={cn(
               "w-full min-h-[200px] flex items-center justify-center p-6",
-              component.name === "MessageList" && "py-0",
+              component.name === "MessageList" ||
+                (component.name === "AgentChat" && "py-0 px-0"),
             )}
           >
-            <div
-              className="mx-auto max-w-(--an-max-width,420px) w-full"
-              style={{ "--an-max-width": "420px" } as React.CSSProperties}
-            >
+            <div className="mx-auto w-full">
               <ComponentPreview name={component.name} />
             </div>
           </div>
