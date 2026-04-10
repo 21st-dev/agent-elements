@@ -92,7 +92,7 @@ export function ToolRowBase({
       : { open: expanded, onOpenChange: onToggleExpand };
 
   return (
-    <Collapsible.Root className="flex flex-col gap-2" {...rootProps}>
+    <Collapsible.Root className="flex flex-col gap-2 w-full" {...rootProps}>
       <Collapsible.Trigger
         className="group flex"
         disabled={!canToggle}
