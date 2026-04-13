@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SiteLayout } from "@/app/components/site-layout";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,7 +36,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SiteLayout>{children}</SiteLayout>
+          {children}
         </ThemeProvider>
       </body>
     </html>

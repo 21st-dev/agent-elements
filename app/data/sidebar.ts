@@ -46,27 +46,27 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     title: "Home",
     items: [
-      { label: "Overview", href: "/" },
-      { label: "Use cases", href: "/use-cases" },
-      { label: "Test Agent", href: "/test-agent" },
+      { label: "Overview", href: "/docs" },
+      { label: "Use cases", href: "/docs/use-cases" },
+      { label: "Test Agent", href: "/docs/test-agent" },
     ],
   },
   {
     title: "Installation",
-    items: [{ label: "Installation", href: "/installation" }],
+    items: [{ label: "Installation", href: "/docs/installation" }],
   },
   {
     title: "Components",
     items: COMPONENT_ITEMS.map((label) => ({
       label,
-      href: `/components/${componentIdFromName(label)}`,
+      href: `/docs/${componentIdFromName(label)}`,
     })),
   },
   {
     title: "Archive",
     items: ARCHIVE_ITEMS.map((label) => ({
       label,
-      href: `/components/${componentIdFromName(label)}`,
+      href: `/docs/${componentIdFromName(label)}`,
     })),
   },
 ];

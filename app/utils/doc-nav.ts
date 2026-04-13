@@ -1,7 +1,11 @@
 import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 
 export function getDocNav(href: string) {
-  const primaryDocs = ["/installation", "/use-cases", "/test-agent"];
+  const primaryDocs = [
+    "/docs/installation",
+    "/docs/use-cases",
+    "/docs/test-agent",
+  ];
   if (primaryDocs.includes(href)) {
     const currentIndex = primaryDocs.indexOf(href);
     return {

@@ -627,7 +627,7 @@ export default function UseCasesPage() {
   const supportMessages = useMemo(buildCustomerSupportConversation, []);
   const widgetMessages = useMemo(buildCustomerSupportWidgetConversation, []);
   const engineeringMessages = useMemo(buildEngineeringPlanConversation, []);
-  const { previousHref, nextHref } = getDocNav("/use-cases");
+  const { previousHref, nextHref } = getDocNav("/docs/use-cases");
   const InputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
     <InputBar {...props} autoFocus />
   );

@@ -51,7 +51,7 @@ export default function Composer() {
 }`;
 
 export default function InstallationPage() {
-  const { previousHref, nextHref } = getDocNav("/installation");
+  const { previousHref, nextHref } = getDocNav("/docs/installation");
 
   return (
     <DocPageShell>

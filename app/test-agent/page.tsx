@@ -13,7 +13,7 @@ export default function TestAgentPage() {
   const [threadId, setThreadId] = useState<string | null>(null);
   const [chatError, setChatError] = useState<Error | null>(null);
   const [initError, setInitError] = useState<string | null>(null);
-  const { previousHref, nextHref } = getDocNav("/test-agent");
+  const { previousHref, nextHref } = getDocNav("/docs/test-agent");
   const chat = useMemo(() => {
     if (!sandboxId || !threadId) return null;
     return createAgentChat({

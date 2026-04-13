@@ -67,14 +67,14 @@ export default async function ComponentPage({
   const docItems = SIDEBAR_SECTIONS.filter(
     (section) => section.title === "Components" || section.title === "Archive",
   ).flatMap((section) => section.items);
-  const currentHref = `/components/${componentIdFromName(component.name)}`;
+  const currentHref = `/docs/${componentIdFromName(component.name)}`;
   const currentIndex = docItems.findIndex((item) => item.href === currentHref);
   const previousHref =
     currentIndex > 0 ? docItems[currentIndex - 1]?.href : undefined;
   const nextHref =
     currentIndex >= 0 ? docItems[currentIndex + 1]?.href : undefined;
   const resolvedPreviousHref =
-    component.name === "AgentChat" ? "/test-agent" : previousHref;
+    component.name === "AgentChat" ? "/docs/test-agent" : previousHref;
   const description = getComponentDescription(
     component.name,
     usageBlock?.content,
