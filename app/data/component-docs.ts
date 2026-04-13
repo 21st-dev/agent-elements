@@ -21,7 +21,11 @@ export type ComponentDoc = {
 };
 
 export const componentIdFromName = (name: string) =>
-  name.toLowerCase().trim().replace(/\s+/g, "-");
+  name
+    .trim()
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/\s+/g, "-")
+    .toLowerCase();
 
 const defaultCodeSnippet = (name: string) =>
   `import { ${name} } from "@/lib/agent-ui";\n\nexport function Example() {\n  return (\n    <${name} />\n  );\n}`;

@@ -1,3 +1,5 @@
+import { componentIdFromName } from "@/app/data/component-docs";
+
 export type SidebarSection = {
   title: string;
   items: Array<{ label: string; href: string }>;
@@ -39,8 +41,6 @@ const ARCHIVE_ITEMS = [
   "SettingsPopover",
   "ToggleSwitch",
 ];
-
-const componentIdFromName = (name: string) => name.toLowerCase();
 
 export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {

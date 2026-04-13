@@ -23,12 +23,9 @@ export default async function ComponentPage({
     ? resolvedParams.id[0]
     : resolvedParams.id;
   const normalizedId = (rawId ?? "").toLowerCase();
-  const collapsedId = normalizedId.replace(/[^a-z0-9]/g, "");
   const component = COMPONENT_DOCS.find((item) => {
     const base = componentIdFromName(item.name);
-    return (
-      base === normalizedId || base.replace(/[^a-z0-9]/g, "") === collapsedId
-    );
+    return base === normalizedId;
   });
   const blocks = component
     ? (component.blocks ?? buildComponentBlocks(component.name))
