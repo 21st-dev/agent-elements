@@ -5,14 +5,15 @@ import { useTheme } from "next-themes";
 import { IconMoonStars } from "@tabler/icons-react";
 import { AppLogo } from "@/components/app-logo";
 import { ShowcaseGrid } from "@/app/components/showcase-grid";
+import BgLogo from "@/app/bg-logo";
 
 export default function Home() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <header className="h-12 px-6 border-b border-border bg-doc-background">
-        <div className="h-full max-w-6xl mx-auto w-full flex items-center">
+      <header className="relative h-12 px-6 border-b border-border bg-doc-background overflow-hidden">
+        <div className="relative z-10 h-full max-w-6xl mx-auto w-full flex items-center">
           <Link href="/docs" className="block">
             <AppLogo className="size-5" />
           </Link>
@@ -51,7 +52,7 @@ export default function Home() {
           </h1>
           <p className="text-base text-muted-foreground text-pretty max-w-md">
             Production-ready React components and docs for chat, tools, and AI
-            workflows—ready to drop into your app.
+            workflows, ready to drop into your app.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -68,11 +69,14 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="mt-8 max-w-6xl mx-auto">
+        <div className="mt-8 mb-16 max-w-6xl mx-auto relative">
+          <div className="pointer-events-none absolute top-[-300px] -z-2 right-0">
+            <BgLogo />
+          </div>
           <ShowcaseGrid />
         </div>
       </main>
-      <footer className="px-4 sm:px-8 py-6 border-t border-border">
+      <footer className="px-4 sm:px-8 py-3 border-t border-border">
         <div className="max-w-6xl mx-auto w-full flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-[13px] text-foreground/40">
             Built by{" "}
