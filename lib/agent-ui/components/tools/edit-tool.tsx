@@ -102,8 +102,25 @@ export function EditToolDiffCard({
     return { oldFile, newFile };
   }, [fileName, input, output, step.diffLines]);
 
+  const diffCssVars = React.useMemo(
+    () =>
+      themeType === "dark"
+        ? ({
+            "--diffs-bg": "#000",
+            "--diffs-bg-buffer-override": "#000",
+            "--diffs-bg-context-override": "#000",
+            "--diffs-bg-hover-override": "#0a0a0a",
+            "--diffs-bg-separator-override": "#0f0f0f",
+          } as React.CSSProperties)
+        : undefined,
+    [themeType],
+  );
+
+  const diffClassName =
+    "an-edit-diff dark:bg-black dark:[--diffs-bg:#000] dark:[--diffs-bg-buffer-override:#000] dark:[--diffs-bg-context-override:#000] dark:[--diffs-bg-hover-override:#0a0a0a] dark:[--diffs-bg-separator-override:#0f0f0f]";
+
   return (
-    <div className="rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background overflow-hidden">
+    <div className="an-edit-tool-card rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background dark:bg-black overflow-hidden">
       <div
         className={
           "flex items-center justify-between px-2.5 py-0 h-7 " +
@@ -150,7 +167,7 @@ export function EditToolDiffCard({
         )}
       </div>
       {diffFiles ? (
-        <div className="an-edit-diff text-[12px]">
+        <div className={`${diffClassName} text-[12px]`} style={diffCssVars}>
           <div
             className={isCollapsible ? "group/edit-diff relative" : "relative"}
           >
@@ -164,10 +181,12 @@ export function EditToolDiffCard({
               <MultiFileDiff
                 oldFile={diffFiles.oldFile}
                 newFile={diffFiles.newFile}
-                className="an-edit-diff"
+                className={diffClassName}
+                style={diffCssVars}
                 options={{
                   theme: { dark: "github-dark", light: "github-light" },
                   themeType,
+                  disableBackground: themeType === "dark",
                   diffStyle: "unified",
                   disableFileHeader: true,
                 }}

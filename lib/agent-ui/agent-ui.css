@@ -230,6 +230,26 @@
   font-size: 12px;
 }
 
+.dark .an-edit-tool-card {
+  background-color: #000;
+}
+
+[data-theme="dark"] .an-edit-tool-card {
+  background-color: #000;
+}
+
+.dark .an-edit-tool-card .an-edit-diff,
+.dark .an-edit-tool-card .an-edit-diff pre,
+.dark .an-edit-tool-card .an-edit-diff code {
+  background-color: #000 !important;
+}
+
+[data-theme="dark"] .an-edit-tool-card .an-edit-diff,
+[data-theme="dark"] .an-edit-tool-card .an-edit-diff pre,
+[data-theme="dark"] .an-edit-tool-card .an-edit-diff code {
+  background-color: #000 !important;
+}
+
 /* Markdown Code Block */
 .an-markdown [data-streamdown="code-block"] {
   padding: 0;

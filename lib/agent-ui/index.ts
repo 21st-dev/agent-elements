@@ -29,6 +29,7 @@ export { SendButton } from "./components/input/send-button";
 export { PopoverShell } from "./components/input/popover-shell";
 export { ToggleSwitch } from "./archive/toggle-switch";
 export { FileAttachment } from "./components/input/file-attachment";
+export { Suggestions } from "./components/input/suggestions";
 export { QuestionPrompt } from "./components/input/question-prompt";
 export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
@@ -40,6 +41,10 @@ export type { MarkdownProps } from "./components/markdown";
 export type { MessageActionsProps } from "./archive/message-actions";
 export type { AttachmentButtonProps } from "./archive/attachment-button";
 export type { FileAttachmentProps } from "./components/input/file-attachment";
+export type {
+  SuggestionsProps,
+  SuggestionItem,
+} from "./components/input/suggestions";
 export type { SendButtonProps } from "./components/input/send-button";
 export type {
   QuestionPromptProps,
@@ -154,6 +159,7 @@ export type {
   CreateAnChatOptions,
   AnAgentChatProps,
   CustomToolRendererProps,
+  InputSuggestions,
 } from "./types";
 export type { TimelineStep, StepState } from "./types/timeline";
 export type { SourceType } from "./icons/source-icons";

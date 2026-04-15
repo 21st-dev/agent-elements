@@ -1,5 +1,5 @@
 import type { UIMessage, ChatStatus } from "ai";
-import React, { CSSProperties } from "react";
+import React, { CSSProperties, useState } from "react";
 import {
   AgentChat,
   MessageList,
@@ -117,6 +117,54 @@ const models = [
   { id: "model-a", name: "Model A" },
   { id: "model-b", name: "Model B" },
 ];
+
+const inputSuggestions = [
+  {
+    id: "s1",
+    label: "Write",
+    value: "Write a concise project update with key milestones.",
+    icon: <span aria-hidden>✎</span>,
+  },
+  {
+    id: "s2",
+    label: "Learn",
+    value: "Explain this codebase architecture in plain language.",
+    icon: <span aria-hidden>🎓</span>,
+  },
+  {
+    id: "s3",
+    label: "Code",
+    value: "Generate a clean starter implementation for this feature.",
+    icon: <span aria-hidden>{"</>"}</span>,
+  },
+  {
+    id: "s4",
+    label: "From Calendar",
+    value: "Draft my agenda from tomorrow's calendar events.",
+    icon: <span aria-hidden>📅</span>,
+  },
+];
+
+function SuggestionsInputPreview() {
+  const [value, setValue] = useState("");
+
+  return (
+    <div className="mx-auto w-full max-w-[640px]">
+      <InputBar
+        onSend={noop}
+        status={readyStatus}
+        onStop={noop}
+        value={value}
+        onChange={setValue}
+        suggestions={{
+          items: inputSuggestions,
+          className: "w-full justify-center",
+          itemClassName: "h-7 rounded-[6px] px-2 text-sm",
+        }}
+      />
+    </div>
+  );
+}
 
 const readyStatus: ChatStatus = "ready";
 
@@ -410,6 +458,13 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
         />
       </div>
     ),
+  },
+  {
+    name: "Suggestions",
+    align: "bottom",
+    pad: "py-4 px-1",
+    contentClassName: "h-full",
+    node: <SuggestionsInputPreview />,
   },
   { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
   {

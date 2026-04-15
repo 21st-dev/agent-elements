@@ -9,6 +9,7 @@ const COMPONENT_ITEMS = [
   "AgentChat",
   "MessageList",
   "InputBar",
+  "Suggestions",
   "UserMessage",
   "ErrorMessage",
   "Markdown",

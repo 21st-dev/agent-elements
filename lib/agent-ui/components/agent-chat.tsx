@@ -21,6 +21,7 @@ export function AgentChat({
   modeSelector,
   attachments,
   showCopyToolbar,
+  suggestions,
   questionTool,
   className,
 }: AgentChatProps) {
@@ -83,6 +84,7 @@ export function AgentChat({
         onRemoveFile={attachments?.onRemoveFile}
         onPaste={attachments?.onPaste}
         isDragOver={attachments?.isDragOver}
+        suggestions={suggestions}
         questionBar={
           pendingQuestion
             ? {

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import {
   InputBar,
+  Suggestions,
   UserMessage,
   Markdown,
   FileAttachment,
@@ -33,6 +34,32 @@ import { SpiralLoader } from "@/app/components/spiral-loader";
 const noop = () => {};
 const sampleImage =
   "https://images.unsplash.com/photo-1609884906362-e6686001dee9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
+const suggestionItems = [
+  {
+    id: "write",
+    label: "Write",
+    value: "Write a concise project update with key milestones.",
+    icon: <span aria-hidden>✎</span>,
+  },
+  {
+    id: "learn",
+    label: "Learn",
+    value: "Explain this codebase architecture in plain language.",
+    icon: <span aria-hidden>🎓</span>,
+  },
+  {
+    id: "code",
+    label: "Code",
+    value: "Generate a clean starter implementation for this feature.",
+    icon: <span aria-hidden>{"</>"}</span>,
+  },
+  {
+    id: "calendar",
+    label: "From Calendar",
+    value: "Draft my agenda from tomorrow's calendar events.",
+    icon: <span aria-hidden>📅</span>,
+  },
+];
 
 export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "InputBar/outline") {
@@ -106,6 +133,21 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "InputBar/question") {
     return <InputBarQuestionPreview />;
+  }
+  if (previewId === "Suggestions/basic") {
+    return (
+      <div className="flex w-full justify-center">
+        <Suggestions
+          items={suggestionItems}
+          onSelect={(item) => console.log(item.label)}
+          className="w-fit justify-center"
+          itemClassName="h-7 rounded-[6px] px-2 text-sm"
+        />
+      </div>
+    );
+  }
+  if (previewId === "Suggestions/fill") {
+    return <SuggestionsFillPreview />;
   }
   if (previewId === "MessageList/basic") {
     return (
@@ -445,6 +487,29 @@ function InputBarFocusPreview() {
       style={{ "--an-input-focus-outline": "#0ea5e9" } as React.CSSProperties}
     >
       <InputBar onSend={noop} status="ready" onStop={noop} />
+    </div>
+  );
+}
+
+function SuggestionsFillPreview() {
+  const [value, setValue] = useState("");
+
+  return (
+    <div className="flex w-full justify-center">
+      <div className="w-full max-w-[640px]">
+        <InputBar
+          value={value}
+          onChange={setValue}
+          onSend={noop}
+          status="ready"
+          onStop={noop}
+          suggestions={{
+            items: suggestionItems,
+            className: "w-full justify-center",
+            itemClassName: "h-7 rounded-[6px] px-2 text-sm",
+          }}
+        />
+      </div>
     </div>
   );
 }

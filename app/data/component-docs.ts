@@ -247,6 +247,106 @@ export function Example() {
     ],
   },
   {
+    name: "Suggestions",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { InputBar } from "@/lib/agent-ui";
+import { useState } from "react";
+
+const items = [
+  {
+    id: "write",
+    label: "Write",
+    value: "Write a concise project update with key milestones.",
+    icon: <span aria-hidden>✎</span>,
+  },
+  {
+    id: "learn",
+    label: "Learn",
+    value: "Explain this codebase architecture in plain language.",
+    icon: <span aria-hidden>🎓</span>,
+  },
+  {
+    id: "code",
+    label: "Code",
+    value: "Generate a clean starter implementation for this feature.",
+    icon: <span aria-hidden>{"</>"}</span>,
+  },
+  {
+    id: "calendar",
+    label: "From Calendar",
+    value: "Draft my agenda from tomorrow's calendar events.",
+    icon: <span aria-hidden>📅</span>,
+  },
+];
+
+export function Example() {
+  const [value, setValue] = useState("");
+
+  return (
+    <InputBar
+      value={value}
+      onChange={setValue}
+      onSend={({ content }) => console.log(content)}
+      status="ready"
+      onStop={() => {}}
+      suggestions={{
+        items,
+        className: "justify-center",
+        itemClassName: "h-7 rounded-[6px] px-2 text-sm",
+      }}
+    />
+  );
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "Show quick prompt chips and write the selected suggestion into InputBar for fast message drafting.",
+      },
+      {
+        type: "example",
+        title: "Icons + text",
+        previewId: "Suggestions/basic",
+        code: `const items = [
+  { id: "write", label: "Write", icon: <span>✎</span> },
+  { id: "learn", label: "Learn", icon: <span>🎓</span> },
+  { id: "code", label: "Code", icon: <span>{"</>"}</span> },
+  { id: "calendar", label: "From Calendar", icon: <span>📅</span> },
+];
+
+<Suggestions
+  items={items}
+  onSelect={(item) => console.log(item)}
+  className="justify-center"
+  itemClassName="h-7 rounded-[6px] px-2 text-sm"
+/>`,
+      },
+      {
+        type: "example",
+        title: "Fill InputBar",
+        previewId: "Suggestions/fill",
+        code: `const [value, setValue] = useState("");
+
+<InputBar
+  value={value}
+  onChange={setValue}
+  onSend={handleSend}
+  status="ready"
+  onStop={handleStop}
+  suggestions={{
+    items,
+    className: "justify-center",
+    itemClassName: "h-7 rounded-[6px] px-2 text-sm",
+  }}
+/>`,
+      },
+    ],
+  },
+  {
     name: "UserMessage",
     blocks: [
       {

@@ -38,6 +38,7 @@ import { ModeSelector } from "../archive/mode-selector";
 import { FileAttachment } from "./input/file-attachment";
 import { useInputTyping } from "./input/input-typing";
 import { QuestionPrompt } from "./input/question-prompt";
+import { Suggestions, type SuggestionItem } from "./input/suggestions";
 import type { QuestionAnswer, QuestionConfig } from "./input/question-prompt";
 
 export type AttachedImage = {
@@ -88,6 +89,13 @@ export type InputBarProps = {
   onChange?: (value: string) => void;
   disabled?: boolean;
   autoFocus?: boolean;
+  suggestions?:
+    | SuggestionItem[]
+    | {
+        items: SuggestionItem[];
+        className?: string;
+        itemClassName?: string;
+      };
 
   // Typing animation
   typingAnimation?: {
@@ -137,6 +145,7 @@ export const InputBar = memo(function InputBar({
   onChange: controlledOnChange,
   disabled,
   autoFocus,
+  suggestions = [],
   modelSelector,
   modeSelector,
   typingAnimation,
@@ -395,6 +404,27 @@ export const InputBar = memo(function InputBar({
     }
   }, []);
 
+  const handleSuggestionSelect = useCallback(
+    (item: SuggestionItem) => {
+      if (disabled || isStreaming) return;
+      setInput(item.value ?? item.label);
+      requestAnimationFrame(() => {
+        textareaRef.current?.focus();
+      });
+    },
+    [disabled, isStreaming, setInput],
+  );
+
+  const suggestionItems = Array.isArray(suggestions)
+    ? suggestions
+    : (suggestions?.items ?? []);
+  const suggestionsClassName = Array.isArray(suggestions)
+    ? undefined
+    : suggestions?.className;
+  const suggestionItemClassName = Array.isArray(suggestions)
+    ? undefined
+    : suggestions?.itemClassName;
+
   return (
     <div className={cn("shrink-0 px-3 pb-3", className)}>
       <div className="mx-auto max-w-an">
@@ -584,6 +614,15 @@ export const InputBar = memo(function InputBar({
               </div>
             </div>
           </div>
+          {suggestionItems.length > 0 && (
+            <Suggestions
+              items={suggestionItems}
+              onSelect={handleSuggestionSelect}
+              disabled={disabled || isStreaming}
+              className={cn("mt-4 px-3", suggestionsClassName)}
+              itemClassName={suggestionItemClassName}
+            />
+          )}
           {infoBarPosition === "bottom" && infoBarNode}
         </div>
       </div>
