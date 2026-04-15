@@ -28,6 +28,13 @@ type SidebarProps = {
   onMobileOpenChange: (open: boolean) => void;
 };
 
+function formatComponentLabel(label: string) {
+  return label
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .trim();
+}
+
 function NavItem({ href, label, isActive, onNavigate }: NavItemProps) {
   return (
     <Link
@@ -115,7 +122,7 @@ export function Sidebar({
                 <NavItem
                   key={item.href}
                   href={item.href}
-                  label={item.label}
+                  label={formatComponentLabel(item.label)}
                   isActive={pathname === item.href}
                   onNavigate={onNavigate}
                 />
@@ -138,7 +145,7 @@ export function Sidebar({
                   <NavItem
                     key={item.href}
                     href={item.href}
-                    label={item.label}
+                    label={formatComponentLabel(item.label)}
                     isActive={pathname === item.href}
                     onNavigate={onNavigate}
                   />
