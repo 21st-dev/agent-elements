@@ -382,7 +382,7 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
     pad: "p-0",
     contentClassName: "h-full",
     node: (
-      <div className="h-[320px] w-full">
+      <div className="h-full w-full">
         <MessageList
           messages={sampleMessages}
           status={readyStatus}
