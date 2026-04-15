@@ -116,6 +116,26 @@ export function EditToolDiffCard({
     [themeType],
   );
 
+  const diffUnsafeCss = React.useMemo(
+    () =>
+      themeType === "dark"
+        ? `
+[data-diff],
+[data-file],
+[data-diffs-header],
+[data-error-wrapper],
+[data-virtualizer-buffer] {
+  --diffs-bg: #000;
+  --diffs-bg-buffer-override: #000;
+  --diffs-bg-context-override: #000;
+  --diffs-bg-hover-override: #0a0a0a;
+  --diffs-bg-separator-override: #0f0f0f;
+}
+`
+        : undefined,
+    [themeType],
+  );
+
   const diffClassName =
     "an-edit-diff dark:bg-black dark:[--diffs-bg:#000] dark:[--diffs-bg-buffer-override:#000] dark:[--diffs-bg-context-override:#000] dark:[--diffs-bg-hover-override:#0a0a0a] dark:[--diffs-bg-separator-override:#0f0f0f]";
 
@@ -179,6 +199,7 @@ export function EditToolDiffCard({
               }
             >
               <MultiFileDiff
+                key={themeType}
                 oldFile={diffFiles.oldFile}
                 newFile={diffFiles.newFile}
                 className={diffClassName}
@@ -186,7 +207,7 @@ export function EditToolDiffCard({
                 options={{
                   theme: { dark: "github-dark", light: "github-light" },
                   themeType,
-                  disableBackground: themeType === "dark",
+                  unsafeCSS: diffUnsafeCss,
                   diffStyle: "unified",
                   disableFileHeader: true,
                 }}
