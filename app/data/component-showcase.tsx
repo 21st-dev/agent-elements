@@ -7,17 +7,8 @@ import {
   UserMessage,
   ErrorMessage,
   Markdown,
-  MessageActions,
-  WindowChrome,
-  DateDivider,
   AttachmentButton,
-  ModelPopover,
-  ModelBadge,
-  ModeSelector,
-  InlineModeSelector,
-  SettingsPopover,
   SendButton,
-  ToggleSwitch,
   FileAttachment,
   BashTool,
   EditTool,
@@ -117,11 +108,6 @@ const sampleMessages: UIMessage[] = [
   },
 ];
 
-const models = [
-  { id: "model-a", name: "Model A" },
-  { id: "model-b", name: "Model B" },
-];
-
 const inputSuggestions = [
   {
     id: "s1",
@@ -171,11 +157,6 @@ function SuggestionsInputPreview() {
 }
 
 const readyStatus: ChatStatus = "ready";
-
-const modes = [
-  { id: "agent", label: "Agent" },
-  { id: "plan", label: "Plan" },
-];
 
 const streamingMarkdownContent = [
   "# Release Notes",
@@ -495,57 +476,10 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
     ),
   },
   {
-    name: "MessageActions",
-    node: <MessageActions content="Copy me" className="opacity-100" />,
-  },
-  { name: "WindowChrome", node: <WindowChrome /> },
-  { name: "DateDivider", node: <DateDivider /> },
-  {
     name: "AttachmentButton",
-    node: <AttachmentButton variant="paperclip" onClick={noop} />,
-  },
-  {
-    name: "ModelPopover",
-    node: (
-      <ModelPopover
-        models={models}
-        activeModelId="model-a"
-        onModelChange={noop}
-      />
-    ),
-  },
-  {
-    name: "ModelBadge",
-    node: <ModelBadge models={models} activeModelId="model-a" />,
-  },
-  {
-    name: "ModeSelector",
-    node: <ModeSelector modes={modes} activeMode="agent" onModeChange={noop} />,
-  },
-  {
-    name: "InlineModeSelector",
-    node: (
-      <InlineModeSelector
-        previewConfig={{
-          availableModes: ["agent", "plan"],
-          defaultMode: "agent",
-        }}
-      />
-    ),
-  },
-  {
-    name: "SettingsPopover",
-    node: (
-      <SettingsPopover
-        previewConfig={{
-          availableModes: ["agent", "plan"],
-          defaultMode: "agent",
-        }}
-      />
-    ),
+    node: <AttachmentButton onClick={noop} />,
   },
   { name: "SendButton", node: <SendButton state="typing" /> },
-  { name: "ToggleSwitch", node: <ToggleSwitch checked /> },
   {
     name: "FileAttachment",
     align: "stretch",

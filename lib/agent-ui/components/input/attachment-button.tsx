@@ -1,46 +1,21 @@
 import { memo } from "react";
-import { PaperclipIcon } from "../../icons/shared-icons";
+import { IconPlus } from "@tabler/icons-react";
 
 export type AttachmentButtonProps = {
-  variant?: "plus-circle" | "paperclip" | "hidden";
   onClick?: () => void;
 };
 
 export const AttachmentButton = memo(function AttachmentButton({
-  variant,
   onClick,
 }: AttachmentButtonProps) {
-  const effectiveStyle = variant ?? "hidden";
-
-  if (effectiveStyle === "hidden") return null;
-
-  if (effectiveStyle === "plus-circle") {
-    return (
-      <button
-        type="button"
-        onClick={onClick}
-        className="size-7 flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer rounded-full"
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          className="text-foreground/30"
-        >
-          <path d="M10 3.59a.66.66 0 0 1 .66.66v5.09h5.09a.66.66 0 0 1 0 1.32h-5.09v5.09a.66.66 0 0 1-1.32 0v-5.09H4.25a.66.66 0 0 1 0-1.32h5.09V4.25a.66.66 0 0 1 .66-.66" />
-        </svg>
-      </button>
-    );
-  }
-
   return (
     <button
       type="button"
       onClick={onClick}
-      className="size-7 flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer rounde-full"
+      className="size-7 rounded-full flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer"
+      aria-label="Attach"
     >
-      <PaperclipIcon />
+      <IconPlus className="w-4 h-4 text-foreground/30" strokeWidth={2} />
     </button>
   );
 });

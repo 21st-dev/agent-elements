@@ -14,6 +14,7 @@ const COMPONENT_ITEMS = [
   "ErrorMessage",
   "Markdown",
   "SendButton",
+  "AttachmentButton",
   "FileAttachment",
   "TextShimmer",
   "SpiralLoader",

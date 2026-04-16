@@ -2,27 +2,17 @@
 
 import { memo, useState, useCallback, useRef, useEffect } from "react";
 import type { ChatStatus } from "ai";
-import type { ModelOption } from "../types";
 import { cn } from "../utils/cn";
-import { CloseIcon } from "../icons/shared-icons";
 
 type InputConfig = {
   inputBarPlaceholder: string;
-  attachmentButtonStyle: "plus-circle" | "paperclip" | "hidden";
   attachmentButtonPosition: "left" | "right";
-  modelSelectorPosition: "input-bar" | "hidden";
-  modelSelectorSide: "left" | "right";
-  modeSelectorPosition: "inline" | "popover" | "hidden";
   attachmentPreviewStyle: "thumbnail" | "chip" | "hidden";
 };
 
 const DEFAULT_INPUT_CONFIG: InputConfig = {
   inputBarPlaceholder: "Send a message...",
-  attachmentButtonStyle: "hidden",
   attachmentButtonPosition: "left",
-  modelSelectorPosition: "hidden",
-  modelSelectorSide: "right",
-  modeSelectorPosition: "hidden",
   attachmentPreviewStyle: "thumbnail",
 };
 
@@ -30,11 +20,10 @@ import {
   IconChevronDown,
   IconChevronUp,
   IconMessageCircleQuestion,
+  IconX,
 } from "@tabler/icons-react";
 import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "./input/attachment-button";
-import { ModelPopover, ModelBadge } from "./input/model-selector";
-import { ModeSelector } from "./input/mode-selector";
 import { FileAttachment } from "./input/file-attachment";
 import { useInputTyping } from "./input/input-typing";
 import { QuestionPrompt } from "./input/question-prompt";
@@ -69,20 +58,6 @@ export type InputBarProps = {
   onRemoveFile?: (id: string) => void;
   onPaste?: (e: React.ClipboardEvent) => void;
   isDragOver?: boolean;
-
-  // Model selector
-  modelSelector?: {
-    models: ModelOption[];
-    activeModelId?: string;
-    onModelChange?: (id: string) => void;
-  };
-
-  // Mode selector
-  modeSelector?: {
-    modes: { id: string; label: string; icon?: React.ReactNode }[];
-    activeMode?: string;
-    onModeChange?: (id: string) => void;
-  };
 
   // Controlled mode
   value?: string;
@@ -146,8 +121,6 @@ export const InputBar = memo(function InputBar({
   disabled,
   autoFocus,
   suggestions = [],
-  modelSelector,
-  modeSelector,
   typingAnimation,
   infoBar,
   questionBar,
@@ -171,10 +144,7 @@ export const InputBar = memo(function InputBar({
     [isControlled, controlledOnChange],
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const config = {
-    ...DEFAULT_INPUT_CONFIG,
-    modeSelectorPosition: modeSelector ? "inline" : "hidden",
-  };
+  const config = DEFAULT_INPUT_CONFIG;
 
   const isStreaming = status === "streaming" || status === "submitted";
   const isTyping = typingAnimation?.isActive ?? false;
@@ -188,22 +158,8 @@ export const InputBar = memo(function InputBar({
 
   const effectivePlaceholder = placeholder ?? config.inputBarPlaceholder;
 
-  // Attachment visibility from config
-  const attachmentVariant =
-    config.attachmentButtonStyle === "hidden"
-      ? "plus-circle"
-      : config.attachmentButtonStyle;
   const showAttach = Boolean(onAttach);
   const attachRight = config.attachmentButtonPosition === "right";
-
-  // Model selector visibility from config
-  const modelCount = modelSelector?.models?.length ?? 0;
-  const showModelSelector =
-    modelCount >= 1 && config.modelSelectorPosition !== "hidden";
-  const modelLeft = config.modelSelectorSide === "left";
-
-  // Mode selector visibility from config
-  const hasModes = (modeSelector?.modes?.length ?? 0) > 1;
 
   // Auto-resize textarea
   useEffect(() => {
@@ -269,7 +225,7 @@ export const InputBar = memo(function InputBar({
           className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-an-foreground-muted/70 hover:text-an-foreground hover:bg-an-background-secondary"
           aria-label="Close"
         >
-          <CloseIcon className="w-3.5 h-3.5" />
+          <IconX className="w-3.5 h-3.5" strokeWidth={2} />
         </button>
       )}
     </div>
@@ -533,62 +489,12 @@ export const InputBar = memo(function InputBar({
             <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-2">
               <div className="flex items-center gap-1">
                 {!attachRight && showAttach && onAttach && (
-                  <AttachmentButton
-                    variant={attachmentVariant}
-                    onClick={onAttach}
-                  />
+                  <AttachmentButton onClick={onAttach} />
                 )}
-                {hasModes &&
-                  modeSelector &&
-                  config.modeSelectorPosition !== "hidden" && (
-                    <ModeSelector
-                      modes={modeSelector.modes}
-                      activeMode={modeSelector.activeMode}
-                      onModeChange={modeSelector.onModeChange}
-                      display={
-                        config.modeSelectorPosition === "popover"
-                          ? "popover"
-                          : "inline"
-                      }
-                    />
-                  )}
-                {modelLeft &&
-                  showModelSelector &&
-                  modelSelector &&
-                  (modelCount > 1 ? (
-                    <ModelPopover
-                      models={modelSelector.models}
-                      activeModelId={modelSelector.activeModelId}
-                      onModelChange={modelSelector.onModelChange}
-                    />
-                  ) : (
-                    <ModelBadge
-                      models={modelSelector.models}
-                      activeModelId={modelSelector.activeModelId}
-                    />
-                  ))}
               </div>
               <div className="flex items-center gap-1">
-                {!modelLeft &&
-                  showModelSelector &&
-                  modelSelector &&
-                  (modelCount > 1 ? (
-                    <ModelPopover
-                      models={modelSelector.models}
-                      activeModelId={modelSelector.activeModelId}
-                      onModelChange={modelSelector.onModelChange}
-                    />
-                  ) : (
-                    <ModelBadge
-                      models={modelSelector.models}
-                      activeModelId={modelSelector.activeModelId}
-                    />
-                  ))}
                 {attachRight && showAttach && onAttach && (
-                  <AttachmentButton
-                    variant={attachmentVariant}
-                    onClick={onAttach}
-                  />
+                  <AttachmentButton onClick={onAttach} />
                 )}
                 {/* Send / Stop button */}
                 <div

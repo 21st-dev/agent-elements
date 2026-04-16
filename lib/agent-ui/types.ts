@@ -46,7 +46,6 @@ export type ChatSlots = {
   UserMessage: React.ComponentType<any>;
   AssistantMessage: React.ComponentType<any>;
   ToolRenderer: React.ComponentType<any>;
-  MessageActions: React.ComponentType<any>;
 };
 
 /** Props for createAgentChat() */
@@ -108,23 +107,6 @@ export type AgentChatProps = {
   classNames?: Partial<ChatClassNames>;
   slots?: Partial<ChatSlots>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
-
-  /** Show window chrome header (traffic lights + agent indicator) */
-  showWindowChrome?: boolean;
-
-  /** Model selector configuration */
-  modelSelector?: {
-    models: ModelOption[];
-    activeModelId?: string;
-    onModelChange?: (id: string) => void;
-  };
-
-  /** Mode selector configuration */
-  modeSelector?: {
-    modes: { id: string; label: string; icon?: React.ReactNode }[];
-    activeMode?: string;
-    onModeChange?: (id: string) => void;
-  };
 
   /** Attachment configuration */
   attachments?: {

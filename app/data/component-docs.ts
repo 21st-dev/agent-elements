@@ -241,7 +241,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Collect prompts, attachments, and model/mode controls in the composer. Optional info bar and question prompt keep context visible.",
+          "Collect prompts and attachments in the composer. Optional info bar and question prompt keep context visible.",
       },
       {
         type: "example",
@@ -614,15 +614,38 @@ export function Example() {
       },
     ],
   },
-  { name: "MessageActions" },
-  { name: "WindowChrome" },
-  { name: "DateDivider" },
-  { name: "AttachmentButton" },
-  { name: "ModelPopover" },
-  { name: "ModelBadge" },
-  { name: "ModeSelector" },
-  { name: "InlineModeSelector" },
-  { name: "SettingsPopover" },
+  {
+    name: "AttachmentButton",
+    blocks: [
+      {
+        type: "code",
+        title: "Code",
+        content: `import { AttachmentButton } from "@/lib/agent-ui";
+
+export function Example() {
+  return <AttachmentButton onClick={() => {}} />;
+}`,
+      },
+      {
+        type: "usage",
+        title: "Usage",
+        content:
+          "Render the round plus attachment trigger used by InputBar. Use onClick to open your picker action.",
+      },
+      {
+        type: "example",
+        title: "Default",
+        previewId: "AttachmentButton/basic",
+        code: `<AttachmentButton onClick={() => {}} />`,
+      },
+      {
+        type: "example",
+        title: "Without handler",
+        previewId: "AttachmentButton/passive",
+        code: `<AttachmentButton />`,
+      },
+    ],
+  },
   {
     name: "SendButton",
     blocks: [

@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { MessageList } from "./message-list";
 import { InputBar } from "./input-bar";
 import { Suggestions, type SuggestionItem } from "./input/suggestions";
-import { WindowChrome } from "./window-chrome";
 import { cn } from "../utils/cn";
 import type { AgentChatProps } from "../types";
 
@@ -17,9 +16,6 @@ export function AgentChat({
   classNames,
   slots,
   toolRenderers,
-  showWindowChrome,
-  modelSelector,
-  modeSelector,
   attachments,
   showCopyToolbar,
   suggestions,
@@ -33,7 +29,6 @@ export function AgentChat({
   const [draft, setDraft] = useState("");
 
   const ResolvedInputBar = slots?.InputBar ?? InputBar;
-  const shouldShowChrome = showWindowChrome ?? false;
   const isEmpty = !error && messages.length === 0;
   const isCenteredEmptyState = isEmpty && emptyStatePosition === "center";
 
@@ -75,8 +70,6 @@ export function AgentChat({
       onChange={setDraft}
       placeholder="Send a message..."
       className={cn(classNames?.inputBar, isCenteredEmptyState && "px-0 pb-0")}
-      modelSelector={modelSelector}
-      modeSelector={modeSelector}
       onAttach={attachments?.onAttach}
       attachedImages={attachments?.images}
       attachedFiles={attachments?.files}
@@ -124,8 +117,6 @@ export function AgentChat({
         className,
       )}
     >
-      {shouldShowChrome && <WindowChrome />}
-
       {isCenteredEmptyState ? (
         <div className="flex-1 min-h-0 flex items-center justify-center px-4 py-4">
           <div className="w-full max-w-an">

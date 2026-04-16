@@ -8,6 +8,7 @@ import {
   Markdown,
   FileAttachment,
   SendButton,
+  AttachmentButton,
   TextShimmer,
   BashTool,
   EditTool,
@@ -171,6 +172,12 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "SendButton/streaming") {
     return <SendButton state="streaming" />;
+  }
+  if (previewId === "AttachmentButton/basic") {
+    return <AttachmentButton onClick={noop} />;
+  }
+  if (previewId === "AttachmentButton/passive") {
+    return <AttachmentButton />;
   }
   if (previewId === "FileAttachment/basic") {
     return (
