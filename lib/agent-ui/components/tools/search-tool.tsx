@@ -99,12 +99,33 @@ export type SearchToolProps = {
     state?: string;
     input?: Record<string, unknown>;
     args?: Record<string, unknown>;
-    output?: { results?: SearchResult[] };
-    result?: { results?: SearchResult[] };
+    output?: Record<string, unknown>;
+    result?: Record<string, unknown>;
   };
   results?: SearchResult[];
   defaultOpen?: boolean;
 };
+
+function normalizeResults(value: unknown): SearchResult[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const parsed = value
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const source = (item as { source?: unknown }).source;
+      const title = (item as { title?: unknown }).title;
+      const date = (item as { date?: unknown }).date;
+      if (
+        typeof source !== "string" ||
+        typeof title !== "string" ||
+        typeof date !== "string"
+      ) {
+        return null;
+      }
+      return { source: source as SourceType, title, date };
+    })
+    .filter((item): item is SearchResult => Boolean(item));
+  return parsed.length > 0 ? parsed : undefined;
+}
 
 export const SearchTool = memo(function SearchTool({
   part,
@@ -137,7 +158,11 @@ export const SearchTool = memo(function SearchTool({
       toolSteps={[step]}
       stepStates={stepStates}
       onStepComplete={noop}
-      results={results ?? part.output?.results ?? part.result?.results}
+      results={
+        results ??
+        normalizeResults(part.output?.results) ??
+        normalizeResults(part.result?.results)
+      }
       defaultOpen={defaultOpen}
     />
   );

@@ -28,13 +28,6 @@ export type ChatClassNames = {
   inputBar: string;
 };
 
-/** Component slot overrides */
-export type ChatSlots = {
-  InputBar: React.ComponentType<object>;
-  UserMessage: React.ComponentType<object>;
-  ToolRenderer: React.ComponentType<object>;
-};
-
 /** Props for createAgentChat() */
 export type CreateAgentChatOptions = {
   agent: string;
@@ -74,6 +67,43 @@ export type CustomToolRendererProps = {
   input: Record<string, unknown>;
   output: unknown | undefined;
   status: "pending" | "streaming" | "success" | "error";
+};
+
+/** Component slot overrides */
+export type ChatSlots = {
+  InputBar: React.ComponentType<{
+    onSend: (message: { role: "user"; content: string }) => void;
+    status: ChatStatus;
+    onStop: () => void;
+    [key: string]: unknown;
+  }>;
+  UserMessage: React.ComponentType<{
+    message: UIMessage;
+    className?: string;
+  }>;
+  ToolRenderer: React.ComponentType<{
+    part: {
+      type: string;
+      toolCallId?: string;
+      state?: string;
+      input?: unknown;
+      output?: unknown;
+      result?: unknown;
+    };
+    nestedTools?: {
+      type: string;
+      toolCallId?: string;
+      state?: string;
+      input?: unknown;
+      output?: unknown;
+      result?: unknown;
+    }[];
+    chatStatus?: string;
+    toolRenderers?: Record<
+      string,
+      React.ComponentType<CustomToolRendererProps>
+    >;
+  }>;
 };
 
 /** A model option for the model selector */
