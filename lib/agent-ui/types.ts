@@ -142,6 +142,10 @@ export type AgentChatProps = {
 
   suggestions?: InputSuggestions;
 
+  emptyStatePosition?: "default" | "center";
+  emptySuggestionsPlacement?: "input" | "empty" | "both";
+  emptySuggestionsPosition?: "top" | "bottom";
+
   questionTool?: {
     submitLabel?: string;
     skipLabel?: string;

@@ -76,6 +76,9 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
           '        status="ready"\n' +
           "        onSend={() => {}}\n" +
           "        onStop={() => {}}\n" +
+          '        emptyStatePosition="center"\n' +
+          '        emptySuggestionsPlacement="empty"\n' +
+          '        emptySuggestionsPosition="bottom"\n' +
           "      />\n" +
           "    </div>\n" +
           "  );\n" +
@@ -85,13 +88,25 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         type: "usage",
         title: "Usage",
         content:
-          "Create a full chat surface with messages, status, and send/stop handlers. Customize slots, tool renderers, and chrome as needed. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).",
+          'Create a full chat surface with messages, status, and send/stop handlers. Use `emptyStatePosition="center"` to center the empty screen, `emptySuggestionsPlacement` to place suggestion chips in the input, empty area, or both, and `emptySuggestionsPosition` to render those empty-state suggestions on top or bottom. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).',
       },
       {
         type: "example",
         title: "Basic",
         previewId: "AgentChat/basic",
         code: '<AgentChat messages={messages} status="ready" onSend={() => {}} onStop={() => {}} />',
+      },
+      {
+        type: "example",
+        title: "Empty centered",
+        previewId: "AgentChat/empty-centered",
+        code: '<AgentChat messages={[]} status="ready" onSend={() => {}} onStop={() => {}} emptyStatePosition="center" />',
+      },
+      {
+        type: "example",
+        title: "Empty centered + suggestions",
+        previewId: "AgentChat/empty-centered-suggestions",
+        code: '<AgentChat messages={[]} status="ready" onSend={() => {}} onStop={() => {}} emptyStatePosition="center" emptySuggestionsPlacement="empty" emptySuggestionsPosition="bottom" suggestions={{ items: promptSuggestions }} />',
       },
     ],
   },
@@ -253,6 +268,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content: `import { InputBar } from "@/lib/agent-ui";
+import { IconCalendar, IconCode, IconPencil, IconSearch } from "@tabler/icons-react";
 import { useState } from "react";
 
 const items = [
@@ -260,25 +276,25 @@ const items = [
     id: "write",
     label: "Write",
     value: "Write a concise project update with key milestones.",
-    icon: <span aria-hidden>✎</span>,
+    icon: <IconPencil className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "learn",
     label: "Learn",
     value: "Explain this codebase architecture in plain language.",
-    icon: <span aria-hidden>🎓</span>,
+    icon: <IconSearch className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "code",
     label: "Code",
     value: "Generate a clean starter implementation for this feature.",
-    icon: <span aria-hidden>{"</>"}</span>,
+    icon: <IconCode className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "calendar",
     label: "From Calendar",
     value: "Draft my agenda from tomorrow's calendar events.",
-    icon: <span aria-hidden>📅</span>,
+    icon: <IconCalendar className="h-3.5 w-3.5" aria-hidden />,
   },
 ];
 
@@ -311,11 +327,13 @@ export function Example() {
         type: "example",
         title: "Icons + text",
         previewId: "Suggestions/basic",
-        code: `const items = [
-  { id: "write", label: "Write", icon: <span>✎</span> },
-  { id: "learn", label: "Learn", icon: <span>🎓</span> },
-  { id: "code", label: "Code", icon: <span>{"</>"}</span> },
-  { id: "calendar", label: "From Calendar", icon: <span>📅</span> },
+        code: `import { IconCalendar, IconCode, IconPencil, IconSearch } from "@tabler/icons-react";
+
+const items = [
+  { id: "write", label: "Write", icon: <IconPencil className="h-3.5 w-3.5" aria-hidden /> },
+  { id: "learn", label: "Learn", icon: <IconSearch className="h-3.5 w-3.5" aria-hidden /> },
+  { id: "code", label: "Code", icon: <IconCode className="h-3.5 w-3.5" aria-hidden /> },
+  { id: "calendar", label: "From Calendar", icon: <IconCalendar className="h-3.5 w-3.5" aria-hidden /> },
 ];
 
 <Suggestions

@@ -23,7 +23,12 @@ import {
   GenericTool,
   ErrorMessage,
 } from "@/lib/agent-ui";
-import { IconSend, IconKeyboard, IconPlayerStop } from "@tabler/icons-react";
+import {
+  IconCalendar,
+  IconCode,
+  IconPencil,
+  IconSearch,
+} from "@tabler/icons-react";
 import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
 import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/app/data/component-showcase";
@@ -39,25 +44,25 @@ const suggestionItems = [
     id: "write",
     label: "Write",
     value: "Write a concise project update with key milestones.",
-    icon: <span aria-hidden>✎</span>,
+    icon: <IconPencil className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "learn",
     label: "Learn",
     value: "Explain this codebase architecture in plain language.",
-    icon: <span aria-hidden>🎓</span>,
+    icon: <IconSearch className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "code",
     label: "Code",
     value: "Generate a clean starter implementation for this feature.",
-    icon: <span aria-hidden>{"</>"}</span>,
+    icon: <IconCode className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "calendar",
     label: "From Calendar",
     value: "Draft my agenda from tomorrow's calendar events.",
-    icon: <span aria-hidden>📅</span>,
+    icon: <IconCalendar className="h-3.5 w-3.5" aria-hidden />,
   },
 ];
 
@@ -328,6 +333,39 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
           status="ready"
           onSend={() => {}}
           onStop={() => {}}
+        />
+      </div>
+    );
+  }
+  if (previewId === "AgentChat/empty-centered") {
+    return (
+      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+        <AgentChat
+          messages={[]}
+          status="ready"
+          onSend={noop}
+          onStop={noop}
+          emptyStatePosition="center"
+        />
+      </div>
+    );
+  }
+  if (previewId === "AgentChat/empty-centered-suggestions") {
+    return (
+      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+        <AgentChat
+          messages={[]}
+          status="ready"
+          onSend={noop}
+          onStop={noop}
+          emptyStatePosition="center"
+          emptySuggestionsPlacement="empty"
+          emptySuggestionsPosition="bottom"
+          suggestions={{
+            items: suggestionItems,
+            className: "justify-center",
+            itemClassName: "h-7 rounded-[6px] px-2 text-sm",
+          }}
         />
       </div>
     );

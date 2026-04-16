@@ -34,6 +34,12 @@ import {
 import { TextShimmer } from "@/lib/agent-ui/components/text-shimmer";
 import { SpiralLoader } from "@/app/components/spiral-loader";
 import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
+import {
+  IconCalendar,
+  IconCode,
+  IconPencil,
+  IconSearch,
+} from "@tabler/icons-react";
 
 export type CardAlign = "center" | "stretch" | "bottom";
 
@@ -123,25 +129,25 @@ const inputSuggestions = [
     id: "s1",
     label: "Write",
     value: "Write a concise project update with key milestones.",
-    icon: <span aria-hidden>✎</span>,
+    icon: <IconPencil className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "s2",
     label: "Learn",
     value: "Explain this codebase architecture in plain language.",
-    icon: <span aria-hidden>🎓</span>,
+    icon: <IconSearch className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "s3",
     label: "Code",
     value: "Generate a clean starter implementation for this feature.",
-    icon: <span aria-hidden>{"</>"}</span>,
+    icon: <IconCode className="h-3.5 w-3.5" aria-hidden />,
   },
   {
     id: "s4",
     label: "From Calendar",
     value: "Draft my agenda from tomorrow's calendar events.",
-    icon: <span aria-hidden>📅</span>,
+    icon: <IconCalendar className="h-3.5 w-3.5" aria-hidden />,
   },
 ];
 
