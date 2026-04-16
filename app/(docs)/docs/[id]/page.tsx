@@ -1,1 +1,251 @@
-export { default } from "@/app/components/[id]/page";
+import { getComponentProps } from "@/app/components/[id]/api-reference";
+import {
+  COMPONENT_DOCS,
+  buildComponentBlocks,
+  type ComponentTextBlock,
+  componentIdFromName,
+} from "@/app/data/component-docs";
+import { DocCodeBlock } from "@/app/components/doc-code-block";
+import { ComponentPreview } from "@/app/components/component-preview";
+import { ComponentExamplePreview } from "@/app/components/component-example-preview";
+import { DocNavButton } from "@/app/components/doc-nav-button";
+import { cn } from "@/lib/utils";
+import { Markdown } from "@/lib/agent-ui/components/markdown";
+
+export default async function ComponentPage({
+  params,
+}: {
+  params: Promise<{ id: string | string[] }>;
+}) {
+  const resolvedParams = await params;
+  const rawId = Array.isArray(resolvedParams.id)
+    ? resolvedParams.id[0]
+    : resolvedParams.id;
+  const normalizedId = (rawId ?? "").toLowerCase();
+  const component = COMPONENT_DOCS.find((item) => {
+    const base = componentIdFromName(item.name);
+    return base === normalizedId;
+  });
+  const blocks = component
+    ? (component.blocks ?? buildComponentBlocks(component.name))
+    : [];
+  const codeBlock = blocks.find(
+    (block): block is ComponentTextBlock => block.type === "code",
+  );
+  const usageBlock = blocks.find(
+    (block): block is ComponentTextBlock => block.type === "usage",
+  );
+  const exampleBlocks = blocks.filter((block) => block.type === "example");
+  const exampleSections = exampleBlocks.map((block) => ({
+    id: `example-${componentIdFromName(block.title)}`,
+    label: block.title,
+  }));
+
+  if (!component) {
+    return (
+      <div className="flex flex-col gap-3 max-w-3xl">
+        <h1 className="text-2xl font-medium text-an-foreground">
+          Component not found
+        </h1>
+        <p className="text-base text-muted-foreground">
+          No component matches the requested id.
+        </p>
+      </div>
+    );
+  }
+
+  const apiProps = getComponentProps(component.name);
+  const docItems = COMPONENT_DOCS.map((item) => ({
+    label: item.name,
+    href: `/docs/${componentIdFromName(item.name)}`,
+  }));
+  const currentHref = `/docs/${componentIdFromName(component.name)}`;
+  const currentIndex = docItems.findIndex((item) => item.href === currentHref);
+  const previousHref =
+    currentIndex > 0 ? docItems[currentIndex - 1]?.href : undefined;
+  const nextHref =
+    currentIndex >= 0 ? docItems[currentIndex + 1]?.href : undefined;
+  const resolvedPreviousHref =
+    component.name === "AgentChat" ? "/docs/test-agent" : previousHref;
+  const description = getComponentDescription(
+    component.name,
+    usageBlock?.content,
+  );
+  const sections = [
+    { id: "overview", label: component.name },
+    { id: "installation", label: "Installation" },
+    ...(exampleBlocks.length > 0
+      ? [{ id: "examples", label: "Examples", children: exampleSections }]
+      : []),
+    ...(apiProps && apiProps.length > 0
+      ? [{ id: "api", label: "API reference" }]
+      : []),
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-0 sm:px-4 lg:px-8 py-8 sm:py-10 lg:py-12 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-y-8 xl:gap-y-10 gap-x-14">
+      <div className="order-2 xl:order-1 flex flex-col gap-10 min-w-0">
+        <div id="overview" className="space-y-2 scroll-mt-8">
+          <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <h1 className="text-2xl font-medium text-an-foreground">
+              {component.name}
+            </h1>
+            <DocNavButton
+              title={component.name}
+              description={description}
+              code={codeBlock?.content}
+              usage={usageBlock?.content}
+              examples={exampleBlocks.map((block) => ({
+                title: block.title,
+                code: block.code,
+              }))}
+              apiProps={apiProps}
+              installCommand="npm install 21st-sdk-react"
+              previousHref={resolvedPreviousHref}
+              nextHref={nextHref}
+            />
+          </div>
+          <Markdown
+            content={description}
+            className="text-base text-muted-foreground [&_.an-md-p]:text-base [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline text-pretty"
+          />
+        </div>
+        <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
+          <div
+            className={cn(
+              "w-full min-h-[200px] flex items-center justify-center p-6",
+              component.name === "MessageList" ||
+                (component.name === "AgentChat" && "py-0 px-0"),
+            )}
+          >
+            <div className="mx-auto w-full">
+              <ComponentPreview name={component.name} />
+            </div>
+          </div>
+          {codeBlock && (
+            <div className="border-t border-foreground/8">
+              <DocCodeBlock
+                code={codeBlock.content}
+                language="tsx"
+                variant="plain"
+              />
+            </div>
+          )}
+        </div>
+        <div id="installation" className="space-y-3 scroll-mt-8">
+          <div className="text-base font-medium text-an-foreground">
+            Installation
+          </div>
+          <DocCodeBlock
+            code="npm install 21st-sdk-react"
+            language="bash"
+            variant="default"
+          />
+        </div>
+        {exampleBlocks.length > 0 && (
+          <div id="examples" className="space-y-4 scroll-mt-8">
+            <div className="text-base font-medium text-an-foreground">
+              Examples
+            </div>
+            {exampleBlocks.map((block) => (
+              <div
+                key={block.title}
+                id={`example-${componentIdFromName(block.title)}`}
+                className="rounded-[8px] border border-border bg-background overflow-hidden"
+              >
+                <div className="px-3 py-2 text-base font-medium text-an-foreground border-b border-foreground/8">
+                  {block.title}
+                </div>
+                <div className="p-4 bg-background border-b border-foreground/8">
+                  <ComponentExamplePreview previewId={block.previewId} />
+                </div>
+                <DocCodeBlock
+                  code={block.code}
+                  language="tsx"
+                  variant="plain"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+        {apiProps && apiProps.length > 0 && (
+          <div id="api" className="space-y-4 scroll-mt-8">
+            <div className="text-base font-medium text-an-foreground">
+              API reference
+            </div>
+            <div className="rounded-[8px] border border-border overflow-hidden text-sm">
+              <div className="grid grid-cols-[160px_1fr_90px] gap-3 px-3 py-2 font-medium text-muted-foreground border-b border-border">
+                <div>Prop</div>
+                <div>Type</div>
+                <div>Required</div>
+              </div>
+              <div className="divide-y divide-border">
+                {apiProps.map((prop) => (
+                  <div
+                    key={prop.name}
+                    className="grid grid-cols-[160px_1fr_90px] gap-3 px-3 py-2 text-sm"
+                  >
+                    <div className="text-an-foreground font-medium">
+                      {prop.name}
+                    </div>
+                    <div className="text-muted-foreground font-mono text-sm">
+                      {prop.type}
+                    </div>
+                    <div className="text-muted-foreground">
+                      {prop.required ? "Yes" : "No"}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+      <aside className="hidden xl:block order-1 xl:order-2">
+        <div className="sticky top-0 pt-4 space-y-3">
+          <div className="text-sm font-medium text-muted-foreground">
+            On this page
+          </div>
+          <nav className="flex flex-col gap-2 text-sm">
+            {sections.map((section) => (
+              <div key={section.id} className="flex flex-col gap-1">
+                <a
+                  href={`#${section.id}`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {section.label}
+                </a>
+                {section.children && (
+                  <div className="flex flex-col gap-1 pl-4">
+                    {section.children.map((child) => (
+                      <a
+                        key={child.id}
+                        href={`#${child.id}`}
+                        className="text-muted-foreground/80 hover:text-foreground transition-colors"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+function getComponentDescription(
+  componentName: string,
+  usageContent?: string,
+): string {
+  if (componentName === "AgentChat") {
+    return "Create a full chat surface with messages, status, and send/stop handlers. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).";
+  }
+  if (!usageContent) return `${componentName} component documentation.`;
+
+  const normalized = usageContent.replace(/\s+/g, " ").trim();
+  return normalized || `${componentName} component documentation.`;
+}

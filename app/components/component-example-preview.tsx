@@ -89,24 +89,6 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       />
     );
   }
-  if (previewId === "InputBar/mode") {
-    return (
-      <InputBar
-        onSend={noop}
-        status="ready"
-        onStop={noop}
-        modeSelector={{
-          modes: [
-            { id: "assist", label: "Assist" },
-            { id: "code", label: "Code" },
-            { id: "plan", label: "Plan" },
-          ],
-          activeMode: "assist",
-          onModeChange: noop,
-        }}
-      />
-    );
-  }
   if (previewId === "InputBar/info") {
     return (
       <InputBar
@@ -376,9 +358,6 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "PlanTool/approved") {
     return <PlanTool part={planApprovedPart} />;
   }
-  if (previewId === "PlanTool/completed") {
-    return <PlanTool part={planCompletedPart} />;
-  }
   if (previewId === "PlanTool/pending") {
     return <PlanTool part={planPendingPart} chatStatus="streaming" />;
   }
@@ -401,9 +380,6 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
         interruptedLabel="Task interrupted"
       />
     );
-  }
-  if (previewId === "ToolGroup/pending") {
-    return <ToolGroupStreamingPreview />;
   }
   if (previewId === "ToolGroup/streaming") {
     return <ToolGroupStreamingPreview />;
@@ -1067,20 +1043,6 @@ const planInProgressPart = {
       title: "Refresh UI previews",
       summary:
         "Unify tool card spacing and interaction patterns so docs previews feel cohesive across all tool components.\n\n1. Standardize card chrome (header height, borders, radius, and muted labels) for Plan, Approval, Edit, Search, and Todo previews.\n2. Align content density and typography so title, metadata, and body text read consistently at a glance.\n3. Normalize interaction states: loading shimmer, pending indicators, hover affordances, and disabled action buttons.\n4. Validate responsive behavior on narrow widths, including truncation rules and action-row wrapping.\n5. Run a visual QA pass in both light and dark themes and tighten spacing where cards feel too loose or cramped.\n\nOutcome: preview gallery feels intentionally designed, easier to scan, and stable across viewport sizes.",
-    },
-  },
-};
-
-const planCompletedPart = {
-  type: "tool-PlanWrite",
-  toolCallId: "plan-3",
-  state: "output-available",
-  input: {
-    plan: {
-      id: "plan-3",
-      title: "Finalize preview update",
-      summary:
-        "All preview cards now share one interaction model and spacing scale.\n\nCompleted:\n- Unified card framing and separators.\n- Harmonized label hierarchy and content rhythm.\n- Updated all examples to consistent action placement.\n- Verified responsive behavior and scroll interactions.\n\nFinal verification passed; changes are ready for release.",
     },
   },
 };

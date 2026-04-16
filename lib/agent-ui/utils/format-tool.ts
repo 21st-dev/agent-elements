@@ -87,34 +87,3 @@ export function getToolStatus(part: any, chatStatus?: string) {
 
   return { isPending, isError, isSuccess, isInterrupted };
 }
-
-/** Get clean display path (remove sandbox/worktree/absolute prefixes) */
-export function getDisplayPath(filePath: string): string {
-  if (!filePath) return "";
-  const prefixes = [
-    "/project/sandbox/repo/",
-    "/project/sandbox/",
-    "/project/",
-    "/workspace/",
-  ];
-  for (const prefix of prefixes) {
-    if (filePath.startsWith(prefix)) {
-      return filePath.slice(prefix.length);
-    }
-  }
-  const worktreeMatch = filePath.match(
-    /\.21st\/worktrees\/[^/]+\/[^/]+\/(.+)$/,
-  );
-  if (worktreeMatch) {
-    return worktreeMatch[1]!;
-  }
-  if (filePath.startsWith("/")) {
-    const parts = filePath.split("/");
-    const rootIndicators = ["apps", "packages", "src", "lib", "components"];
-    const rootIndex = parts.findIndex((p) => rootIndicators.includes(p));
-    if (rootIndex > 0) {
-      return parts.slice(rootIndex).join("/");
-    }
-  }
-  return filePath;
-}
