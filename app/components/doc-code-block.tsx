@@ -1,4 +1,3 @@
-import React from "react";
 import { cn } from "@/lib/agent-ui/utils/cn";
 import { createHighlighter } from "shiki";
 

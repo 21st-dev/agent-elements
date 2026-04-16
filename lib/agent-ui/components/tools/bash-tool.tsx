@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import { TextShimmer } from "../text-shimmer";
 import type { TimelineStep, StepState } from "../../types/timeline";
 import { useToolComplete } from "../../hooks/use-tool-complete";

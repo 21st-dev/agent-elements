@@ -411,13 +411,6 @@ export const MessageList = memo(function MessageList({
     () => getLastUserMessageId(normalizedMessages),
     [normalizedMessages],
   );
-  const [initialLastUserMessageId] = useState<string | null>(
-    () => lastUserMessageId,
-  );
-  const hasNewUserMessageInSession = useMemo(() => {
-    if (!lastUserMessageId) return false;
-    return lastUserMessageId !== initialLastUserMessageId;
-  }, [initialLastUserMessageId, lastUserMessageId]);
 
   const lastUserMessageIdRef = useRef(lastUserMessageId);
   const pendingPlanningScrollUserIdRef = useRef<string | null>(null);

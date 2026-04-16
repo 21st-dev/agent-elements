@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo, useState, useCallback } from "react";
+import { memo, useState, useCallback } from "react";
 import { cn } from "../utils/cn";
 import { IconCheck as Check, IconCopy as Copy } from "@tabler/icons-react";
 

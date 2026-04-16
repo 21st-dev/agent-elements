@@ -1,6 +1,5 @@
 import { memo, useMemo } from "react";
-import { IconCircle as Circle } from "@tabler/icons-react";
-import { CheckIcon, IconArrowRight, IconDoubleChevronRight } from "../../icons";
+import { CheckIcon, IconArrowRight } from "../../icons";
 import { TextShimmer } from "../text-shimmer";
 import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
 import { cn } from "../../utils/cn";
@@ -62,25 +61,6 @@ function detectChanges(
   return { type: "multiple", items: changes };
 }
 
-function getStatusVerb(status: TodoItem["status"], content: string): string {
-  switch (status) {
-    case "in_progress":
-      return `Started: ${content}`;
-    case "completed":
-      return `Finished: ${content}`;
-    case "pending":
-      return `Created: ${content}`;
-    default:
-      return content;
-  }
-}
-
-const STATUS_ICONS = {
-  completed: CheckIcon,
-  in_progress: IconDoubleChevronRight,
-  pending: Circle,
-} as const;
-
 const TodoStatusIcon = ({
   status,
   isPending,
@@ -116,33 +96,12 @@ const TodoStatusIcon = ({
   }
 };
 
-const TodoChangeItem = memo(function TodoChangeItem({
-  change,
-  showSeparator,
-}: {
-  change: TodoChange;
-  showSeparator: boolean;
-}) {
-  const StatusIcon = STATUS_ICONS[change.newStatus] || STATUS_ICONS.pending;
-  return (
-    <div className="flex items-center gap-1 shrink-0">
-      <StatusIcon className="w-3 h-3 text-an-foreground/60" />
-      <span className="truncate text-sm text-an-foreground/80">
-        {change.todo.content}
-      </span>
-      {showSeparator && <span className="mx-0.5">,</span>}
-    </div>
-  );
-});
-
 const TodoListItem = memo(function TodoListItem({
   todo,
   isPending,
-  isLast,
 }: {
   todo: TodoItem;
   isPending: boolean;
-  isLast: boolean;
 }) {
   return (
     <div className={cn("flex items-start gap-2")}>
@@ -208,12 +167,7 @@ export const TodoTool = memo(function TodoTool({
     return (
       <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
         {newTodos.map((todo, idx) => (
-          <TodoListItem
-            key={idx}
-            todo={todo}
-            isPending={isPending}
-            isLast={idx === newTodos.length - 1}
-          />
+          <TodoListItem key={idx} todo={todo} isPending={isPending} />
         ))}
       </div>
     );
@@ -224,12 +178,7 @@ export const TodoTool = memo(function TodoTool({
     return (
       <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
         {newTodos.map((todo, idx) => (
-          <TodoListItem
-            key={idx}
-            todo={todo}
-            isPending={isPending}
-            isLast={idx === newTodos.length - 1}
-          />
+          <TodoListItem key={idx} todo={todo} isPending={isPending} />
         ))}
       </div>
     );
@@ -239,12 +188,7 @@ export const TodoTool = memo(function TodoTool({
   return (
     <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
       {displayTodos.map((todo, idx) => (
-        <TodoListItem
-          key={idx}
-          todo={todo}
-          isPending={isPending}
-          isLast={idx === displayTodos.length - 1}
-        />
+        <TodoListItem key={idx} todo={todo} isPending={isPending} />
       ))}
     </div>
   );

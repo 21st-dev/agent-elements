@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import { PaperclipIcon } from "../icons/shared-icons";
 
 export type AttachmentButtonProps = {

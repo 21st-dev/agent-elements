@@ -1,10 +1,9 @@
-import React, { memo, useState } from "react";
+import { memo, useState } from "react";
 import {
   IconChevronsDown,
   IconChevronsUp,
   IconFileDescription,
 } from "@tabler/icons-react";
-import { TextShimmer } from "../text-shimmer";
 import { Markdown } from "../markdown";
 import { IconSpinner } from "../../icons";
 import { areToolPropsEqual, getToolStatus } from "../../utils/format-tool";

@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from "react";
+import { memo, useMemo } from "react";
 import { Streamdown } from "streamdown";
 import { createCodePlugin } from "@streamdown/code";
 import { getToolStatus, areToolPropsEqual } from "../../utils/format-tool";
@@ -91,27 +91,6 @@ function getCompletedTitle(info: McpToolInfo): string {
       ? `${completed} ${rest}`
       : completed
     : info.displayName;
-}
-
-function getResultCount(output: any): string | null {
-  if (!output) return null;
-  if (Array.isArray(output)) {
-    const n = output.length;
-    return `${n} ${n === 1 ? "result" : "results"}`;
-  }
-  if (typeof output === "object") {
-    let longest: any[] | undefined;
-    for (const v of Object.values(output)) {
-      if (Array.isArray(v) && (!longest || v.length > longest.length)) {
-        longest = v;
-      }
-    }
-    if (longest) {
-      const n = longest.length;
-      return `${n} ${n === 1 ? "result" : "results"}`;
-    }
-  }
-  return null;
 }
 
 function formatMcpArgs(input: any): string {

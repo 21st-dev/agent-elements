@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { COMPONENT_SHOWCASES } from "@/app/data/component-showcase";
 import { componentIdFromName } from "@/app/data/component-docs";
 
