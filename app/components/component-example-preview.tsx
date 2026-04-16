@@ -359,6 +359,40 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       </div>
     );
   }
+  if (previewId === "AgentChat/attachments") {
+    return (
+      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+        <AgentChat
+          messages={agentChatMessages}
+          status="ready"
+          onSend={noop}
+          onStop={noop}
+          attachments={{
+            onAttach: noop,
+            images: [
+              { id: "img-chat-1", filename: "preview.png", url: sampleImage },
+            ],
+            files: [{ id: "file-chat-1", filename: "spec.md", size: 3200 }],
+            onRemoveImage: noop,
+            onRemoveFile: noop,
+          }}
+        />
+      </div>
+    );
+  }
+  if (previewId === "AgentChat/copy-toolbar") {
+    return (
+      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+        <AgentChat
+          messages={agentChatMessages}
+          status="ready"
+          onSend={noop}
+          onStop={noop}
+          showCopyToolbar
+        />
+      </div>
+    );
+  }
   if (previewId === "PlanTool/in-progress") {
     return <PlanTool part={planInProgressPart} />;
   }

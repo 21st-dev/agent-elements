@@ -30,7 +30,7 @@ export const componentIdFromName = (name: string) =>
 const defaultCodeSnippet = (name: string) =>
   `import { ${name} } from "@/lib/agent-ui";\n\nexport function Example() {\n  return (\n    <${name} />\n  );\n}`;
 
-const defaultUsageText = (_name: string) =>
+const defaultUsageText = () =>
   "Use this building block to extend your chat UI.";
 
 export const buildComponentBlocks = (name: string): ComponentBlock[] => [
@@ -42,7 +42,7 @@ export const buildComponentBlocks = (name: string): ComponentBlock[] => [
   {
     type: "usage",
     title: "Usage",
-    content: defaultUsageText(name),
+    content: defaultUsageText(),
   },
   {
     type: "example",
@@ -59,36 +59,92 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       {
         type: "code",
         title: "Code",
-        content:
-          'import { AgentChat } from "@/lib/agent-ui";\n\n' +
-          "const messages = [\n" +
-          "  {\n" +
-          '    id: "msg-1",\n' +
-          '    role: "assistant",\n' +
-          '    parts: [{ type: "text", text: "Welcome to Agent UI." }],\n' +
-          "  },\n" +
-          "];\n\n" +
-          "export function Example() {\n" +
-          "  return (\n" +
-          '    <div className="h-[560px] border border-border rounded-lg overflow-hidden bg-background">\n' +
-          "      <AgentChat\n" +
-          "        messages={messages}\n" +
-          '        status="ready"\n' +
-          "        onSend={() => {}}\n" +
-          "        onStop={() => {}}\n" +
-          '        emptyStatePosition="center"\n' +
-          '        emptySuggestionsPlacement="empty"\n' +
-          '        emptySuggestionsPosition="bottom"\n' +
-          "      />\n" +
-          "    </div>\n" +
-          "  );\n" +
-          "}",
+        content: `import { AgentChat } from "@/lib/agent-ui";
+
+const messages = [
+  {
+    id: "msg-1",
+    role: "assistant",
+    parts: [{ type: "text", text: "Welcome to Agent UI." }],
+  },
+];
+
+const promptSuggestions = [
+  { id: "write", label: "Write", value: "Write release notes for this change." },
+  { id: "plan", label: "Plan", value: "Create a rollout plan in 5 steps." },
+];
+
+export function Example() {
+  return (
+    <div className="h-[560px] border border-border rounded-lg overflow-hidden bg-background">
+      <AgentChat
+        messages={messages}
+        status="ready"
+        onSend={() => {}}
+        onStop={() => {}}
+        showCopyToolbar
+        emptyStatePosition="center"
+        emptySuggestionsPlacement="empty"
+        emptySuggestionsPosition="bottom"
+        suggestions={{ items: promptSuggestions }}
+      />
+    </div>
+  );
+}`,
+      },
+      {
+        type: "code",
+        title: "API Reference",
+        content: `type AgentChatProps = {
+  messages: UIMessage[];
+  onSend: (message: { role: "user"; content: string }) => void;
+  status: ChatStatus;
+  onStop: () => void;
+  error?: Error;
+
+  classNames?: Partial<ChatClassNames>;
+  slots?: Partial<ChatSlots>;
+  toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
+  showCopyToolbar?: boolean;
+
+  attachments?: {
+    onAttach?: () => void;
+    images?: { id: string; filename: string; url: string; size?: number }[];
+    files?: { id: string; filename: string; size?: number }[];
+    onRemoveImage?: (id: string) => void;
+    onRemoveFile?: (id: string) => void;
+    onPaste?: (e: React.ClipboardEvent) => void;
+    isDragOver?: boolean;
+  };
+
+  suggestions?:
+    | SuggestionItem[]
+    | { items: SuggestionItem[]; className?: string; itemClassName?: string };
+
+  emptyStatePosition?: "default" | "center";
+  emptySuggestionsPlacement?: "input" | "empty" | "both";
+  emptySuggestionsPosition?: "top" | "bottom";
+
+  questionTool?: {
+    submitLabel?: string;
+    skipLabel?: string;
+    allowSkip?: boolean;
+    onAnswer?: (payload: {
+      toolCallId?: string;
+      question: QuestionConfig;
+      answer: QuestionAnswer;
+    }) => void;
+  };
+
+  className?: string;
+  style?: React.CSSProperties;
+};`,
       },
       {
         type: "usage",
         title: "Usage",
         content:
-          'Create a full chat surface with messages, status, and send/stop handlers. Use `emptyStatePosition="center"` to center the empty screen, `emptySuggestionsPlacement` to place suggestion chips in the input, empty area, or both, and `emptySuggestionsPosition` to render those empty-state suggestions on top or bottom. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).',
+          "Create a full chat surface with messages, status, and send/stop handlers. Add `attachments` to wire file/image context, `questionTool` to handle Question tool answers, and `showCopyToolbar` for assistant copy actions. Use `emptyStatePosition`, `emptySuggestionsPlacement`, and `emptySuggestionsPosition` to shape empty-state behavior. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).",
       },
       {
         type: "example",
@@ -128,6 +184,36 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   suggestions={{ items: promptSuggestions }}
 />`,
       },
+      {
+        type: "example",
+        title: "With attachments",
+        previewId: "AgentChat/attachments",
+        code: `<AgentChat
+  messages={messages}
+  status="ready"
+  onSend={() => {}}
+  onStop={() => {}}
+  attachments={{
+    onAttach: () => {},
+    images: [{ id: "img-1", filename: "preview.png", url: imageUrl }],
+    files: [{ id: "file-1", filename: "spec.md", size: 3200 }],
+    onRemoveImage: () => {},
+    onRemoveFile: () => {},
+  }}
+/>`,
+      },
+      {
+        type: "example",
+        title: "Copy toolbar",
+        previewId: "AgentChat/copy-toolbar",
+        code: `<AgentChat
+  messages={messages}
+  status="ready"
+  onSend={() => {}}
+  onStop={() => {}}
+  showCopyToolbar
+/>`,
+      },
     ],
   },
   {
@@ -158,10 +244,28 @@ export function Example() {
 }`,
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type MessageListProps = {
+  messages: UIMessage[];
+  status: ChatStatus;
+  className?: string;
+  showCopyToolbar?: boolean;
+  slots?: {
+    UserMessage?: React.ComponentType<{ message: UIMessage; className?: string }>;
+    ToolRenderer?: React.ComponentType<ToolRendererProps>;
+  };
+  classNames?: {
+    userMessage?: string;
+  };
+  toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Render the full transcript from UIMessage[]. Customize slots, classNames, and toolRenderers for per-message output.",
+          "Render the full transcript from UIMessage[]. Use showCopyToolbar for assistant text copy, className for container sizing, and slots/classNames/toolRenderers for custom rendering.",
       },
       {
         type: "example",
@@ -238,10 +342,65 @@ export function Example() {
         content: `import { InputBar } from "@/lib/agent-ui";\n\nexport function Example() {\n  return (\n    <InputBar\n      onSend={({ content }) => console.log(content)}\n      status=\"ready\"\n      onStop={() => {}}\n    />\n  );\n}`,
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type InputBarProps = {
+  onSend: (message: { role: "user"; content: string }) => void;
+  status: ChatStatus;
+  onStop: () => void;
+  placeholder?: string;
+  className?: string;
+  disabled?: boolean;
+  autoFocus?: boolean;
+
+  value?: string;
+  onChange?: (value: string) => void;
+
+  onAttach?: () => void;
+  attachedImages?: AttachedImage[];
+  attachedFiles?: AttachedFile[];
+  onRemoveImage?: (id: string) => void;
+  onRemoveFile?: (id: string) => void;
+  onPaste?: (e: React.ClipboardEvent) => void;
+  isDragOver?: boolean;
+
+  suggestions?: InputSuggestions;
+
+  typingAnimation?: {
+    text: string;
+    duration: number;
+    image?: string;
+    isActive: boolean;
+    onComplete: () => void;
+  };
+
+  infoBar?: {
+    title?: string;
+    description?: string;
+    onClose?: () => void;
+    position?: "top" | "bottom";
+  };
+
+  questionBar?: {
+    id: string;
+    questions: QuestionConfig[];
+    questionIndex?: number;
+    totalQuestions?: number;
+    onPreviousQuestion?: () => void;
+    onNextQuestion?: () => void;
+    submitLabel?: string;
+    skipLabel?: string;
+    allowSkip?: boolean;
+    onSubmit: (answer: QuestionAnswer) => void;
+    onSkip?: () => void;
+  };
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Collect prompts and attachments in the composer. Optional info bar and question prompt keep context visible.",
+          "Collect prompts and attachments in the composer. Supports controlled mode (value/onChange), drag/paste handling, info bar, typing animation, and advanced multi-question navigation.",
       },
       {
         type: "example",
@@ -338,10 +497,29 @@ export function Example() {
 }`,
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type SuggestionItem = {
+  id: string;
+  label: string;
+  value?: string;
+  icon?: ReactNode;
+  className?: string;
+};
+
+type SuggestionsProps = {
+  items: SuggestionItem[];
+  onSelect: (item: SuggestionItem) => void;
+  disabled?: boolean;
+  className?: string;
+  itemClassName?: string;
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Show quick prompt chips and write the selected suggestion into InputBar for fast message drafting.",
+          "Show quick prompt chips and write the selected suggestion into InputBar for fast message drafting. Use disabled to pause interaction and item.className for per-chip styling.",
       },
       {
         type: "example",
@@ -1059,10 +1237,6 @@ export function Example() {
           '    { source: "google", title: "United UA837 SFO→NRT · $1,105 economy", date: "google.com/flights" },\n' +
           '    { source: "expedia", title: "SFO–Tokyo · 14 results from $1,089", date: "expedia.com" },\n' +
           "  ],\n" +
-          "  tabs: [\n" +
-          '    { source: "google", label: "Google", count: 5 },\n' +
-          '    { source: "expedia", label: "Expedia", count: 4 },\n' +
-          "  ],\n" +
           "};\n\n" +
           "const part = {\n" +
           '  type: "tool-WebSearch",\n' +
@@ -1076,10 +1250,20 @@ export function Example() {
           "}",
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type SearchToolProps = {
+  part: any;
+  results?: SearchResult[];
+  sourceTabs?: { source: SourceType; label: string; count: number }[];
+  defaultOpen?: boolean;
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Render grouped search results. Provide input.query/pattern plus output.results and output.tabs; defaultOpen keeps it expanded.",
+          "Render grouped search results. Provide input.query/pattern and output.results (or pass results directly with the results prop). Use defaultOpen to keep it expanded.",
       },
       {
         type: "example",
@@ -1111,10 +1295,6 @@ export function Example() {
           "  results: [\n" +
           '    { source: "arxiv", title: "Quantum error correction below threshold · Acharya 2024", date: "arxiv.org" },\n' +
           '    { source: "scholar", title: "Utility of quantum computing · Kim et al · 567 cites", date: "scholar.google.com" },\n' +
-          "  ],\n" +
-          "  tabs: [\n" +
-          '    { source: "arxiv", label: "arXiv", count: 3 },\n' +
-          '    { source: "scholar", label: "Scholar", count: 2 },\n' +
           "  ],\n" +
           "};\n\n" +
           "const altPart = {\n" +
@@ -1349,10 +1529,25 @@ export function Example() {
           "}",
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type ToolGroupProps = {
+  part: any;
+  nestedTools?: any[];
+  chatStatus?: string;
+  completeLabel: string;
+  shimmerLabel?: string;
+  interruptedLabel: string;
+  maxVisibleTools?: number;
+  defaultOpen?: boolean;
+  showElapsed?: boolean;
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Summarize task runs with optional nested tools. Shows elapsed time while streaming and auto-collapses when complete.",
+          "Summarize task runs with optional nested tools. Use defaultOpen for initial expand state, maxVisibleTools for streaming height, and showElapsed to hide/show elapsed time.",
       },
       {
         type: "example",
@@ -1477,10 +1672,20 @@ export function Example() {
           "}",
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type McpToolProps = {
+  part: any;
+  mcpInfo: McpToolInfo;
+  chatStatus?: string;
+  defaultOpen?: boolean;
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Render MCP tool calls with expandable output. Provide part and mcpInfo from parseMcpToolType; defaultOpen keeps output expanded.",
+          "Render MCP tool calls with expandable output. Provide part + mcpInfo from parseMcpToolType, use chatStatus to reflect streaming/interrupted state, and defaultOpen to keep output expanded.",
       },
       {
         type: "example",
@@ -1538,10 +1743,23 @@ export function Example() {
           "}",
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type ThinkingToolProps = {
+  part?: any;
+  step?: Extract<TimelineStep, { type: "tool-call" }>;
+  state?: StepState;
+  onComplete?: () => void;
+  defaultOpen?: boolean;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Render assistant reasoning in a collapsible row. Use defaultOpen to expand.",
+          "Render assistant reasoning in a collapsible row. Use defaultOpen for uncontrolled expand, or expanded + onToggleExpand for controlled state. You can also render from mapped step/state/onComplete instead of part.",
       },
       {
         type: "example",
@@ -1584,16 +1802,26 @@ export function Example() {
           '      title="Custom tool"\n' +
           '      subtitle="Preview"\n' +
           "      isPending={false}\n" +
-          "      isError={false}\n" +
           "    />\n" +
           "  );\n" +
           "}",
       },
       {
+        type: "code",
+        title: "API Reference",
+        content: `type GenericToolProps = {
+  icon?: React.ComponentType<{ className?: string }>;
+  title: string;
+  subtitle?: string;
+  isPending: boolean;
+  isError?: boolean; // reserved for compatibility
+};`,
+      },
+      {
         type: "usage",
         title: "Usage",
         content:
-          "Render a simple tool row for custom tools. Control state with isPending/isError.",
+          "Render a simple tool row for custom tools. Provide title/subtitle and control loading with isPending. icon lets you pass a custom icon component.",
       },
       {
         type: "example",
@@ -1603,7 +1831,6 @@ export function Example() {
   title="Custom tool"
   subtitle="Preview"
   isPending={false}
-  isError={false}
 />`,
       },
       {
@@ -1614,7 +1841,6 @@ export function Example() {
   title="Fetching records"
   subtitle="db.orders"
   isPending={true}
-  isError={false}
 />`,
       },
       {
@@ -1622,10 +1848,9 @@ export function Example() {
         title: "Error",
         previewId: "GenericTool/error",
         code: `<GenericTool
-  title="Write failed"
-  subtitle="permissions"
+  title="Webhook dispatch"
+  subtitle="events/github"
   isPending={false}
-  isError={true}
 />`,
       },
     ],

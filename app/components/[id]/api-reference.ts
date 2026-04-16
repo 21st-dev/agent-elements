@@ -13,17 +13,23 @@ const SOURCE_DIRS = [
   "app/components",
 ];
 
+const FALLBACK_TYPE_FILES = ["lib/agent-ui/types.ts"];
+
 export function getComponentProps(componentName: string): ApiProp[] | null {
   const sourceFile = findComponentSource(componentName);
-  if (!sourceFile) return null;
-  const text = fs.readFileSync(sourceFile, "utf8");
-  const interfaceMatch = text.match(
-    new RegExp(`interface\\s+${componentName}Props\\s*{([\\s\\S]*?)}`, "m"),
-  );
-  const typeMatch = text.match(
-    new RegExp(`type\\s+${componentName}Props\\s*=\\s*{([\\s\\S]*?)}`, "m"),
-  );
-  const block = interfaceMatch?.[1] ?? typeMatch?.[1];
+  const candidateFiles = [
+    ...(sourceFile ? [sourceFile] : []),
+    ...FALLBACK_TYPE_FILES.map((relPath) => path.join(process.cwd(), relPath)),
+  ];
+
+  let block: string | null = null;
+  for (const file of candidateFiles) {
+    if (!fs.existsSync(file)) continue;
+    const text = fs.readFileSync(file, "utf8");
+    block = extractPropsBlock(text, `${componentName}Props`);
+    if (block) break;
+  }
+
   if (!block) return null;
 
   const props: ApiProp[] = [];
@@ -57,6 +63,29 @@ export function getComponentProps(componentName: string): ApiProp[] | null {
     }
   }
   return props.length > 0 ? props : null;
+}
+
+function extractPropsBlock(text: string, typeName: string): string | null {
+  const patterns = [`type ${typeName} = {`, `interface ${typeName} {`];
+
+  for (const pattern of patterns) {
+    const start = text.indexOf(pattern);
+    if (start === -1) continue;
+    const openBrace = text.indexOf("{", start);
+    if (openBrace === -1) continue;
+
+    let depth = 0;
+    for (let i = openBrace; i < text.length; i += 1) {
+      const ch = text[i];
+      if (ch === "{") depth += 1;
+      if (ch === "}") depth -= 1;
+      if (depth === 0) {
+        return text.slice(openBrace + 1, i);
+      }
+    }
+  }
+
+  return null;
 }
 
 function findComponentSource(componentName: string): string | null {
