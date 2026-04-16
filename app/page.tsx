@@ -56,7 +56,7 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/docs/installation"
+              href="/docs"
               className="inline-flex items-center justify-center h-9 rounded-md bg-foreground px-4 text-sm font-medium text-background hover:opacity-90"
             >
               Get Started

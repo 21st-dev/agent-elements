@@ -35,14 +35,13 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     title: "Home",
     items: [
-      { label: "Overview", href: "/docs" },
       { label: "Use cases", href: "/docs/use-cases" },
       { label: "Test Agent", href: "/docs/test-agent" },
     ],
   },
   {
-    title: "Installation",
-    items: [{ label: "Installation", href: "/docs/installation" }],
+    title: "Getting Started",
+    items: [{ label: "Getting Started", href: "/docs" }],
   },
   {
     title: "Components",

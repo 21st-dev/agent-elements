@@ -75,24 +75,16 @@ export function Sidebar({
       (section) => section.title === "Home",
     );
     const installSection = SIDEBAR_SECTIONS.find(
-      (section) => section.title === "Installation",
+      (section) => section.title === "Getting Started",
     );
     const componentsSection = SIDEBAR_SECTIONS.find(
       (section) => section.title === "Components",
     );
 
-    const homeItem = homeSection?.items.find((item) => item.href === "/docs");
-    const otherHomeItems =
-      homeSection?.items.filter((item) => item.href !== "/docs") ?? [];
+    const homeItems = homeSection?.items ?? [];
     const installItems = installSection?.items ?? [];
 
-    const topLinks = [
-      ...(homeItem
-        ? [{ ...homeItem, label: "Home" }]
-        : [{ label: "Home", href: "/docs" }]),
-      ...installItems,
-      ...otherHomeItems,
-    ];
+    const topLinks = [...installItems, ...homeItems];
 
     return (
       <>
@@ -190,7 +182,7 @@ export function Sidebar({
             >
               <div className="shrink-0 h-12 flex items-center pl-5 border-b border-doc-border pr-3">
                 <div className="flex items-center justify-between gap-2 w-full">
-                  <Link href="/docs">
+                  <Link href="/">
                     <AppLogo className="size-5" />
                   </Link>
                   <button

@@ -40,7 +40,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         />
         <div className="flex-1 min-w-0 flex flex-col h-full">
           <div className="h-12 flex items-center px-6 border-b border-border bg-doc-background">
-            <Link href="/docs" className="block lg:hidden">
+            <Link href="/" className="block lg:hidden">
               <AppLogo className="size-5" />
             </Link>
             <button

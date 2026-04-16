@@ -73,7 +73,7 @@ export default async function ComponentPage({
   );
   const sections = [
     { id: "overview", label: component.name },
-    { id: "installation", label: "Installation" },
+    { id: "installation", label: "Getting Started" },
     ...(exampleBlocks.length > 0
       ? [{ id: "examples", label: "Examples", children: exampleSections }]
       : []),
@@ -134,7 +134,7 @@ export default async function ComponentPage({
         </div>
         <div id="installation" className="space-y-3 scroll-mt-8">
           <div className="text-base font-medium text-an-foreground">
-            Installation
+            Getting Started
           </div>
           <DocCodeBlock
             code="npm install 21st-sdk-react"

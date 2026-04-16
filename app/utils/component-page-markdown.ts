@@ -48,7 +48,7 @@ export function buildComponentPageMarkdown({
   }
 
   if (installCommand) {
-    lines.push("", "## Installation", "");
+    lines.push("", "## Getting Started", "");
     addCodeBlock(lines, installCommand, "bash");
   }
 
