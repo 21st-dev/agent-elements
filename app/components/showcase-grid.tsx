@@ -6,7 +6,6 @@ import {
   COMPONENT_SHOWCASES,
   type ComponentShowcase,
 } from "@/app/data/component-showcase";
-import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { cn } from "@/lib/agent-ui/utils/cn";
 
 type ShowcaseCardProps = {
@@ -59,14 +58,7 @@ function ShowcaseCard({
 }
 
 export function ShowcaseGrid() {
-  const archiveLabels = new Set(
-    SIDEBAR_SECTIONS.find((section) => section.title === "Archive")?.items.map(
-      (item) => item.label,
-    ) ?? [],
-  );
-  const showcases = COMPONENT_SHOWCASES.filter(
-    (component) => !archiveLabels.has(component.name),
-  );
+  const showcases = COMPONENT_SHOWCASES;
   const get = (name: string) =>
     showcases.find((component) => component.name === name);
 

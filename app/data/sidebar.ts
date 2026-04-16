@@ -30,19 +30,6 @@ const COMPONENT_ITEMS = [
   "GenericTool",
 ];
 
-const ARCHIVE_ITEMS = [
-  "MessageActions",
-  "WindowChrome",
-  "DateDivider",
-  "AttachmentButton",
-  "ModelPopover",
-  "ModelBadge",
-  "ModeSelector",
-  "InlineModeSelector",
-  "SettingsPopover",
-  "ToggleSwitch",
-];
-
 export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     title: "Home",
@@ -59,13 +46,6 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     title: "Components",
     items: COMPONENT_ITEMS.map((label) => ({
-      label,
-      href: `/docs/${componentIdFromName(label)}`,
-    })),
-  },
-  {
-    title: "Archive",
-    items: ARCHIVE_ITEMS.map((label) => ({
       label,
       href: `/docs/${componentIdFromName(label)}`,
     })),

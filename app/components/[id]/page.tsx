@@ -5,7 +5,6 @@ import {
   type ComponentTextBlock,
   componentIdFromName,
 } from "@/app/data/component-docs";
-import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
@@ -56,14 +55,10 @@ export default async function ComponentPage({
   }
 
   const apiProps = getComponentProps(component.name);
-  const archiveLabels = new Set(
-    SIDEBAR_SECTIONS.find((section) => section.title === "Archive")?.items.map(
-      (item) => item.label,
-    ) ?? [],
-  );
-  const docItems = SIDEBAR_SECTIONS.filter(
-    (section) => section.title === "Components" || section.title === "Archive",
-  ).flatMap((section) => section.items);
+  const docItems = COMPONENT_DOCS.map((item) => ({
+    label: item.name,
+    href: `/docs/${componentIdFromName(item.name)}`,
+  }));
   const currentHref = `/docs/${componentIdFromName(component.name)}`;
   const currentIndex = docItems.findIndex((item) => item.href === currentHref);
   const previousHref =
@@ -75,7 +70,6 @@ export default async function ComponentPage({
   const description = getComponentDescription(
     component.name,
     usageBlock?.content,
-    archiveLabels.has(component.name),
   );
   const sections = [
     { id: "overview", label: component.name },
@@ -246,9 +240,7 @@ export default async function ComponentPage({
 function getComponentDescription(
   componentName: string,
   usageContent?: string,
-  isArchive = false,
 ): string {
-  if (isArchive) return "Agent UI component preview.";
   if (componentName === "AgentChat") {
     return "Create a full chat surface with messages, status, and send/stop handlers. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).";
   }

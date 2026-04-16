@@ -80,9 +80,6 @@ export function Sidebar({
     const componentsSection = SIDEBAR_SECTIONS.find(
       (section) => section.title === "Components",
     );
-    const archiveSection = SIDEBAR_SECTIONS.find(
-      (section) => section.title === "Archive",
-    );
 
     const homeItem = homeSection?.items.find((item) => item.href === "/docs");
     const otherHomeItems =
@@ -129,30 +126,6 @@ export function Sidebar({
               ))}
             </div>
           </div>
-        )}
-
-        {archiveSection && (
-          <>
-            <div className="my-3 border-t border-doc-border" />
-            <div className="px-3">
-              <div className="flex items-center h-4 mb-1 pl-2">
-                <h3 className="text-[11px] font-semibold text-doc-text-muted uppercase tracking-wide">
-                  {archiveSection.title}
-                </h3>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                {archiveSection.items.map((item) => (
-                  <NavItem
-                    key={item.href}
-                    href={item.href}
-                    label={formatComponentLabel(item.label)}
-                    isActive={pathname === item.href}
-                    onNavigate={onNavigate}
-                  />
-                ))}
-              </div>
-            </div>
-          </>
         )}
       </>
     );
