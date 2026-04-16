@@ -17,7 +17,6 @@ export { Markdown } from "./components/markdown";
 // Input components
 export { AttachmentButton } from "./components/input/attachment-button";
 export { SendButton } from "./components/input/send-button";
-export { PopoverShell } from "./components/input/popover-shell";
 export { FileAttachment } from "./components/input/file-attachment";
 export { Suggestions } from "./components/input/suggestions";
 export { QuestionPrompt } from "./components/input/question-prompt";
@@ -109,17 +108,6 @@ export {
 } from "./utils/tool-adapters";
 export { loadGoogleFont } from "./utils/load-google-font";
 
-// Icons
-export {
-  IconBulb,
-  IconSparkles,
-  IconSearch,
-  IconTerminal2,
-  IconChevronRight,
-  IconLoader2,
-  IconCheck,
-  IconChevronDown,
-} from "@tabler/icons-react";
 export { SourceIcon } from "./icons/source-icons";
 export { FileExtIcon } from "./icons/file-ext-icon";
 
