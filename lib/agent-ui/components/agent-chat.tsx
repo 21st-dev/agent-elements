@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { MessageList } from "./message-list";
 import { InputBar } from "./input-bar";
 import { Suggestions, type SuggestionItem } from "./input/suggestions";
-import { WindowChrome } from "../archive/window-chrome";
+import { WindowChrome } from "./window-chrome";
 import { cn } from "../utils/cn";
 import type { AgentChatProps } from "../types";
 

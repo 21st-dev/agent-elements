@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { IconChevronDown } from "@tabler/icons-react";
-import { PopoverShell } from "../components/input/popover-shell";
+import { PopoverShell } from "./popover-shell";
 import { ToggleSwitch } from "./toggle-switch";
 
 const radiusClass = (value?: number) => {
@@ -82,7 +82,7 @@ function PlanModeIcon({ className }: { className?: string }) {
 
 const MODE_ICON_MAP: Record<
   string,
-  (props: { className?: string }) => React.ReactNode
+  (props: { className?: string }) => ReactNode
 > = {
   agent: AgentModeIcon,
   plan: PlanModeIcon,
@@ -220,9 +220,7 @@ export function SettingsPopover({
           <span className="text-[12px] leading-4 text-foreground/60 flex-1">
             Can make changes
           </span>
-          <ToggleSwitch
-            checked={canMakeChanges}
-          />
+          <ToggleSwitch checked={canMakeChanges} />
         </div>
       </PopoverShell>
     </div>

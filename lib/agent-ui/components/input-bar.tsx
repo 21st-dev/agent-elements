@@ -32,9 +32,9 @@ import {
   IconMessageCircleQuestion,
 } from "@tabler/icons-react";
 import { SendButton } from "./input/send-button";
-import { AttachmentButton } from "../archive/attachment-button";
-import { ModelPopover, ModelBadge } from "../archive/model-selector";
-import { ModeSelector } from "../archive/mode-selector";
+import { AttachmentButton } from "./input/attachment-button";
+import { ModelPopover, ModelBadge } from "./input/model-selector";
+import { ModeSelector } from "./input/mode-selector";
 import { FileAttachment } from "./input/file-attachment";
 import { useInputTyping } from "./input/input-typing";
 import { QuestionPrompt } from "./input/question-prompt";

@@ -13,21 +13,21 @@ export { InputBar } from "./components/input-bar";
 export { UserMessage } from "./components/user-message";
 export { ErrorMessage } from "./components/error-message";
 export { Markdown } from "./components/markdown";
-export { MessageActions } from "./archive/message-actions";
-export { WindowChrome } from "./archive/window-chrome";
-export { DateDivider } from "./archive/date-divider";
+export { MessageActions } from "./components/message-actions";
+export { WindowChrome } from "./components/window-chrome";
+export { DateDivider } from "./components/date-divider";
 
 // Input components
-export { AttachmentButton } from "./archive/attachment-button";
-export { ModelPopover, ModelBadge } from "./archive/model-selector";
+export { AttachmentButton } from "./components/input/attachment-button";
+export { ModelPopover, ModelBadge } from "./components/input/model-selector";
 export {
   ModeSelector,
   InlineModeSelector,
   SettingsPopover,
-} from "./archive/mode-selector";
+} from "./components/input/mode-selector";
 export { SendButton } from "./components/input/send-button";
 export { PopoverShell } from "./components/input/popover-shell";
-export { ToggleSwitch } from "./archive/toggle-switch";
+export { ToggleSwitch } from "./components/input/toggle-switch";
 export { FileAttachment } from "./components/input/file-attachment";
 export { Suggestions } from "./components/input/suggestions";
 export { QuestionPrompt } from "./components/input/question-prompt";
@@ -38,8 +38,8 @@ export type { InputBarProps } from "./components/input-bar";
 export type { UserMessageProps } from "./components/user-message";
 export type { ErrorMessageProps } from "./components/error-message";
 export type { MarkdownProps } from "./components/markdown";
-export type { MessageActionsProps } from "./archive/message-actions";
-export type { AttachmentButtonProps } from "./archive/attachment-button";
+export type { MessageActionsProps } from "./components/message-actions";
+export type { AttachmentButtonProps } from "./components/input/attachment-button";
 export type { FileAttachmentProps } from "./components/input/file-attachment";
 export type {
   SuggestionsProps,
