@@ -94,19 +94,39 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         type: "example",
         title: "Basic",
         previewId: "AgentChat/basic",
-        code: '<AgentChat messages={messages} status="ready" onSend={() => {}} onStop={() => {}} />',
+        code: `<AgentChat
+  messages={messages}
+  status="ready"
+  onSend={() => {}}
+  onStop={() => {}}
+/>`,
       },
       {
         type: "example",
         title: "Empty centered",
         previewId: "AgentChat/empty-centered",
-        code: '<AgentChat messages={[]} status="ready" onSend={() => {}} onStop={() => {}} emptyStatePosition="center" />',
+        code: `<AgentChat
+  messages={[]}
+  status="ready"
+  onSend={() => {}}
+  onStop={() => {}}
+  emptyStatePosition="center"
+/>`,
       },
       {
         type: "example",
         title: "Empty centered + suggestions",
         previewId: "AgentChat/empty-centered-suggestions",
-        code: '<AgentChat messages={[]} status="ready" onSend={() => {}} onStop={() => {}} emptyStatePosition="center" emptySuggestionsPlacement="empty" emptySuggestionsPosition="bottom" suggestions={{ items: promptSuggestions }} />',
+        code: `<AgentChat
+  messages={[]}
+  status="ready"
+  onSend={() => {}}
+  onStop={() => {}}
+  emptyStatePosition="center"
+  emptySuggestionsPlacement="empty"
+  emptySuggestionsPosition="bottom"
+  suggestions={{ items: promptSuggestions }}
+/>`,
       },
     ],
   },
@@ -444,7 +464,10 @@ export function Example() {
         type: "example",
         title: "Inline error",
         previewId: "ErrorMessage/basic",
-        code: '<ErrorMessage title="Command failed" message="The sandbox exited with status 137 while running pnpm test." />',
+        code: `<ErrorMessage
+  title="Command failed"
+  message="The sandbox exited with status 137 while running pnpm test."
+/>`,
       },
     ],
   },
@@ -810,7 +833,9 @@ export function Example() {
         type: "example",
         title: "Terminal card",
         previewId: "BashTool/terminal",
-        code: "<BashTool part={part} />",
+        code: `<BashTool
+  part={part}
+/>`,
       },
       {
         type: "example",
@@ -875,7 +900,9 @@ export function Example() {
         type: "example",
         title: "Diff card",
         previewId: "EditTool/diff",
-        code: "<EditTool part={part} />",
+        code: `<EditTool
+  part={part}
+/>`,
       },
       {
         type: "example",
@@ -1035,7 +1062,9 @@ export function Example() {
         type: "example",
         title: "Rich results",
         previewId: "SearchTool/rich",
-        code: "<SearchTool part={part} />",
+        code: `<SearchTool
+  part={part}
+/>`,
       },
       {
         type: "example",
@@ -1229,7 +1258,9 @@ export function Example() {
         type: "example",
         title: "In progress",
         previewId: "PlanTool/in-progress",
-        code: "<PlanTool part={planInProgressPart} />",
+        code: `<PlanTool
+  part={planInProgressPart}
+/>`,
       },
       {
         type: "example",
@@ -1304,19 +1335,38 @@ export function Example() {
         type: "example",
         title: "Completed with tools",
         previewId: "ToolGroup/completed",
-        code: '<ToolGroup part={taskCompletedPart} nestedTools={nestedToolGroupTools} completeLabel="Task completed" shimmerLabel="Running task" interruptedLabel="Task interrupted" />',
+        code: `<ToolGroup
+  part={taskCompletedPart}
+  nestedTools={nestedToolGroupTools}
+  completeLabel="Task completed"
+  shimmerLabel="Running task"
+  interruptedLabel="Task interrupted"
+/>`,
       },
       {
         type: "example",
         title: "Streaming demo",
         previewId: "ToolGroup/streaming",
-        code: '<ToolGroup part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" completeLabel="Explored" shimmerLabel="Exploring" interruptedLabel="Exploration interrupted" />',
+        code: `<ToolGroup
+  part={taskPendingPart}
+  nestedTools={nestedToolGroupTools}
+  chatStatus="streaming"
+  completeLabel="Explored"
+  shimmerLabel="Exploring"
+  interruptedLabel="Exploration interrupted"
+/>`,
       },
       {
         type: "example",
         title: "Interrupted",
         previewId: "ToolGroup/interrupted",
-        code: '<ToolGroup part={taskInterruptedPart} chatStatus="ready" completeLabel="Task completed" shimmerLabel="Running task" interruptedLabel="Task interrupted" />',
+        code: `<ToolGroup
+  part={taskInterruptedPart}
+  chatStatus="ready"
+  completeLabel="Task completed"
+  shimmerLabel="Running task"
+  interruptedLabel="Task interrupted"
+/>`,
       },
     ],
   },
@@ -1354,19 +1404,29 @@ export function Example() {
         type: "example",
         title: "Completed",
         previewId: "SubagentTool/completed",
-        code: "<SubagentTool part={taskCompletedPart} nestedTools={nestedToolGroupTools} />",
+        code: `<SubagentTool
+  part={taskCompletedPart}
+  nestedTools={nestedToolGroupTools}
+/>`,
       },
       {
         type: "example",
         title: "Pending",
         previewId: "SubagentTool/pending",
-        code: '<SubagentTool part={taskPendingPart} nestedTools={nestedToolGroupTools} chatStatus="streaming" />',
+        code: `<SubagentTool
+  part={taskPendingPart}
+  nestedTools={nestedToolGroupTools}
+  chatStatus="streaming"
+/>`,
       },
       {
         type: "example",
         title: "Interrupted",
         previewId: "SubagentTool/interrupted",
-        code: '<SubagentTool part={taskInterruptedPart} chatStatus="ready" />',
+        code: `<SubagentTool
+  part={taskInterruptedPart}
+  chatStatus="ready"
+/>`,
       },
     ],
   },
@@ -1403,7 +1463,10 @@ export function Example() {
         type: "example",
         title: "Completed output",
         previewId: "McpTool/complete",
-        code: "<McpTool part={part} mcpInfo={mcpInfo} />",
+        code: `<McpTool
+  part={part}
+  mcpInfo={mcpInfo}
+/>`,
       },
       {
         type: "example",
@@ -1461,7 +1524,9 @@ export function Example() {
         type: "example",
         title: "Collapsed",
         previewId: "ThinkingTool/collapsed",
-        code: "<ThinkingTool part={part} />",
+        code: `<ThinkingTool
+  part={part}
+/>`,
       },
       {
         type: "example",
@@ -1511,19 +1576,34 @@ export function Example() {
         type: "example",
         title: "Completed",
         previewId: "GenericTool/completed",
-        code: '<GenericTool title="Custom tool" subtitle="Preview" isPending={false} isError={false} />',
+        code: `<GenericTool
+  title="Custom tool"
+  subtitle="Preview"
+  isPending={false}
+  isError={false}
+/>`,
       },
       {
         type: "example",
         title: "Pending",
         previewId: "GenericTool/pending",
-        code: '<GenericTool title="Fetching records" subtitle="db.orders" isPending={true} isError={false} />',
+        code: `<GenericTool
+  title="Fetching records"
+  subtitle="db.orders"
+  isPending={true}
+  isError={false}
+/>`,
       },
       {
         type: "example",
         title: "Error",
         previewId: "GenericTool/error",
-        code: '<GenericTool title="Write failed" subtitle="permissions" isPending={false} isError={true} />',
+        code: `<GenericTool
+  title="Write failed"
+  subtitle="permissions"
+  isPending={false}
+  isError={true}
+/>`,
       },
     ],
   },
@@ -1589,19 +1669,25 @@ export function Example() {
         type: "example",
         title: "Single choice",
         previewId: "QuestionTool/single",
-        code: "<QuestionTool part={questionSinglePart} />",
+        code: `<QuestionTool
+  part={questionSinglePart}
+/>`,
       },
       {
         type: "example",
         title: "Multiple choice",
         previewId: "QuestionTool/multi",
-        code: "<QuestionTool part={questionMultiPart} />",
+        code: `<QuestionTool
+  part={questionMultiPart}
+/>`,
       },
       {
         type: "example",
         title: "Text answer",
         previewId: "QuestionTool/text",
-        code: "<QuestionTool part={questionTextPart} />",
+        code: `<QuestionTool
+  part={questionTextPart}
+/>`,
       },
     ],
   },
