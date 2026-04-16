@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { IconMoonStars } from "@tabler/icons-react";
-import { AppLogo } from "@/components/app-logo";
+import { AppLogo } from "@/app/components/app-logo";
 import { ShowcaseGrid } from "@/app/components/showcase-grid";
 import BgLogo from "@/app/bg-logo";
 

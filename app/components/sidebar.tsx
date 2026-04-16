@@ -12,7 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { cn } from "@/lib/utils";
-import { AppLogo } from "@/components/app-logo";
+import { AppLogo } from "@/app/components/app-logo";
 
 type NavItemProps = {
   href: string;

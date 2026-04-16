@@ -102,8 +102,16 @@ export function Example() {
   onStop: () => void;
   error?: Error;
 
-  classNames?: Partial<ChatClassNames>;
-  slots?: Partial<ChatSlots>;
+  classNames?: Partial<{
+    root: string;
+    inputBar: string;
+    userMessage: string;
+  }>;
+  slots?: Partial<{
+    InputBar: React.ComponentType<any>;
+    UserMessage: React.ComponentType<any>;
+    ToolRenderer: React.ComponentType<any>;
+  }>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
   showCopyToolbar?: boolean;
 
@@ -144,7 +152,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Create a full chat surface with messages, status, and send/stop handlers. Add `attachments` to wire file/image context, `questionTool` to handle Question tool answers, and `showCopyToolbar` for assistant copy actions. Use `emptyStatePosition`, `emptySuggestionsPlacement`, and `emptySuggestionsPosition` to shape empty-state behavior. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).",
+          "Create a full chat surface with messages, status, and send/stop handlers. Add `attachments` to wire file/image context, `questionTool` to handle Question tool answers, and `showCopyToolbar` for text copy actions. Use `emptyStatePosition`, `emptySuggestionsPlacement`, and `emptySuggestionsPosition` to shape empty-state behavior. Get started at [21st.dev/agents/docs/get-started](https://21st.dev/agents/docs/get-started).",
       },
       {
         type: "example",
@@ -265,7 +273,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Render the full transcript from UIMessage[]. Use showCopyToolbar for assistant text copy, className for container sizing, and slots/classNames/toolRenderers for custom rendering.",
+          "Render the full transcript from UIMessage[]. Use showCopyToolbar for user/assistant text copy, className for container sizing, and slots/classNames/toolRenderers for custom rendering.",
       },
       {
         type: "example",
@@ -585,7 +593,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Render a single user bubble. Supports text and image parts (image, data-image, or image/* file).",
+          "Render a single user bubble. Supports text, image parts (image/data-image/image file), and file attachments.",
       },
       {
         type: "example",
@@ -991,7 +999,8 @@ export function Example() {
       {
         type: "usage",
         title: "Usage",
-        content: "Render the spiral loader. size controls the square canvas.",
+        content:
+          "Render the spiral loader used by this docs app. This component is app-local (`@/app/components/spiral-loader`), not part of the `@/lib/agent-ui` export surface.",
       },
       {
         type: "example",
@@ -1255,7 +1264,6 @@ export function Example() {
         content: `type SearchToolProps = {
   part: any;
   results?: SearchResult[];
-  sourceTabs?: { source: SourceType; label: string; count: number }[];
   defaultOpen?: boolean;
 };`,
       },
@@ -1845,12 +1853,13 @@ export function Example() {
       },
       {
         type: "example",
-        title: "Error",
+        title: "Compatibility flag",
         previewId: "GenericTool/error",
         code: `<GenericTool
   title="Webhook dispatch"
   subtitle="events/github"
   isPending={false}
+  isError={true}
 />`,
       },
     ],

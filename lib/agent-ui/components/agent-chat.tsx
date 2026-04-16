@@ -24,6 +24,7 @@ export function AgentChat({
   emptySuggestionsPosition = "top",
   questionTool,
   className,
+  style,
 }: AgentChatProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState("");
@@ -116,6 +117,7 @@ export function AgentChat({
         classNames?.root,
         className,
       )}
+      style={style}
     >
       {isCenteredEmptyState ? (
         <div className="flex-1 min-h-0 flex items-center justify-center px-4 py-4">

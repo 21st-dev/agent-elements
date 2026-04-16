@@ -10,7 +10,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { Sidebar } from "./sidebar";
-import { AppLogo } from "@/components/app-logo";
+import { AppLogo } from "@/app/components/app-logo";
 import Link from "next/link";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {

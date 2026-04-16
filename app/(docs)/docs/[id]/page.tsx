@@ -185,10 +185,16 @@ export default async function ComponentPage({
                     key={prop.name}
                     className="grid grid-cols-[160px_1fr_90px] gap-3 px-3 py-2 text-sm"
                   >
-                    <div className="text-an-foreground font-medium">
+                    <div
+                      className="text-an-foreground font-medium min-w-0 truncate"
+                      title={prop.name}
+                    >
                       {prop.name}
                     </div>
-                    <div className="text-muted-foreground font-mono text-sm">
+                    <div
+                      className="text-muted-foreground font-mono text-sm min-w-0 truncate"
+                      title={prop.type}
+                    >
                       {prop.type}
                     </div>
                     <div className="text-muted-foreground">

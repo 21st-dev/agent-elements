@@ -92,9 +92,17 @@ export function SearchGroupRich({
 }
 
 export type SearchToolProps = {
-  part: any;
+  part: {
+    id?: string;
+    toolCallId?: string;
+    type?: string;
+    state?: string;
+    input?: Record<string, unknown>;
+    args?: Record<string, unknown>;
+    output?: { results?: SearchResult[] };
+    result?: { results?: SearchResult[] };
+  };
   results?: SearchResult[];
-  sourceTabs?: { source: SourceType; label: string; count: number }[];
   defaultOpen?: boolean;
 };
 

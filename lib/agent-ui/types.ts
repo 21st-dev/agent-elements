@@ -24,28 +24,15 @@ export type ChatTheme = {
 /** Per-element CSS class overrides */
 export type ChatClassNames = {
   root: string;
-  messageList: string;
   userMessage: string;
-  assistantMessage: string;
   inputBar: string;
-  sendButton: string;
-  stopButton: string;
-  toolBash: string;
-  toolEdit: string;
-  toolSearch: string;
-  toolTodo: string;
-  toolPlan: string;
-  toolTask: string;
-  toolMcp: string;
-  toolGeneric: string;
 };
 
 /** Component slot overrides */
 export type ChatSlots = {
-  InputBar: React.ComponentType<any>;
-  UserMessage: React.ComponentType<any>;
-  AssistantMessage: React.ComponentType<any>;
-  ToolRenderer: React.ComponentType<any>;
+  InputBar: React.ComponentType<object>;
+  UserMessage: React.ComponentType<object>;
+  ToolRenderer: React.ComponentType<object>;
 };
 
 /** Props for createAgentChat() */
@@ -119,7 +106,7 @@ export type AgentChatProps = {
     isDragOver?: boolean;
   };
 
-  /** Show copy toolbar on assistant turns */
+  /** Show copy toolbar on text turns */
   showCopyToolbar?: boolean;
 
   suggestions?: InputSuggestions;
