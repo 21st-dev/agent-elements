@@ -14,7 +14,7 @@ export default function Home() {
     <div className="min-h-dvh flex flex-col">
       <header className="relative h-12 px-6 border-b border-border bg-doc-background overflow-hidden">
         <div className="relative z-10 h-full max-w-6xl mx-auto w-full flex items-center">
-          <Link href="/docs" className="block">
+          <Link href="/" className="block">
             <AppLogo className="size-5" />
           </Link>
           <div className="ml-auto flex items-center gap-4">

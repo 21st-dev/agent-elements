@@ -990,7 +990,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { SpiralLoader } from "@/app/components/spiral-loader";
+        content: `import { SpiralLoader } from "@/lib/agent-ui";
 
 export function Example() {
   return <SpiralLoader size={24} />;
@@ -1000,7 +1000,7 @@ export function Example() {
         type: "usage",
         title: "Usage",
         content:
-          "Render the spiral loader used by this docs app. This component is app-local (`@/app/components/spiral-loader`), not part of the `@/lib/agent-ui` export surface.",
+          "Render the spiral loader. Use size to control the square canvas and className for layout styling.",
       },
       {
         type: "example",

@@ -18,7 +18,7 @@ import { ToolRowBase } from "./tools/tool-row-base";
 import { IconCopy, IconCheck } from "@tabler/icons-react";
 import { ToolRenderer as DefaultToolRenderer } from "./tools/tool-renderer";
 import { normalizeAssistantToolParts } from "../utils/tool-part-normalizer";
-import { SpiralLoader } from "@/app/components/spiral-loader";
+import { SpiralLoader } from "./spiral-loader";
 
 export type MessageListProps = {
   messages: UIMessage[];

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LottieRefCurrentProps } from "lottie-react";
-import { cn } from "@/lib/utils";
+import { cn } from "../utils/cn";
 import { spiralFastData, spiralSlowData } from "./spiral-loader-data";
 import { useTheme } from "next-themes";
 
@@ -15,10 +15,10 @@ const Lottie = dynamic(() => import("lottie-react"), {
 const FAST_REPEATS = 4;
 const SLOW_REPEATS = 2;
 
-interface SpiralLoaderProps {
+export type SpiralLoaderProps = {
   size?: number;
   className?: string;
-}
+};
 
 export function SpiralLoader({ size = 16, className }: SpiralLoaderProps) {
   const [isMounted, setIsMounted] = useState(false);

@@ -23,6 +23,7 @@ import {
   ThinkingTool,
   GenericTool,
   ErrorMessage,
+  SpiralLoader,
 } from "@/lib/agent-ui";
 import {
   IconCalendar,
@@ -35,7 +36,6 @@ import type { UIMessage } from "ai";
 import { COMPONENT_SHOWCASES } from "@/app/data/component-showcase";
 import { componentIdFromName } from "@/app/data/component-docs";
 import { MessageList } from "@/lib/agent-ui";
-import { SpiralLoader } from "@/app/components/spiral-loader";
 
 const noop = () => {};
 const sampleImage =

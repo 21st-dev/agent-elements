@@ -22,6 +22,7 @@ export { Suggestions } from "./components/input/suggestions";
 export { QuestionPrompt } from "./components/input/question-prompt";
 export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
+export { SpiralLoader } from "./components/spiral-loader";
 export type { MessageListProps } from "./components/message-list";
 export type { InputBarProps } from "./components/input-bar";
 export type { UserMessageProps } from "./components/user-message";
@@ -41,6 +42,7 @@ export type {
   QuestionAnswer,
 } from "./components/input/question-prompt";
 export type { TextShimmerProps } from "./components/text-shimmer";
+export type { SpiralLoaderProps } from "./components/spiral-loader";
 
 // Tools
 export { ToolRenderer } from "./components/tools/tool-renderer";
@@ -108,7 +110,6 @@ export {
 } from "./utils/tool-adapters";
 export { loadGoogleFont } from "./utils/load-google-font";
 
-export { SourceIcon } from "./icons/source-icons";
 export { FileExtIcon } from "./icons/file-ext-icon";
 
 // Models

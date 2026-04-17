@@ -21,9 +21,9 @@ import {
   McpTool,
   ThinkingTool,
   GenericTool,
+  SpiralLoader,
 } from "@/lib/agent-ui";
 import { TextShimmer } from "@/lib/agent-ui/components/text-shimmer";
-import { SpiralLoader } from "@/app/components/spiral-loader";
 import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
 import {
   IconCalendar,
