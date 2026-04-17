@@ -19,7 +19,7 @@ export { AttachmentButton } from "./components/input/attachment-button";
 export { SendButton } from "./components/input/send-button";
 export { FileAttachment } from "./components/input/file-attachment";
 export { Suggestions } from "./components/input/suggestions";
-export { QuestionPrompt } from "./components/input/question-prompt";
+export { QuestionPrompt } from "./components/question/question-prompt";
 export { useInputTyping } from "./components/input/input-typing";
 export { TextShimmer } from "./components/text-shimmer";
 export { SpiralLoader } from "./components/spiral-loader";
@@ -35,12 +35,12 @@ export type {
   SuggestionItem,
 } from "./components/input/suggestions";
 export type { SendButtonProps } from "./components/input/send-button";
+export type { QuestionPromptProps } from "./components/question/question-prompt";
 export type {
-  QuestionPromptProps,
   QuestionConfig,
   QuestionOption,
   QuestionAnswer,
-} from "./components/input/question-prompt";
+} from "./components/question/question-prompt";
 export type { TextShimmerProps } from "./components/text-shimmer";
 export type { SpiralLoaderProps } from "./components/spiral-loader";
 
@@ -55,7 +55,7 @@ export { ToolGroup } from "./components/tools/tool-group";
 export { SubagentTool } from "./components/tools/subagent-tool";
 export { McpTool } from "./components/tools/mcp-tool";
 export { ThinkingTool } from "./components/tools/thinking-tool";
-export { QuestionTool } from "./components/tools/question-tool";
+export { QuestionTool } from "./components/question/question-tool";
 export { GenericTool } from "./components/tools/generic-tool";
 export { ToolRowBase } from "./components/tools/tool-row-base";
 export { ActionRow } from "./components/tools/action-row";
@@ -91,7 +91,7 @@ export type {
 export type {
   QuestionToolProps,
   QuestionToolPart,
-} from "./components/tools/question-tool";
+} from "./components/question/question-tool";
 export type {
   GenericToolProps,
   GenericToolRowProps,

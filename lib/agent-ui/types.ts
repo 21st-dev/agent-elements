@@ -3,7 +3,7 @@ import type { UIMessage, ChatStatus } from "ai";
 import type {
   QuestionAnswer,
   QuestionConfig,
-} from "./components/input/question-prompt";
+} from "./components/question/question-prompt";
 import type { SuggestionItem } from "./components/input/suggestions";
 
 export type InputSuggestions =

@@ -26,6 +26,12 @@ export type QuestionAnswer = {
   text?: string;
 };
 
+const QUESTION_CUSTOM_ID = "__custom__";
+
+function optionBadge(idx: number) {
+  return String.fromCharCode(65 + idx);
+}
+
 export type QuestionPromptProps = {
   questions: QuestionConfig[];
   questionIndex?: number;
@@ -40,8 +46,6 @@ export type QuestionPromptProps = {
   onSkip?: () => void;
   className?: string;
 };
-
-const CUSTOM_ID = "__custom__";
 
 export function QuestionPrompt({
   questions,
@@ -63,7 +67,6 @@ export function QuestionPrompt({
   const resolvedTotal = totalQuestions ?? questions.length;
   const clampedIndex = Math.max(1, Math.min(questionIndex, resolvedTotal));
   const activeQuestion = questions[clampedIndex - 1];
-  const options = activeQuestion?.options ?? [];
   const customEnabled = activeQuestion?.allowCustom ?? false;
   const showNav =
     resolvedTotal > 1 && (!!onPreviousQuestion || !!onNextQuestion);
@@ -88,7 +91,7 @@ export function QuestionPrompt({
     const nextSelected = new Set(initialAnswer.selectedIds ?? []);
     const nextCustomText = initialAnswer.text ?? "";
     if (customEnabled && nextCustomText.trim().length > 0) {
-      nextSelected.add(CUSTOM_ID);
+      nextSelected.add(QUESTION_CUSTOM_ID);
     }
     setSelectedIds(Array.from(nextSelected));
     setCustomText(nextCustomText);
@@ -102,13 +105,11 @@ export function QuestionPrompt({
     initialAnswer?.selectedIds?.join("|"),
   ]);
 
-  const optionBadge = (idx: number) => String.fromCharCode(65 + idx);
-
   const canSubmit = useMemo(() => {
     if (activeQuestion?.kind === "text") return textValue.trim().length > 0;
 
     const selectedNonCustom = selectedIds.filter(
-      (id) => id !== CUSTOM_ID,
+      (id) => id !== QUESTION_CUSTOM_ID,
     ).length;
     const hasCustomText = customText.trim().length > 0;
     const total = selectedNonCustom + (hasCustomText ? 1 : 0);
@@ -137,6 +138,29 @@ export function QuestionPrompt({
     );
   };
 
+  const handleSingleSelect = (id: string) => {
+    setSelectedIds([id]);
+  };
+
+  const handleCustomTextChange = (nextValue: string) => {
+    setCustomText(nextValue);
+    if (!activeQuestion) return;
+    if (activeQuestion.kind === "single") {
+      setSelectedIds(nextValue.trim().length > 0 ? [QUESTION_CUSTOM_ID] : []);
+      return;
+    }
+    setSelectedIds((prev) => {
+      const hasCustom = prev.includes(QUESTION_CUSTOM_ID);
+      if (nextValue.trim().length > 0 && !hasCustom) {
+        return [...prev, QUESTION_CUSTOM_ID];
+      }
+      if (nextValue.trim().length === 0 && hasCustom) {
+        return prev.filter((id) => id !== QUESTION_CUSTOM_ID);
+      }
+      return prev;
+    });
+  };
+
   const handleSubmit = () => {
     if (!canSubmit || !activeQuestion) return;
     if (activeQuestion.kind === "text") {
@@ -144,7 +168,9 @@ export function QuestionPrompt({
       return;
     }
 
-    const selectedNonCustom = selectedIds.filter((id) => id !== CUSTOM_ID);
+    const selectedNonCustom = selectedIds.filter(
+      (id) => id !== QUESTION_CUSTOM_ID,
+    );
     const answerText = customText.trim() || undefined;
     onSubmit({
       kind: activeQuestion.kind,
@@ -174,90 +200,74 @@ export function QuestionPrompt({
         </div>
       </div>
 
-      {activeQuestion.kind !== "text" && options.length > 0 && (
-        <div className="space-y-px">
-          {options.map((option, idx) => {
-            const checked = selectedIds.includes(option.id);
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => {
-                  if (activeQuestion.kind === "single") {
-                    setSelectedIds([option.id]);
-                    if (customEnabled) setCustomText("");
-                  } else {
-                    toggleMulti(option.id);
-                  }
-                }}
-                className="w-full text-left rounded-md px-2 py-1.5 flex items-center gap-2 hover:bg-an-background-secondary -mx-2"
-              >
+      {activeQuestion.kind !== "text" &&
+        (activeQuestion.options?.length ?? 0) > 0 && (
+          <div className="space-y-px">
+            {activeQuestion.options!.map((option, idx) => {
+              const checked = selectedIds.includes(option.id);
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => {
+                    if (activeQuestion.kind === "single") {
+                      handleSingleSelect(option.id);
+                      if (customEnabled) setCustomText("");
+                    } else {
+                      toggleMulti(option.id);
+                    }
+                  }}
+                  className="w-full text-left rounded-md px-2 py-1.5 flex items-center gap-2 hover:bg-an-background-secondary -mx-2"
+                >
+                  <span
+                    className={cn(
+                      "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
+                      checked
+                        ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
+                        : "bg-transparent text-an-tool-color-muted border-border",
+                    )}
+                  >
+                    {optionBadge(idx)}
+                  </span>
+                  <span className="text-sm text-an-tool-color">
+                    {option.label}
+                    {option.description && (
+                      <span className="text-an-tool-color-muted">
+                        {" "}
+                        {option.description}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+
+            {customEnabled && (
+              <div className="pt-1 flex items-center gap-2">
                 <span
                   className={cn(
                     "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
-                    checked
+                    selectedIds.includes(QUESTION_CUSTOM_ID)
                       ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
                       : "bg-transparent text-an-tool-color-muted border-border",
                   )}
                 >
-                  {optionBadge(idx)}
+                  {optionBadge(activeQuestion.options!.length)}
                 </span>
-                <span className="text-sm text-an-tool-color">
-                  {option.label}
-                  {option.description && (
-                    <span className="text-an-tool-color-muted">
-                      {" "}
-                      {option.description}
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
-
-          {customEnabled && (
-            <div className="pt-1 flex items-center gap-2">
-              <span
-                className={cn(
-                  "h-5 min-w-5 px-1 rounded-[4px] inline-flex items-center justify-center text-sm font-medium border",
-                  selectedIds.includes(CUSTOM_ID)
-                    ? "bg-an-primary-color text-an-send-button-color border-an-primary-color"
-                    : "bg-transparent text-an-tool-color-muted border-border",
-                )}
-              >
-                {optionBadge(options.length)}
-              </span>
-              <input
-                value={customText}
-                onChange={(event) => {
-                  const nextValue = event.target.value;
-                  setCustomText(nextValue);
-                  if (activeQuestion.kind === "single") {
-                    setSelectedIds(
-                      nextValue.trim().length > 0 ? [CUSTOM_ID] : [],
-                    );
-                    return;
+                <input
+                  value={customText}
+                  onChange={(event) =>
+                    handleCustomTextChange(event.target.value)
                   }
-                  setSelectedIds((prev) => {
-                    const hasCustom = prev.includes(CUSTOM_ID);
-                    if (nextValue.trim().length > 0 && !hasCustom) {
-                      return [...prev, CUSTOM_ID];
-                    }
-                    if (nextValue.trim().length === 0 && hasCustom) {
-                      return prev.filter((id) => id !== CUSTOM_ID);
-                    }
-                    return prev;
-                  });
-                }}
-                placeholder={
-                  activeQuestion.customPlaceholder ?? "Type your answer"
-                }
-                className="w-full h-7 rounded-md border border-border bg-background px-2 text-sm text-an-tool-color"
-              />
-            </div>
-          )}
-        </div>
-      )}
+                  placeholder={
+                    activeQuestion.customPlaceholder ?? "Type your answer"
+                  }
+                  className="w-full h-7 rounded-md border border-border bg-background px-2 text-sm text-an-tool-color"
+                />
+              </div>
+            )}
+          </div>
+        )}
 
       {activeQuestion.kind === "text" && (
         <textarea

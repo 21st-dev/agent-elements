@@ -154,6 +154,7 @@ export function AgentChat({
           slots={slots}
           toolRenderers={toolRenderers}
           showCopyToolbar={showCopyToolbar}
+          suppressQuestionTool={Boolean(pendingQuestion)}
         />
       )}
       {!isCenteredEmptyState ? inputBarNode : null}
@@ -189,8 +190,8 @@ function findPendingQuestion(
         type?: string;
         toolCallId?: string;
         input?: {
-          questions?: import("./input/question-prompt").QuestionConfig[];
-          question?: import("./input/question-prompt").QuestionConfig;
+          questions?: import("./question/question-prompt").QuestionConfig[];
+          question?: import("./question/question-prompt").QuestionConfig;
           questionIndex?: number;
           totalQuestions?: number;
           onPreviousQuestion?: () => void;
@@ -200,7 +201,7 @@ function findPendingQuestion(
           allowSkip?: boolean;
         };
         output?: {
-          answer?: import("./input/question-prompt").QuestionAnswer;
+          answer?: import("./question/question-prompt").QuestionAnswer;
         };
       };
       if (part?.type !== "tool-Question") continue;

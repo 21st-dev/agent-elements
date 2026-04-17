@@ -26,9 +26,12 @@ import { SendButton } from "./input/send-button";
 import { AttachmentButton } from "./input/attachment-button";
 import { FileAttachment } from "./input/file-attachment";
 import { useInputTyping } from "./input/input-typing";
-import { QuestionPrompt } from "./input/question-prompt";
+import { QuestionPrompt } from "./question/question-prompt";
 import { Suggestions, type SuggestionItem } from "./input/suggestions";
-import type { QuestionAnswer, QuestionConfig } from "./input/question-prompt";
+import type {
+  QuestionAnswer,
+  QuestionConfig,
+} from "./question/question-prompt";
 
 export type AttachedImage = {
   id: string;

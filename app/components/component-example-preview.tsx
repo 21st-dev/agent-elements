@@ -1264,7 +1264,9 @@ const toolGroupStreamingTools = [
   {
     type: "tool-Read",
     state: "output-available",
-    input: { file_path: "/lib/agent-ui/components/input/question-prompt.tsx" },
+    input: {
+      file_path: "/lib/agent-ui/components/question/question-prompt.tsx",
+    },
   },
   {
     type: "tool-Read",

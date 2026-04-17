@@ -4,8 +4,8 @@ import {
   IconChevronUp,
   IconMessageCircleQuestion,
 } from "@tabler/icons-react";
-import { QuestionPrompt } from "../input/question-prompt";
-import type { QuestionAnswer, QuestionConfig } from "../input/question-prompt";
+import { QuestionPrompt } from "./question-prompt";
+import type { QuestionAnswer, QuestionConfig } from "./question-prompt";
 
 export type QuestionToolPart = {
   type: string;

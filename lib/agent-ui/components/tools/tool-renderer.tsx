@@ -10,7 +10,7 @@ import { ToolGroup } from "./tool-group";
 import { McpTool, unwrapMcpOutput } from "./mcp-tool";
 import { ThinkingTool } from "./thinking-tool";
 import { SearchTool } from "./search-tool";
-import { QuestionTool } from "./question-tool";
+import { QuestionTool } from "../question/question-tool";
 import type { CustomToolRendererProps } from "../../types";
 
 export type ToolRendererProps = {

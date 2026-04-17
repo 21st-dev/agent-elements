@@ -25,6 +25,7 @@ export type MessageListProps = {
   status: ChatStatus;
   className?: string;
   showCopyToolbar?: boolean;
+  suppressQuestionTool?: boolean;
   slots?: {
     UserMessage?: React.ComponentType<{
       message: UIMessage;
@@ -260,6 +261,7 @@ export const MessageList = memo(function MessageList({
   status,
   className,
   showCopyToolbar = true,
+  suppressQuestionTool = false,
   slots,
   classNames,
   toolRenderers,
@@ -545,6 +547,7 @@ export const MessageList = memo(function MessageList({
                                 msg={msg}
                                 isLast={isLastMsg}
                                 isStreaming={isStreaming}
+                                suppressQuestionTool={suppressQuestionTool}
                                 ToolRendererComponent={CustomToolRenderer}
                                 toolRenderers={toolRenderers}
                               />
@@ -601,12 +604,14 @@ function AssistantParts({
   msg,
   isLast,
   isStreaming,
+  suppressQuestionTool,
   ToolRendererComponent,
   toolRenderers,
 }: {
   msg: UIMessage;
   isLast: boolean;
   isStreaming: boolean;
+  suppressQuestionTool: boolean;
   ToolRendererComponent: React.ComponentType<ToolRendererProps>;
   toolRenderers?: Record<string, React.ComponentType<CustomToolRendererProps>>;
 }) {
@@ -684,6 +689,10 @@ function AssistantParts({
       }
 
       if (isV5ToolPart(part)) {
+        if (suppressQuestionTool && part.type === "tool-Question") {
+          i++;
+          continue;
+        }
         if (part.toolCallId && nestedToolIds.has(part.toolCallId)) {
           i++;
           continue;
@@ -719,6 +728,7 @@ function AssistantParts({
     msg.id,
     isLast,
     isStreaming,
+    suppressQuestionTool,
     ToolRendererComponent,
     toolRenderers,
   ]);
