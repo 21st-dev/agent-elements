@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import {
   IconArrowDown,
   IconArrowUp,
-  IconCheck,
-  IconCopy,
 } from "@tabler/icons-react";
+import { CheckIcon, CopyIcon } from "@/app/components/docs-code-icons";
 import {
   buildComponentPageMarkdown,
   type ComponentPageApiProp,
 } from "@/app/utils/component-page-markdown";
+import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 
 type DocNavButtonProps = {
@@ -79,31 +78,18 @@ export function DocNavButton({
         className="inline-flex items-center gap-2 px-2.5 text-sm font-medium transition-colors hover:bg-muted/60 disabled:pointer-events-none disabled:opacity-60"
       >
         <span className="relative inline-flex size-4 items-center justify-center">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {copied ? (
-              <motion.span
-                key="check"
-                initial={{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}
-                transition={{ duration: 0.12, ease: "easeOut" }}
-                className="inline-flex"
-              >
-                <IconCheck className="size-4" />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="copy"
-                initial={{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}
-                transition={{ duration: 0.12, ease: "easeOut" }}
-                className="inline-flex"
-              >
-                <IconCopy className="size-4" />
-              </motion.span>
+          <CopyIcon
+            className={cn(
+              "absolute inset-0 size-4 transition-[opacity,transform] duration-200 ease-out",
+              copied ? "opacity-0 scale-50" : "opacity-100 scale-100",
             )}
-          </AnimatePresence>
+          />
+          <CheckIcon
+            className={cn(
+              "absolute inset-0 size-4 transition-[opacity,transform] duration-200 ease-out",
+              copied ? "opacity-100 scale-100" : "opacity-0 scale-50",
+            )}
+          />
         </span>
         <span>Copy page</span>
       </button>

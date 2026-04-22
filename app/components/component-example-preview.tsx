@@ -22,8 +22,15 @@ import {
   McpTool,
   ThinkingTool,
   GenericTool,
-  ErrorMessage,
   SpiralLoader,
+  ModelPicker,
+  ModelBadge,
+  ModeSelector,
+  AgentModeIcon,
+  PlanModeIcon,
+  CLAUDE_MODELS,
+  DEFAULT_MODEL_ID,
+  type ModeOption,
 } from "@/lib/agent-ui";
 import {
   IconCalendar,
@@ -40,6 +47,16 @@ import { MessageList } from "@/lib/agent-ui";
 const noop = () => {};
 const sampleImage =
   "https://images.unsplash.com/photo-1609884906362-e6686001dee9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
+const toolbarModes: ModeOption[] = [
+  { id: "agent", label: "Agent", icon: AgentModeIcon },
+  {
+    id: "plan",
+    label: "Plan",
+    icon: PlanModeIcon,
+    description: "Think before acting",
+  },
+];
+
 const suggestionItems = [
   {
     id: "write",
@@ -122,6 +139,75 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "InputBar/question") {
     return <InputBarQuestionPreview />;
   }
+  if (previewId === "InputBar/toolbar-actions") {
+    return (
+      <div
+        className="w-full"
+        style={{ "--an-max-width": "100%" } as React.CSSProperties}
+      >
+        <InputBar
+          onSend={noop}
+          status="ready"
+          onStop={noop}
+          leftActions={
+            <>
+              <ModeSelector modes={toolbarModes} defaultValue="agent" />
+              <ModelPicker
+                models={CLAUDE_MODELS}
+                defaultValue={DEFAULT_MODEL_ID}
+              />
+            </>
+          }
+        />
+      </div>
+    );
+  }
+  if (previewId === "ModelPicker/basic") {
+    return (
+      <ModelPicker models={CLAUDE_MODELS} defaultValue={DEFAULT_MODEL_ID} />
+    );
+  }
+  if (previewId === "ModelPicker/in-input-bar") {
+    return (
+      <div className="w-full flex justify-center">
+        <div className="w-full max-w-[520px]">
+          <InputBar
+            onSend={noop}
+            status="ready"
+            onStop={noop}
+            leftActions={
+              <ModelPicker
+                models={CLAUDE_MODELS}
+                defaultValue={DEFAULT_MODEL_ID}
+              />
+            }
+          />
+        </div>
+      </div>
+    );
+  }
+  if (previewId === "ModelPicker/badge") {
+    return <ModelBadge models={CLAUDE_MODELS} value="opus" />;
+  }
+  if (previewId === "ModeSelector/basic") {
+    return <ModeSelector modes={toolbarModes} defaultValue="agent" />;
+  }
+  if (previewId === "ModeSelector/in-input-bar") {
+    return (
+      <div className="w-full flex justify-center">
+        <div className="w-full max-w-[520px]">
+          <InputBar
+            onSend={noop}
+            status="ready"
+            onStop={noop}
+            leftActions={
+              <ModeSelector modes={toolbarModes} defaultValue="agent" />
+            }
+          />
+        </div>
+      </div>
+    );
+  }
   if (previewId === "Suggestions/basic") {
     return (
       <div className="flex w-full justify-center">
@@ -142,7 +228,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       <MessageList
         messages={basicMessages}
         status="ready"
-        className="h-[320px]"
+        className="h-full"
       />
     );
   }
@@ -151,7 +237,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
       <MessageList
         messages={timestampMessages as UIMessage[]}
         status="ready"
-        className="h-[280px]"
+        className="h-full"
       />
     );
   }
@@ -174,7 +260,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
     return <SendButton state="streaming" />;
   }
   if (previewId === "AttachmentButton/basic") {
-    return <AttachmentButton onClick={noop} />;
+    return <AttachmentButtonPreview />;
   }
   if (previewId === "AttachmentButton/passive") {
     return <AttachmentButton />;
@@ -294,14 +380,6 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   if (previewId === "SearchTool/alt") {
     return <SearchTool part={searchToolAltPart} />;
   }
-  if (previewId === "ErrorMessage/basic") {
-    return (
-      <ErrorMessage
-        title="Command failed"
-        message="The sandbox exited with status 137 while running pnpm test."
-      />
-    );
-  }
   if (previewId === "TodoTool/new") {
     return <TodoTool part={todoNewPart} />;
   }
@@ -316,19 +394,20 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "AgentChat/basic") {
     return (
-      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+      <div className="h-full bg-background">
         <AgentChat
           messages={agentChatMessages}
           status="ready"
           onSend={() => {}}
           onStop={() => {}}
+          initialScrollBehavior="top"
         />
       </div>
     );
   }
   if (previewId === "AgentChat/empty-centered") {
     return (
-      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+      <div className="h-full bg-background">
         <AgentChat
           messages={[]}
           status="ready"
@@ -341,7 +420,7 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "AgentChat/empty-centered-suggestions") {
     return (
-      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+      <div className="h-full bg-background">
         <AgentChat
           messages={[]}
           status="ready"
@@ -361,12 +440,13 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "AgentChat/attachments") {
     return (
-      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+      <div className="h-full bg-background">
         <AgentChat
           messages={agentChatMessages}
           status="ready"
           onSend={noop}
           onStop={noop}
+          initialScrollBehavior="top"
           attachments={{
             onAttach: noop,
             images: [
@@ -382,13 +462,14 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "AgentChat/copy-toolbar") {
     return (
-      <div className="h-[420px] border border-border rounded-lg overflow-hidden bg-background">
+      <div className="h-full bg-background">
         <AgentChat
           messages={agentChatMessages}
           status="ready"
           onSend={noop}
           onStop={noop}
           showCopyToolbar
+          initialScrollBehavior="top"
         />
       </div>
     );
@@ -519,6 +600,23 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   return <>{component.node}</>;
 }
 
+function AttachmentButtonPreview() {
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+  return (
+    <>
+      <AttachmentButton onClick={() => inputRef.current?.click()} />
+      <input
+        ref={inputRef}
+        type="file"
+        className="sr-only"
+        onChange={() => {
+          /* demo only — showcase picker opens, selected file is discarded */
+        }}
+      />
+    </>
+  );
+}
+
 function InputBarQuestionPreview() {
   return (
     <InputBar
@@ -593,23 +691,7 @@ function MarkdownStreamingPreview() {
     runStream();
   }, []);
 
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <div className="text-xs text-muted-foreground">
-          {isStreaming ? "Streaming..." : "Idle"}
-        </div>
-        <button
-          type="button"
-          onClick={runStream}
-          className="text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors"
-        >
-          Replay
-        </button>
-      </div>
-      <Markdown content={content} />
-    </div>
-  );
+  return <Markdown content={content} />;
 }
 
 function ToolGroupStreamingPreview() {
@@ -644,26 +726,15 @@ function ToolGroupStreamingPreview() {
       };
 
   return (
-    <div className="space-y-2">
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={runStream}
-          className="text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors"
-        >
-          Replay
-        </button>
-      </div>
-      <ToolGroup
-        part={part}
-        nestedTools={toolGroupStreamingTools}
-        chatStatus={isStreaming ? "streaming" : "ready"}
-        completeLabel="Explored"
-        shimmerLabel="Exploring"
-        interruptedLabel="Exploration interrupted"
-        showElapsed={false}
-      />
-    </div>
+    <ToolGroup
+      part={part}
+      nestedTools={toolGroupStreamingTools}
+      chatStatus={isStreaming ? "streaming" : "ready"}
+      completeLabel="Explored"
+      shimmerLabel="Exploring"
+      interruptedLabel="Exploration interrupted"
+      showElapsed={false}
+    />
   );
 }
 
@@ -708,21 +779,7 @@ function ThinkingStreamingPreview() {
       };
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <div className="text-xs text-muted-foreground">
-          {isStreaming ? "Thinking..." : "Thought"}
-        </div>
-        <button
-          type="button"
-          onClick={runStream}
-          className="text-xs px-2 py-1 rounded-md border border-border bg-background hover:bg-muted transition-colors"
-        >
-          Replay
-        </button>
-      </div>
-      <ThinkingTool part={part} expanded={isStreaming} onToggleExpand={noop} />
-    </div>
+    <ThinkingTool part={part} expanded={isStreaming} onToggleExpand={noop} />
   );
 }
 

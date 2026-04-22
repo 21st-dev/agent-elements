@@ -139,24 +139,18 @@ export const TodoTool = memo(function TodoTool({
     [oldTodos, newTodos],
   );
 
-  // Streaming placeholder
+  // Streaming placeholder — always shimmer while in this transient state.
   if (isStreaming || newTodos.length === 0) {
     return (
       <div className="space-y-2 text-sm leading-relaxed text-an-foreground/80">
         <div className="text-an-foreground/60">
-          {isPending ? (
-            <TextShimmer
-              as="span"
-              duration={1.2}
-              className="inline-flex items-center text-sm leading-none h-4 m-0"
-            >
-              {isCreation ? "Creating to-do list..." : "Updating to-dos..."}
-            </TextShimmer>
-          ) : isCreation ? (
-            "Creating to-do list..."
-          ) : (
-            "Updating to-dos..."
-          )}
+          <TextShimmer
+            as="span"
+            duration={1.2}
+            className="inline-flex items-center text-sm leading-none h-4 m-0"
+          >
+            {isCreation ? "Creating to-do list..." : "Updating to-dos..."}
+          </TextShimmer>
         </div>
       </div>
     );

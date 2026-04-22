@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   type CardAlign,
   COMPONENT_SHOWCASES,
@@ -44,12 +44,14 @@ function ShowcaseCard({
     >
       <div
         className={cn(
+          // No --an-max-width override here — let the default (420px) from
+          // agent-ui.css apply so tools (Bash/Edit/Search/Plan/etc.) render at
+          // chat proportions on the landing, matching the docs pages.
           "w-full flex-1 min-h-0",
           pad ?? showcase.pad ?? "p-4",
           alignClassByType[align ?? showcase.align ?? "center"],
           cn(showcase.contentClassName, contentClassName),
         )}
-        style={{ "--an-max-width": "100%" } as CSSProperties}
       >
         {children ?? showcase.node}
       </div>
@@ -79,8 +81,9 @@ export function ShowcaseGrid() {
           <div className={stackSplit}>
             <div className="h-full w-full p-1.5">
               <ShowcaseCard
-                showcase={get("TextShimmer")}
+                showcase={get("SpiralLoader")}
                 className="flex-1"
+                contentClassName="items-start"
                 align="center"
               />
             </div>
@@ -189,7 +192,7 @@ export function ShowcaseGrid() {
           <ShowcaseCard
             showcase={get("McpTool")}
             className="h-[400px]"
-            contentClassName="[&>div]:w-full"
+            contentClassName="[&>div]:w-full [&>div]:max-w-an [&>div]:mx-auto"
             align="center"
           />
         </div>
@@ -197,8 +200,9 @@ export function ShowcaseGrid() {
           <div className={stackSplit}>
             <div className="h-full w-full p-1.5">
               <ShowcaseCard
-                showcase={get("ErrorMessage")}
+                showcase={get("QuestionTool")}
                 className="flex-1"
+                contentClassName="[&>div]:w-full [&>div]:max-w-an [&>div]:mx-auto"
                 align="center"
               />
             </div>
@@ -206,15 +210,7 @@ export function ShowcaseGrid() {
               <ShowcaseCard
                 showcase={get("FileAttachment")}
                 className="flex-1"
-                contentClassName="[&>div]:w-full"
-                align="center"
-              />
-            </div>
-            <div className="h-full w-full p-1.5">
-              <ShowcaseCard
-                showcase={get("SpiralLoader")}
-                className="flex-1"
-                contentClassName="items-start"
+                contentClassName="[&>div]:w-full [&>div]:max-w-an [&>div]:mx-auto"
                 align="center"
               />
             </div>

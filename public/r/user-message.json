@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-message",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "file-attachment"
+  ],
+  "files": [
+    {
+      "path": "registry/agent-elements/components/user-message.tsx",
+      "content": "import { memo } from \"react\";\nimport type { UIMessage } from \"ai\";\nimport { cn } from \"../utils/cn\";\nimport { FileAttachment } from \"./input/file-attachment\";\n\nexport type UserMessageProps = {\n  message: UIMessage;\n  className?: string;\n};\n\ntype MessagePart = UIMessage[\"parts\"][number];\n\nfunction isRecord(value: unknown): value is Record<string, unknown> {\n  return typeof value === \"object\" && value !== null;\n}\n\nfunction isTextPart(part: MessagePart): part is { type: \"text\"; text: string } {\n  return (\n    part.type === \"text\" &&\n    typeof (part as { text?: unknown }).text === \"string\"\n  );\n}\n\nfunction getImageUrlFromPart(part: unknown): string | null {\n  if (!isRecord(part)) return null;\n  const type = part.type;\n  if (typeof type !== \"string\") return null;\n\n  if (type === \"image\") {\n    const imagePart = part as { url?: string; image?: string };\n    return imagePart.url ?? imagePart.image ?? null;\n  }\n\n  if (type === \"data-image\") {\n    const dataPart = part as { data?: { url?: string } };\n    return dataPart.data?.url ?? null;\n  }\n\n  if (type === \"file\") {\n    const filePart = part as { mimeType?: string; url?: string; data?: string };\n    if (filePart.mimeType?.startsWith(\"image/\")) {\n      if (filePart.url) return filePart.url;\n      if (filePart.data) {\n        return `data:${filePart.mimeType};base64,${filePart.data}`;\n      }\n    }\n  }\n\n  return null;\n}\n\ntype FilePart = {\n  type: \"file\";\n  filename?: string;\n  name?: string;\n  fileName?: string;\n  size?: number;\n  mimeType?: string;\n  url?: string;\n};\n\nfunction getFileFromPart(part: unknown) {\n  if (!isRecord(part)) return null;\n  if (part.type !== \"file\") return null;\n  const filePart = part as FilePart;\n  const filename =\n    filePart.filename || filePart.name || filePart.fileName || \"Attachment\";\n  const isImage = filePart.mimeType?.startsWith(\"image/\") ?? false;\n  if (isImage) return null;\n  return {\n    filename,\n    size: filePart.size,\n  };\n}\n\nexport const UserMessage = memo(function UserMessage({\n  message,\n  className,\n}: UserMessageProps) {\n  const textParts = message.parts?.filter(isTextPart) ?? [];\n  const text = textParts.map((p) => p.text).join(\"\");\n\n  const images: string[] = [];\n  const files: Array<{ filename: string; size?: number }> = [];\n  for (const part of message.parts ?? []) {\n    const imageUrl = getImageUrlFromPart(part);\n    if (imageUrl) images.push(imageUrl);\n    const file = getFileFromPart(part);\n    if (file) files.push(file);\n  }\n  if (isRecord(message) && Array.isArray(message.experimental_attachments)) {\n    for (const att of message.experimental_attachments as Array<{\n      contentType?: string;\n      url?: string;\n    }>) {\n      if (att.contentType?.startsWith(\"image/\") && att.url) {\n        images.push(att.url);\n      }\n    }\n  }\n\n  if (!text && images.length === 0 && files.length === 0) return null;\n\n  return (\n    <div className={cn(\"flex flex-col items-end gap-1\", className)}>\n      {images.length > 0 &&\n        images.map((url, i) => (\n          <div\n            key={i}\n            className=\"max-w-[200px] p-1.5 bg-an-foreground/4 rounded-an-message\"\n          >\n            <img\n              src={url}\n              alt=\"attachment\"\n              className=\"block object-cover max-w-[184px] max-h-[120px] rounded-an-message-inner\"\n            />\n          </div>\n        ))}\n      {files.length > 0 && (\n        <div className=\"flex flex-col items-end gap-2\">\n          {files.map((file, i) => (\n            <FileAttachment\n              key={`${file.filename}-${i}`}\n              id={`${file.filename}-${i}`}\n              filename={file.filename}\n              size={file.size}\n            />\n          ))}\n        </div>\n      )}\n      {text && (\n        <div className=\"max-w-[calc(95%-40px)] ms-[70px]\">\n          <div className=\"px-3.5 py-1.5 text-sm transition-colors rounded-an-message bg-an-user-message-bg text-an-user-message-text\">\n            <p className=\"leading-5 whitespace-pre-wrap wrap-break-word\">\n              {text}\n            </p>\n          </div>\n        </div>\n      )}\n    </div>\n  );\n});\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/user-message.tsx"
+    },
+    {
+      "path": "registry/agent-elements/utils/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "components/agent-elements/utils/cn.ts"
+    }
+  ]
+}

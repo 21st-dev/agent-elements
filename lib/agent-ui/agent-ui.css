@@ -1,4 +1,4 @@
-/* Agent UI tokens + utilities */
+/* Agent Elements tokens + utilities */
 
 /*
  * AN Agent Chat - CSS Custom Properties
@@ -80,7 +80,10 @@
   --an-context-padding: 12px;
 
   --an-send-button-bg: #60a5fa;
-  --an-send-button-color: #ffffff;
+  /* Dark mode uses a lighter primary (#60a5fa) — pair it with black text so
+     labels like "Approve" / send-arrow have proper contrast instead of
+     low-contrast white-on-light-blue. */
+  --an-send-button-color: #0a0a0a;
 
   --an-tool-background: #141414;
   --an-tool-border-color: #2a2a2a;

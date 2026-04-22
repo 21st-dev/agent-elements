@@ -10,8 +10,9 @@ const COMPONENT_ITEMS = [
   "MessageList",
   "InputBar",
   "Suggestions",
+  "ModelPicker",
+  "ModeSelector",
   "UserMessage",
-  "ErrorMessage",
   "Markdown",
   "SendButton",
   "AttachmentButton",
@@ -34,10 +35,7 @@ const COMPONENT_ITEMS = [
 export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     title: "Home",
-    items: [
-      { label: "Use cases", href: "/docs/use-cases" },
-      { label: "Test Agent", href: "/docs/test-agent" },
-    ],
+    items: [{ label: "Use cases", href: "/docs/use-cases" }],
   },
   {
     title: "Getting Started",

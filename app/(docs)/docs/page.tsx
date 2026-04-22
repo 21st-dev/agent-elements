@@ -1,24 +1,39 @@
+import { CliCommands } from "@/app/components/cli-commands";
 import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { DocNavButton } from "@/app/components/doc-nav-button";
 import { DocPageShell } from "@/app/components/doc-page-shell";
 import { getDocNav } from "@/app/utils/doc-nav";
+import { buildPageMetadata } from "@/app/utils/page-metadata";
 
-const INSTALL_COMMAND = "npm install 21st-sdk-react";
+export const metadata = buildPageMetadata({
+  title: "Getting Started",
+  description:
+    "Add Agent Elements to your React project with the shadcn CLI. Each component installs as source into your codebase so you can style and extend it freely.",
+  path: "/docs",
+  keywords: [
+    "Agent Elements install",
+    "shadcn registry",
+    "shadcn add agent-elements",
+    "React agent UI setup",
+    "Tailwind agent UI",
+    "Next.js AI chat",
+    "Vercel AI SDK setup",
+    "AI chat quickstart",
+  ],
+});
 
-const TAILWIND_IMPORTS = `/* app.css or main.css */
-@source "../node_modules/21st-sdk-react/dist/**/*.{js,jsx,ts,tsx}";
-@import "21st-sdk-react/styles/tailwind";
-@import "tailwindcss";`;
+const SHADCN_INIT_COMMAND = "npx shadcn@latest init";
 
-const BASIC_CHAT_EXAMPLE = `import { AgentChat } from "21st-sdk-react";
+const BASIC_CHAT_EXAMPLE = `"use client";
+
+import { AgentChat } from "@/components/agent-elements/components/agent-chat";
 import type { UIMessage } from "ai";
-import "./app.css";
 
 const messages: UIMessage[] = [
   {
     id: "msg-1",
     role: "assistant",
-    parts: [{ type: "text", text: "Welcome to Agent UI." }],
+    parts: [{ type: "text", text: "Welcome to Agent Elements." }],
   },
 ];
 
@@ -35,8 +50,9 @@ export default function App() {
   );
 }`;
 
-const INPUT_BAR_EXAMPLE = `import { InputBar } from "21st-sdk-react";
-import "./app.css";
+const INPUT_BAR_EXAMPLE = `"use client";
+
+import { InputBar } from "@/components/agent-elements/components/input-bar";
 
 export default function Composer() {
   return (
@@ -54,7 +70,14 @@ export default function GettingStartedPage() {
   const { previousHref, nextHref } = getDocNav("/docs");
 
   return (
-    <DocPageShell>
+    <DocPageShell
+      sections={[
+        { id: "prerequisites", label: "Prerequisites" },
+        { id: "install", label: "Install a component" },
+        { id: "examples", label: "Usage examples" },
+        { id: "recommended", label: "Recommended setup" },
+      ]}
+    >
       <header className="space-y-2">
         <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-start sm:justify-between">
           <h1 className="text-2xl font-medium text-an-foreground">
@@ -62,38 +85,52 @@ export default function GettingStartedPage() {
           </h1>
           <DocNavButton
             title="Getting Started"
-            description="Install the package and import the styles."
-            installCommand={INSTALL_COMMAND}
+            description="Install components with the shadcn CLI."
+            installCommand={`npx shadcn@latest add https://agent-elements.21st.dev/r/agent-chat.json`}
             previousHref={previousHref}
             nextHref={nextHref}
           />
         </div>
         <p className="text-base text-muted-foreground">
-          Install the package and import the styles.
+          Agent Elements ships as a shadcn registry. Pick a component, run the
+          install command, and the source lands directly in your project under{" "}
+          <code className="code-doc">components/agent-elements</code>.
         </p>
       </header>
 
-      <div id="install" className="space-y-3 scroll-mt-8">
-        <div className="text-base font-medium text-an-foreground">Install</div>
-        <DocCodeBlock code={INSTALL_COMMAND} language="bash" />
+      <div id="prerequisites" className="space-y-3 scroll-mt-8">
+        <div className="text-base font-medium text-an-foreground">
+          Prerequisites
+        </div>
+        <p className="text-base text-muted-foreground">
+          A React 19 project with Tailwind CSS v4 and the shadcn CLI
+          initialised. If you have not run it before:
+        </p>
+        <DocCodeBlock code={SHADCN_INIT_COMMAND} language="bash" />
+        <p className="text-base text-muted-foreground">
+          This creates a <code className="code-doc">components.json</code> and
+          sets up the <code className="code-doc">@/*</code> path alias we use
+          below.
+        </p>
       </div>
 
-      <div id="styles" className="space-y-3 scroll-mt-8">
+      <div id="install" className="space-y-3 scroll-mt-8">
         <div className="text-base font-medium text-an-foreground">
-          Import styles
+          Install a component
         </div>
-        <div className="space-y-3">
-          <p className="text-base text-muted-foreground">
-            Import order matters. Load the Agent UI styles before{" "}
-            <code className="code-doc">@import &quot;tailwindcss&quot;</code> so
-            tokens are registered first.
-          </p>
-          <DocCodeBlock code={TAILWIND_IMPORTS} language="css" />
-          <p className="text-base text-muted-foreground">
-            The <code className="code-doc">@source</code> path is relative to
-            your CSS file. Adjust it if your styles live in a nested directory.
-          </p>
-        </div>
+        <p className="text-base text-muted-foreground">
+          Each component is its own registry item. Installing{" "}
+          <code className="code-doc">agent-chat</code> pulls in every piece it
+          needs (message list, input bar, tool renderers, etc.) via{" "}
+          <code className="code-doc">registryDependencies</code>.
+        </p>
+        <CliCommands name="agent-chat" />
+        <p className="text-base text-muted-foreground">
+          Prefer a smaller footprint? Install only what you need — for example{" "}
+          <code className="code-doc">input-bar</code> or{" "}
+          <code className="code-doc">markdown</code>. Browse the sidebar for
+          the full list.
+        </p>
       </div>
 
       <div id="examples" className="space-y-4 scroll-mt-8">

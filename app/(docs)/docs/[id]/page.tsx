@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getComponentProps } from "@/app/components/[id]/api-reference";
 import {
   COMPONENT_DOCS,
@@ -7,10 +8,130 @@ import {
 } from "@/app/data/component-docs";
 import { DocCodeBlock } from "@/app/components/doc-code-block";
 import { ComponentPreview } from "@/app/components/component-preview";
+
+/**
+ * Per-component overrides for the detail preview pane height.
+ * Small widgets (pickers, buttons) don't need the default 450px canvas.
+ * Keys are normalized component ids (kebab-case).
+ */
+const PREVIEW_HEIGHTS: Record<string, string> = {
+  "model-picker": "140px",
+  "mode-selector": "140px",
+  "send-button": "140px",
+  "attachment-button": "140px",
+  "spiral-loader": "140px",
+  "text-shimmer": "140px",
+};
+
+/**
+ * Component ids whose preview should be horizontally centered rather than
+ * stretched to fill the pane. Use for small widgets that read as a single
+ * control (buttons, pickers, loaders). Tool components stay left-aligned
+ * because that matches how they render in the transcript.
+ */
+const COMPACT_PREVIEW_IDS = new Set<string>([
+  "send-button",
+  "attachment-button",
+  "model-picker",
+  "mode-selector",
+  "spiral-loader",
+  "text-shimmer",
+  "file-attachment",
+]);
+
+/**
+ * Component ids whose preview should render edge-to-edge (no pane padding).
+ * Use for chat-style components whose internal scroll should span the full
+ * preview card.
+ */
+const FULLBLEED_PREVIEW_IDS = new Set<string>([
+  "message-list",
+  "agent-chat",
+]);
+
+/**
+ * Per-example height overrides keyed by previewId. Use when a specific
+ * example needs more room than its parent component's compact height
+ * (e.g. a picker docs page is compact, but its "Inside InputBar" example
+ * embeds a full composer).
+ */
+const EXAMPLE_HEIGHTS: Record<string, string> = {
+  "ModelPicker/in-input-bar": "220px",
+  "ModeSelector/in-input-bar": "220px",
+  "FileAttachment/basic": "220px",
+  "FileAttachment/image": "220px",
+  "FileAttachment/removable": "220px",
+};
+
+/**
+ * Example previewIds that should render full-width (not compact-centered)
+ * even when the parent doc page is compact. Use for examples that embed a
+ * full composer or a wide layout inside a compact page.
+ */
+const FULLWIDTH_EXAMPLE_IDS = new Set<string>([
+  "ModelPicker/in-input-bar",
+  "ModeSelector/in-input-bar",
+]);
+
+/**
+ * Component ids whose preview should be constrained to the chat column
+ * width (matches InputBar's max-w-an). Use for tool renderers and message
+ * bubbles so they read as they would inline in a transcript.
+ */
+const CHAT_WIDTH_PREVIEW_IDS = new Set<string>([
+  "bash-tool",
+  "edit-tool",
+  "search-tool",
+  "todo-tool",
+  "plan-tool",
+  "question-tool",
+  "tool-group",
+  "subagent-tool",
+  "mcp-tool",
+  "thinking-tool",
+  "generic-tool",
+  "error-message",
+  "user-message",
+]);
 import { ComponentExamplePreview } from "@/app/components/component-example-preview";
 import { DocNavButton } from "@/app/components/doc-nav-button";
+import { PreviewCodeTabs } from "@/app/components/preview-code-tabs";
+import { buildExampleSource } from "@/app/lib/wrap-example-code";
+import { ComponentSource } from "@/app/components/component-source";
+import { CliCommands } from "@/app/components/cli-commands";
+import { getPrimarySourcePath } from "@/app/lib/component-source";
 import { cn } from "@/lib/utils";
 import { Markdown } from "@/lib/agent-ui/components/markdown";
+import { buildPageMetadata } from "@/app/utils/page-metadata";
+import { getComponentSeo } from "@/app/utils/component-seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string | string[] }>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  const rawId = Array.isArray(resolvedParams.id)
+    ? resolvedParams.id[0]
+    : resolvedParams.id;
+  const normalizedId = (rawId ?? "").toLowerCase();
+  const component = COMPONENT_DOCS.find(
+    (item) => componentIdFromName(item.name) === normalizedId,
+  );
+  if (!component) {
+    return {
+      title: "Component not found",
+      robots: { index: false, follow: false },
+    };
+  }
+  const seo = getComponentSeo(component.name);
+  return buildPageMetadata({
+    title: component.name,
+    description: seo.description,
+    keywords: seo.keywords,
+    path: `/docs/${componentIdFromName(component.name)}`,
+  });
+}
 
 export default async function ComponentPage({
   params,
@@ -71,12 +192,14 @@ export default async function ComponentPage({
     component.name,
     usageBlock?.content,
   );
+  const hasSource = Boolean(getPrimarySourcePath(normalizedId));
   const sections = [
     { id: "overview", label: component.name },
     { id: "installation", label: "Getting Started" },
     ...(exampleBlocks.length > 0
       ? [{ id: "examples", label: "Examples", children: exampleSections }]
       : []),
+    ...(hasSource ? [{ id: "source", label: "Source" }] : []),
     ...(apiProps && apiProps.length > 0
       ? [{ id: "api", label: "API reference" }]
       : []),
@@ -100,7 +223,7 @@ export default async function ComponentPage({
                 code: block.code,
               }))}
               apiProps={apiProps}
-              installCommand="npm install 21st-sdk-react"
+              installCommand={`npx shadcn@latest add https://agent-elements.21st.dev/r/${normalizedId}.json`}
               previousHref={resolvedPreviousHref}
               nextHref={nextHref}
             />
@@ -110,37 +233,34 @@ export default async function ComponentPage({
             className="text-base text-muted-foreground [&_.an-md-p]:text-base [&_a]:text-an-primary-color [&_a]:underline-offset-2 [&_a:hover]:underline text-pretty"
           />
         </div>
-        <div className="rounded-[8px] bg-doc-surface outline outline-foreground/8 overflow-hidden w-full">
-          <div
-            className={cn(
-              "w-full min-h-[200px] flex items-center justify-center p-6",
-              component.name === "MessageList" ||
-                (component.name === "AgentChat" && "py-0 px-0"),
-            )}
-          >
-            <div className="mx-auto w-full">
-              <ComponentPreview name={component.name} />
-            </div>
-          </div>
-          {codeBlock && (
-            <div className="border-t border-foreground/8">
+        <PreviewCodeTabs
+          preview={<ComponentPreview name={component.name} />}
+          code={
+            codeBlock ? (
               <DocCodeBlock
                 code={codeBlock.content}
                 language="tsx"
                 variant="plain"
               />
-            </div>
-          )}
-        </div>
+            ) : null
+          }
+          codeText={codeBlock?.content}
+          height={PREVIEW_HEIGHTS[normalizedId] ?? "450px"}
+          previewClassName={
+            COMPACT_PREVIEW_IDS.has(normalizedId)
+              ? "[&_[data-slot=preview]]:!w-auto"
+              : FULLBLEED_PREVIEW_IDS.has(normalizedId)
+                ? "!p-0 !items-stretch [&_[data-slot=preview]]:h-full"
+                : CHAT_WIDTH_PREVIEW_IDS.has(normalizedId)
+                  ? "[align-items:safe_center] [&_[data-slot=preview]]:!max-w-an [&_[data-slot=preview]]:!mx-auto"
+                  : undefined
+          }
+        />
         <div id="installation" className="space-y-3 scroll-mt-8">
           <div className="text-base font-medium text-an-foreground">
             Getting Started
           </div>
-          <DocCodeBlock
-            code="npm install 21st-sdk-react"
-            language="bash"
-            variant="default"
-          />
+          <CliCommands name={normalizedId} />
         </div>
         {exampleBlocks.length > 0 && (
           <div id="examples" className="space-y-4 scroll-mt-8">
@@ -151,21 +271,63 @@ export default async function ComponentPage({
               <div
                 key={block.title}
                 id={`example-${componentIdFromName(block.title)}`}
-                className="rounded-[8px] border border-border bg-background overflow-hidden"
+                className="space-y-2 scroll-mt-8"
               >
-                <div className="px-3 py-2 text-base font-medium text-an-foreground border-b border-foreground/8">
+                <div className="text-sm font-medium text-an-foreground">
                   {block.title}
                 </div>
-                <div className="p-4 bg-background border-b border-foreground/8">
-                  <ComponentExamplePreview previewId={block.previewId} />
-                </div>
-                <DocCodeBlock
-                  code={block.code}
-                  language="tsx"
-                  variant="plain"
-                />
+                {(() => {
+                  const fullCode = buildExampleSource(
+                    component.name,
+                    block.code,
+                  );
+                  return (
+                    <PreviewCodeTabs
+                      preview={
+                        <ComponentExamplePreview previewId={block.previewId} />
+                      }
+                      code={
+                        <DocCodeBlock
+                          code={fullCode}
+                          language="tsx"
+                          variant="plain"
+                        />
+                      }
+                      codeText={fullCode}
+                      height={
+                        EXAMPLE_HEIGHTS[block.previewId] ??
+                        (FULLBLEED_PREVIEW_IDS.has(normalizedId)
+                          ? "450px"
+                          : (PREVIEW_HEIGHTS[normalizedId] ?? "450px"))
+                      }
+                      previewClassName={
+                        FULLWIDTH_EXAMPLE_IDS.has(block.previewId)
+                          ? undefined
+                          : COMPACT_PREVIEW_IDS.has(normalizedId)
+                            ? "[&_[data-slot=preview]]:!w-auto"
+                            : FULLBLEED_PREVIEW_IDS.has(normalizedId)
+                              ? "!p-0 !items-stretch [&_[data-slot=preview]]:h-full"
+                              : CHAT_WIDTH_PREVIEW_IDS.has(normalizedId)
+                                ? "[align-items:safe_center] [&_[data-slot=preview]]:!max-w-an [&_[data-slot=preview]]:!mx-auto"
+                                : undefined
+                      }
+                    />
+                  );
+                })()}
               </div>
             ))}
+          </div>
+        )}
+        {hasSource && (
+          <div id="source" className="space-y-3 scroll-mt-8">
+            <div className="text-base font-medium text-an-foreground">
+              Source
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Copy and paste the following code into your project, or run the
+              install command above to pull it in automatically.
+            </p>
+            <ComponentSource name={normalizedId} />
           </div>
         )}
         {apiProps && apiProps.length > 0 && (

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-shimmer",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/agent-elements/components/text-shimmer.tsx",
+      "content": "import React from \"react\";\nimport { cn } from \"../utils/cn\";\n\nexport type TextShimmerProps = {\n  children: React.ReactNode;\n  as?: React.ElementType;\n  className?: string;\n  duration?: number;\n  spread?: number;\n  delay?: number;\n};\n\nfunction TextShimmerComponent({\n  children,\n  as: Component = \"p\",\n  className,\n  duration = 2,\n  spread = 100,\n  delay = 0,\n}: TextShimmerProps) {\n  const style = {\n    \"--an-shimmer-duration\": `${duration}s`,\n    \"--an-shimmer-spread\": `${spread}px`,\n    animationDelay: delay > 0 ? `${delay}s` : undefined,\n    animationDuration: `${duration}s`,\n    animationIterationCount: \"infinite\",\n    animationTimingFunction: \"linear\",\n  } as React.CSSProperties;\n\n  return (\n    <Component\n      className={cn(\"an-text-shimmer\", \"an-text-shimmer--active\", className)}\n      style={style}\n    >\n      {children}\n    </Component>\n  );\n}\n\nexport const TextShimmer = React.memo(TextShimmerComponent);\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/text-shimmer.tsx"
+    },
+    {
+      "path": "registry/agent-elements/utils/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "components/agent-elements/utils/cn.ts"
+    }
+  ]
+}

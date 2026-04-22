@@ -31,6 +31,11 @@ export function SearchGroupRich({
   const searchQuery =
     toolSteps.find((s) => s.searchQuery)?.searchQuery ?? "searching...";
   const totalResults = results.length;
+  // Only expose the expand affordance once there is something useful to show.
+  // While the search is still streaming we have no results yet and the panel
+  // header is just "Searched for <same query>" — redundant with the row
+  // label. Once results arrive the panel becomes meaningful.
+  const hasExpandableContent = totalResults > 0;
 
   function CompleteTracker({
     step,
@@ -52,7 +57,7 @@ export function SearchGroupRich({
         shimmerLabel="Searching..."
         completeLabel={`Found ${totalResults} results`}
         isAnimating={anyAnimating}
-        expandable={true}
+        expandable={hasExpandableContent}
         defaultOpen={defaultOpen}
       >
         <div className="rounded-an-tool-border-radius overflow-hidden bg-an-tool-background border border-border">

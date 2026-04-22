@@ -5,7 +5,6 @@ import {
   MessageList,
   InputBar,
   UserMessage,
-  ErrorMessage,
   Markdown,
   AttachmentButton,
   SendButton,
@@ -25,6 +24,17 @@ import {
 } from "@/lib/agent-ui";
 import { TextShimmer } from "@/lib/agent-ui/components/text-shimmer";
 import { parseMcpToolType } from "@/lib/agent-ui/components/tools/tool-registry";
+import {
+  ModelPicker,
+  ModeSelector,
+  AgentModeIcon,
+  PlanModeIcon,
+} from "@/lib/agent-ui";
+import type { ModeOption } from "@/lib/agent-ui";
+import {
+  CLAUDE_MODELS,
+  DEFAULT_MODEL_ID,
+} from "@/lib/agent-ui/models";
 import {
   IconCalendar,
   IconCode,
@@ -60,7 +70,7 @@ const sampleMessages: UIMessage[] = [
   {
     id: "msg-assistant",
     role: "assistant",
-    parts: [textPart("Agent UI preview")],
+    parts: [textPart("Agent Elements preview")],
   },
   {
     id: "msg-user-2",
@@ -106,6 +116,11 @@ const sampleMessages: UIMessage[] = [
       ),
     ],
   },
+];
+
+const demoModes: ModeOption[] = [
+  { id: "agent", label: "Agent", icon: AgentModeIcon },
+  { id: "plan", label: "Plan", icon: PlanModeIcon },
 ];
 
 const inputSuggestions = [
@@ -156,12 +171,29 @@ function SuggestionsInputPreview() {
   );
 }
 
+function AttachmentButtonPreview() {
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+  return (
+    <>
+      <AttachmentButton onClick={() => inputRef.current?.click()} />
+      <input
+        ref={inputRef}
+        type="file"
+        className="sr-only"
+        onChange={() => {
+          /* demo only — showcase picker opens, selected file is discarded */
+        }}
+      />
+    </>
+  );
+}
+
 const readyStatus: ChatStatus = "ready";
 
 const streamingMarkdownContent = [
   "# Release Notes",
   "",
-  "Welcome to the **Agent UI** showcase! Here's a breakdown of the latest features and improvements designed to enhance your development workflow.",
+  "Welcome to the **Agent Elements** showcase! Here's a breakdown of the latest features and improvements designed to enhance your development workflow.",
   "",
   "## ✨ Key Highlights",
   "",
@@ -182,7 +214,7 @@ const streamingMarkdownContent = [
   "Integrating the `Markdown` component is straightforward:",
   "",
   "```tsx",
-  "import { Markdown } from '@/lib/agent-ui';",
+  "import { Markdown } from '@/components/agent-elements/components/markdown';",
   "",
   "export function ChatMessage({ content }) {",
   "  return <Markdown content={content} />;",
@@ -398,7 +430,7 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
     pad: "p-0",
     contentClassName: "h-full",
     node: (
-      <div className="h-[420px] w-full">
+      <div className="h-full w-full">
         <AgentChat
           messages={sampleMessages}
           status={readyStatus}
@@ -439,6 +471,15 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
           status={readyStatus}
           onStop={noop}
           onAttach={noop}
+          leftActions={
+            <>
+              <ModeSelector modes={demoModes} defaultValue="agent" />
+              <ModelPicker
+                models={CLAUDE_MODELS}
+                defaultValue={DEFAULT_MODEL_ID}
+              />
+            </>
+          }
           className="pb-0 sm:pb-3"
         />
       </div>
@@ -451,19 +492,17 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
     contentClassName: "h-full",
     node: <SuggestionsInputPreview />,
   },
-  { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
   {
-    name: "ErrorMessage",
-    align: "stretch",
-    pad: "px-4 py-6",
-    contentClassName: "w-full",
+    name: "ModelPicker",
     node: (
-      <ErrorMessage
-        title="Command failed"
-        message="The sandbox exited with status 137 while running pnpm test."
-      />
+      <ModelPicker models={CLAUDE_MODELS} defaultValue={DEFAULT_MODEL_ID} />
     ),
   },
+  {
+    name: "ModeSelector",
+    node: <ModeSelector modes={demoModes} defaultValue="agent" />,
+  },
+  { name: "UserMessage", node: <UserMessage message={sampleMessages[0]!} /> },
   {
     name: "Markdown",
     align: "stretch",
@@ -477,7 +516,7 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
   },
   {
     name: "AttachmentButton",
-    node: <AttachmentButton onClick={noop} />,
+    node: <AttachmentButtonPreview />,
   },
   { name: "SendButton", node: <SendButton state="typing" /> },
   {
@@ -516,19 +555,26 @@ export const COMPONENT_SHOWCASES: ComponentShowcase[] = [
   },
   {
     name: "SpiralLoader",
-    node: <SpiralLoader size={32} />,
+    node: (
+      <div className="flex items-center gap-2">
+        <SpiralLoader size={16} />
+        <TextShimmer as="span" duration={1.2} className="text-sm">
+          Thinking
+        </TextShimmer>
+      </div>
+    ),
   },
   {
     name: "BashTool",
     align: "stretch",
     node: <BashTool part={bashPart} />,
-    contentClassName: "[&>div]:w-full",
+    contentClassName: "[&>div]:w-full [&>div]:max-w-an [&>div]:mx-auto",
   },
   {
     name: "EditTool",
     align: "stretch",
     node: <EditTool part={editPart} />,
-    contentClassName: "[&>div]:w-full",
+    contentClassName: "[&>div]:w-full [&>div]:max-w-an [&>div]:mx-auto",
   },
   { name: "QuestionTool", node: <QuestionTool part={questionPart} /> },
   {

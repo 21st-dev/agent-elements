@@ -68,13 +68,14 @@ export const PlanTool = memo(function PlanTool({
     <div className="an-tool-plan rounded-an-tool-border-radius border border-border bg-an-tool-background overflow-hidden">
       <div className="h-7 pl-3 pr-2.5 flex items-center justify-between">
         <div className="min-w-0 flex items-center gap-1">
-          <IconFileDescription className="w-3.5 h-3.5 text-an-tool-color-muted shrink-0" />
+          {isPending ? (
+            <IconSpinner className="w-3 h-3 text-an-tool-color-muted animate-spin shrink-0" />
+          ) : (
+            <IconFileDescription className="w-3.5 h-3.5 text-an-tool-color-muted shrink-0" />
+          )}
           <span className="text-xs text-an-tool-color-muted truncate">
             {fileName}
           </span>
-          {isPending && (
-            <IconSpinner className="w-3.5 h-3.5 text-an-tool-color-muted animate-spin" />
-          )}
         </div>
         <button
           type="button"
@@ -121,7 +122,7 @@ export const PlanTool = memo(function PlanTool({
                       <button
                         type="button"
                         onClick={handleApprove}
-                        className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color"
+                        className="h-5 px-1.5 rounded-[4px] text-xs font-medium bg-an-primary-color text-an-send-button-color hover:bg-an-primary-color/90 active:scale-[0.98] transition-[background-color,transform] duration-150"
                       >
                         {approveText}
                       </button>
@@ -138,7 +139,7 @@ export const PlanTool = memo(function PlanTool({
         </div>
 
         {(isExpanded || !hasSummary) && (
-          <div className="mt-2 flex items-center justify-between pb-2 pl-3.5 pr-2">
+          <div className="mt-2 flex items-center justify-between pt-1.5 pb-2 pl-3.5 pr-2 border-t border-border bg-an-tool-background">
             <button
               type="button"
               onClick={() => setIsExpanded((prev) => !prev)}
@@ -150,7 +151,7 @@ export const PlanTool = memo(function PlanTool({
               <button
                 type="button"
                 onClick={handleApprove}
-                className="h-5 px-1.5 rounded-[4px] text-xs bg-an-primary-color text-an-send-button-color"
+                className="h-5 px-1.5 rounded-[4px] text-xs font-medium bg-an-primary-color text-an-send-button-color hover:bg-an-primary-color/90 active:scale-[0.98] transition-[background-color,transform] duration-150"
               >
                 {approveText}
               </button>

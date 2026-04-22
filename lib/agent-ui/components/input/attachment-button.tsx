@@ -12,10 +12,13 @@ export const AttachmentButton = memo(function AttachmentButton({
     <button
       type="button"
       onClick={onClick}
-      className="size-7 rounded-full flex items-center justify-center hover:bg-foreground/6 transition-colors cursor-pointer"
+      className="size-7 rounded-full flex items-center justify-center hover:bg-muted transition-colors cursor-pointer"
       aria-label="Attach"
     >
-      <IconPlus className="w-4 h-4 text-foreground/30" strokeWidth={2} />
+      <IconPlus
+        className="w-4 h-4 text-neutral-400 dark:text-neutral-600"
+        strokeWidth={2}
+      />
     </button>
   );
 });

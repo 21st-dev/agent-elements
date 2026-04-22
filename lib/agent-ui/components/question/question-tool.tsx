@@ -18,6 +18,7 @@ export type QuestionToolPart = {
     onPreviousQuestion?: () => void;
     onNextQuestion?: () => void;
     submitLabel?: string;
+    nextLabel?: string;
     skipLabel?: string;
     allowSkip?: boolean;
     onSubmitAnswer?: (answer: QuestionAnswer) => void;
@@ -163,6 +164,7 @@ export function QuestionTool({ part }: QuestionToolProps) {
           totalQuestions={totalQuestions}
           initialAnswer={localAnswers[clampedIndex]}
           submitLabel={part.input?.submitLabel}
+          nextLabel={part.input?.nextLabel}
           skipLabel={part.input?.skipLabel}
           allowSkip={part.input?.allowSkip}
           onSubmit={(nextAnswer) => {

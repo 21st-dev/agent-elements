@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-button",
+  "type": "registry:ui",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/agent-elements/components/input/attachment-button.tsx",
+      "content": "import { memo } from \"react\";\nimport { IconPlus } from \"@tabler/icons-react\";\n\nexport type AttachmentButtonProps = {\n  onClick?: () => void;\n};\n\nexport const AttachmentButton = memo(function AttachmentButton({\n  onClick,\n}: AttachmentButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      onClick={onClick}\n      className=\"size-7 rounded-full flex items-center justify-center hover:bg-muted transition-colors cursor-pointer\"\n      aria-label=\"Attach\"\n    >\n      <IconPlus\n        className=\"w-4 h-4 text-neutral-400 dark:text-neutral-600\"\n        strokeWidth={2}\n      />\n    </button>\n  );\n});\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/input/attachment-button.tsx"
+    }
+  ]
+}

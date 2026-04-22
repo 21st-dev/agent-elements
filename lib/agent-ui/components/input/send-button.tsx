@@ -1,4 +1,4 @@
-import { IconArrowUp, IconPlayerStop } from "@tabler/icons-react";
+import { IconArrowUp, IconPlayerStopFilled } from "@tabler/icons-react";
 import { cn } from "../../utils/cn";
 
 export type SendButtonProps = {
@@ -12,7 +12,7 @@ export function SendButton({ state }: SendButtonProps) {
   if (isStreaming) {
     return (
       <div className="size-7 rounded-full bg-foreground flex items-center justify-center cursor-pointer">
-        <IconPlayerStop className="size-4 text-background" />
+        <IconPlayerStopFilled className="size-4 text-background" />
       </div>
     );
   }
@@ -21,15 +21,18 @@ export function SendButton({ state }: SendButtonProps) {
     <div
       className={cn(
         "size-7 rounded-full flex items-center justify-center",
-        isTyping ? "bg-an-send-button-bg" : "bg-foreground/6 opacity-40",
+        isTyping
+          ? "bg-an-send-button-bg cursor-pointer"
+          : "bg-muted cursor-default",
       )}
     >
       <IconArrowUp
-        className={
+        className={cn(
+          "size-4",
           isTyping
-            ? "size-4 text-an-send-button-color"
-            : "size-4 text-foreground/30"
-        }
+            ? "text-an-send-button-color"
+            : "text-neutral-400 dark:text-neutral-600",
+        )}
       />
     </div>
   );

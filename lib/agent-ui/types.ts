@@ -139,6 +139,14 @@ export type AgentChatProps = {
   /** Show copy toolbar on text turns */
   showCopyToolbar?: boolean;
 
+  /**
+   * Where to position the scroll container on initial mount.
+   * - "bottom" (default): classic chat behavior, pinned to the latest message.
+   * - "top": start from the top of the conversation — useful for static demos
+   *   or read-only transcripts where the user should read top-to-bottom.
+   */
+  initialScrollBehavior?: "bottom" | "top";
+
   suggestions?: InputSuggestions;
 
   emptyStatePosition?: "default" | "center";

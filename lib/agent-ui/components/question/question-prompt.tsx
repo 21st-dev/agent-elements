@@ -39,7 +39,12 @@ export type QuestionPromptProps = {
   onPreviousQuestion?: () => void;
   onNextQuestion?: () => void;
   initialAnswer?: QuestionAnswer;
+  /** Label for the primary action on the LAST question (default "Send"). */
   submitLabel?: string;
+  /** Label for the primary action when there are more questions ahead
+   *  (default "Next"). The host (e.g. QuestionTool) is expected to advance
+   *  to the next question after onSubmit fires. */
+  nextLabel?: string;
   skipLabel?: string;
   allowSkip?: boolean;
   onSubmit: (answer: QuestionAnswer) => void;
@@ -54,6 +59,7 @@ export function QuestionPrompt({
   onPreviousQuestion,
   onNextQuestion,
   submitLabel = "Send",
+  nextLabel = "Next",
   skipLabel = "Skip",
   allowSkip = true,
   initialAnswer,
@@ -72,6 +78,8 @@ export function QuestionPrompt({
     resolvedTotal > 1 && (!!onPreviousQuestion || !!onNextQuestion);
   const canGoPrev = clampedIndex > 1;
   const canGoNext = clampedIndex < resolvedTotal;
+  const isLastQuestion = clampedIndex >= resolvedTotal;
+  const primaryLabel = isLastQuestion ? submitLabel : nextLabel;
 
   useEffect(() => {
     if (!initialAnswer || initialAnswer.kind === "skip") {
@@ -314,7 +322,7 @@ export function QuestionPrompt({
             <button
               type="button"
               onClick={handleSkip}
-              className="h-6 px-2 rounded-[4px] text-sm text-muted-foreground hover:text-an-tool-color"
+              className="h-6 px-2 rounded-[4px] text-sm text-muted-foreground hover:text-an-tool-color hover:bg-muted/50 active:scale-[0.98] transition-[background-color,color,transform] duration-150"
             >
               {skipLabel}
             </button>
@@ -323,9 +331,9 @@ export function QuestionPrompt({
             type="button"
             onClick={handleSubmit}
             disabled={!canSubmit}
-            className="h-6 px-2.5 rounded-[4px] text-sm bg-an-primary-color text-an-send-button-color disabled:opacity-60"
+            className="h-6 px-2.5 rounded-[4px] text-sm font-medium bg-an-primary-color text-an-send-button-color hover:bg-an-primary-color/90 active:scale-[0.98] transition-[background-color,transform] duration-150 disabled:opacity-60 disabled:hover:bg-an-primary-color disabled:active:scale-100"
           >
-            {submitLabel}
+            {primaryLabel}
           </button>
         </div>
       </div>

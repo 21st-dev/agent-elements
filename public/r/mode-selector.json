@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mode-selector",
+  "type": "registry:ui",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/agent-elements/components/input/mode-selector.tsx",
+      "content": "\"use client\";\n\nimport { memo, useCallback, useState } from \"react\";\nimport type { ComponentType } from \"react\";\nimport { IconCheck, IconChevronDown } from \"@tabler/icons-react\";\nimport { cn } from \"../../utils/cn\";\nimport { Popover } from \"./popover\";\n\nexport type ModeOption = {\n  id: string;\n  label: string;\n  icon?: ComponentType<{ className?: string }>;\n  description?: string;\n};\n\nexport type ModeSelectorProps = {\n  modes: ModeOption[];\n  value?: string;\n  defaultValue?: string;\n  onChange?: (modeId: string) => void;\n  className?: string;\n};\n\nexport const ModeSelector = memo(function ModeSelector({\n  modes,\n  value,\n  defaultValue,\n  onChange,\n  className,\n}: ModeSelectorProps) {\n  const isControlled = value !== undefined;\n  const [internalValue, setInternalValue] = useState(defaultValue);\n  const activeId = isControlled ? value : internalValue;\n  const activeMode = modes.find((m) => m.id === activeId) ?? modes[0];\n  const [open, setOpen] = useState(false);\n\n  const handleSelect = useCallback(\n    (id: string) => {\n      if (!isControlled) setInternalValue(id);\n      onChange?.(id);\n      setOpen(false);\n    },\n    [isControlled, onChange],\n  );\n\n  if (modes.length === 0) return null;\n  const ActiveIcon = activeMode?.icon;\n  const hasMultiple = modes.length > 1;\n\n  const trigger = (\n    <button\n      type=\"button\"\n      className={cn(\n        \"inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2 text-[12px] leading-4 text-foreground/40 transition-colors hover:bg-foreground/6 cursor-pointer\",\n        !hasMultiple && \"pointer-events-none\",\n        className,\n      )}\n      aria-label=\"Select mode\"\n    >\n      {ActiveIcon && <ActiveIcon className=\"size-3.5 shrink-0\" />}\n      <span className=\"font-medium\">{activeMode?.label}</span>\n      {hasMultiple && <IconChevronDown className=\"size-3 text-foreground/40\" />}\n    </button>\n  );\n\n  if (!hasMultiple) return trigger;\n\n  return (\n    <Popover\n      open={open}\n      onOpenChange={setOpen}\n      side=\"top\"\n      align=\"start\"\n      trigger={trigger}\n    >\n      {modes.map((mode) => {\n        const isActive = mode.id === activeMode?.id;\n        const Icon = mode.icon;\n        return (\n          <button\n            key={mode.id}\n            type=\"button\"\n            onClick={() => handleSelect(mode.id)}\n            className={cn(\n              \"flex w-full items-start gap-2 rounded-[6px] px-2 py-1.5 text-left text-[12px] leading-4 text-an-foreground transition-colors hover:bg-foreground/6 cursor-pointer\",\n              isActive && \"bg-foreground/6\",\n            )}\n          >\n            {Icon && <Icon className=\"mt-0.5 size-3.5 shrink-0\" />}\n            <span className=\"flex-1 min-w-0\">\n              <span className=\"block truncate font-medium\">{mode.label}</span>\n              {mode.description && (\n                <span className=\"block truncate text-foreground/40\">\n                  {mode.description}\n                </span>\n              )}\n            </span>\n            {isActive && (\n              <IconCheck className=\"mt-0.5 size-3.5 shrink-0 text-foreground/60\" />\n            )}\n          </button>\n        );\n      })}\n    </Popover>\n  );\n});\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/input/mode-selector.tsx"
+    },
+    {
+      "path": "registry/agent-elements/utils/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "components/agent-elements/utils/cn.ts"
+    },
+    {
+      "path": "registry/agent-elements/components/input/popover.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { cn } from \"../../utils/cn\";\n\nexport type PopoverSide = \"top\" | \"bottom\" | \"left\" | \"right\";\nexport type PopoverAlign = \"start\" | \"center\" | \"end\";\n\nexport type PopoverProps = {\n  trigger: ReactNode;\n  children: ReactNode;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  side?: PopoverSide;\n  align?: PopoverAlign;\n  sideOffset?: number;\n  className?: string;\n};\n\nexport function Popover({\n  trigger,\n  children,\n  open,\n  defaultOpen,\n  onOpenChange,\n  side = \"top\",\n  align = \"start\",\n  sideOffset = 6,\n  className,\n}: PopoverProps) {\n  return (\n    <BasePopover.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}\n    >\n      <BasePopover.Trigger\n        render={(props) => (\n          <span {...props} className=\"inline-flex\">\n            {trigger}\n          </span>\n        )}\n      />\n      <BasePopover.Portal>\n        <BasePopover.Positioner side={side} align={align} sideOffset={sideOffset}>\n          <BasePopover.Popup\n            className={cn(\n              \"min-w-[180px] rounded-[10px] border border-an-border-color bg-an-background p-1 shadow-lg outline-none\",\n              \"text-an-foreground\",\n              className,\n            )}\n          >\n            {children}\n          </BasePopover.Popup>\n        </BasePopover.Positioner>\n      </BasePopover.Portal>\n    </BasePopover.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/input/popover.tsx"
+    }
+  ]
+}

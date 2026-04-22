@@ -21,6 +21,9 @@ export { FileAttachment } from "./components/input/file-attachment";
 export { Suggestions } from "./components/input/suggestions";
 export { QuestionPrompt } from "./components/question/question-prompt";
 export { useInputTyping } from "./components/input/input-typing";
+export { Popover } from "./components/input/popover";
+export { ModelPicker, ModelBadge } from "./components/input/model-picker";
+export { ModeSelector } from "./components/input/mode-selector";
 export { TextShimmer } from "./components/text-shimmer";
 export { SpiralLoader } from "./components/spiral-loader";
 export type { MessageListProps } from "./components/message-list";
@@ -35,6 +38,19 @@ export type {
   SuggestionItem,
 } from "./components/input/suggestions";
 export type { SendButtonProps } from "./components/input/send-button";
+export type {
+  PopoverProps,
+  PopoverSide,
+  PopoverAlign,
+} from "./components/input/popover";
+export type {
+  ModelPickerProps,
+  ModelBadgeProps,
+} from "./components/input/model-picker";
+export type {
+  ModeSelectorProps,
+  ModeOption,
+} from "./components/input/mode-selector";
 export type { QuestionPromptProps } from "./components/question/question-prompt";
 export type {
   QuestionConfig,
@@ -111,6 +127,8 @@ export {
 export { loadGoogleFont } from "./utils/load-google-font";
 
 export { FileExtIcon } from "./icons/file-ext-icon";
+export { AgentModeIcon, PlanModeIcon } from "./icons/mode-icons";
+export type { ModeIconProps } from "./icons/mode-icons";
 
 // Models
 export {

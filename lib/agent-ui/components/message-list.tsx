@@ -26,6 +26,13 @@ export type MessageListProps = {
   className?: string;
   showCopyToolbar?: boolean;
   suppressQuestionTool?: boolean;
+  /**
+   * Where to position the scroll container on initial mount.
+   * - "bottom" (default): classic chat behavior, pinned to the latest message.
+   * - "top": start from the top of the conversation — useful for static demos
+   *   or read-only transcripts where the user should read top-to-bottom.
+   */
+  initialScrollBehavior?: "bottom" | "top";
   slots?: {
     UserMessage?: React.ComponentType<{
       message: UIMessage;
@@ -262,6 +269,7 @@ export const MessageList = memo(function MessageList({
   className,
   showCopyToolbar = true,
   suppressQuestionTool = false,
+  initialScrollBehavior = "bottom",
   slots,
   classNames,
   toolRenderers,
@@ -377,8 +385,13 @@ export const MessageList = memo(function MessageList({
     const contentWrapper = contentWrapperRef.current;
     if (!container || !contentWrapper) return;
 
-    container.scrollTop = container.scrollHeight;
-    shouldAutoScrollRef.current = true;
+    if (initialScrollBehavior === "top") {
+      container.scrollTop = 0;
+      shouldAutoScrollRef.current = false;
+    } else {
+      container.scrollTop = container.scrollHeight;
+      shouldAutoScrollRef.current = true;
+    }
 
     let lastContentHeight = contentWrapper.getBoundingClientRect().height;
     let prevScrollHeight = container.scrollHeight;
@@ -503,21 +516,30 @@ export const MessageList = memo(function MessageList({
                       isMounted && userCreatedAt
                         ? formatTimestamp(new Date(userCreatedAt))
                         : undefined;
+                    // Only render the toolbar when it has content — copy
+                    // button (gated by showCopyToolbar) or a timestamp.
+                    // Otherwise a 28px-tall empty row inflates the gap to the
+                    // assistant reply.
+                    const showUserToolbar =
+                      (showCopyToolbar && Boolean(text)) ||
+                      Boolean(userTimestamp);
                     return (
                       <div className="group/user-message">
                         <CustomUserMessage
                           message={turn.userMsg}
                           className={classNames?.userMessage}
                         />
-                        <MessageToolbar
-                          text={showCopyToolbar ? text : ""}
-                          timestamp={userTimestamp}
-                          heightClass="h-[28px]"
-                          hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
-                          isVisible={userCopyVisible}
-                          alignClass="justify-end"
-                          onCopied={() => markCopied(userCopyKey)}
-                        />
+                        {showUserToolbar && (
+                          <MessageToolbar
+                            text={showCopyToolbar ? text : ""}
+                            timestamp={userTimestamp}
+                            heightClass="h-[28px]"
+                            hoverClass="group-hover/user-message:opacity-100 group-hover/user-message:pointer-events-auto"
+                            isVisible={userCopyVisible}
+                            alignClass="justify-end"
+                            onCopied={() => markCopied(userCopyKey)}
+                          />
+                        )}
                       </div>
                     );
                   })()}
@@ -530,8 +552,14 @@ export const MessageList = memo(function MessageList({
                       "\n\n",
                     );
                     const isTurnStreaming = isStreaming && isLastTurn;
+                    // Only reserve toolbar height when there's actually
+                    // something to show in it. With showCopyToolbar=false the
+                    // toolbar would otherwise render as a 48px-tall empty box,
+                    // creating large gaps between assistant turns.
                     const showToolbar =
-                      Boolean(assistantText.trim()) && !isTurnStreaming;
+                      showCopyToolbar &&
+                      Boolean(assistantText.trim()) &&
+                      !isTurnStreaming;
                     const copyKey = `assistant-${turnKey}-all`;
                     const toolbarText = showCopyToolbar ? assistantText : "";
 

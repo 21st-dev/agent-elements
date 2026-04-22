@@ -6,7 +6,7 @@ export type ClaudeModelId = "opus" | "sonnet" | "haiku";
 /** Pre-defined Claude models available through the relay */
 export const CLAUDE_MODELS: ModelOption[] = [
   { id: "sonnet", name: "Sonnet", version: "4.6" },
-  { id: "opus", name: "Opus", version: "4.6" },
+  { id: "opus", name: "Opus", version: "4.7" },
   { id: "haiku", name: "Haiku", version: "4.5" },
 ];
 

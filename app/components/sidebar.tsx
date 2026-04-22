@@ -5,14 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  IconBrandGithub,
-  IconChevronRight,
-  IconMoonStars,
-} from "@tabler/icons-react";
 import { SIDEBAR_SECTIONS } from "@/app/data/sidebar";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "@/app/components/app-logo";
+import { ThemeIcon } from "@/app/components/theme-icon";
+import { GitHubIcon } from "@/app/components/github-icon";
+import { GitHubStars } from "@/app/components/github-stars";
+import { SearchTrigger } from "@/app/components/search-trigger";
+import { IconDoubleChevronLeft } from "@/app/components/sidebar-icons";
 
 type NavItemProps = {
   href: string;
@@ -41,8 +41,8 @@ function NavItem({ href, label, isActive, onNavigate }: NavItemProps) {
       href={href}
       onClick={onNavigate}
       className={cn(
-        "flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm ",
-        "transition-colors duration-50 ease-out hover:duration-0 hover:bg-black/5 hover:text-doc-text dark:hover:bg-white/10",
+        "flex items-center gap-2.5 w-full pl-2 pr-2 py-1.5 rounded-md text-sm",
+        "hover:bg-black/5 hover:text-doc-text dark:hover:bg-white/10",
         isActive
           ? "bg-black/5 text-doc-text dark:bg-white/10"
           : "text-doc-text-muted",
@@ -61,7 +61,7 @@ export function Sidebar({
 }: SidebarProps) {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
-  const sidebarWidth = 288;
+  const sidebarWidth = 240;
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [showTopMask, setShowTopMask] = useState(false);
   const [showBottomMask, setShowBottomMask] = useState(false);
@@ -88,6 +88,9 @@ export function Sidebar({
 
     return (
       <>
+        <div className="px-3 pt-3">
+          <SearchTrigger />
+        </div>
         <div className="px-3">
           <div className="flex flex-col gap-0.5 pt-3">
             {topLinks.map((item) => (
@@ -182,8 +185,12 @@ export function Sidebar({
             >
               <div className="shrink-0 h-12 flex items-center pl-5 border-b border-doc-border pr-3">
                 <div className="flex items-center justify-between gap-2 w-full">
-                  <Link href="/">
+                  <Link
+                    href="/"
+                    className="flex items-center gap-2 text-sm font-medium tracking-tight text-doc-text hover:opacity-80 transition-opacity rounded-md"
+                  >
                     <AppLogo className="size-5" />
+                    <span>Agent Elements</span>
                   </Link>
                   <button
                     type="button"
@@ -191,7 +198,7 @@ export function Sidebar({
                     aria-label="Close sidebar"
                     onClick={onToggle}
                   >
-                    <IconChevronRight className="h-4 w-4" />
+                    <IconDoubleChevronLeft className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -228,6 +235,17 @@ export function Sidebar({
                 </div>
               </div>
 
+              <div className="shrink-0 px-3 pt-3 pb-2">
+                <a
+                  href="https://21st.dev/agents"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center rounded-[10px] h-9 px-4 text-sm font-medium bg-foreground text-background hover:bg-foreground/90 shadow-[0_0_0_0.5px_hsl(var(--foreground)/0.5),inset_0_0_0_1px_hsl(var(--foreground)/0.14)] active:scale-[0.99] transition-all duration-150"
+                >
+                  Deploy your agent
+                </a>
+              </div>
+
               <hr className="border-t border-doc-border" />
 
               <div className="shrink-0 px-3 h-12 flex items-center">
@@ -240,16 +258,17 @@ export function Sidebar({
                       setTheme(resolvedTheme === "dark" ? "light" : "dark")
                     }
                   >
-                    <IconMoonStars className="h-4 w-4" />
+                    <ThemeIcon className="h-4 w-4" />
                   </button>
                   <a
                     href="https://github.com/21st-dev/21st-sdk-react"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
+                    className="inline-flex items-center gap-1.5 h-7 px-1.5 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
                     aria-label="GitHub repository"
                   >
-                    <IconBrandGithub className="h-4 w-4" />
+                    <GitHubIcon className="h-4 w-4" />
+                    <GitHubStars className="text-xs tabular-nums" />
                   </a>
                 </div>
               </div>

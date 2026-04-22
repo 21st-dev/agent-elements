@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "generic-tool",
+  "type": "registry:ui",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "text-shimmer"
+  ],
+  "files": [
+    {
+      "path": "registry/agent-elements/components/tools/generic-tool.tsx",
+      "content": "import React, { memo } from \"react\";\nimport type { TimelineStep, StepState } from \"../../types/timeline\";\nimport { useToolComplete } from \"../../hooks/use-tool-complete\";\nimport { ToolRowBase } from \"./tool-row-base\";\n\nexport type GenericToolRowProps = {\n  step: Extract<TimelineStep, { type: \"tool-call\" }>;\n  state: StepState;\n  onComplete: () => void;\n};\n\nexport function GenericToolRow({\n  step,\n  state,\n  onComplete,\n}: GenericToolRowProps) {\n  useToolComplete(state === \"animating\", step.duration, onComplete);\n  const isPending = state === \"animating\";\n\n  return (\n    <ToolRowBase\n      shimmerLabel={step.toolName}\n      completeLabel={step.toolName}\n      isAnimating={isPending}\n      detail={step.toolDetail}\n    />\n  );\n}\n\nexport type GenericToolProps = {\n  icon?: React.ComponentType<{ className?: string }>;\n  title: string;\n  subtitle?: string;\n  isPending: boolean;\n  isError?: boolean;\n};\n\nexport const GenericTool = memo(function GenericTool({\n  icon,\n  title,\n  subtitle,\n  isPending,\n}: GenericToolProps) {\n  const Icon = icon;\n\n  return (\n    <ToolRowBase\n      icon={\n        Icon ? (\n          <Icon className=\"w-full h-full shrink-0 text-muted-foreground\" />\n        ) : undefined\n      }\n      shimmerLabel={title}\n      completeLabel={title}\n      isAnimating={isPending}\n      detail={subtitle}\n    />\n  );\n});\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/tools/generic-tool.tsx"
+    },
+    {
+      "path": "registry/agent-elements/hooks/use-tool-complete.ts",
+      "content": "import { useEffect, useRef } from \"react\";\n\nexport function useToolComplete(\n  isAnimating: boolean,\n  duration: number,\n  onComplete: () => void,\n) {\n  const onCompleteRef = useRef(onComplete);\n  onCompleteRef.current = onComplete;\n\n  useEffect(() => {\n    if (!isAnimating) return;\n    const t = setTimeout(() => onCompleteRef.current(), duration);\n    return () => clearTimeout(t);\n  }, [isAnimating, duration]);\n}\n",
+      "type": "registry:lib",
+      "target": "components/agent-elements/hooks/use-tool-complete.ts"
+    },
+    {
+      "path": "registry/agent-elements/components/tools/tool-row-base.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Collapsible } from \"@base-ui/react/collapsible\";\nimport { TextShimmer } from \"../text-shimmer\";\nimport { IconChevronRight } from \"@tabler/icons-react\";\nimport { cn } from \"../../utils/cn\";\n\nexport type ToolRowBaseProps = {\n  icon?: ReactNode;\n  shimmerLabel?: string;\n  completeLabel: string;\n  isAnimating: boolean;\n  detail?: string;\n  trailingContent?: ReactNode;\n  expandable?: boolean;\n  expanded?: boolean;\n  defaultOpen?: boolean;\n  onToggleExpand?: () => void;\n  children?: ReactNode;\n};\n\nexport function ToolRowBase({\n  icon,\n  shimmerLabel,\n  completeLabel,\n  isAnimating,\n  detail,\n  trailingContent,\n  expandable = false,\n  expanded,\n  defaultOpen = false,\n  onToggleExpand,\n  children,\n}: ToolRowBaseProps) {\n  const isComplete = !isAnimating;\n  const isExpanded = expanded ?? false;\n  const canToggle = expandable && (isComplete || isExpanded || isAnimating);\n\n  const row = (\n    <div\n      className={cn(\n        \"flex items-center max-w-full select-none gap-1 rounded-an-tool-border-radius\",\n        canToggle ? \"cursor-pointer\" : \"cursor-default\",\n      )}\n    >\n      <div className=\"flex items-center gap-2 min-w-0 text-sm text-muted-foreground\">\n        {icon && (\n          <span className=\"flex items-center justify-center size-3 shrink-0\">\n            {icon}\n          </span>\n        )}\n        <span className=\"font-[450] whitespace-nowrap shrink-0\">\n          {isAnimating && shimmerLabel ? (\n            <TextShimmer\n              as=\"span\"\n              duration={1.2}\n              className=\"inline-flex items-center leading-none h-4 m-0\"\n            >\n              {shimmerLabel}\n            </TextShimmer>\n          ) : (\n            completeLabel\n          )}\n        </span>\n        {detail && (\n          <span className=\"font-normal truncate min-w-0 flex-1 text-an-foreground-muted/60\">\n            {detail}\n          </span>\n        )}\n        {trailingContent}\n      </div>\n      {expandable && (isComplete || isExpanded || isAnimating) && (\n        <div>\n          <IconChevronRight\n            className={cn(\n              \"shrink-0 text-muted-foreground transition-transform duration-150 ease-out\",\n              \"size-3\",\n              \"rotate-0 group-data-panel-open:rotate-90\",\n            )}\n          />\n        </div>\n      )}\n    </div>\n  );\n\n  if (!expandable) {\n    return <div className=\"flex flex-col gap-1\">{row}</div>;\n  }\n\n  const rootProps =\n    expanded === undefined\n      ? { defaultOpen }\n      : { open: expanded, onOpenChange: onToggleExpand };\n\n  return (\n    <Collapsible.Root className=\"flex flex-col gap-2 w-full\" {...rootProps}>\n      <Collapsible.Trigger\n        className=\"group flex\"\n        disabled={!canToggle}\n        aria-disabled={!canToggle}\n      >\n        {row}\n      </Collapsible.Trigger>\n      <Collapsible.Panel\n        className={cn(\n          \"overflow-hidden\",\n          \"h-[var(--collapsible-panel-height)] transition-all duration-150 ease-out\",\n          \"data-ending-style:h-0 data-starting-style:h-0\",\n          \"[&[hidden]:not([hidden='until-found'])]:hidden\",\n        )}\n      >\n        {children}\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/tools/tool-row-base.tsx"
+    },
+    {
+      "path": "registry/agent-elements/utils/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "components/agent-elements/utils/cn.ts"
+    }
+  ]
+}

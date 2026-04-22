@@ -628,27 +628,38 @@ export default function UseCasesPage() {
   const widgetMessages = useMemo(buildCustomerSupportWidgetConversation, []);
   const engineeringMessages = useMemo(buildEngineeringPlanConversation, []);
   const { previousHref, nextHref } = getDocNav("/docs/use-cases");
+  // Note: no autoFocus here. These are static read-only transcripts, and
+  // autoFocus on an InputBar near the bottom of the page would make the
+  // browser scroll the outer <main> container down to reveal the focused
+  // field, defeating initialScrollBehavior="top".
   const InputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
-    <InputBar {...props} autoFocus />
+    <InputBar {...props} />
   );
   const WidgetInputBarSlot = (props: React.ComponentProps<typeof InputBar>) => (
-    <InputBar {...props} autoFocus onAttach={() => {}} />
+    <InputBar {...props} onAttach={() => {}} />
   );
 
   return (
-    <DocPageShell>
+    <DocPageShell
+      sections={[
+        { id: "coding-agent", label: "Coding agent" },
+        { id: "support-workflow", label: "Internal customer support" },
+        { id: "support-widget", label: "Support chat widget" },
+        { id: "engineering-plan", label: "Engineering plan" },
+      ]}
+    >
       <header className="space-y-2">
         <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-start sm:justify-between">
           <h1 className="text-2xl font-medium text-an-foreground">Use cases</h1>
           <DocNavButton
             title="Use cases"
-            description="Realistic scenarios built with Agent UI components."
+            description="Realistic scenarios built with Agent Elements components."
             previousHref={previousHref}
             nextHref={nextHref}
           />
         </div>
         <p className="text-base text-muted-foreground">
-          Realistic scenarios built with Agent UI components.
+          Realistic scenarios built with Agent Elements components.
         </p>
       </header>
 
@@ -673,6 +684,7 @@ export default function UseCasesPage() {
               onStop={() => {}}
               slots={{ InputBar: InputBarSlot }}
               showCopyToolbar={false}
+              initialScrollBehavior="top"
             />
           </div>
         </div>
@@ -694,6 +706,7 @@ export default function UseCasesPage() {
             onStop={() => {}}
             slots={{ InputBar: InputBarSlot }}
             showCopyToolbar={true}
+            initialScrollBehavior="top"
           />
         </div>
       </div>
@@ -712,6 +725,7 @@ export default function UseCasesPage() {
             status="ready"
             onStop={() => {}}
             slots={{ InputBar: WidgetInputBarSlot }}
+            initialScrollBehavior="top"
           />
         </div>
       </div>
@@ -731,6 +745,7 @@ export default function UseCasesPage() {
             status="ready"
             onStop={() => {}}
             slots={{ InputBar: InputBarSlot }}
+            initialScrollBehavior="top"
           />
         </div>
       </div>

@@ -143,7 +143,10 @@ export function EditToolDiffCard({
     <div className="an-edit-tool-card rounded-an-tool-border-radius border border-an-tool-border-color bg-an-tool-background dark:bg-black overflow-hidden">
       <div
         className={
-          "flex items-center justify-between px-2.5 py-0 h-7 " +
+          // Explicit bg-an-tool-background so the header keeps its light-grey
+          // contrast in dark mode — the wrapper forces `dark:bg-black` for the
+          // diff body, which would otherwise bleed into the header.
+          "flex items-center justify-between px-2.5 py-0 h-7 bg-an-tool-background " +
           (isPending && !diffFiles
             ? ""
             : "border-b border-an-tool-border-color")

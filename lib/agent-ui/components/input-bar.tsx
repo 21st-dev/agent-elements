@@ -104,6 +104,11 @@ export type InputBarProps = {
     onSubmit: (answer: QuestionAnswer) => void;
     onSkip?: () => void;
   };
+
+  /** Content rendered on the left of the toolbar, next to the attachment button. */
+  leftActions?: React.ReactNode;
+  /** Content rendered on the right of the toolbar, before the send button. */
+  rightActions?: React.ReactNode;
 };
 
 export const InputBar = memo(function InputBar({
@@ -127,6 +132,8 @@ export const InputBar = memo(function InputBar({
   typingAnimation,
   infoBar,
   questionBar,
+  leftActions,
+  rightActions,
 }: InputBarProps) {
   const [internalInput, setInternalInput] = useState("");
   const [isInfoBarOpen, setIsInfoBarOpen] = useState(true);
@@ -368,7 +375,11 @@ export const InputBar = memo(function InputBar({
       if (disabled || isStreaming) return;
       setInput(item.value ?? item.label);
       requestAnimationFrame(() => {
-        textareaRef.current?.focus();
+        const el = textareaRef.current;
+        if (!el) return;
+        el.focus();
+        const end = el.value.length;
+        el.setSelectionRange(end, end);
       });
     },
     [disabled, isStreaming, setInput],
@@ -490,12 +501,14 @@ export const InputBar = memo(function InputBar({
 
             {/* Toolbar */}
             <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-2">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 min-w-0">
                 {!attachRight && showAttach && onAttach && (
                   <AttachmentButton onClick={onAttach} />
                 )}
+                {leftActions}
               </div>
               <div className="flex items-center gap-1">
+                {rightActions}
                 {attachRight && showAttach && onAttach && (
                   <AttachmentButton onClick={onAttach} />
                 )}

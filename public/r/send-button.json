@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "send-button",
+  "type": "registry:ui",
+  "dependencies": [
+    "@tabler/icons-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/agent-elements/components/input/send-button.tsx",
+      "content": "import { IconArrowUp, IconPlayerStopFilled } from \"@tabler/icons-react\";\nimport { cn } from \"../../utils/cn\";\n\nexport type SendButtonProps = {\n  state: \"idle\" | \"typing\" | \"streaming\";\n};\n\nexport function SendButton({ state }: SendButtonProps) {\n  const isStreaming = state === \"streaming\";\n  const isTyping = state === \"typing\";\n\n  if (isStreaming) {\n    return (\n      <div className=\"size-7 rounded-full bg-foreground flex items-center justify-center cursor-pointer\">\n        <IconPlayerStopFilled className=\"size-4 text-background\" />\n      </div>\n    );\n  }\n\n  return (\n    <div\n      className={cn(\n        \"size-7 rounded-full flex items-center justify-center\",\n        isTyping\n          ? \"bg-an-send-button-bg cursor-pointer\"\n          : \"bg-muted cursor-default\",\n      )}\n    >\n      <IconArrowUp\n        className={cn(\n          \"size-4\",\n          isTyping\n            ? \"text-an-send-button-color\"\n            : \"text-neutral-400 dark:text-neutral-600\",\n        )}\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/agent-elements/components/input/send-button.tsx"
+    },
+    {
+      "path": "registry/agent-elements/utils/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "components/agent-elements/utils/cn.ts"
+    }
+  ]
+}

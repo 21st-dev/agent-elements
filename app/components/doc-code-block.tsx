@@ -1,13 +1,15 @@
 import { cn } from "@/lib/agent-ui/utils/cn";
 import { createHighlighter } from "shiki";
 
-let highlighterPromise: ReturnType<typeof createHighlighter> | null = null;
+const LANGS = ["tsx", "ts", "js", "jsx", "json", "bash", "css", "text"];
+const THEMES = ["github-light", "github-dark"];
 
+let highlighterPromise: ReturnType<typeof createHighlighter> | null = null;
 async function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      themes: ["github-light", "github-dark"],
-      langs: ["tsx", "ts", "js", "jsx", "json", "bash", "css", "text"],
+      themes: THEMES,
+      langs: LANGS,
     });
   }
   return highlighterPromise;
@@ -26,6 +28,14 @@ export async function DocCodeBlock({
 }) {
   const trimmed = code.trimEnd();
   const highlighter = await getHighlighter();
+  // Guarantee lang is loaded for this render even if the singleton was
+  // created before we knew we needed it (Turbopack/RSC can hoist
+  // module state in surprising ways). `loadLanguage` is a no-op if it's
+  // already registered.
+  const loaded = highlighter.getLoadedLanguages();
+  if (!loaded.includes(language)) {
+    await highlighter.loadLanguage(language as never);
+  }
   const lightHtml = highlighter.codeToHtml(trimmed || " ", {
     lang: language,
     theme: "github-light",
