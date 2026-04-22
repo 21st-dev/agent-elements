@@ -33,10 +33,16 @@ export type MessageListProps = {
    *   or read-only transcripts where the user should read top-to-bottom.
    */
   initialScrollBehavior?: "bottom" | "top";
+  /**
+   * When true (default) clicking an attached image in a user message opens
+   * the fullscreen lightbox preview. Set to false to disable previews.
+   */
+  enableImagePreview?: boolean;
   slots?: {
     UserMessage?: React.ComponentType<{
       message: UIMessage;
       className?: string;
+      enableImagePreview?: boolean;
     }>;
     ToolRenderer?: React.ComponentType<ToolRendererProps>;
   };
@@ -270,6 +276,7 @@ export const MessageList = memo(function MessageList({
   showCopyToolbar = true,
   suppressQuestionTool = false,
   initialScrollBehavior = "bottom",
+  enableImagePreview = true,
   slots,
   classNames,
   toolRenderers,
@@ -528,6 +535,7 @@ export const MessageList = memo(function MessageList({
                         <CustomUserMessage
                           message={turn.userMsg}
                           className={classNames?.userMessage}
+                          enableImagePreview={enableImagePreview}
                         />
                         {showUserToolbar && (
                           <MessageToolbar

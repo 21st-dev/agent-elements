@@ -186,8 +186,7 @@ export default async function ComponentPage({
     currentIndex > 0 ? docItems[currentIndex - 1]?.href : undefined;
   const nextHref =
     currentIndex >= 0 ? docItems[currentIndex + 1]?.href : undefined;
-  const resolvedPreviousHref =
-    component.name === "AgentChat" ? "/docs/test-agent" : previousHref;
+  const resolvedPreviousHref = previousHref;
   const description = getComponentDescription(
     component.name,
     usageBlock?.content,

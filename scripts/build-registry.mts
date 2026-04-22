@@ -105,18 +105,75 @@ function guessType(path: string): string {
   return "registry:ui";
 }
 
-function rewriteImports(content: string): string {
-  // Rewrite `@/lib/agent-ui/...` to `@/components/agent-elements/...`
-  // so files land under the user's components alias after `shadcn add`.
+/**
+ * Drop the leading `components/` segment so the library's own `components/`
+ * folder doesn't collide with shadcn's install root (`components/agent-elements`).
+ * Everything under `lib/agent-ui/components/X` lands as `components/agent-elements/X`.
+ */
+function stripComponentsPrefix(agentUiRelative: string): string {
+  return agentUiRelative.replace(/^components\//, "");
+}
+
+function rewriteAbsoluteImports(content: string): string {
+  // Rewrite `@/lib/agent-ui/...` → `@/components/agent-elements/...`, also
+  // stripping the redundant leading `components/` segment.
   return content.replace(
     /(from\s+["']|import\s*\(\s*["'])@\/lib\/agent-ui\/([^"']+)(["'])/g,
     (_match, prefix: string, rest: string, suffix: string) =>
-      `${prefix}@/components/agent-elements/${rest}${suffix}`,
+      `${prefix}@/components/agent-elements/${stripComponentsPrefix(rest)}${suffix}`,
+  );
+}
+
+const EXT_RE = /\.(tsx?|jsx?|css)$/;
+const RELATIVE_IMPORT_RE =
+  /(from\s+["']|import\s*\(\s*["'])(\.{1,2}\/[^"']+)(["'])/g;
+
+/**
+ * Rewrite relative specifiers inside a file so they stay valid after the file
+ * moves from `lib/agent-ui/<X>/file` to `components/agent-elements/<X'>/file`
+ * (where X' strips the leading `components/`). Imports that cross out of
+ * `components/` need one fewer `../`; same-dir imports are unaffected.
+ */
+function rewriteRelativeImports(
+  sourceAbs: string,
+  content: string,
+): string {
+  const sourceRel = relative(AGENT_UI_ROOT, sourceAbs);
+  const sourceStripped = stripComponentsPrefix(sourceRel);
+  const sourceNewDir = dirname(sourceStripped);
+
+  return content.replace(
+    RELATIVE_IMPORT_RE,
+    (match, prefix: string, spec: string, suffix: string) => {
+      const rawExt = spec.match(EXT_RE)?.[0] ?? "";
+      const specNoExt = spec.replace(EXT_RE, "");
+
+      // Resolve to a repo-absolute path (may or may not exist — we only need
+      // the directory/name; extension and index-resolution are preserved by
+      // re-emitting the same "shape").
+      const targetAbs = resolve(dirname(sourceAbs), specNoExt);
+      const targetRepoRel = relative(REPO_ROOT, targetAbs);
+      if (
+        targetRepoRel.startsWith("..") ||
+        !targetRepoRel.startsWith("lib/agent-ui")
+      ) {
+        return match;
+      }
+
+      const targetAgentUiRel = relative(AGENT_UI_ROOT, targetAbs);
+      const targetStripped = stripComponentsPrefix(targetAgentUiRel);
+
+      let newSpec = relative(sourceNewDir, targetStripped);
+      if (!newSpec.startsWith(".")) newSpec = `./${newSpec}`;
+      if (rawExt) newSpec += rawExt;
+
+      return `${prefix}${newSpec}${suffix}`;
+    },
   );
 }
 
 function targetPath(agentUiRelative: string): string {
-  return `components/agent-elements/${agentUiRelative}`;
+  return `components/agent-elements/${stripComponentsPrefix(agentUiRelative)}`;
 }
 
 async function gatherFiles(
@@ -244,7 +301,9 @@ async function buildEntry(id: string): Promise<RegistryItem> {
 
   const registryFiles = ownedFiles.map((file) => ({
     path: `registry/agent-elements/${file.agentUiRelative}`,
-    content: rewriteImports(file.content),
+    content: rewriteAbsoluteImports(
+      rewriteRelativeImports(file.absPath, file.content),
+    ),
     type: guessType(file.absPath),
     target: targetPath(file.agentUiRelative),
   }));

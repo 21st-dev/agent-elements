@@ -261,7 +261,7 @@ export function Sidebar({
                     <ThemeIcon className="h-4 w-4" />
                   </button>
                   <a
-                    href="https://github.com/21st-dev/21st-sdk-react"
+                    href="https://github.com/21st-dev/agent-elements"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 h-7 px-1.5 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"

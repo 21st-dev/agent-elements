@@ -26,6 +26,7 @@ export { ModelPicker, ModelBadge } from "./components/input/model-picker";
 export { ModeSelector } from "./components/input/mode-selector";
 export { TextShimmer } from "./components/text-shimmer";
 export { SpiralLoader } from "./components/spiral-loader";
+export { ImageLightbox } from "./components/image-lightbox";
 export type { MessageListProps } from "./components/message-list";
 export type { InputBarProps } from "./components/input-bar";
 export type { UserMessageProps } from "./components/user-message";
@@ -59,6 +60,10 @@ export type {
 } from "./components/question/question-prompt";
 export type { TextShimmerProps } from "./components/text-shimmer";
 export type { SpiralLoaderProps } from "./components/spiral-loader";
+export type {
+  ImageLightboxProps,
+  LightboxImage,
+} from "./components/image-lightbox";
 
 // Tools
 export { ToolRenderer } from "./components/tools/tool-renderer";

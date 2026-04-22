@@ -147,6 +147,14 @@ export type AgentChatProps = {
    */
   initialScrollBehavior?: "bottom" | "top";
 
+  /**
+   * When true (default) clicking an attached image opens a fullscreen
+   * lightbox preview. Set to false to render images as plain thumbnails
+   * (no click handler, no portal). Applies to both staged input attachments
+   * and images inside user messages.
+   */
+  enableImagePreview?: boolean;
+
   suggestions?: InputSuggestions;
 
   emptyStatePosition?: "default" | "center";

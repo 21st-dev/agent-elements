@@ -14,19 +14,29 @@ import { cn } from "@/lib/utils";
 const SUGGESTED_PAGES: { title: string; href: string; description: string }[] =
   [
     {
-      title: "Getting Started",
+      title: "Introduction",
       href: "/docs",
-      description: "Install the SDK and render your first agent chat",
+      description: "What Agent Elements is and how to compose it",
+    },
+    {
+      title: "Installation",
+      href: "/docs/installation",
+      description: "Prerequisites, shadcn init, and your first component",
+    },
+    {
+      title: "MCP",
+      href: "/docs/mcp",
+      description: "Browse and install components from your AI assistant",
+    },
+    {
+      title: "Skills",
+      href: "/docs/skills",
+      description: "Project-aware context for Claude Code and Cursor",
     },
     {
       title: "Use cases",
       href: "/docs/use-cases",
       description: "Realistic scenarios built with Agent Elements",
-    },
-    {
-      title: "Test Agent",
-      href: "/docs/test-agent",
-      description: "Try the components against a live agent",
     },
     {
       title: "AgentChat",

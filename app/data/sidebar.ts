@@ -34,12 +34,17 @@ const COMPONENT_ITEMS = [
 
 export const SIDEBAR_SECTIONS: SidebarSection[] = [
   {
-    title: "Home",
-    items: [{ label: "Use cases", href: "/docs/use-cases" }],
+    title: "Getting Started",
+    items: [
+      { label: "Introduction", href: "/docs" },
+      { label: "Installation", href: "/docs/installation" },
+      { label: "MCP", href: "/docs/mcp" },
+      { label: "Skills", href: "/docs/skills" },
+    ],
   },
   {
-    title: "Getting Started",
-    items: [{ label: "Getting Started", href: "/docs" }],
+    title: "Home",
+    items: [{ label: "Use cases", href: "/docs/use-cases" }],
   },
   {
     title: "Components",

@@ -66,7 +66,7 @@ export default function Home() {
               Agent SDK
             </a>
             <a
-              href="https://github.com/21st-dev/21st-sdk-react"
+              href="https://github.com/21st-dev/agent-elements"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50"

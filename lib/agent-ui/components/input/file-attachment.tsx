@@ -7,6 +7,7 @@ import {
   IconPhoto as ImageIcon,
 } from "@tabler/icons-react";
 import { cn } from "../../utils/cn";
+import { ImageLightbox } from "../image-lightbox";
 
 export type FileAttachmentProps = {
   id: string;
@@ -17,6 +18,11 @@ export type FileAttachmentProps = {
   onRemove?: () => void;
   className?: string;
   display?: "chip" | "image-only";
+  /**
+   * When true (default) clicking the image thumbnail opens a fullscreen
+   * preview. Set to false to render a non-interactive thumbnail.
+   */
+  enableImagePreview?: boolean;
 };
 
 function formatFileSize(bytes: number): string {
@@ -77,6 +83,7 @@ function renderFileIcon(iconName: FileIconName) {
 }
 
 export function FileAttachment({
+  id,
   filename,
   size,
   isImage,
@@ -84,10 +91,18 @@ export function FileAttachment({
   onRemove,
   className,
   display = "chip",
+  enableImagePreview = true,
 }: FileAttachmentProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const iconName = getFileIconName(filename, isImage);
   const isImageOnly = display === "image-only" && isImage && !!url;
+  const canPreview = Boolean(enableImagePreview && isImage && url);
+
+  const openLightbox = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    setIsLightboxOpen(true);
+  };
 
   return (
     <div
@@ -102,7 +117,13 @@ export function FileAttachment({
       onMouseLeave={() => setIsHovered(false)}
     >
       {isImageOnly ? (
-        <div className="size-8 overflow-hidden shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
+        <div
+          className={cn(
+            "size-8 overflow-hidden shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]",
+            canPreview && "cursor-pointer",
+          )}
+          onClick={canPreview ? openLightbox : undefined}
+        >
           <img
             src={url}
             alt={filename}
@@ -112,7 +133,13 @@ export function FileAttachment({
       ) : (
         <>
           {isImage && url ? (
-            <div className="w-8 self-stretch overflow-hidden shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]">
+            <div
+              className={cn(
+                "w-8 self-stretch overflow-hidden shrink-0 rounded-[calc(var(--an-input-border-radius)-var(--an-context-padding)-2px)]",
+                canPreview && "cursor-pointer",
+              )}
+              onClick={canPreview ? openLightbox : undefined}
+            >
               <img
                 src={url}
                 alt={filename}
@@ -155,6 +182,14 @@ export function FileAttachment({
         >
           <X className="size-3" />
         </button>
+      )}
+
+      {canPreview && url && (
+        <ImageLightbox
+          open={isLightboxOpen}
+          onClose={() => setIsLightboxOpen(false)}
+          images={[{ id, url, filename }]}
+        />
       )}
     </div>
   );

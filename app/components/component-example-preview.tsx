@@ -114,9 +114,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
         status="ready"
         onStop={noop}
         infoBar={{
-          title: "Syncing workspace",
-          description: "We will keep watching for changes.",
-          onClose: noop,
+          title: "Low credits",
+          description: "Your monthly balance is running out.",
+          action: { label: "Upgrade", onClick: noop },
         }}
       />
     );
@@ -141,24 +141,23 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "InputBar/toolbar-actions") {
     return (
-      <div
-        className="w-full"
-        style={{ "--an-max-width": "100%" } as React.CSSProperties}
-      >
-        <InputBar
-          onSend={noop}
-          status="ready"
-          onStop={noop}
-          leftActions={
-            <>
-              <ModeSelector modes={toolbarModes} defaultValue="agent" />
-              <ModelPicker
-                models={CLAUDE_MODELS}
-                defaultValue={DEFAULT_MODEL_ID}
-              />
-            </>
-          }
-        />
+      <div className="w-full flex justify-center">
+        <div className="w-full max-w-[520px]">
+          <InputBar
+            onSend={noop}
+            status="ready"
+            onStop={noop}
+            leftActions={
+              <>
+                <ModeSelector modes={toolbarModes} defaultValue="agent" />
+                <ModelPicker
+                  models={CLAUDE_MODELS}
+                  defaultValue={DEFAULT_MODEL_ID}
+                />
+              </>
+            }
+          />
+        </div>
       </div>
     );
   }
@@ -261,6 +260,9 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   }
   if (previewId === "AttachmentButton/basic") {
     return <AttachmentButtonPreview />;
+  }
+  if (previewId === "AttachmentButton/paperclip") {
+    return <AttachmentButtonPreview icon="paperclip" />;
   }
   if (previewId === "AttachmentButton/passive") {
     return <AttachmentButton />;
@@ -600,11 +602,18 @@ export function ComponentExamplePreview({ previewId }: { previewId: string }) {
   return <>{component.node}</>;
 }
 
-function AttachmentButtonPreview() {
+function AttachmentButtonPreview({
+  icon,
+}: {
+  icon?: "plus" | "paperclip";
+} = {}) {
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   return (
     <>
-      <AttachmentButton onClick={() => inputRef.current?.click()} />
+      <AttachmentButton
+        onClick={() => inputRef.current?.click()}
+        icon={icon}
+      />
       <input
         ref={inputRef}
         type="file"
@@ -691,7 +700,22 @@ function MarkdownStreamingPreview() {
     runStream();
   }, []);
 
-  return <Markdown content={content} />;
+  // Stack the full content invisibly under the streamed content so the card
+  // reserves its final height up front — prevents the jarring "grow as
+  // tokens arrive" reflow.
+  return (
+    <div className="grid">
+      <div
+        className="invisible [grid-area:1/1] pointer-events-none"
+        aria-hidden="true"
+      >
+        <Markdown content={streamingFullContent} />
+      </div>
+      <div className="[grid-area:1/1]">
+        <Markdown content={content} />
+      </div>
+    </div>
+  );
 }
 
 function ToolGroupStreamingPreview() {

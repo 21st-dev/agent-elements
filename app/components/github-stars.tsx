@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const REPO = "21st-dev/21st-sdk-react";
+const REPO = "21st-dev/agent-elements";
 
 function formatCount(n: number) {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`.replace(".0k", "k");

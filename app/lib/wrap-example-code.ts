@@ -150,7 +150,7 @@ export function buildExampleSource(
   for (const name of componentsToImport) {
     const path =
       COMPONENT_IMPORT_PATH[name] ??
-      `@/components/agent-elements/components/${kebab(name)}`;
+      `@/components/agent-elements/${kebab(name)}`;
     const bucket = byPath.get(path) ?? [];
     bucket.push(name);
     byPath.set(path, bucket);

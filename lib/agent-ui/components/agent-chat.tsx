@@ -19,6 +19,7 @@ export function AgentChat({
   attachments,
   showCopyToolbar,
   initialScrollBehavior,
+  enableImagePreview,
   suggestions,
   emptyStatePosition = "default",
   emptySuggestionsPlacement = "input",
@@ -156,6 +157,7 @@ export function AgentChat({
           toolRenderers={toolRenderers}
           showCopyToolbar={showCopyToolbar}
           initialScrollBehavior={initialScrollBehavior}
+          enableImagePreview={enableImagePreview}
           suppressQuestionTool={Boolean(pendingQuestion)}
         />
       )}

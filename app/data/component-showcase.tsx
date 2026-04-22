@@ -214,7 +214,7 @@ const streamingMarkdownContent = [
   "Integrating the `Markdown` component is straightforward:",
   "",
   "```tsx",
-  "import { Markdown } from '@/components/agent-elements/components/markdown';",
+  "import { Markdown } from '@/components/agent-elements/markdown';",
   "",
   "export function ChatMessage({ content }) {",
   "  return <Markdown content={content} />;",

@@ -33,39 +33,39 @@ export const componentIdFromName = (name: string) =>
  * COMPONENT_PRIMARY_FILE there.
  */
 export const COMPONENT_IMPORT_PATH: Record<string, string> = {
-  AgentChat: "@/components/agent-elements/components/agent-chat",
-  MessageList: "@/components/agent-elements/components/message-list",
-  InputBar: "@/components/agent-elements/components/input-bar",
-  Suggestions: "@/components/agent-elements/components/input/suggestions",
-  ModelPicker: "@/components/agent-elements/components/input/model-picker",
-  ModelBadge: "@/components/agent-elements/components/input/model-picker",
-  ModeSelector: "@/components/agent-elements/components/input/mode-selector",
-  UserMessage: "@/components/agent-elements/components/user-message",
-  ErrorMessage: "@/components/agent-elements/components/error-message",
-  Markdown: "@/components/agent-elements/components/markdown",
-  SendButton: "@/components/agent-elements/components/input/send-button",
+  AgentChat: "@/components/agent-elements/agent-chat",
+  MessageList: "@/components/agent-elements/message-list",
+  InputBar: "@/components/agent-elements/input-bar",
+  Suggestions: "@/components/agent-elements/input/suggestions",
+  ModelPicker: "@/components/agent-elements/input/model-picker",
+  ModelBadge: "@/components/agent-elements/input/model-picker",
+  ModeSelector: "@/components/agent-elements/input/mode-selector",
+  UserMessage: "@/components/agent-elements/user-message",
+  ErrorMessage: "@/components/agent-elements/error-message",
+  Markdown: "@/components/agent-elements/markdown",
+  SendButton: "@/components/agent-elements/input/send-button",
   AttachmentButton:
-    "@/components/agent-elements/components/input/attachment-button",
+    "@/components/agent-elements/input/attachment-button",
   FileAttachment:
-    "@/components/agent-elements/components/input/file-attachment",
-  TextShimmer: "@/components/agent-elements/components/text-shimmer",
-  SpiralLoader: "@/components/agent-elements/components/spiral-loader",
-  BashTool: "@/components/agent-elements/components/tools/bash-tool",
-  EditTool: "@/components/agent-elements/components/tools/edit-tool",
-  SearchTool: "@/components/agent-elements/components/tools/search-tool",
-  TodoTool: "@/components/agent-elements/components/tools/todo-tool",
-  PlanTool: "@/components/agent-elements/components/tools/plan-tool",
-  ToolGroup: "@/components/agent-elements/components/tools/tool-group",
-  SubagentTool: "@/components/agent-elements/components/tools/subagent-tool",
-  McpTool: "@/components/agent-elements/components/tools/mcp-tool",
-  ThinkingTool: "@/components/agent-elements/components/tools/thinking-tool",
-  GenericTool: "@/components/agent-elements/components/tools/generic-tool",
+    "@/components/agent-elements/input/file-attachment",
+  TextShimmer: "@/components/agent-elements/text-shimmer",
+  SpiralLoader: "@/components/agent-elements/spiral-loader",
+  BashTool: "@/components/agent-elements/tools/bash-tool",
+  EditTool: "@/components/agent-elements/tools/edit-tool",
+  SearchTool: "@/components/agent-elements/tools/search-tool",
+  TodoTool: "@/components/agent-elements/tools/todo-tool",
+  PlanTool: "@/components/agent-elements/tools/plan-tool",
+  ToolGroup: "@/components/agent-elements/tools/tool-group",
+  SubagentTool: "@/components/agent-elements/tools/subagent-tool",
+  McpTool: "@/components/agent-elements/tools/mcp-tool",
+  ThinkingTool: "@/components/agent-elements/tools/thinking-tool",
+  GenericTool: "@/components/agent-elements/tools/generic-tool",
   QuestionTool:
-    "@/components/agent-elements/components/question/question-tool",
+    "@/components/agent-elements/question/question-tool",
 };
 
 const defaultCodeSnippet = (name: string) => {
-  const path = COMPONENT_IMPORT_PATH[name] ?? `@/components/agent-elements/components/${componentIdFromName(name)}`;
+  const path = COMPONENT_IMPORT_PATH[name] ?? `@/components/agent-elements/${componentIdFromName(name)}`;
   return `import { ${name} } from "${path}";\n\nexport function Example() {\n  return (\n    <${name} />\n  );\n}`;
 };
 
@@ -98,7 +98,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       {
         type: "code",
         title: "Code",
-        content: `import { AgentChat } from "@/components/agent-elements/components/agent-chat";
+        content: `import { AgentChat } from "@/components/agent-elements/agent-chat";
 
 const messages = [
   {
@@ -269,7 +269,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { MessageList } from "@/components/agent-elements/components/message-list";
+        content: `import { MessageList } from "@/components/agent-elements/message-list";
 import type { UIMessage } from "ai";
 
 const messages: UIMessage[] = [
@@ -386,7 +386,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { InputBar } from "@/components/agent-elements/components/input-bar";\n\nexport function Example() {\n  return (\n    <InputBar\n      onSend={({ content }) => console.log(content)}\n      status=\"ready\"\n      onStop={() => {}}\n    />\n  );\n}`,
+        content: `import { InputBar } from "@/components/agent-elements/input-bar";\n\nexport function Example() {\n  return (\n    <InputBar\n      onSend={({ content }) => console.log(content)}\n      status=\"ready\"\n      onStop={() => {}}\n    />\n  );\n}`,
       },
       {
         type: "code",
@@ -493,7 +493,7 @@ export function Example() {
         type: "example",
         title: "Toolbar actions (model + mode)",
         previewId: "InputBar/toolbar-actions",
-        code: `import { InputBar } from "@/components/agent-elements/components/input-bar";\nimport { ModelPicker } from "@/components/agent-elements/components/input/model-picker";\nimport { ModeSelector } from "@/components/agent-elements/components/input/mode-selector";\nimport { IconCursor, IconBulb } from "@tabler/icons-react";\n\nconst models = [\n  { id: "sonnet", name: "Sonnet", version: "4.6" },\n  { id: "opus", name: "Opus", version: "4.7" },\n];\n\nconst modes = [\n  { id: "agent", label: "Agent", icon: IconCursor },\n  { id: "plan", label: "Plan", icon: IconBulb },\n];\n\n<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  leftActions={\n    <>\n      <ModeSelector modes={modes} defaultValue=\"agent\" />\n      <ModelPicker models={models} defaultValue=\"sonnet\" />\n    </>\n  }\n/>`,
+        code: `import { InputBar } from "@/components/agent-elements/input-bar";\nimport { ModelPicker } from "@/components/agent-elements/input/model-picker";\nimport { ModeSelector } from "@/components/agent-elements/input/mode-selector";\nimport { IconCursor, IconBulb } from "@tabler/icons-react";\n\nconst models = [\n  { id: "sonnet", name: "Sonnet", version: "4.6" },\n  { id: "opus", name: "Opus", version: "4.7" },\n];\n\nconst modes = [\n  { id: "agent", label: "Agent", icon: IconCursor },\n  { id: "plan", label: "Plan", icon: IconBulb },\n];\n\n<InputBar\n  onSend={handleSend}\n  status=\"ready\"\n  onStop={handleStop}\n  leftActions={\n    <>\n      <ModeSelector modes={modes} defaultValue=\"agent\" />\n      <ModelPicker models={models} defaultValue=\"sonnet\" />\n    </>\n  }\n/>`,
       },
     ],
   },
@@ -503,7 +503,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { InputBar } from "@/components/agent-elements/components/input-bar";
+        content: `import { InputBar } from "@/components/agent-elements/input-bar";
 import { IconCalendar, IconCode, IconPencil, IconSearch } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -625,7 +625,7 @@ const items = [
       {
         type: "code",
         title: "Code",
-        content: `import { ModelPicker } from "@/components/agent-elements/components/input/model-picker";
+        content: `import { ModelPicker } from "@/components/agent-elements/input/model-picker";
 import { useState } from "react";
 
 const models = [
@@ -674,7 +674,7 @@ type ModelBadgeProps = {
         type: "usage",
         title: "Usage",
         content:
-          "Standalone model picker. Drop it into InputBar via leftActions/rightActions, a header, a settings sheet, or anywhere else — it does not depend on InputBar. Supports controlled and uncontrolled modes. Use ModelBadge for a read-only variant.",
+          "Standalone model picker. Drop it into InputBar via leftActions/rightActions, a header, a settings sheet, or anywhere else. It does not depend on InputBar. Supports controlled and uncontrolled modes. Use ModelBadge for a read-only variant.",
       },
       {
         type: "example",
@@ -709,7 +709,7 @@ type ModelBadgeProps = {
       {
         type: "code",
         title: "Code",
-        content: `import { ModeSelector, type ModeOption } from "@/components/agent-elements/components/input/mode-selector";
+        content: `import { ModeSelector, type ModeOption } from "@/components/agent-elements/input/mode-selector";
 import { IconCursor, IconBulb } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -745,7 +745,7 @@ type ModeSelectorProps = {
         type: "usage",
         title: "Usage",
         content:
-          "Standalone mode selector — agent mode, plan mode, or any custom set. Bring your own icons or omit them. With a single mode the selector renders a non-interactive label.",
+          "Standalone mode selector: agent mode, plan mode, or any custom set. Bring your own icons or omit them. With a single mode the selector renders a non-interactive label.",
       },
       {
         type: "example",
@@ -772,7 +772,7 @@ type ModeSelectorProps = {
       {
         type: "code",
         title: "Code",
-        content: `import { UserMessage } from "@/components/agent-elements/components/user-message";
+        content: `import { UserMessage } from "@/components/agent-elements/user-message";
 import type { UIMessage } from "ai";
 
 const message: UIMessage = {
@@ -827,7 +827,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { Markdown } from "@/components/agent-elements/components/markdown";\n\n' +
+          'import { Markdown } from "@/components/agent-elements/markdown";\n\n' +
           "const content = [\n" +
           '  "# Release notes",\n' +
           '  "",\n' +
@@ -969,7 +969,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { AttachmentButton } from "@/components/agent-elements/components/input/attachment-button";
+        content: `import { AttachmentButton } from "@/components/agent-elements/input/attachment-button";
 
 export function Example() {
   return <AttachmentButton onClick={() => {}} />;
@@ -989,6 +989,12 @@ export function Example() {
       },
       {
         type: "example",
+        title: "Paperclip icon",
+        previewId: "AttachmentButton/paperclip",
+        code: `<AttachmentButton onClick={() => {}} icon="paperclip" />`,
+      },
+      {
+        type: "example",
         title: "Without handler",
         previewId: "AttachmentButton/passive",
         code: `<AttachmentButton />`,
@@ -1001,7 +1007,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { SendButton } from "@/components/agent-elements/components/input/send-button";
+        content: `import { SendButton } from "@/components/agent-elements/input/send-button";
 
 export function Example() {
   return (
@@ -1041,7 +1047,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { FileAttachment } from "@/components/agent-elements/components/input/file-attachment";
+        content: `import { FileAttachment } from "@/components/agent-elements/input/file-attachment";
 
 export function Example() {
   return (
@@ -1105,7 +1111,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { TextShimmer } from "@/components/agent-elements/components/text-shimmer";
+        content: `import { TextShimmer } from "@/components/agent-elements/text-shimmer";
 
 export function Example() {
   return (
@@ -1153,7 +1159,7 @@ export function Example() {
       {
         type: "code",
         title: "Code",
-        content: `import { SpiralLoader } from "@/components/agent-elements/components/spiral-loader";
+        content: `import { SpiralLoader } from "@/components/agent-elements/spiral-loader";
 
 export function Example() {
   return <SpiralLoader size={24} />;
@@ -1184,7 +1190,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { BashTool } from "@/components/agent-elements/components/tools/bash-tool";\n\n' +
+          'import { BashTool } from "@/components/agent-elements/tools/bash-tool";\n\n' +
           "const part = {\n" +
           '  type: "tool-Bash",\n' +
           '  toolCallId: "bash-1",\n' +
@@ -1248,7 +1254,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { EditTool } from "@/components/agent-elements/components/tools/edit-tool";\n\n' +
+          'import { EditTool } from "@/components/agent-elements/tools/edit-tool";\n\n' +
           "const part = {\n" +
           '  type: "tool-Edit",\n' +
           '  toolCallId: "edit-1",\n' +
@@ -1403,7 +1409,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { SearchTool } from "@/components/agent-elements/components/tools/search-tool";\n\n' +
+          'import { SearchTool } from "@/components/agent-elements/tools/search-tool";\n\n' +
           "const mockResults = {\n" +
           "  results: [\n" +
           '    { source: "google", title: "United UA837 SFO→NRT · $1,105 economy", date: "google.com/flights" },\n' +
@@ -1486,7 +1492,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { TodoTool } from "@/components/agent-elements/components/tools/todo-tool";\n\n' +
+          'import { TodoTool } from "@/components/agent-elements/tools/todo-tool";\n\n' +
           "const part = {\n" +
           '  type: "tool-TodoWrite",\n' +
           '  toolCallId: "todo-1",\n' +
@@ -1605,7 +1611,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { PlanTool } from "@/components/agent-elements/components/tools/plan-tool";\n\n' +
+          'import { PlanTool } from "@/components/agent-elements/tools/plan-tool";\n\n' +
           "const part = {\n" +
           '  type: "tool-PlanWrite",\n' +
           '  toolCallId: "plan-1",\n' +
@@ -1674,7 +1680,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { ToolGroup } from "@/components/agent-elements/components/tools/tool-group";\n\n' +
+          'import { ToolGroup } from "@/components/agent-elements/tools/tool-group";\n\n' +
           "const part = {\n" +
           '  type: "tool-Task",\n' +
           '  toolCallId: "task-1",\n' +
@@ -1766,7 +1772,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { SubagentTool } from "@/components/agent-elements/components/tools/subagent-tool";\n\n' +
+          'import { SubagentTool } from "@/components/agent-elements/tools/subagent-tool";\n\n' +
           "const part = {\n" +
           '  type: "tool-Task",\n' +
           '  toolCallId: "task-1",\n' +
@@ -1826,8 +1832,8 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { McpTool } from "@/components/agent-elements/components/tools/mcp-tool";\n' +
-          'import { parseMcpToolType } from "@/components/agent-elements/components/tools/tool-registry";\n\n' +
+          'import { McpTool } from "@/components/agent-elements/tools/mcp-tool";\n' +
+          'import { parseMcpToolType } from "@/components/agent-elements/tools/tool-registry";\n\n' +
           'const mcpInfo = parseMcpToolType("tool-ListMcpResources");\n' +
           "const part = {\n" +
           '  type: "tool-ListMcpResources",\n' +
@@ -1902,7 +1908,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { ThinkingTool } from "@/components/agent-elements/components/tools/thinking-tool";\n\n' +
+          'import { ThinkingTool } from "@/components/agent-elements/tools/thinking-tool";\n\n' +
           "const part = {\n" +
           '  type: "tool-Thinking",\n' +
           '  toolCallId: "think-1",\n' +
@@ -1966,7 +1972,7 @@ export function Example() {
         type: "code",
         title: "Code",
         content:
-          'import { GenericTool } from "@/components/agent-elements/components/tools/generic-tool";\n\n' +
+          'import { GenericTool } from "@/components/agent-elements/tools/generic-tool";\n\n' +
           "export function Example() {\n" +
           "  return (\n" +
           "    <GenericTool\n" +
@@ -2035,7 +2041,7 @@ export function Example() {
         title: "Code",
         content:
           'import { useState } from "react";\n' +
-          'import { QuestionTool } from "@/components/agent-elements/components/question/question-tool";\n\n' +
+          'import { QuestionTool } from "@/components/agent-elements/question/question-tool";\n\n' +
           "const questions = [\n" +
           "  {\n" +
           '    kind: "single",\n' +

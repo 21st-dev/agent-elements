@@ -1,5 +1,6 @@
 import { cn } from "@/lib/agent-ui/utils/cn";
 import { createHighlighter } from "shiki";
+import { DocCodeCopy } from "@/app/components/doc-code-copy";
 
 const LANGS = ["tsx", "ts", "js", "jsx", "json", "bash", "css", "text"];
 const THEMES = ["github-light", "github-dark"];
@@ -50,13 +51,14 @@ export async function DocCodeBlock({
   return (
     <div
       className={cn(
-        "p-3 overflow-auto",
+        "relative p-3 overflow-auto",
         variant === "plain"
           ? "bg-transparent"
           : "rounded-[8px] outline outline-foreground/8 shadow-2xs bg-background overflow-hidden",
         className,
       )}
     >
+      {variant !== "plain" && <DocCodeCopy code={trimmed} />}
       <div
         className="an-markdown text-[13px] dark:hidden"
         dangerouslySetInnerHTML={{ __html: lightHtml }}

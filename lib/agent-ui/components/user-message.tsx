@@ -1,11 +1,17 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import type { UIMessage } from "ai";
 import { cn } from "../utils/cn";
 import { FileAttachment } from "./input/file-attachment";
+import { ImageLightbox } from "./image-lightbox";
 
 export type UserMessageProps = {
   message: UIMessage;
   className?: string;
+  /**
+   * When true (default) clicking an attached image opens a fullscreen
+   * lightbox preview. Set to false to render images as plain thumbnails.
+   */
+  enableImagePreview?: boolean;
 };
 
 type MessagePart = UIMessage["parts"][number];
@@ -76,7 +82,9 @@ function getFileFromPart(part: unknown) {
 export const UserMessage = memo(function UserMessage({
   message,
   className,
+  enableImagePreview = true,
 }: UserMessageProps) {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const textParts = message.parts?.filter(isTextPart) ?? [];
   const text = textParts.map((p) => p.text).join("");
 
@@ -101,13 +109,25 @@ export const UserMessage = memo(function UserMessage({
 
   if (!text && images.length === 0 && files.length === 0) return null;
 
+  const lightboxImages = images.map((url, i) => ({
+    id: `${message.id}-img-${i}`,
+    url,
+    filename: `image-${i + 1}`,
+  }));
+
   return (
     <div className={cn("flex flex-col items-end gap-1", className)}>
       {images.length > 0 &&
         images.map((url, i) => (
           <div
             key={i}
-            className="max-w-[200px] p-1.5 bg-an-foreground/4 rounded-an-message"
+            className={cn(
+              "max-w-[200px] p-1.5 bg-an-foreground/4 rounded-an-message",
+              enableImagePreview && "cursor-pointer",
+            )}
+            onClick={
+              enableImagePreview ? () => setLightboxIndex(i) : undefined
+            }
           >
             <img
               src={url}
@@ -116,6 +136,14 @@ export const UserMessage = memo(function UserMessage({
             />
           </div>
         ))}
+      {enableImagePreview && lightboxImages.length > 0 && (
+        <ImageLightbox
+          open={lightboxIndex !== null}
+          onClose={() => setLightboxIndex(null)}
+          images={lightboxImages}
+          initialIndex={lightboxIndex ?? 0}
+        />
+      )}
       {files.length > 0 && (
         <div className="flex flex-col items-end gap-2">
           {files.map((file, i) => (

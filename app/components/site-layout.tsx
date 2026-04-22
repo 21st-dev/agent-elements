@@ -91,7 +91,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 <ThemeIcon className="h-4 w-4" />
               </button>
               <a
-                href="https://github.com/21st-dev/21st-sdk-react"
+                href="https://github.com/21st-dev/agent-elements"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"

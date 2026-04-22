@@ -10,9 +10,9 @@
   "files": [
     {
       "path": "registry/agent-elements/components/error-message.tsx",
-      "content": "import { memo } from \"react\";\nimport { cn } from \"../utils/cn\";\n\nexport type ErrorMessageProps = {\n  title?: string;\n  message: string;\n  className?: string;\n};\n\nexport const ErrorMessage = memo(function ErrorMessage({\n  title = \"Something went wrong\",\n  message,\n  className,\n}: ErrorMessageProps) {\n  return (\n    <div className={cn(\"flex justify-start\", className)}>\n      <div className=\"border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-an-foreground rounded-[8px]\">\n        <div className=\"font-medium text-an-foreground\">{title}</div>\n        <div className=\"mt-0.5 text-an-foreground-muted\">{message}</div>\n      </div>\n    </div>\n  );\n});\n",
+      "content": "import { memo } from \"react\";\nimport { cn } from \"./utils/cn\";\n\nexport type ErrorMessageProps = {\n  title?: string;\n  message: string;\n  className?: string;\n};\n\nexport const ErrorMessage = memo(function ErrorMessage({\n  title = \"Something went wrong\",\n  message,\n  className,\n}: ErrorMessageProps) {\n  return (\n    <div className={cn(\"flex justify-start\", className)}>\n      <div className=\"border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-an-foreground rounded-[8px]\">\n        <div className=\"font-medium text-an-foreground\">{title}</div>\n        <div className=\"mt-0.5 text-an-foreground-muted\">{message}</div>\n      </div>\n    </div>\n  );\n});\n",
       "type": "registry:ui",
-      "target": "components/agent-elements/components/error-message.tsx"
+      "target": "components/agent-elements/error-message.tsx"
     },
     {
       "path": "registry/agent-elements/utils/cn.ts",

@@ -61,6 +61,12 @@ export type InputBarProps = {
   onRemoveFile?: (id: string) => void;
   onPaste?: (e: React.ClipboardEvent) => void;
   isDragOver?: boolean;
+  /**
+   * When true (default) clicking a staged image attachment opens a
+   * fullscreen lightbox preview. Set to false to render thumbnails as
+   * plain non-interactive previews.
+   */
+  enableImagePreview?: boolean;
 
   // Controlled mode
   value?: string;
@@ -89,6 +95,11 @@ export type InputBarProps = {
     description?: string;
     onClose?: () => void;
     position?: "top" | "bottom";
+    /** Optional primary action rendered on the right (e.g. "Upgrade"). */
+    action?: {
+      label: string;
+      onClick: () => void;
+    };
   };
 
   questionBar?: {
@@ -124,6 +135,7 @@ export const InputBar = memo(function InputBar({
   onRemoveFile,
   onPaste,
   isDragOver,
+  enableImagePreview = true,
   value: controlledValue,
   onChange: controlledOnChange,
   disabled,
@@ -228,16 +240,27 @@ export const InputBar = memo(function InputBar({
           </span>
         )}
       </div>
-      {infoBarData.onClose && (
-        <button
-          type="button"
-          onClick={handleInfoBarClose}
-          className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-an-foreground-muted/70 hover:text-an-foreground hover:bg-an-background-secondary"
-          aria-label="Close"
-        >
-          <IconX className="w-3.5 h-3.5" strokeWidth={2} />
-        </button>
-      )}
+      <div className="flex items-center gap-1 shrink-0">
+        {infoBarData.action && (
+          <button
+            type="button"
+            onClick={infoBarData.action.onClick}
+            className="h-6 px-2 rounded-[4px] text-xs font-medium bg-an-primary-color text-an-send-button-color hover:bg-an-primary-color/90 active:scale-[0.98] transition-[background-color,transform] duration-150"
+          >
+            {infoBarData.action.label}
+          </button>
+        )}
+        {infoBarData.onClose && (
+          <button
+            type="button"
+            onClick={handleInfoBarClose}
+            className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-an-foreground-muted/70 hover:text-an-foreground hover:bg-an-background-secondary"
+            aria-label="Close"
+          >
+            <IconX className="w-3.5 h-3.5" strokeWidth={2} />
+          </button>
+        )}
+      </div>
     </div>
   ) : null;
 
@@ -434,6 +457,7 @@ export const InputBar = memo(function InputBar({
                         isImage
                         url={img.url}
                         display={imageDisplayMode}
+                        enableImagePreview={enableImagePreview}
                         onRemove={
                           onRemoveImage
                             ? () => onRemoveImage(img.id)
