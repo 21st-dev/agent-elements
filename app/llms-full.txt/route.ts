@@ -11,19 +11,18 @@ function codeFence(code: string, lang = "tsx") {
 }
 
 function blockToMarkdown(block: ComponentBlock): string {
+  if (block.type === "example") {
+    return [`### Example: ${block.title}`, "", codeFence(block.code, "tsx")].join(
+      "\n",
+    );
+  }
   if (block.type === "code") {
     const lang = /^\s*type\s|^type\s/.test(block.content) ? "ts" : "tsx";
     return [`### ${block.title}`, "", codeFence(block.content, lang)].join(
       "\n",
     );
   }
-  if (block.type === "usage") {
-    return [`### ${block.title}`, "", block.content.trim()].join("\n");
-  }
-  // example
-  return [`### Example: ${block.title}`, "", codeFence(block.code, "tsx")].join(
-    "\n",
-  );
+  return [`### ${block.title}`, "", block.content.trim()].join("\n");
 }
 
 function renderIntroduction(): string {
