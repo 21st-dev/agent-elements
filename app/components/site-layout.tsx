@@ -2,20 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
-import { IconMenu3, IconSearch } from "@tabler/icons-react";
+import { IconMenu3, IconX } from "@tabler/icons-react";
 import { Sidebar } from "./sidebar";
 import { AppLogo } from "@/app/components/app-logo";
-import { ThemeIcon } from "@/app/components/theme-icon";
-import { GitHubIcon } from "@/app/components/github-icon";
-import { useSearch } from "@/app/components/search-context";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
-  const { setOpen: setSearchOpen } = useSearch();
   const mainRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
@@ -50,7 +45,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         />
         <div className="flex-1 min-w-0 flex flex-col h-full">
           <div
-            className={`h-12 items-center px-6 border-b border-border bg-doc-background flex ${
+            className={`h-12 items-center px-4 lg:px-6 border-b border-border bg-doc-background flex ${
               isSidebarCollapsed ? "lg:flex" : "lg:hidden"
             }`}
           >
@@ -63,42 +58,22 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </Link>
             <button
               type="button"
-              aria-label="Open sidebar"
+              aria-label={
+                isMobileSidebarOpen ? "Close sidebar" : "Open sidebar"
+              }
+              aria-expanded={isMobileSidebarOpen}
               onClick={handleToggleSidebar}
-              className={`inline-flex items-center justify-center h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 ${
-                isSidebarCollapsed ? "lg:inline-flex" : "lg:hidden"
-              }`}
+              className={cn(
+                "inline-flex items-center justify-center h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 ml-auto",
+                isSidebarCollapsed ? "lg:inline-flex lg:ml-0" : "lg:hidden",
+              )}
             >
-              <IconMenu3 className="h-4 w-4" />
+              {isMobileSidebarOpen ? (
+                <IconX className="h-4 w-4" />
+              ) : (
+                <IconMenu3 className="h-4 w-4" />
+              )}
             </button>
-            <div className="ml-auto flex items-center gap-2 lg:hidden">
-              <button
-                type="button"
-                className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                aria-label="Search documentation"
-                onClick={() => setSearchOpen(true)}
-              >
-                <IconSearch className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                aria-label="Toggle theme"
-                onClick={() =>
-                  setTheme(resolvedTheme === "dark" ? "light" : "dark")
-                }
-              >
-                <ThemeIcon className="h-4 w-4" />
-              </button>
-              <a
-                href="https://github.com/21st-dev/agent-elements"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-              >
-                <GitHubIcon className="h-4 w-4" />
-              </a>
-            </div>
           </div>
           <main
             ref={mainRef}

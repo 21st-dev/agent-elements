@@ -70,6 +70,46 @@ export function Sidebar({
     onMobileOpenChange(false);
   }, [pathname, onMobileOpenChange]);
 
+  const renderFooter = () => (
+    <>
+      <div className="px-3 pt-3 pb-2">
+        <a
+          href="https://21st.dev/agents"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex w-full items-center justify-center rounded-[10px] h-9 px-4 text-sm font-medium bg-foreground text-background hover:bg-foreground/90 shadow-[0_0_0_0.5px_hsl(var(--foreground)/0.5),inset_0_0_0_1px_hsl(var(--foreground)/0.14)] active:scale-[0.99] transition-all duration-150"
+        >
+          Deploy your agent
+        </a>
+      </div>
+      <hr className="border-t border-doc-border" />
+      <div className="px-3 h-12 flex items-center">
+        <div className="flex items-center gap-2 justify-between w-full">
+          <button
+            type="button"
+            className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
+            aria-label="Toggle theme"
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
+          >
+            <ThemeIcon className="h-4 w-4" />
+          </button>
+          <a
+            href="https://github.com/21st-dev/agent-elements"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 h-7 px-1.5 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
+            aria-label="GitHub repository"
+          >
+            <GitHubIcon className="h-4 w-4" />
+            <GitHubStars className="text-xs tabular-nums" />
+          </a>
+        </div>
+      </div>
+    </>
+  );
+
   const renderSections = (onNavigate?: () => void) => {
     const homeSection = SIDEBAR_SECTIONS.find(
       (section) => section.title === "Home",
@@ -150,14 +190,17 @@ export function Sidebar({
               onClick={() => onMobileOpenChange(false)}
             />
             <motion.div
-              className="lg:hidden fixed top-14 left-2 right-2 z-40 rounded-[20px] outline outline-foreground/8 bg-doc-background shadow-sm"
+              className="lg:hidden fixed top-14 left-2 right-2 z-40 rounded-[20px] outline outline-foreground/8 bg-doc-background shadow-sm overflow-hidden flex flex-col max-h-[calc(100dvh-4.5rem)]"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.14 }}
             >
-              <div className="max-h-[56vh] overflow-y-auto py-2">
+              <div className="flex-1 min-h-0 overflow-y-auto py-2">
                 {renderSections(() => onMobileOpenChange(false))}
+              </div>
+              <div className="shrink-0 border-t border-doc-border">
+                {renderFooter()}
               </div>
             </motion.div>
           </>
@@ -235,43 +278,7 @@ export function Sidebar({
                 </div>
               </div>
 
-              <div className="shrink-0 px-3 pt-3 pb-2">
-                <a
-                  href="https://21st.dev/agents"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-[10px] h-9 px-4 text-sm font-medium bg-foreground text-background hover:bg-foreground/90 shadow-[0_0_0_0.5px_hsl(var(--foreground)/0.5),inset_0_0_0_1px_hsl(var(--foreground)/0.14)] active:scale-[0.99] transition-all duration-150"
-                >
-                  Deploy your agent
-                </a>
-              </div>
-
-              <hr className="border-t border-doc-border" />
-
-              <div className="shrink-0 px-3 h-12 flex items-center">
-                <div className="flex items-center gap-2 justify-between w-full">
-                  <button
-                    type="button"
-                    className="inline-flex items-center justify-center h-7 w-7 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
-                    aria-label="Toggle theme"
-                    onClick={() =>
-                      setTheme(resolvedTheme === "dark" ? "light" : "dark")
-                    }
-                  >
-                    <ThemeIcon className="h-4 w-4" />
-                  </button>
-                  <a
-                    href="https://github.com/21st-dev/agent-elements"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 h-7 px-1.5 rounded-md text-doc-text-muted hover:text-doc-text hover:bg-black/5 dark:hover:bg-white/10"
-                    aria-label="GitHub repository"
-                  >
-                    <GitHubIcon className="h-4 w-4" />
-                    <GitHubStars className="text-xs tabular-nums" />
-                  </a>
-                </div>
-              </div>
+              <div className="shrink-0">{renderFooter()}</div>
             </motion.div>
           )}
         </AnimatePresence>
