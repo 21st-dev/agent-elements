@@ -3,7 +3,7 @@ import { DocNavButton } from "@/app/components/doc-nav-button";
 import { DocPageShell } from "@/app/components/doc-page-shell";
 import { getDocNav } from "@/app/utils/doc-nav";
 
-const INSTALL_COMMAND = "pnpm dlx skills add agent-elements";
+const INSTALL_COMMAND = "npx skills add 21st-dev/agent-elements";
 
 const EXAMPLE_PROMPTS = [
   "Add a streaming chat surface with AgentChat, wire it to my existing /api/chat route.",

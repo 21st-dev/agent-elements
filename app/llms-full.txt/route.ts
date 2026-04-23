@@ -164,7 +164,7 @@ function renderSkills(): string {
     "",
     "## Install",
     "",
-    codeFence("pnpm dlx skills add agent-elements", "bash"),
+    codeFence("npx skills add 21st-dev/agent-elements", "bash"),
     "",
     "## What's included",
     "",
