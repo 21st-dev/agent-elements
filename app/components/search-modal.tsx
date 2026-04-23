@@ -407,6 +407,165 @@ function SearchCommandContent({
   );
 }
 
+/* ── Mobile fullscreen search ───────────────────────────────── */
+
+function MobileSearchContent({
+  index,
+  onSelect,
+  onClose,
+}: {
+  index: SearchRecord[];
+  onSelect: (href: string) => void;
+  onClose: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const trimmed = query.trim();
+  const hasQuery = trimmed.length > 0;
+  const terms = useMemo(
+    () =>
+      hasQuery ? trimmed.toLowerCase().split(/\s+/).filter(Boolean) : [],
+    [trimmed, hasQuery],
+  );
+
+  const { pages, content } = useMemo(() => {
+    if (!hasQuery) return { pages: [], content: [] as SnippetMatch[] };
+    return searchFullText(trimmed, index);
+  }, [trimmed, hasQuery, index]);
+
+  const contentGrouped = useMemo(() => {
+    const map = new Map<string, SnippetMatch[]>();
+    for (const r of content) {
+      const key = r.pageTitle;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(r);
+    }
+    return Array.from(map.entries());
+  }, [content]);
+
+  const hasResults = pages.length > 0 || content.length > 0;
+
+  return (
+    <Command
+      className="flex flex-col h-full bg-transparent"
+      shouldFilter={false}
+      loop
+      label="Docs search"
+    >
+      <div className="flex items-center gap-3 px-3 py-2.5 border-b border-doc-border">
+        <div className="flex-1 flex items-center gap-2 rounded-full bg-black/5 dark:bg-white/10 px-3 py-2">
+          <IconSearch className="h-4 w-4 text-doc-text-muted flex-shrink-0" />
+          <Command.Input
+            placeholder="Search documentation..."
+            autoFocus
+            value={query}
+            onValueChange={setQuery}
+            className="flex-1 bg-transparent outline-none text-base placeholder:text-doc-text-muted/70 text-doc-text"
+          />
+        </div>
+        <button
+          type="button"
+          className="text-sm font-medium text-doc-text shrink-0 px-1"
+          onClick={onClose}
+          aria-label="Close search"
+        >
+          Cancel
+        </button>
+      </div>
+
+      <Command.List className="flex-1 !max-h-none overflow-y-auto overscroll-contain p-1">
+        {hasQuery ? (
+          !hasResults ? (
+            <div className="flex flex-col items-center py-12 gap-2">
+              <p className="text-doc-text-muted text-sm">
+                No results for &ldquo;{trimmed}&rdquo;.
+              </p>
+            </div>
+          ) : (
+            <>
+              {pages.length > 0 && (
+                <Command.Group
+                  heading="Pages"
+                  className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-doc-text-muted"
+                >
+                  {pages.map((page) => (
+                    <Command.Item
+                      key={page.href}
+                      value={`page-${page.href}`}
+                      onSelect={() => onSelect(page.href)}
+                      className="cursor-pointer rounded-md px-2 py-3 text-sm text-doc-text-muted data-[selected=true]:bg-black/5 dark:data-[selected=true]:bg-white/10 data-[selected=true]:text-doc-text"
+                    >
+                      <div className="flex flex-col min-w-0 gap-1">
+                        <HighlightedText
+                          text={page.title}
+                          terms={terms}
+                          className="font-medium text-doc-text text-[14px]"
+                        />
+                        {page.description && (
+                          <HighlightedText
+                            text={page.description}
+                            terms={terms}
+                            className="line-clamp-1 text-[13px]"
+                          />
+                        )}
+                      </div>
+                    </Command.Item>
+                  ))}
+                </Command.Group>
+              )}
+
+              {contentGrouped.map(([pageTitle, matches]) => (
+                <Command.Group
+                  key={pageTitle}
+                  heading={pageTitle}
+                  className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-doc-text-muted"
+                >
+                  {matches.map((match, i) => (
+                    <Command.Item
+                      key={`${match.href}-${i}`}
+                      value={`${match.href}-${i}`}
+                      onSelect={() => onSelect(match.href)}
+                      className="cursor-pointer flex flex-col items-start gap-0.5 rounded-md px-2 py-3 text-sm text-doc-text-muted data-[selected=true]:bg-black/5 dark:data-[selected=true]:bg-white/10 data-[selected=true]:text-doc-text"
+                    >
+                      <HighlightedText
+                        text={match.snippet}
+                        terms={terms}
+                        className="line-clamp-3 text-[13px] leading-relaxed"
+                      />
+                    </Command.Item>
+                  ))}
+                </Command.Group>
+              ))}
+            </>
+          )
+        ) : (
+          <Command.Group
+            heading="Suggested"
+            className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-doc-text-muted"
+          >
+            {SUGGESTED_PAGES.map((page) => (
+              <Command.Item
+                key={page.href}
+                value={page.title}
+                onSelect={() => onSelect(page.href)}
+                className="cursor-pointer rounded-md px-2 py-3 text-sm text-doc-text-muted data-[selected=true]:bg-black/5 dark:data-[selected=true]:bg-white/10 data-[selected=true]:text-doc-text"
+              >
+                <div className="flex flex-col min-w-0 gap-1">
+                  <span className="font-medium text-doc-text text-[14px]">
+                    {page.title}
+                  </span>
+                  <span className="line-clamp-1 text-[13px]">
+                    {page.description}
+                  </span>
+                </div>
+              </Command.Item>
+            ))}
+          </Command.Group>
+        )}
+      </Command.List>
+    </Command>
+  );
+}
+
 /* ── Modal shell ────────────────────────────────────────────── */
 
 export function SearchModal() {
@@ -471,19 +630,11 @@ export function SearchModal() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15, ease: [0.22, 0.61, 0.36, 1] }}
           >
-            <div className="flex items-center gap-2 px-3 py-2 border-b border-doc-border">
-              <button
-                type="button"
-                className="text-sm text-doc-text-muted hover:text-doc-text px-2 py-1"
-                onClick={() => setOpen(false)}
-                aria-label="Close search"
-              >
-                Cancel
-              </button>
-            </div>
-            <div className="flex-1 min-h-0">
-              <SearchCommandContent index={index} onSelect={handleSelect} />
-            </div>
+            <MobileSearchContent
+              index={index}
+              onSelect={handleSelect}
+              onClose={() => setOpen(false)}
+            />
           </motion.div>
         ) : (
           <div

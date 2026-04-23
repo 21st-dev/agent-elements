@@ -17,25 +17,35 @@ export default function Home() {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <header className="relative h-12 px-6 border-b border-border bg-doc-background overflow-hidden">
+      <header className="relative h-12 px-4 sm:px-6 border-b border-border bg-doc-background overflow-hidden">
         <div className="relative z-10 h-full max-w-6xl mx-auto w-full flex items-center">
           <Link
             href="/"
-            className="flex items-center gap-2 text-sm font-medium tracking-tight text-foreground hover:opacity-80 transition-opacity rounded-md"
+            className="flex items-center gap-2 text-sm font-medium tracking-tight text-foreground hover:opacity-80 transition-opacity rounded-md whitespace-nowrap"
           >
-            <AppLogo className="size-5" />
+            <AppLogo className="size-5 shrink-0" />
             <span>Agent Elements</span>
           </Link>
-          <div className="ml-auto flex items-center gap-2 sm:gap-4">
+          <div className="ml-auto flex items-center gap-1 sm:gap-4">
+            {/* Mobile: icon-only search */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="group inline-flex items-center gap-2 h-8 pl-2.5 pr-1.5 rounded-md border border-border bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] text-sm text-muted-foreground transition-colors"
+              className="sm:hidden inline-flex items-center justify-center h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
               aria-label="Search documentation"
             >
               <IconSearch className="h-4 w-4" />
-              <span className="hidden sm:inline">Search...</span>
-              <kbd className="pointer-events-none hidden sm:inline-flex ml-6 h-[18px] select-none items-center gap-0.5 rounded border border-border bg-black/[0.04] dark:bg-white/[0.06] px-1 font-mono text-[10px]">
+            </button>
+            {/* Desktop: search box with ⌘K hint */}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hidden sm:inline-flex group items-center gap-2 h-8 pl-2.5 pr-1.5 rounded-md border border-border bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] text-sm text-muted-foreground transition-colors"
+              aria-label="Search documentation"
+            >
+              <IconSearch className="h-4 w-4" />
+              <span>Search...</span>
+              <kbd className="pointer-events-none inline-flex ml-6 h-[18px] select-none items-center gap-0.5 rounded border border-border bg-black/[0.04] dark:bg-white/[0.06] px-1 font-mono text-[10px]">
                 <svg
                   width="10"
                   height="10"
@@ -53,13 +63,13 @@ export default function Home() {
             </button>
             <Link
               href="/docs"
-              className="text-sm text-muted-foreground hover:text-foreground"
+              className="hidden sm:inline text-sm text-muted-foreground hover:text-foreground"
             >
               Docs
             </Link>
             <a
               href="https://21st.dev/agents"
-              className="text-sm text-muted-foreground hover:text-foreground"
+              className="hidden sm:inline text-sm text-muted-foreground hover:text-foreground whitespace-nowrap"
               target="_blank"
               rel="noreferrer"
             >
@@ -69,15 +79,15 @@ export default function Home() {
               href="https://github.com/21st-dev/agent-elements"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              className="inline-flex items-center gap-1.5 h-8 w-8 sm:w-auto justify-center sm:px-2 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50"
               aria-label="GitHub repository"
             >
               <GitHubIcon className="h-4 w-4" />
-              <GitHubStars className="text-xs tabular-nums" />
+              <GitHubStars className="hidden sm:inline text-xs tabular-nums" />
             </a>
             <button
               type="button"
-              className="inline-flex items-center justify-center h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              className="inline-flex items-center justify-center h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
               aria-label="Toggle theme"
               onClick={() =>
                 setTheme(resolvedTheme === "dark" ? "light" : "dark")

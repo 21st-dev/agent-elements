@@ -150,7 +150,7 @@ export function Sidebar({
               onClick={() => onMobileOpenChange(false)}
             />
             <motion.div
-              className="lg:hidden fixed top-14 left-2 right-2 z-40 rounded-[20px] outline outline-foreground/8 bg-doc-background shadow-sm"
+              className="lg:hidden fixed top-12 left-2 right-2 z-40 mt-2 rounded-[20px] outline outline-foreground/8 bg-doc-background shadow-sm"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
