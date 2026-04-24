@@ -18,6 +18,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "..");
 const AGENT_UI_ROOT = resolve(REPO_ROOT, "lib/agent-ui");
 const OUT_DIR = resolve(REPO_ROOT, "public/r");
+const REGISTRY_BASE_URL = "https://agent-elements.21st.dev/r";
+const THEME_CSS_TARGET = "components/agent-elements/agent-ui.css";
 
 /** Must stay in sync with app/lib/component-source.ts → COMPONENT_PRIMARY_FILE */
 const COMPONENT_PRIMARY_FILE: Record<string, string> = {
@@ -48,10 +50,13 @@ const COMPONENT_PRIMARY_FILE: Record<string, string> = {
   "generic-tool": "lib/agent-ui/components/tools/generic-tool.tsx",
 };
 
-// Matches runtime `import ... from "..."` / `export ... from "..."` / `import("...")`.
-// Excludes type-only statements: `import type ...`, `export type ...` (stripped at build).
+// Matches `import ... from "..."` / `export ... from "..."` / `import("...")`,
+// including type-only variants (`import type`, `export type`). Type-only
+// specifiers must still resolve on disk post-install, otherwise `tsc` in the
+// consumer project fails to locate the .d.ts — so we walk them into the graph
+// alongside runtime imports.
 const IMPORT_REGEX =
-  /(?:import(?!\s+type\b)|export(?!\s+type\b))[^'"`]*?from\s+["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)/g;
+  /(?:import|export)(?:\s+type)?[^'"`]*?from\s+["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)/g;
 
 function extractImports(src: string): string[] {
   const specs: string[] = [];
@@ -263,7 +268,10 @@ function collectRegistryDeps(
   for (const [id, path] of Object.entries(COMPONENT_PRIMARY_FILE)) {
     if (path === selfPath) continue;
     const hit = files.some((f) => f.repoRelative === path);
-    if (hit) deps.add(id);
+    // shadcn CLI resolves bare names against the default `ui.shadcn.com`
+    // registry — not this one. Emit absolute URLs so cross-component deps
+    // resolve to items here.
+    if (hit) deps.add(`${REGISTRY_BASE_URL}/${id}.json`);
   }
   return [...deps].sort();
 }
@@ -280,6 +288,7 @@ type RegistryItem = {
     type: string;
     target: string;
   }>;
+  css?: Record<string, string | Record<string, unknown>>;
 };
 
 async function buildEntry(id: string): Promise<RegistryItem> {
@@ -308,6 +317,19 @@ async function buildEntry(id: string): Promise<RegistryItem> {
     target: targetPath(file.agentUiRelative),
   }));
 
+  // Ship the theme stylesheet with every item. Components rely on custom
+  // Tailwind v4 utilities (`bg-an-background`, `text-an-foreground`, etc.)
+  // whose `@theme inline` declarations live in this file. shadcn dedupes
+  // identical file writes across installs, so shipping per-item is cheap.
+  const themeCssAbs = resolve(AGENT_UI_ROOT, "agent-ui.css");
+  const themeCssContent = await readFile(themeCssAbs, "utf-8");
+  registryFiles.push({
+    path: `registry/agent-elements/agent-ui.css`,
+    content: themeCssContent,
+    type: "registry:style",
+    target: THEME_CSS_TARGET,
+  });
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: id,
@@ -315,6 +337,13 @@ async function buildEntry(id: string): Promise<RegistryItem> {
     dependencies: collectExternalDeps(ownedFiles),
     registryDependencies: collectRegistryDeps(id, allFiles),
     files: registryFiles,
+    // Inject the @import into the consumer's globals.css so Tailwind v4 sees
+    // the `@theme inline` tokens and generates the `an-*` utilities. The path
+    // `../components/agent-elements/...` resolves correctly for both
+    // `src/app/globals.css` and `app/globals.css` layouts.
+    css: {
+      '@import "../components/agent-elements/agent-ui.css"': "",
+    },
   };
 }
 
